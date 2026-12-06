@@ -1,0 +1,284 @@
+Quests|Quests|Задания|Quêtes|Misiones|Missioni|Missões|퀘스트|任务|任務
+Recipes|Rezepte|Рецепты|Recettes|Recetas|Ricette|Receitas|제조법|配方|配方
+Trainers|Lehrer|Учителя|Maîtres|Instructores|Istruttori|Treinadores|전문 기술 전문가|训练师|訓練師
+Dungeons|Dungeons|Подземелья|Donjons|Mazmorras|Spedizioni|Masmorras|던전|地下城|地城
+Raids|Schlachtzüge|Рейды|Raids|Bandas|Incursioni|Raides|공격대|团队副本|團隊副本
+Settings|Einstellungen|Настройки|Options|Opciones|Impostazioni|Configurações|설정|设置|設定
+Sources|Quellen|Источники|Sources|Fuentes|Fonti|Fontes|획득처|来源|來源
+Profession ranks|Berufsränge|Ранги профессий|Rangs de métiers|Rangos de profesión|Gradi delle professioni|Graus de profissão|전문 기술 등급|专业等级|專業技能等級
+Profession cooldowns|Berufsabklingzeiten|Восстановление профессий|Recharge des métiers|Reutilización de profesiones|Recupero delle professioni|Recargas de profissões|전문 기술 재사용 대기시간|专业冷却|專業技能冷卻
+Dungeon Guide|Dungeon Guide|Путеводитель по подземельям|Guide des donjons|Guía de mazmorras|Guida alle spedizioni|Guia de masmorras|던전 가이드|地下城指南|地城指南
+Dungeon maps|Dungeonkarten|Карты подземелий|Cartes des donjons|Mapas de mazmorras|Mappe delle spedizioni|Mapas de masmorras|던전 지도|地下城地图|地城地圖
+World map|Weltkarte|Карта мира|Carte du monde|Mapa del mundo|Mappa del mondo|Mapa-múndi|세계 지도|世界地图|世界地圖
+Map|Karte|Карта|Carte|Mapa|Mappa|Mapa|지도|地图|地圖
+Open map|Karte öffnen|Открыть карту|Ouvrir la carte|Abrir mapa|Apri mappa|Abrir mapa|지도 열기|打开地图|開啟地圖
+Show on map|Auf Karte zeigen|Показать на карте|Afficher sur la carte|Mostrar en el mapa|Mostra sulla mappa|Mostrar no mapa|지도에 표시|在地图上显示|在地圖上顯示
+Open dungeon map|Dungeonkarte öffnen|Открыть карту подземелья|Ouvrir la carte du donjon|Abrir mapa de mazmorra|Apri mappa della spedizione|Abrir mapa da masmorra|던전 지도 열기|打开地下城地图|開啟地城地圖
+Open|Öffnen|Открыть|Ouvrir|Abrir|Apri|Abrir|열기|打开|開啟
+Back|Zurück|Назад|Retour|Volver|Indietro|Voltar|뒤로|返回|返回
+Back to PahnsCodex|Zurück zu PahnsCodex|Назад в PahnsCodex|Retour à PahnsCodex|Volver a PahnsCodex|Torna a PahnsCodex|Voltar ao PahnsCodex|PahnsCodex로 돌아가기|返回 PahnsCodex|返回 PahnsCodex
+Back to dungeon list|Zurück zur Dungeonliste|Назад к списку подземелий|Retour à la liste des donjons|Volver a la lista de mazmorras|Torna all'elenco delle spedizioni|Voltar à lista de masmorras|던전 목록으로 돌아가기|返回地下城列表|返回地城清單
+Entrance|Eingang|Вход|Entrée|Entrada|Ingresso|Entrada|입구|入口|入口
+To entrance|Zum Eingang|Ко входу|Vers l'entrée|A la entrada|All'ingresso|Para a entrada|입구로|前往入口|前往入口
+Access|Zugang|Подход|Accès|Acceso|Accesso|Acesso|진입로|通道|通道
+Dungeon entrance|Dungeoneingang|Вход в подземелье|Entrée du donjon|Entrada de mazmorra|Ingresso della spedizione|Entrada da masmorra|던전 입구|地下城入口|地城入口
+Return to the world map|Zurück zur Weltkarte|Вернуться к карте мира|Revenir à la carte du monde|Volver al mapa del mundo|Torna alla mappa del mondo|Voltar ao mapa-múndi|세계 지도로 돌아가기|返回世界地图|返回世界地圖
+Name|Name|Имя|Nom|Nombre|Nome|Nome|이름|名称|名稱
+Destination|Ziel|Цель|Destination|Destino|Destinazione|Destino|목적지|目的地|目的地
+Navigate|Navigieren|Указать путь|Naviguer|Navegar|Naviga|Navegar|길 안내|导航|導航
+Stop navigation|Navigation beenden|Остановить навигацию|Arrêter la navigation|Detener navegación|Interrompi navigazione|Parar navegação|길 안내 중지|停止导航|停止導航
+Save destination|Ziel speichern|Сохранить цель|Enregistrer la destination|Guardar destino|Salva destinazione|Salvar destino|목적지 저장|保存目的地|儲存目的地
+Saved destinations|Gespeicherte Ziele|Сохранённые цели|Destinations enregistrées|Destinos guardados|Destinazioni salvate|Destinos salvos|저장된 목적지|已保存的目的地|已儲存的目的地
+Here|Hier|Здесь|Ici|Aquí|Qui|Aqui|현재 위치|此处|此處
+Use map|Karte verwenden|Использовать карту|Utiliser la carte|Usar mapa|Usa mappa|Usar mapa|지도 사용|使用地图|使用地圖
+Remove|Entfernen|Удалить|Supprimer|Eliminar|Rimuovi|Remover|삭제|移除|移除
+Track|Verfolgen|Отслеживать|Suivre|Seguir|Segui|Rastrear|추적|追踪|追蹤
+Untrack|Nicht mehr verfolgen|Не отслеживать|Ne plus suivre|Dejar de seguir|Smetti di seguire|Parar de rastrear|추적 해제|取消追踪|取消追蹤
+Clear selection|Auswahl aufheben|Снять выделение|Effacer la sélection|Borrar selección|Annulla selezione|Limpar seleção|선택 해제|清除选择|清除選取
+Details|Details|Подробности|Détails|Detalles|Dettagli|Detalhes|자세히|详情|詳細資訊
+Status|Status|Состояние|État|Estado|Stato|Estado|상태|状态|狀態
+Search …|Suchen …|Поиск …|Rechercher…|Buscar…|Cerca…|Pesquisar…|검색…|搜索…|搜尋…
+Missing|Fehlend|Не изучено|Manquantes|Sin aprender|Mancanti|Não aprendidas|미습득|未学会|未學會
+All|Alle|Все|Toutes|Todas|Tutte|Todas|모두|全部|全部
+Known|Erlernt|Изучено|Apprise|Aprendido|Appresa|Aprendida|습득함|已学会|已學會
+Not learned|Nicht erlernt|Не изучено|Non apprise|Sin aprender|Non appresa|Não aprendida|미습득|未学会|未學會
+Knowledge not confirmed|Kenntnisstand unbekannt|Неизвестно, изучено ли|Apprentissage non confirmé|Aprendizaje sin confirmar|Apprendimento non confermato|Aprendizado não confirmado|습득 여부 미확인|学习状态未确认|學習狀態未確認
+Skill fits|Fertigkeit ausreichend|Навык подходит|Compétence suffisante|Habilidad suficiente|Competenza sufficiente|Perícia suficiente|숙련도 충족|技能满足|技能符合
+Choose source|Quelle wählen|Выбрать источник|Choisir une source|Elegir fuente|Scegli fonte|Escolher fonte|획득처 선택|选择来源|選擇來源
+Choose trainer|Lehrer wählen|Выбрать учителя|Choisir un maître|Elegir instructor|Scegli istruttore|Escolher treinador|전문가 선택|选择训练师|選擇訓練師
+Trainer locations|Lehrerstandorte|Местоположения учителей|Emplacements des maîtres|Ubicaciones de instructores|Posizioni degli istruttori|Locais dos treinadores|전문가 위치|训练师位置|訓練師位置
+Missing spells|Fehlende Zauber|Неизученные заклинания|Sorts manquants|Hechizos sin aprender|Incantesimi mancanti|Feitiços não aprendidos|미습득 주문|未学会的法术|未學會的法術
+All spells|Alle Zauber|Все заклинания|Tous les sorts|Todos los hechizos|Tutti gli incantesimi|Todos os feitiços|모든 주문|所有法术|所有法術
+Trainer|Lehrer|Учитель|Maître|Instructor|Istruttore|Treinador|전문가|训练师|訓練師
+Vendor|Händler|Торговец|Marchand|Vendedor|Mercante|Comerciante|상인|商人|商人
+Recipe vendor|Rezepthändler|Продавец рецептов|Marchand de recettes|Vendedor de recetas|Venditore di ricette|Vendedor de receitas|제조법 상인|配方商人|配方商人
+Recipe vendors|Rezepthändler|Продавцы рецептов|Marchands de recettes|Vendedores de recetas|Venditori di ricette|Vendedores de receitas|제조법 상인|配方商人|配方商人
+Profession trainer|Berufslehrer|Учитель профессии|Maître de métier|Instructor de profesión|Istruttore di professione|Treinador de profissão|전문 기술 전문가|专业训练师|專業技能訓練師
+Profession rank|Berufsrang|Ранг профессии|Rang de métier|Rango de profesión|Grado della professione|Grau de profissão|전문 기술 등급|专业等级|專業技能等級
+Book|Buch|Книга|Livre|Libro|Libro|Livro|책|书籍|書籍
+Quest|Quest|Задание|Quête|Misión|Missione|Missão|퀘스트|任务|任務
+Quest reward|Questbelohnung|Награда за задание|Récompense de quête|Recompensa de misión|Ricompensa missione|Recompensa de missão|퀘스트 보상|任务奖励|任務獎勵
+Drop|Beute|Добыча|Butin|Botín|Bottino|Saque|전리품|掉落|掉落
+Loot|Beute|Добыча|Butin|Botín|Bottino|Saque|전리품|战利品|戰利品
+Container|Behälter|Контейнер|Conteneur|Contenedor|Contenitore|Recipiente|보관함|容器|容器
+Encounter|Bosskampf|Бой с боссом|Rencontre|Encuentro|Scontro|Encontro|우두머리 전투|首领战|首領戰
+Apprentice|Lehrling|Ученик|Apprenti|Aprendiz|Apprendista|Aprendiz|초급|初级|初級
+Journeyman|Geselle|Подмастерье|Compagnon|Oficial|Praticante|Profissional|수습|中级|中級
+Expert|Experte|Умелец|Expert|Experto|Esperto|Perito|숙련|高级|高級
+Artisan|Fachmann|Искусник|Artisan|Artesano|Artigiano|Artífice|전문|大师级|大師級
+Alchemy|Alchemie|Алхимия|Alchimie|Alquimia|Alchimia|Alquimia|연금술|炼金术|鍊金術
+Blacksmithing|Schmiedekunst|Кузнечное дело|Forge|Herrería|Forgiatura|Ferraria|대장기술|锻造|鍛造
+Leatherworking|Lederverarbeitung|Кожевничество|Travail du cuir|Peletería|Conciatura|Couraria|가죽세공|制皮|製皮
+Herbalism|Kräuterkunde|Травничество|Herboristerie|Herboristería|Erbalismo|Herborismo|약초채집|草药学|草藥學
+Mining|Bergbau|Горное дело|Minage|Minería|Estrazione|Mineração|채광|采矿|採礦
+Tailoring|Schneiderei|Портняжное дело|Couture|Sastrería|Sartoria|Alfaiataria|재봉술|裁缝|裁縫
+Engineering|Ingenieurskunst|Инженерное дело|Ingénierie|Ingeniería|Ingegneria|Engenharia|기계공학|工程学|工程學
+Enchanting|Verzauberkunst|Наложение чар|Enchantement|Encantamiento|Incantamento|Encantamento|마법부여|附魔|附魔
+Skinning|Kürschnerei|Снятие шкур|Dépeçage|Desuello|Scuoiatura|Esfolamento|무두질|剥皮|剝皮
+Cooking|Kochkunst|Кулинария|Cuisine|Cocina|Cucina|Culinária|요리|烹饪|烹飪
+Fishing|Angeln|Рыбная ловля|Pêche|Pesca|Pesca|Pesca|낚시|钓鱼|釣魚
+First Aid|Erste Hilfe|Первая помощь|Secourisme|Primeros auxilios|Primo Soccorso|Primeiros Socorros|응급치료|急救|急救
+Jewelcrafting|Juwelierskunst|Ювелирное дело|Joaillerie|Joyería|Oreficeria|Joalheria|보석세공|珠宝加工|珠寶設計
+Inscription|Inschriftenkunde|Начертание|Calligraphie|Inscripción|Runografia|Escrivania|주문각인|铭文|銘文學
+Warrior|Krieger|Воин|Guerrier|Guerrero|Guerriero|Guerreiro|전사|战士|戰士
+Paladin|Paladin|Паладин|Paladin|Paladín|Paladino|Paladino|성기사|圣骑士|聖騎士
+Hunter|Jäger|Охотник|Chasseur|Cazador|Cacciatore|Caçador|사냥꾼|猎人|獵人
+Rogue|Schurke|Разбойник|Voleur|Pícaro|Ladro|Ladino|도적|潜行者|盜賊
+Priest|Priester|Жрец|Prêtre|Sacerdote|Sacerdote|Sacerdote|사제|牧师|牧師
+Death Knight|Todesritter|Рыцарь смерти|Chevalier de la mort|Caballero de la Muerte|Cavaliere della Morte|Cavaleiro da Morte|죽음의 기사|死亡骑士|死亡騎士
+Shaman|Schamane|Шаман|Chaman|Chamán|Sciamano|Xamã|주술사|萨满祭司|薩滿
+Mage|Magier|Маг|Mage|Mago|Mago|Mago|마법사|法师|法師
+Warlock|Hexenmeister|Чернокнижник|Démoniste|Brujo|Stregone|Bruxo|흑마법사|术士|術士
+Druid|Druide|Друид|Druide|Druida|Druido|Druida|드루이드|德鲁伊|德魯伊
+General|Allgemein|Общие|Général|General|Generale|Geral|일반|常规|一般
+Markers|Markierungen|Метки|Marqueurs|Marcadores|Indicatori|Marcadores|표시|标记|標記
+Navigation|Navigation|Навигация|Navigation|Navegación|Navigazione|Navegação|길 안내|导航|導航
+Backgrounds|Hintergründe|Фоны|Arrière-plans|Fondos|Sfondi|Planos de fundo|배경|背景|背景
+Browse map|Karte durchsehen|Просмотр карты|Parcourir la carte|Explorar mapa|Esplora mappa|Explorar mapa|지도 둘러보기|浏览地图|瀏覽地圖
+Map filter|Kartenfilter|Фильтр карты|Filtres de carte|Filtro del mapa|Filtro mappa|Filtro do mapa|지도 필터|地图筛选|地圖篩選
+Quest display|Questanzeige|Отображение заданий|Affichage des quêtes|Mostrar misiones|Visualizzazione missioni|Exibição de missões|퀘스트 표시|任务显示|任務顯示
+Recipe display|Rezeptanzeige|Отображение рецептов|Affichage des recettes|Mostrar recetas|Visualizzazione ricette|Exibição de receitas|제조법 표시|配方显示|配方顯示
+Source types|Quellenarten|Типы источников|Types de sources|Tipos de fuentes|Tipi di fonti|Tipos de fontes|획득처 유형|来源类型|來源類型
+Active quests|Aktive Quests|Текущие задания|Quêtes en cours|Misiones activas|Missioni attive|Missões ativas|진행 중인 퀘스트|进行中的任务|進行中的任務
+Tracked quests|Verfolgte Quests|Отслеживаемые задания|Quêtes suivies|Misiones seguidas|Missioni seguite|Missões rastreadas|추적 중인 퀘스트|已追踪的任务|已追蹤的任務
+Available quests|Verfügbare Quests|Доступные задания|Quêtes disponibles|Misiones disponibles|Missioni disponibili|Missões disponíveis|수락 가능한 퀘스트|可接任务|可接任務
+Available quest|Verfügbare Quest|Доступное задание|Quête disponible|Misión disponible|Missione disponibile|Missão disponível|수락 가능한 퀘스트|可接任务|可接任務
+Selected quest|Ausgewählte Quest|Выбранное задание|Quête sélectionnée|Misión seleccionada|Missione selezionata|Missão selecionada|선택한 퀘스트|选中的任务|選取的任務
+Tracked quest|Verfolgte Quest|Отслеживаемое задание|Quête suivie|Misión seguida|Missione seguita|Missão rastreada|추적 중인 퀘스트|已追踪任务|已追蹤任務
+Selection only|Nur Auswahl|Только выбранное|Sélection uniquement|Solo selección|Solo selezione|Somente seleção|선택 항목만|仅显示所选|僅顯示所選
+Only in the current zone|Nur in der aktuellen Zone|Только в текущей зоне|Zone actuelle uniquement|Solo en la zona actual|Solo nella zona attuale|Somente na zona atual|현재 지역만|仅限当前区域|僅限目前區域
+Quest objectives|Questziele|Цели заданий|Objectifs de quête|Objetivos de misión|Obiettivi missione|Objetivos de missão|퀘스트 목표|任务目标|任務目標
+Quest objective|Questziel|Цель задания|Objectif de quête|Objetivo de misión|Obiettivo missione|Objetivo de missão|퀘스트 목표|任务目标|任務目標
+Turn in quest|Quest abgeben|Сдать задание|Rendre la quête|Entregar misión|Consegna missione|Entregar missão|퀘스트 완료|交付任务|交付任務
+Selected destination|Ausgewähltes Ziel|Выбранная цель|Destination sélectionnée|Destino seleccionado|Destinazione selezionata|Destino selecionado|선택한 목적지|选中的目的地|選取的目的地
+Map group counts|Anzahl gruppierter Ziele|Количество целей в группе|Nombre de destinations groupées|Cantidad de destinos agrupados|Numero di destinazioni raggruppate|Quantidade de destinos agrupados|묶인 목적지 수|分组目标数量|群組目標數量
+Profession sources|Berufsquellen|Источники профессий|Sources de métiers|Fuentes de profesión|Fonti delle professioni|Fontes de profissões|전문 기술 획득처|专业来源|專業技能來源
+Instance markers|Instanzmarkierungen|Метки подземелий|Marqueurs d'instances|Marcadores de estancia|Indicatori istanze|Marcadores de instância|인스턴스 표시|副本标记|副本標記
+Boss positions|Bosspositionen|Позиции боссов|Positions des boss|Posiciones de jefes|Posizioni dei boss|Posições de chefes|우두머리 위치|首领位置|首領位置
+Extra minimap markers|Zusätzliche Minimapsymbole|Дополнительные метки миникарты|Marqueurs supplémentaires de minicarte|Marcadores adicionales del minimapa|Indicatori aggiuntivi minimappa|Marcadores extras no minimapa|미니맵 추가 표시|小地图额外标记|小地圖額外標記
+Zone level range|Zonenstufenbereich|Уровни зоны|Niveaux de la zone|Niveles de la zona|Livelli della zona|Níveis da zona|지역 레벨 범위|区域等级范围|區域等級範圍
+Fishing skill|Angelfertigkeit|Навык рыбной ловли|Compétence de pêche|Habilidad de pesca|Competenza di pesca|Perícia de pesca|낚시 숙련도|钓鱼技能|釣魚技能
+Unexplored map areas|Unentdeckte Kartengebiete|Неисследованные области карты|Zones inexplorées de la carte|Zonas del mapa sin explorar|Aree inesplorate della mappa|Áreas inexploradas do mapa|미탐험 지도 지역|未探索的地图区域|未探索的地圖區域
+Unexplored areas|Unentdeckte Gebiete|Неисследованные области|Zones inexplorées|Zonas sin explorar|Aree inesplorate|Áreas inexploradas|미탐험 지역|未探索区域|未探索區域
+Drop sources|Beutequellen|Источники добычи|Sources de butin|Fuentes de botín|Fonti di bottino|Fontes de saque|전리품 획득처|掉落来源|掉落來源
+Quests as sources|Quests als Quellen|Задания как источники|Quêtes comme sources|Misiones como fuentes|Missioni come fonti|Missões como fontes|퀘스트 획득처|任务来源|任務來源
+Objects and containers|Objekte und Behälter|Объекты и контейнеры|Objets et conteneurs|Objetos y contenedores|Oggetti e contenitori|Objetos e recipientes|오브젝트 및 보관함|物体与容器|物件與容器
+My position|Meine Position|Моя позиция|Ma position|Mi posición|La mia posizione|Minha posição|내 위치|我的位置|我的位置
+Your position|Deine Position|Ваша позиция|Votre position|Tu posición|La tua posizione|Sua posição|플레이어 위치|你的位置|你的位置
+Map view: World map|Kartenansicht: Weltkarte|Вид карты: мир|Vue : carte du monde|Vista: mapa del mundo|Vista: mappa del mondo|Visualização: mapa-múndi|지도 보기: 세계 지도|地图视图：世界地图|地圖檢視：世界地圖
+Map view: Dungeon map|Kartenansicht: Dungeonkarte|Вид карты: подземелье|Vue : carte du donjon|Vista: mapa de mazmorra|Vista: mappa della spedizione|Visualização: mapa da masmorra|지도 보기: 던전 지도|地图视图：地下城地图|地圖檢視：地城地圖
+PahnsCodex settings|Einstellungen für PahnsCodex|Настройки PahnsCodex|Options de PahnsCodex|Opciones de PahnsCodex|Impostazioni di PahnsCodex|Configurações do PahnsCodex|PahnsCodex 설정|PahnsCodex 设置|PahnsCodex 設定
+Ready|Bereit|Готово|Prêt|Listo|Pronto|Disponível|사용 가능|就绪|就緒
+Ready at |Bereit am |Будет готово: |Disponible le |Disponible el |Disponibile il |Disponível em |사용 가능 시간: |就绪时间：|就緒時間：
+Ready in %dd %dh|Bereit in %d T. %d Std.|Будет готово через %d д. %d ч.|Disponible dans %d j %d h|Disponible en %d d %d h|Disponibile tra %d g %d h|Disponível em %d d %d h|%d일 %d시간 후 사용 가능|%d天%d小时后就绪|%d天%d小時後就緒
+Ready in %dh %dm|Bereit in %d Std. %d Min.|Будет готово через %d ч. %d мин.|Disponible dans %d h %d min|Disponible en %d h %d min|Disponibile tra %d h %d min|Disponível em %d h %d min|%d시간 %d분 후 사용 가능|%d小时%d分钟后就绪|%d小時%d分鐘後就緒
+Ready in %dm %ds|Bereit in %d Min. %d Sek.|Будет готово через %d мин. %d сек.|Disponible dans %d min %d s|Disponible en %d min %d s|Disponibile tra %d min %d s|Disponível em %d min %d s|%d분 %d초 후 사용 가능|%d分钟%d秒后就绪|%d分鐘%d秒後就緒
+Ready in %ds|Bereit in %d Sek.|Будет готово через %d сек.|Disponible dans %d s|Disponible en %d s|Disponibile tra %d s|Disponível em %d s|%d초 후 사용 가능|%d秒后就绪|%d秒後就緒
+Level %d|Stufe %d|Уровень %d|Niveau %d|Nivel %d|Livello %d|Nível %d|%d 레벨|等级 %d|等級 %d
+From skill %d|Ab Fertigkeit %d|Навык от %d|À partir de %d en compétence|Desde habilidad %d|Da competenza %d|A partir da perícia %d|숙련도 %d부터|技能需求 %d|技能需求 %d
+up to %d|bis %d|до %d|jusqu'à %d|hasta %d|fino a %d|até %d|최대 %d|最高 %d|最高 %d
+Fishing %d–%d|Angeln %d–%d|Рыбная ловля %d–%d|Pêche %d–%d|Pesca %d–%d|Pesca %d–%d|Pesca %d–%d|낚시 %d–%d|钓鱼 %d–%d|釣魚 %d–%d
+%d yd|%d Yards|%d ярд.|%d yards|%d yardas|%d iarde|%d jardas|%d야드|%d码|%d碼
+%d quests · %d tracked|%d Quests · %d verfolgt|%d заданий · %d отслеживается|%d quêtes · %d suivies|%d misiones · %d seguidas|%d missioni · %d seguite|%d missões · %d rastreadas|퀘스트 %d개 · 추적 %d개|%d个任务 · %d个已追踪|%d個任務 · %d個已追蹤
+%d dungeons · %d raids|%d Dungeons · %d Schlachtzüge|%d подземелий · %d рейдов|%d donjons · %d raids|%d mazmorras · %d bandas|%d spedizioni · %d incursioni|%d masmorras · %d raides|던전 %d개 · 공격대 %d개|%d个地下城 · %d个团队副本|%d個地城 · %d個團隊副本
+%d destinations|%d Ziele|%d целей|%d destinations|%d destinos|%d destinazioni|%d destinos|목적지 %d개|%d个目的地|%d個目的地
+%d destinations in this area.|%d Ziele in diesem Gebiet.|%d целей в этой области.|%d destinations dans cette zone.|%d destinos en esta zona.|%d destinazioni in quest'area.|%d destinos nesta área.|이 지역에 목적지 %d개|此区域有%d个目的地。|此區域有%d個目的地。
+Route: off|Route: aus|Маршрут: выкл.|Itinéraire : désactivé|Ruta: desactivada|Percorso: disattivato|Rota: desativada|경로: 꺼짐|路线：关闭|路線：關閉
+Route: on|Route: an|Маршрут: вкл.|Itinéraire : activé|Ruta: activada|Percorso: attivato|Rota: ativada|경로: 켜짐|路线：开启|路線：開啟
+Next route|Nächste Route|Следующий маршрут|Itinéraire suivant|Siguiente ruta|Percorso successivo|Próxima rota|다음 경로|下一条路线|下一條路線
+Route point|Routenpunkt|Точка маршрута|Point d'itinéraire|Punto de ruta|Punto del percorso|Ponto da rota|경로 지점|路线点|路線點
+Please try again after combat.|Bitte nach dem Kampf erneut versuchen.|Повторите после боя.|Réessayez après le combat.|Inténtalo de nuevo después del combate.|Riprova dopo il combattimento.|Tente novamente após o combate.|전투가 끝난 후 다시 시도하세요.|请在战斗结束后重试。|請於戰鬥結束後重試。
+Changes are available again after combat.|Änderungen sind nach dem Kampf wieder möglich.|Изменения доступны после боя.|Les modifications seront possibles après le combat.|Los cambios estarán disponibles después del combate.|Le modifiche saranno disponibili dopo il combattimento.|As alterações estarão disponíveis após o combate.|전투 종료 후 변경할 수 있습니다.|战斗结束后可进行更改。|戰鬥結束後可進行變更。
+No matching entries.|Keine passenden Einträge.|Нет подходящих записей.|Aucune entrée correspondante.|No hay entradas coincidentes.|Nessuna voce corrispondente.|Nenhuma entrada correspondente.|일치하는 항목이 없습니다.|没有匹配条目。|沒有符合的項目。
+Your quest log is empty.|Dein Questlog ist leer.|Ваш журнал заданий пуст.|Votre journal de quêtes est vide.|Tu registro de misiones está vacío.|Il registro missioni è vuoto.|Seu registro de missões está vazio.|퀘스트 목록이 비어 있습니다.|你的任务日志为空。|你的任務日誌是空的。
+No quests in your quest log.|Keine Quests im Questlog.|В журнале нет заданий.|Aucune quête dans votre journal.|No hay misiones en tu registro.|Nessuna missione nel registro.|Nenhuma missão no registro.|퀘스트 목록에 퀘스트가 없습니다.|任务日志中没有任务。|任務日誌中沒有任務。
+No own professions detected.|Keine erlernten Berufe erkannt.|Изученные профессии не найдены.|Aucun métier appris détecté.|No se han detectado profesiones aprendidas.|Nessuna professione appresa rilevata.|Nenhuma profissão aprendida detectada.|습득한 전문 기술이 없습니다.|未检测到已学专业。|未偵測到已學專業技能。
+The map is currently unavailable.|Die Karte ist momentan nicht verfügbar.|Карта сейчас недоступна.|La carte est actuellement indisponible.|El mapa no está disponible actualmente.|La mappa non è attualmente disponibile.|O mapa está indisponível no momento.|현재 지도를 사용할 수 없습니다.|地图暂时不可用。|地圖暫時無法使用。
+The world map is unavailable.|Die Weltkarte ist nicht verfügbar.|Карта мира недоступна.|La carte du monde est indisponible.|El mapa del mundo no está disponible.|La mappa del mondo non è disponibile.|O mapa-múndi está indisponível.|세계 지도를 사용할 수 없습니다.|世界地图不可用。|世界地圖無法使用。
+Enable PahnsCodex|PahnsCodex aktivieren|Включить PahnsCodex|Activer PahnsCodex|Activar PahnsCodex|Attiva PahnsCodex|Ativar PahnsCodex|PahnsCodex 활성화|启用 PahnsCodex|啟用 PahnsCodex
+Enable map tools|Kartenfunktionen aktivieren|Включить инструменты карты|Activer les outils de carte|Activar herramientas del mapa|Attiva strumenti della mappa|Ativar ferramentas do mapa|지도 도구 활성화|启用地图工具|啟用地圖工具
+Enable quest features|Questfunktionen aktivieren|Включить функции заданий|Activer les fonctions de quêtes|Activar funciones de misiones|Attiva funzioni missioni|Ativar funções de missões|퀘스트 기능 활성화|启用任务功能|啟用任務功能
+Enable profession and trainer info|Berufs- und Lehrerinfos aktivieren|Включить сведения о профессиях и учителях|Activer les infos de métiers et maîtres|Activar información de profesiones e instructores|Attiva informazioni su professioni e istruttori|Ativar informações de profissões e treinadores|전문 기술 및 전문가 정보 활성화|启用专业与训练师信息|啟用專業技能與訓練師資訊
+Enable dungeon overview|Dungeonübersicht aktivieren|Включить обзор подземелий|Activer l'aperçu des donjons|Activar vista de mazmorras|Attiva panoramica spedizioni|Ativar visão geral de masmorras|던전 개요 활성화|启用地下城概览|啟用地城總覽
+Enable saved destinations and routes|Gespeicherte Ziele und Routen aktivieren|Включить сохранённые цели и маршруты|Activer les destinations et itinéraires enregistrés|Activar destinos y rutas guardados|Attiva destinazioni e percorsi salvati|Ativar destinos e rotas salvos|저장된 목적지 및 경로 활성화|启用已保存的目的地与路线|啟用已儲存的目的地與路線
+Map size|Kartengröße|Размер карты|Taille de la carte|Tamaño del mapa|Dimensione mappa|Tamanho do mapa|지도 크기|地图大小|地圖大小
+Unlock map window movement|Kartenfenster verschiebbar machen|Разблокировать перемещение карты|Déverrouiller le déplacement de la carte|Desbloquear movimiento de la ventana del mapa|Sblocca spostamento della mappa|Desbloquear movimento da janela do mapa|지도 창 이동 잠금 해제|解锁地图窗口移动|解鎖地圖視窗移動
+Show coordinates|Koordinaten anzeigen|Показывать координаты|Afficher les coordonnées|Mostrar coordenadas|Mostra coordinate|Mostrar coordenadas|좌표 표시|显示坐标|顯示座標
+Coordinates (0–100)|Koordinaten (0–100)|Координаты (0–100)|Coordonnées (0–100)|Coordenadas (0–100)|Coordinate (0–100)|Coordenadas (0–100)|좌표 (0–100)|坐标（0–100）|座標（0–100）
+Show zone level range|Zonenstufenbereich anzeigen|Показывать уровни зоны|Afficher les niveaux de la zone|Mostrar niveles de la zona|Mostra livelli della zona|Mostrar níveis da zona|지역 레벨 범위 표시|显示区域等级范围|顯示區域等級範圍
+Show fishing requirements|Angelanforderungen anzeigen|Показывать требования к рыбной ловле|Afficher les prérequis de pêche|Mostrar requisitos de pesca|Mostra requisiti di pesca|Mostrar requisitos de pesca|낚시 요구 숙련도 표시|显示钓鱼要求|顯示釣魚需求
+Show saved destinations|Gespeicherte Ziele anzeigen|Показывать сохранённые цели|Afficher les destinations enregistrées|Mostrar destinos guardados|Mostra destinazioni salvate|Mostrar destinos salvos|저장된 목적지 표시|显示已保存的目的地|顯示已儲存的目的地
+Show matching profession sources|Passende Berufsquellen anzeigen|Показывать подходящие источники профессий|Afficher les sources de métiers adaptées|Mostrar fuentes de profesión relevantes|Mostra fonti adatte alle professioni|Mostrar fontes de profissão relevantes|관련 전문 기술 획득처 표시|显示相关专业来源|顯示相關專業技能來源
+Show quest destinations|Questziele anzeigen|Показывать цели заданий|Afficher les destinations de quêtes|Mostrar destinos de misiones|Mostra destinazioni missioni|Mostrar destinos de missões|퀘스트 목적지 표시|显示任务目的地|顯示任務目的地
+Show available quests on the viewed map|Verfügbare Quests auf betrachteter Karte anzeigen|Показывать доступные задания на открытой карте|Afficher les quêtes disponibles sur la carte consultée|Mostrar misiones disponibles en el mapa actual|Mostra missioni disponibili sulla mappa visualizzata|Mostrar missões disponíveis no mapa aberto|현재 보는 지도에 수락 가능한 퀘스트 표시|在当前地图显示可接任务|在目前地圖顯示可接任務
+Passive quest targets only in the current zone|Passive Questziele nur in aktueller Zone|Пассивные цели заданий только в текущей зоне|Objectifs passifs uniquement dans la zone actuelle|Objetivos pasivos solo en la zona actual|Obiettivi passivi solo nella zona attuale|Objetivos passivos somente na zona atual|수동 퀘스트 목표를 현재 지역에만 표시|仅在当前区域显示被动任务目标|僅在目前區域顯示被動任務目標
+Show profession sources in NPC tooltips|Berufsquellen in NPC-Tooltips anzeigen|Показывать источники профессий в подсказках НИП|Afficher les sources de métiers dans les infobulles des PNJ|Mostrar fuentes de profesión en descripciones de PNJ|Mostra fonti delle professioni nelle descrizioni dei PNG|Mostrar fontes de profissões nas dicas de PNJs|NPC 툴팁에 전문 기술 획득처 표시|在NPC提示中显示专业来源|在NPC提示中顯示專業技能來源
+Show recipe vendors|Rezepthändler anzeigen|Показывать продавцов рецептов|Afficher les marchands de recettes|Mostrar vendedores de recetas|Mostra venditori di ricette|Mostrar vendedores de receitas|제조법 상인 표시|显示配方商人|顯示配方商人
+Show trainers as sources|Lehrer als Quellen anzeigen|Показывать учителей как источники|Afficher les maîtres comme sources|Mostrar instructores como fuentes|Mostra istruttori come fonti|Mostrar treinadores como fontes|전문가를 획득처로 표시|将训练师显示为来源|將訓練師顯示為來源
+Show drop sources|Beutequellen anzeigen|Показывать источники добычи|Afficher les sources de butin|Mostrar fuentes de botín|Mostra fonti di bottino|Mostrar fontes de saque|전리품 획득처 표시|显示掉落来源|顯示掉落來源
+Show quests as recipe or training sources|Quests als Rezept- oder Lernquellen anzeigen|Показывать задания как источники рецептов и обучения|Afficher les quêtes comme sources de recettes ou d'apprentissage|Mostrar misiones como fuentes de recetas o aprendizaje|Mostra missioni come fonti di ricette o apprendimento|Mostrar missões como fontes de receitas ou aprendizado|퀘스트를 제조법 또는 기술 습득처로 표시|将任务显示为配方或训练来源|將任務顯示為配方或訓練來源
+Show objects and containers as sources|Objekte und Behälter als Quellen anzeigen|Показывать объекты и контейнеры как источники|Afficher les objets et conteneurs comme sources|Mostrar objetos y contenedores como fuentes|Mostra oggetti e contenitori come fonti|Mostrar objetos e recipientes como fontes|오브젝트 및 보관함을 획득처로 표시|将物体与容器显示为来源|將物件與容器顯示為來源
+Enable destination displays|Zielanzeigen aktivieren|Включить отображение цели|Activer l'affichage des destinations|Activar indicadores de destino|Attiva indicatori di destinazione|Ativar indicadores de destino|목적지 표시 활성화|启用目的地显示|啟用目的地顯示
+In-world destination diamond|Zieldiamant in der Spielwelt|Ромб цели в игровом мире|Losange de destination dans le monde|Rombo de destino en el mundo|Rombo destinazione nel mondo|Losango de destino no mundo|게임 내 목적지 마름모|世界中的目的地菱形标记|世界中的目的地菱形標記
+Separate direction arrow|Separater Richtungspfeil|Отдельная стрелка направления|Flèche de direction séparée|Flecha de dirección independiente|Freccia direzionale separata|Seta de direção separada|별도 방향 화살표|独立方向箭头|獨立方向箭頭
+Lock direction arrow|Richtungspfeil sperren|Закрепить стрелку направления|Verrouiller la flèche de direction|Bloquear flecha de dirección|Blocca freccia direzionale|Travar seta de direção|방향 화살표 잠금|锁定方向箭头|鎖定方向箭頭
+Advance saved route on arrival|Gespeicherte Route bei Ankunft fortsetzen|Продолжать сохранённый маршрут по прибытии|Continuer l'itinéraire enregistré à l'arrivée|Avanzar ruta guardada al llegar|Avanza nel percorso salvato all'arrivo|Avançar rota salva ao chegar|도착 시 저장된 경로 진행|到达后继续保存的路线|抵達後繼續已儲存的路線
+Navigation size|Navigationsgröße|Размер навигации|Taille de la navigation|Tamaño de navegación|Dimensione navigazione|Tamanho da navegação|길 안내 크기|导航大小|導航大小
+Marker size|Markierungsgröße|Размер меток|Taille des marqueurs|Tamaño de marcadores|Dimensione indicatori|Tamanho dos marcadores|표시 크기|标记大小|標記大小
+Maximum markers|Maximale Markierungen|Максимум меток|Maximum de marqueurs|Máximo de marcadores|Numero massimo di indicatori|Máximo de marcadores|최대 표시 수|最大标记数量|最大標記數量
+Use Dungeon Guide|Dungeon Guide verwenden|Использовать путеводитель|Utiliser le guide des donjons|Usar guía de mazmorras|Usa guida alle spedizioni|Usar guia de masmorras|던전 가이드 사용|使用地下城指南|使用地城指南
+Show dungeon entrances and bosses|Dungeoneingänge und Bosse anzeigen|Показывать входы и боссов|Afficher les entrées et les boss|Mostrar entradas y jefes de mazmorras|Mostra ingressi e boss delle spedizioni|Mostrar entradas e chefes de masmorras|던전 입구 및 우두머리 표시|显示地下城入口和首领|顯示地城入口和首領
+Show boss markers|Bossmarkierungen anzeigen|Показывать метки боссов|Afficher les marqueurs de boss|Mostrar marcadores de jefes|Mostra indicatori dei boss|Mostrar marcadores de chefes|우두머리 표시|显示首领标记|顯示首領標記
+Show dungeon routes|Dungeonrouten anzeigen|Показывать маршруты подземелий|Afficher les itinéraires des donjons|Mostrar rutas de mazmorras|Mostra percorsi delle spedizioni|Mostrar rotas de masmorras|던전 경로 표시|显示地下城路线|顯示地城路線
+Show own dungeon position where available|Eigene Dungeonposition anzeigen, sofern verfügbar|Показывать свою позицию в подземелье, если доступна|Afficher sa position dans le donjon si disponible|Mostrar tu posición en la mazmorra si está disponible|Mostra la tua posizione nella spedizione se disponibile|Mostrar sua posição na masmorra quando disponível|가능한 경우 던전 내 내 위치 표시|可用时显示自己在地下城中的位置|可用時顯示自己在地城中的位置
+Follow my dungeon floor|Meiner Dungeonebene folgen|Следовать за моим этажом|Suivre mon étage du donjon|Seguir mi planta de mazmorra|Segui il mio piano della spedizione|Seguir meu andar da masmorra|내 던전 층 따라가기|跟随我所在的地下城楼层|跟隨我所在的地城樓層
+Dungeon position|Dungeonposition|Позиция в подземелье|Position dans le donjon|Posición en mazmorra|Posizione nella spedizione|Posição na masmorra|던전 위치|地下城位置|地城位置
+Dungeon view available in the map filter|Dungeonansicht im Kartenfilter verfügbar|Вид подземелий доступен в фильтре карты|Vue de donjon disponible dans les filtres de carte|Vista de mazmorra disponible en el filtro del mapa|Vista spedizione disponibile nel filtro mappa|Visão de masmorra disponível no filtro do mapa|지도 필터에서 던전 보기 사용 가능|可在地图筛选中切换地下城视图|可在地圖篩選中切換地城檢視
+Show filters directly on the world map|Filter direkt auf der Weltkarte anzeigen|Показывать фильтры прямо на карте мира|Afficher les filtres sur la carte du monde|Mostrar filtros directamente en el mapa del mundo|Mostra filtri direttamente sulla mappa del mondo|Mostrar filtros diretamente no mapa-múndi|세계 지도에 필터 바로 표시|在世界地图上直接显示筛选|在世界地圖上直接顯示篩選
+Show minimap button|Minimapknopf anzeigen|Показывать кнопку миникарты|Afficher le bouton de minicarte|Mostrar botón del minimapa|Mostra pulsante minimappa|Mostrar botão do minimapa|미니맵 버튼 표시|显示小地图按钮|顯示小地圖按鈕
+Hint above matching NPCs|Hinweis über passenden NPCs|Подсказки над подходящими НИП|Indication au-dessus des PNJ concernés|Indicación sobre PNJ relevantes|Indicazione sopra i PNG adatti|Indicação sobre PNJs relevantes|관련 NPC 위에 표시|在相关NPC上方显示提示|在相關NPC上方顯示提示
+Reveal unexplored map areas|Unentdeckte Kartengebiete aufdecken|Открывать неисследованные области карты|Révéler les zones inexplorées de la carte|Revelar zonas del mapa sin explorar|Rivela aree inesplorate della mappa|Revelar áreas inexploradas do mapa|미탐험 지도 지역 표시|显示未探索的地图区域|顯示未探索的地圖區域
+Unexplored area darkness|Dunkelheit unentdeckter Gebiete|Затемнение неисследованных областей|Assombrissement des zones inexplorées|Oscuridad de zonas sin explorar|Oscurità delle aree inesplorate|Escurecimento das áreas inexploradas|미탐험 지역 어둡기|未探索区域暗度|未探索區域暗度
+Show window backgrounds|Fensterhintergründe anzeigen|Показывать фоны окон|Afficher les arrière-plans des fenêtres|Mostrar fondos de ventanas|Mostra sfondi delle finestre|Mostrar planos de fundo das janelas|창 배경 표시|显示窗口背景|顯示視窗背景
+Window background brightness|Helligkeit der Fensterhintergründe|Яркость фонов окон|Luminosité des arrière-plans des fenêtres|Brillo de los fondos de ventanas|Luminosità sfondi delle finestre|Brilho dos planos de fundo das janelas|창 배경 밝기|窗口背景亮度|視窗背景亮度
+Color strength of all backgrounds|Farbstärke aller Hintergründe|Насыщенность всех фонов|Intensité des couleurs des arrière-plans|Intensidad de color de todos los fondos|Intensità colore di tutti gli sfondi|Intensidade de cor dos planos de fundo|모든 배경 색상 강도|所有背景的色彩强度|所有背景的色彩強度
+Opacity of all background images|Deckkraft aller Hintergrundbilder|Непрозрачность всех фоновых изображений|Opacité de toutes les images de fond|Opacidad de todas las imágenes de fondo|Opacità di tutte le immagini di sfondo|Opacidade de todas as imagens de fundo|모든 배경 이미지 불투명도|所有背景图片的不透明度|所有背景圖片的不透明度
+Show class background for trainers|Klassenhintergrund für Lehrer anzeigen|Показывать классовый фон учителей|Afficher un fond de classe pour les maîtres|Mostrar fondo de clase para instructores|Mostra sfondo di classe per istruttori|Mostrar fundo de classe para treinadores|전문가의 직업 배경 표시|为训练师显示职业背景|為訓練師顯示職業背景
+Class background brightness|Helligkeit des Klassenhintergrunds|Яркость классового фона|Luminosité du fond de classe|Brillo del fondo de clase|Luminosità sfondo di classe|Brilho do fundo de classe|직업 배경 밝기|职业背景亮度|職業背景亮度
+Use explicit quest-log selections|Bewusste Questlogauswahl verwenden|Учитывать явный выбор в журнале заданий|Utiliser la sélection explicite du journal de quêtes|Usar selecciones explícitas del registro de misiones|Usa selezioni esplicite del registro missioni|Usar seleções explícitas do registro de missões|퀘스트 목록의 직접 선택 사용|使用任务日志中的主动选择|使用任務日誌中的主動選取
+Remember visited vendor and trainer offers|Besuchte Händler- und Lehrerangebote merken|Запоминать предложения посещённых торговцев и учителей|Mémoriser les offres des marchands et maîtres visités|Recordar ofertas de vendedores e instructores visitados|Ricorda offerte di mercanti e istruttori visitati|Lembrar ofertas de vendedores e treinadores visitados|방문한 상인 및 전문가의 판매 목록 기록|记录已访问商人与训练师的商品|記錄已拜訪商人與訓練師的商品
+Reset windows|Fenster zurücksetzen|Сбросить окна|Réinitialiser les fenêtres|Restablecer ventanas|Reimposta finestre|Redefinir janelas|창 초기화|重置窗口|重設視窗
+Copy diagnostics|Diagnose kopieren|Копировать диагностику|Copier le diagnostic|Copiar diagnóstico|Copia diagnostica|Copiar diagnóstico|진단 정보 복사|复制诊断信息|複製診斷資訊
+Select the text and press Ctrl+C to copy.|Text markieren und mit Strg+C kopieren.|Выделите текст и нажмите Ctrl+C.|Sélectionnez le texte et appuyez sur Ctrl+C.|Selecciona el texto y pulsa Ctrl+C.|Seleziona il testo e premi Ctrl+C.|Selecione o texto e pressione Ctrl+C.|텍스트를 선택하고 Ctrl+C를 누르세요.|选中文本并按Ctrl+C复制。|選取文字並按Ctrl+C複製。
+Left-click: Open|Linksklick: Öffnen|ЛКМ: открыть|Clic gauche : ouvrir|Clic izquierdo: abrir|Clic sinistro: apri|Clique esquerdo: abrir|좌클릭: 열기|左键：打开|左鍵：開啟
+Right-click: Settings|Rechtsklick: Einstellungen|ПКМ: настройки|Clic droit : options|Clic derecho: opciones|Clic destro: impostazioni|Clique direito: configurações|우클릭: 설정|右键：设置|右鍵：設定
+Hold Alt and drag with the left mouse button|Zum Verschieben Alt und die linke Maustaste gedrückt halten|Для перемещения удерживайте Alt и перетаскивайте кнопку левой кнопкой мыши|Maintenez Alt et faites glisser avec le bouton gauche de la souris|Mantén pulsada Alt y arrastra con el botón izquierdo del ratón|Tieni premuto Alt e trascina con il tasto sinistro del mouse|Segure Alt e arraste com o botão esquerdo do mouse|Alt 키를 누른 채 마우스 왼쪽 버튼으로 드래그하여 이동|按住 Alt 键并用鼠标左键拖动按钮|按住 Alt 鍵並用滑鼠左鍵拖曳按鈕
+No source location is known for this destination yet.|Für dieses Ziel ist noch kein Quellenstandort bekannt.|Местоположение источника для этой цели пока неизвестно.|Aucun emplacement de source connu pour cette destination.|Aún no se conoce la ubicación de una fuente para este destino.|Non è ancora nota una fonte per questa destinazione.|Ainda não há local de fonte conhecido para este destino.|이 목적지의 획득처 위치를 아직 모릅니다.|尚不知道此目的地的来源位置。|尚不知道此目的地的來源位置。
+Select an entry for more information.|Für weitere Informationen einen Eintrag auswählen.|Выберите запись для подробностей.|Sélectionnez une entrée pour plus d'informations.|Selecciona una entrada para más información.|Seleziona una voce per maggiori informazioni.|Selecione uma entrada para mais informações.|자세한 정보를 보려면 항목을 선택하세요.|选择条目以查看更多信息。|選取項目以檢視更多資訊。
+Open your profession window to compare learned recipes.|Öffne dein Berufsfenster zum Abgleich erlernter Rezepte.|Откройте окно профессии для сравнения изученных рецептов.|Ouvrez votre métier pour comparer les recettes apprises.|Abre tu profesión para comparar recetas aprendidas.|Apri la professione per confrontare le ricette apprese.|Abra sua profissão para comparar receitas aprendidas.|습득한 제조법을 비교하려면 전문 기술 창을 여세요.|打开专业窗口以核对已学配方。|開啟專業技能視窗以核對已學配方。
+Open each character's profession window once to record learned cooldowns.|Öffne je Charakter einmal das Berufsfenster zum Erfassen erlernter Abklingzeiten.|Откройте окно профессии каждого персонажа, чтобы записать изученные способности с восстановлением.|Ouvrez une fois le métier de chaque personnage pour enregistrer ses capacités à recharge.|Abre la profesión de cada personaje una vez para registrar sus habilidades con reutilización.|Apri una volta la professione di ogni personaggio per registrare le abilità con recupero.|Abra uma vez a profissão de cada personagem para registrar habilidades com recarga.|습득한 재사용 대기시간을 기록하려면 각 캐릭터의 전문 기술 창을 한 번 여세요.|每个角色打开一次专业窗口，以记录已学的冷却技能。|每個角色開啟一次專業技能視窗，以記錄已學的冷卻技能。
+Account-wide cooldowns · Open each character's profession window once.|Accountweite Abklingzeiten · Je Charakter einmal das Berufsfenster öffnen.|Восстановление на аккаунте · Откройте окно профессии каждого персонажа.|Recharges du compte · Ouvrez le métier de chaque personnage une fois.|Reutilizaciones de la cuenta · Abre la profesión de cada personaje una vez.|Recuperi dell'account · Apri la professione di ogni personaggio una volta.|Recargas da conta · Abra a profissão de cada personagem uma vez.|계정 전체 재사용 대기시간 · 각 캐릭터의 전문 기술 창을 한 번 여세요.|账号冷却 · 每个角色打开一次专业窗口。|帳號冷卻 · 每個角色開啟一次專業技能視窗。
+Recipes for your professions. Already learned recipes are hidden.|Rezepte für deine Berufe. Erlernte Rezepte werden ausgeblendet.|Рецепты ваших профессий. Изученные рецепты скрыты.|Recettes de vos métiers. Les recettes apprises sont masquées.|Recetas de tus profesiones. Las ya aprendidas están ocultas.|Ricette delle tue professioni. Quelle già apprese sono nascoste.|Receitas das suas profissões. As já aprendidas ficam ocultas.|자신의 전문 기술 제조법입니다. 이미 습득한 제조법은 숨깁니다.|你的专业配方。已学会的配方会隐藏。|你的專業技能配方。已學會的配方會隱藏。
+All recipes in this filter are already learned.|Alle Rezepte dieses Filters sind bereits erlernt.|Все рецепты этого фильтра уже изучены.|Toutes les recettes de ce filtre sont déjà apprises.|Ya has aprendido todas las recetas de este filtro.|Tutte le ricette di questo filtro sono già apprese.|Todas as receitas deste filtro já foram aprendidas.|이 필터의 모든 제조법을 이미 습득했습니다.|此筛选中的所有配方均已学会。|此篩選中的所有配方均已學會。
+No recipes for your professions in the catalog.|Keine Rezepte für deine Berufe im Katalog.|В каталоге нет рецептов ваших профессий.|Aucune recette pour vos métiers dans le catalogue.|No hay recetas de tus profesiones en el catálogo.|Nessuna ricetta per le tue professioni nel catalogo.|Não há receitas para suas profissões no catálogo.|목록에 자신의 전문 기술 제조법이 없습니다.|目录中没有你所学专业的配方。|目錄中沒有你所學專業技能的配方。
+This feature is disabled. You can enable it under Settings → General.|Diese Funktion ist deaktiviert. Aktivierung unter Einstellungen → Allgemein.|Функция отключена. Включите её в разделе Настройки → Общие.|Fonction désactivée. Activez-la dans Options → Général.|Esta función está desactivada. Actívala en Opciones → General.|Funzione disattivata. Attivala in Impostazioni → Generale.|Esta função está desativada. Ative em Configurações → Geral.|이 기능은 꺼져 있습니다. 설정 → 일반에서 켤 수 있습니다.|此功能已禁用。可在设置→常规中启用。|此功能已停用。可在設定→一般中啟用。
+PahnsCodex markers are hidden.|Die Markierungen von PahnsCodex sind ausgeblendet.|Метки PahnsCodex скрыты.|Les marqueurs PahnsCodex sont masqués.|Los marcadores de PahnsCodex están ocultos.|Gli indicatori PahnsCodex sono nascosti.|Os marcadores do PahnsCodex estão ocultos.|PahnsCodex 표시가 숨겨져 있습니다.|PahnsCodex标记已隐藏。|PahnsCodex標記已隱藏。
+Temporarily hide PahnsCodex markers. Your selections stay saved.|Markierungen von PahnsCodex vorübergehend ausblenden. Die Auswahl bleibt gespeichert.|Временно скрыть метки PahnsCodex. Выбранные настройки сохранятся.|Masquer temporairement les marqueurs PahnsCodex. Vos choix restent enregistrés.|Ocultar temporalmente los marcadores de PahnsCodex. Se conservan tus selecciones.|Nascondi temporaneamente gli indicatori PahnsCodex. Le selezioni restano salvate.|Ocultar temporariamente os marcadores do PahnsCodex. Suas seleções são mantidas.|PahnsCodex 표시를 잠시 숨깁니다. 선택한 설정은 저장됩니다.|暂时隐藏PahnsCodex标记。选择会保留。|暫時隱藏PahnsCodex標記。選項會保留。
+Skill|Fertigkeit|Навык|Compétence|Habilidad|Competenza|Perícia|숙련도|技能|技能
+Level|Stufe|Уровень|Niveau|Nivel|Livello|Nível|레벨|等级|等級
+Spell|Zauber|Заклинание|Sort|Hechizo|Incantesimo|Feitiço|주문|法术|法術
+Item|Gegenstand|Предмет|Objet|Objeto|Oggetto|Item|아이템|物品|物品
+%d recipes for your professions · %d learned.|%d Rezepte für deine Berufe · %d erlernt.|Рецептов для ваших профессий: %d · изучено: %d.|%d recettes pour vos métiers · %d apprises.|%d recetas para tus profesiones · %d aprendidas.|%d ricette per le tue professioni · %d apprese.|%d receitas para suas profissões · %d aprendidas.|전문 기술 제조법 %d개 · 습득 %d개|你的专业有%d个配方 · 已学%d个。|你的專業技能有%d個配方 · 已學%d個。
+%d more recipes|%d weitere Rezepte|Ещё рецептов: %d|%d recettes supplémentaires|%d recetas más|Altre %d ricette|Mais %d receitas|제조법 %d개 더|另有%d个配方|另有%d個配方
+%d more offers|%d weitere Angebote|Ещё предложений: %d|%d offres supplémentaires|%d ofertas más|Altre %d offerte|Mais %d ofertas|판매 목록 %d개 더|另有%d项商品|另有%d項商品
+%d more learning locations|%d weitere Lernorte|Ещё мест обучения: %d|%d lieux d'apprentissage supplémentaires|%d lugares de aprendizaje más|Altri %d luoghi di apprendimento|Mais %d locais de aprendizado|학습 장소 %d개 더|另有%d处学习地点|另有%d處學習地點
+%d visited profession sources|%d besuchte Berufsquellen|Посещённых источников профессий: %d|%d sources de métiers visitées|%d fuentes de profesión visitadas|%d fonti delle professioni visitate|%d fontes de profissões visitadas|방문한 전문 기술 획득처 %d개|已访问%d处专业来源|已拜訪%d處專業技能來源
+%d visited profession sources · %d catalog locations|%d besuchte Berufsquellen · %d Katalogstandorte|Посещённых источников профессий: %d · мест в каталоге: %d|%d sources visitées · %d lieux du catalogue|%d fuentes visitadas · %d lugares del catálogo|%d fonti visitate · %d luoghi nel catalogo|%d fontes visitadas · %d locais no catálogo|방문한 획득처 %d개 · 목록 위치 %d개|已访问%d处来源 · 目录中有%d处地点|已拜訪%d處來源 · 目錄中有%d處地點
+Profession ranks 0–300 · Your professions. Search for a profession or trainer.|Berufsränge 0–300 · Deine Berufe. Nach Beruf oder Lehrer suchen.|Ранги профессий 0–300 · Ваши профессии. Поиск по профессии или учителю.|Rangs de métiers 0–300 · Vos métiers. Cherchez un métier ou un maître.|Rangos de profesión 0–300 · Tus profesiones. Busca una profesión o instructor.|Gradi professione 0–300 · Le tue professioni. Cerca professione o istruttore.|Graus de profissão 0–300 · Suas profissões. Pesquise profissão ou treinador.|전문 기술 등급 0–300 · 자신의 전문 기술입니다. 기술이나 전문가를 검색하세요.|专业等级0–300 · 你的专业。可搜索专业或训练师。|專業技能等級0–300 · 你的專業技能。可搜尋專業技能或訓練師。
+Price at the open trainer|Preis beim geöffneten Lehrer|Цена у открытого учителя|Prix chez le maître ouvert|Precio del instructor abierto|Prezzo dell'istruttore aperto|Preço do treinador aberto|현재 전문가의 가격|当前训练师价格|目前訓練師價格
+Price on the recorded visit|Preis beim erfassten Besuch|Цена при записанном посещении|Prix lors de la visite enregistrée|Precio de la visita registrada|Prezzo durante la visita registrata|Preço na visita registrada|방문 기록의 가격|记录访问时的价格|記錄拜訪時的價格
+Base price before reputation discount|Grundpreis vor Rufrabatt|Базовая цена без скидки за репутацию|Prix de base avant réduction de réputation|Precio base antes del descuento por reputación|Prezzo base prima dello sconto reputazione|Preço base antes do desconto de reputação|평판 할인 전 기본 가격|声望折扣前的基础价格|聲望折扣前的基本價格
+Requires %s %d|Benötigt %s %d|Требуется %s %d|Requiert %s %d|Requiere %s %d|Richiede %s %d|Requer %s %d|필요 조건: %s %d|需要%s %d|需要%s %d
+Requires: %s|Benötigt: %s|Требуется: %s|Requiert : %s|Requiere: %s|Richiede: %s|Requer: %s|필요 조건: %s|需要：%s|需要：%s
+Required talent: %s|Benötigtes Talent: %s|Требуемый талант: %s|Talent requis : %s|Talento requerido: %s|Talento richiesto: %s|Talento necessário: %s|필요 특성: %s|需要天赋：%s|需要天賦：%s
+Learn the profession rank at this trainer.|Diesen Berufsrang bei diesem Lehrer erlernen.|Изучите ранг профессии у этого учителя.|Apprenez ce rang de métier auprès de ce maître.|Aprende este rango de profesión con este instructor.|Impara il grado della professione da questo istruttore.|Aprenda o grau da profissão com este treinador.|이 전문가에게 전문 기술 등급을 배우세요.|向此训练师学习专业等级。|向此訓練師學習專業技能等級。
+Learned with the profession|Mit dem Beruf erlernt|Изучается вместе с профессией|Apprise avec le métier|Aprendido con la profesión|Appresa con la professione|Aprendida com a profissão|전문 기술과 함께 습득|学习专业时获得|學習專業技能時獲得
+Learned from a class quest|Durch eine Klassenquest erlernt|Изучается через классовое задание|Apprise par une quête de classe|Aprendido en una misión de clase|Appresa con una missione di classe|Aprendida em missão de classe|직업 퀘스트로 습득|通过职业任务学会|透過職業任務學會
+Learnable at the currently open trainer|Beim geöffneten Lehrer erlernbar|Можно изучить у открытого учителя|Disponible chez le maître ouvert|Se puede aprender con el instructor abierto|Apprendibile dall'istruttore aperto|Pode ser aprendida no treinador aberto|현재 전문가에게 습득 가능|可向当前训练师学习|可向目前訓練師學習
+Not yet learnable at the currently open trainer|Beim geöffneten Lehrer noch nicht erlernbar|Пока нельзя изучить у открытого учителя|Pas encore disponible chez le maître ouvert|Aún no se puede aprender con el instructor abierto|Non ancora apprendibile dall'istruttore aperto|Ainda não pode ser aprendida no treinador aberto|현재 전문가에게 아직 습득 불가|暂不能向当前训练师学习|暫時無法向目前訓練師學習
+Learnable when visited|Beim Besuch erlernbar|Можно изучить при посещении|Disponible lors de la visite|Se podía aprender en la visita|Apprendibile durante la visita|Podia ser aprendida na visita|방문 시 습득 가능|访问时可以学习|拜訪時可以學習
+Not yet learnable when visited|Beim Besuch noch nicht erlernbar|Пока нельзя изучить при посещении|Pas encore disponible lors de la visite|Aún no se podía aprender en la visita|Non ancora apprendibile durante la visita|Ainda não podia ser aprendida na visita|방문 시 아직 습득 불가|访问时尚不可学习|拜訪時尚無法學習
+Observed on the last visit; not current stock.|Beim letzten Besuch erfasst; kein aktueller Bestand.|Записано при последнем посещении; не текущий ассортимент.|Observé lors de la dernière visite ; stock non actuel.|Registrado en la última visita; no es el inventario actual.|Osservato nell'ultima visita; non è lo stock attuale.|Registrado na última visita; não é o estoque atual.|마지막 방문 기록이며 현재 재고는 아닙니다.|上次访问时记录，并非当前库存。|上次拜訪時記錄，並非目前庫存。
+Published Forever source; not current stock.|Veröffentlichte Forever-Quelle; kein aktueller Bestand.|Опубликованный источник Forever; не текущий ассортимент.|Source Forever publiée ; stock non actuel.|Fuente publicada de Forever; no es inventario actual.|Fonte Forever pubblicata; non è stock attuale.|Fonte publicada de Forever; não é estoque atual.|공개된 Forever 획득처이며 현재 재고는 아닙니다.|已发布的Forever来源，并非当前库存。|已發佈的Forever來源，並非目前庫存。
+Recorded near the visited NPC.|In der Nähe des besuchten NPCs erfasst.|Записано рядом с посещённым НИП.|Enregistré près du PNJ visité.|Registrado cerca del PNJ visitado.|Registrato vicino al PNG visitato.|Registrado perto do PNJ visitado.|방문한 NPC 근처에 기록했습니다.|记录于已访问的NPC附近。|記錄於已拜訪的NPC附近。
+Confirmed drops|Bestätigte Beute|Подтверждённая добыча|Butin confirmé|Botín confirmado|Bottino confermato|Saque confirmado|확인된 전리품|已确认掉落|已確認掉落
+No loot data is recorded for this boss yet. Its drops remain unknown.|Für diesen Boss sind noch keine Beutedaten hinterlegt. Seine Beute ist unbekannt.|Для этого босса ещё нет данных о добыче. Его добыча неизвестна.|Aucun butin enregistré pour ce boss. Ses objets restent inconnus.|Aún no hay datos de botín de este jefe. Sus objetos se desconocen.|Nessun bottino registrato per questo boss. I suoi oggetti restano sconosciuti.|Ainda não há dados de saque deste chefe. Seus itens são desconhecidos.|이 우두머리의 전리품 정보가 아직 없습니다. 드롭 아이템은 알 수 없습니다.|此首领尚无战利品数据，掉落仍未知。|此首領尚無戰利品資料，掉落仍未知。
+No saved destinations yet. Choose a map and enter coordinates above.|Noch keine Ziele gespeichert. Oben eine Karte wählen und Koordinaten eingeben.|Сохранённых целей пока нет. Выберите карту и введите координаты выше.|Aucune destination enregistrée. Choisissez une carte et entrez les coordonnées ci-dessus.|Aún no hay destinos guardados. Elige un mapa e introduce coordenadas arriba.|Nessuna destinazione salvata. Scegli mappa e coordinate qui sopra.|Ainda não há destinos salvos. Escolha um mapa e digite coordenadas acima.|저장된 목적지가 없습니다. 위에서 지도와 좌표를 입력하세요.|尚无保存的目的地。请在上方选择地图并输入坐标。|尚無已儲存的目的地。請在上方選擇地圖並輸入座標。
+Destination saved.|Ziel gespeichert.|Цель сохранена.|Destination enregistrée.|Destino guardado.|Destinazione salvata.|Destino salvo.|목적지를 저장했습니다.|目的地已保存。|目的地已儲存。
+Mouse wheel: zoom · Drag: pan · Nearby markers are grouped.|Mausrad: Zoom · Ziehen: Verschieben · Nahe Markierungen werden gruppiert.|Колесо мыши: масштаб · Перетаскивание: перемещение · Близкие метки группируются.|Molette : zoom · Glisser : déplacer · Marqueurs proches groupés.|Rueda: zoom · Arrastrar: mover · Marcadores cercanos agrupados.|Rotella: zoom · Trascina: sposta · Indicatori vicini raggruppati.|Roda: zoom · Arraste: mover · Marcadores próximos agrupados.|휠: 확대 · 끌기: 이동 · 가까운 표시는 묶입니다.|滚轮：缩放 · 拖动：平移 · 附近标记会合并。|滾輪：縮放 · 拖曳：平移 · 附近標記會合併。
+Click to set a waypoint.|Klicken, um einen Wegpunkt zu setzen.|Нажмите, чтобы установить путевую точку.|Cliquez pour placer un point de passage.|Haz clic para fijar un punto de ruta.|Clicca per impostare un punto di percorso.|Clique para definir um ponto de passagem.|클릭하여 경유지를 설정하세요.|点击设置路径点。|點擊設定路徑點。
+Click: navigate|Klick: Navigieren|Нажатие: указать путь|Clic : naviguer|Clic: navegar|Clic: naviga|Clique: navegar|클릭: 길 안내|点击：导航|點擊：導航
+available|verfügbar|доступно|disponible|disponible|disponibile|disponível|수락 가능|可接|可接
+tracked|verfolgt|отслеживается|suivie|seguida|seguita|rastreada|추적 중|已追踪|已追蹤
+ready to turn in|bereit zur Abgabe|можно сдать|à rendre|lista para entregar|da consegnare|pronta para entregar|완료 가능|可交付|可交付
+Infotext|Infotext|Инфотекст|Texte d'information|Texto informativo|Testo informativo|Texto informativo|정보 텍스트|信息文字|資訊文字
+Cooldowns: %d ready|Abklingzeiten: %d bereit|Готово: %d|Recharges : %d disponibles|Reutilizaciones: %d listas|Recuperi: %d disponibili|Recargas: %d disponíveis|재사용 대기시간: %d개 사용 가능|冷却：%d个就绪|冷卻：%d個就緒
+No cooldowns recorded.|Keine Abklingzeiten erfasst.|Восстановление ещё не записано.|Aucune recharge enregistrée.|No hay reutilizaciones registradas.|Nessun recupero registrato.|Nenhuma recarga registrada.|기록된 재사용 대기시간이 없습니다.|尚无冷却记录。|尚無冷卻記錄。
+Choose what your infotext shows here. Its placement stays the same.|Wähle hier den Inhalt deines Infotexts. Die Platzierung bleibt erhalten.|Здесь можно выбрать содержимое инфотекста. Его положение сохранится.|Choisissez le contenu du texte d’info ici. Son emplacement reste inchangé.|Elige aquí el contenido del texto informativo. Mantiene su ubicación.|Scegli qui il contenuto del testo informativo. La posizione rimane invariata.|Escolha aqui o conteúdo do texto informativo. A posição é mantida.|여기서 정보 텍스트의 내용을 선택하세요. 위치는 유지됩니다.|在此选择信息文字的内容。位置不变。|在此選擇資訊文字的內容。位置不變。
+Estimate position from visible markers (test)|Position aus sichtbaren Markierungen schätzen (Test)|Оценивать позицию по видимым меткам (тест)|Estimer la position avec les repères visibles (test)|Estimar la posición con marcadores visibles (prueba)|Stima la posizione dai segnalini visibili (test)|Estimar posição pelos marcadores visíveis (teste)|보이는 표식으로 위치 추정 (테스트)|根据可见标记估算位置（测试）|根據可見標記估算位置（測試）
+Choose My position in the map filter.|Im Kartenfilter „Meine Position“ wählen.|Выберите «Моя позиция» в фильтре карты.|Choisissez Ma position dans le filtre de la carte.|Selecciona Mi posición en el filtro del mapa.|Scegli La mia posizione nel filtro della mappa.|Escolha Minha posição no filtro do mapa.|지도 필터에서 내 위치를 선택하세요.|在地图过滤器中选择“我的位置”。|在地圖篩選器中選擇「我的位置」。
+Marker coordinates are unavailable.|Koordinaten der Markierungen sind nicht verfügbar.|Координаты меток недоступны.|Coordonnées des repères indisponibles.|Coordenadas de marcadores no disponibles.|Coordinate dei segnalini non disponibili.|Coordenadas dos marcadores indisponíveis.|표식 좌표를 사용할 수 없습니다.|标记坐标不可用。|標記座標無法使用。
+Estimated position|Geschätzte Position|Примерное положение|Position estimée|Posición estimada|Posizione stimata|Posição estimada|추정 위치|估算位置|估算位置
+Estimated position · direction of travel|Geschätzte Position · Laufrichtung|Примерное положение · направление движения|Position estimée · sens de déplacement|Posición estimada · dirección de movimiento|Posizione stimata · direzione di marcia|Posição estimada · direção de movimento|추정 위치 · 이동 방향|估算位置 · 移动方向|估算位置 · 移動方向
+Turn the camera and try My position again.|Kamera drehen und „Meine Position“ erneut wählen.|Поверните камеру и снова выберите «Моя позиция».|Tournez la caméra et relancez Ma position.|Gira la cámara y vuelve a elegir Mi posición.|Ruota la visuale e riprova La mia posizione.|Gire a câmera e tente Minha posição novamente.|카메라를 돌린 후 내 위치를 다시 선택하세요.|转动镜头并重新选择“我的位置”。|轉動鏡頭並重新選擇「我的位置」。
+Hold the camera steady.|Kamera ruhig halten.|Не двигайте камеру.|Gardez la caméra stable.|Mantén la cámara quieta.|Tieni ferma la visuale.|Mantenha a câmera parada.|카메라를 고정하세요.|保持镜头稳定。|保持鏡頭穩定。
+WoW blocked an action. Marker test stopped.|WoW hat eine Aktion blockiert. Positionstest gestoppt.|WoW заблокировал действие. Тест остановлен.|WoW a bloqué une action. Test arrêté.|WoW bloqueó una acción. Prueba detenida.|WoW ha bloccato un’azione. Test interrotto.|O WoW bloqueou uma ação. Teste interrompido.|WoW에서 동작이 차단되어 테스트를 중지했습니다.|魔兽世界阻止了一项操作。测试已停止。|魔獸世界阻止了一項操作。測試已停止。
+Hide quest areas on square minimaps (/reload)|Questflächen auf eckigen Minimaps ausblenden (/reload)|Скрыть области заданий на квадратной миникарте (/reload)|Masquer les zones de quête sur la minicarte carrée (/reload)|Ocultar áreas de misión en minimapas cuadrados (/reload)|Nascondi le aree delle missioni sulla minimappa quadrata (/reload)|Ocultar áreas de missão no minimapa quadrado (/reload)|사각 미니맵에서 퀘스트 지역 숨기기 (/reload)|隐藏方形小地图上的任务区域（/reload）|隱藏方形小地圖上的任務區域（/reload）
+My professions|Meine Berufe|Мои профессии|Mes métiers|Mis profesiones|Le mie professioni|Minhas profissões|내 전문 기술|我的专业技能|我的專業技能
+Filter trainers by skill|Lehrer nach Fertigkeit filtern|Учителя по уровню навыка|Maîtres selon la compétence|Instructores según habilidad|Istruttori per competenza|Instrutores por perícia|숙련도에 따라 상급자 표시|按技能等级筛选训练师|依技能等級篩選訓練師
+Filter vendors by skill|Händler nach Fertigkeit filtern|Торговцы по уровню навыка|Marchands selon la compétence|Vendedores según habilidad|Mercanti per competenza|Vendedores por perícia|숙련도에 따라 상인 표시|按技能等级筛选商人|依技能等級篩選商人
+Last estimated position|Letzte geschätzte Position|Последняя оценка позиции|Dernière position estimée|Última posición estimada|Ultima posizione stimata|Última posição estimada|마지막 추정 위치|上次估算位置|上次估算位置
+Area|Gebiet|Область|Zone|Zona|Zona|Área|구역|区域|區域
+Floor|Ebene|Этаж|Étage|Planta|Piano|Andar|층|楼层|樓層
+Not enough usable markers. Turn the camera.|Zu wenige nutzbare Markierungen. Dreh die Kamera.|Мало доступных меток. Поверните камеру.|Trop peu de repères utilisables. Tournez la caméra.|Faltan marcadores útiles. Gira la cámara.|Pochi indicatori utilizzabili. Ruota la visuale.|Poucos marcadores disponíveis. Gire a câmera.|사용 가능한 표시가 부족합니다. 카메라를 돌리세요.|可用标记不足。请转动镜头。|可用標記不足。請轉動鏡頭。
+Choose My position on the dungeon map. Estimation needs idle navigation and stops in combat or when you close the map.|Wähle „Meine Position“ auf der Dungeonkarte. Die Schätzung braucht eine freie Navigation. Sie endet im Kampf oder beim Schließen der Karte.|Выберите «Моя позиция» на карте подземелья. Для оценки нужна свободная навигация. Оценка прекращается в бою или при закрытии карты.|Choisissez « Ma position » sur la carte du donjon. L’estimation nécessite une navigation libre et s’arrête en combat ou à la fermeture de la carte.|Elige «Mi posición» en el mapa de la mazmorra. La estimación requiere la navegación libre y se detiene en combate o al cerrar el mapa.|Scegli «La mia posizione» sulla mappa della spedizione. La stima richiede la navigazione libera e si ferma in combattimento o alla chiusura della mappa.|Escolha “Minha posição” no mapa da masmorra. A estimativa exige navegação livre e para em combate ou ao fechar o mapa.|던전 지도에서 내 위치를 선택하세요. 길 안내 중에는 추정할 수 없으며 전투를 시작하거나 지도를 닫으면 추정이 멈춥니다.|在地下城地图上选择“我的位置”。估算需要导航空闲，进入战斗或关闭地图时停止。|在地城地圖上選擇「我的位置」。估算需要導航閒置，進入戰鬥或關閉地圖時停止。

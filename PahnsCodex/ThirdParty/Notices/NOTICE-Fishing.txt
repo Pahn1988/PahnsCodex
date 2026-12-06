@@ -1,0 +1,132 @@
+Fishing reference data attribution
+
+Adapted thresholds and English fallback labels from ForeverFishingUtilities,
+https://github.com/erick-ihrig/ForeverFishingUtilities
+Data.lua last-change revision: af4993d52181432be889262b0f84b73764101f02
+Data.lua SHA256: 81cfad22f418d5c03d7de354d23715a485943357578b3c94d773ba89d2557471
+
+The source explicitly describes these as Classic-era reference thresholds.
+PahnsCodex does not claim they are verified WoW Forever requirements. A zone
+without reference data has no fishing threshold, and no guessed fallback.
+Minimum means the reference's skill needed to cast; full means its stated
+no-fish-get-away skill. Actual Forever rules can differ.
+
+Numeric area identifiers were independently checked against the factual
+AreaTable ID/name reference at https://www.azerothcore.org/wiki/areatable
+(3.3.5a names/IDs only; no fishing thresholds or addon code taken from it).
+For duplicate names, outdoor zones and instance interiors are distinguished
+by their parent-area and instance-map identifiers. Native Forever uiMapIDs
+come from the separately attributed LibQuestDB crosswalk in Data/Quests.lua.
+Localized names and learned skill ranks come only from public game APIs.
+
+No source addon behavior, automation, filters, equipment actions or casting
+code is included. The fishing module only reads and displays information.
+
+Separate Forever observations (not exact thresholds)
+
+Source: OneCast by rynmon, version 1.2.6, Interface 16001.
+Repository: https://github.com/rynmon/OneCast
+Snapshot: 7b5c1342ad56ce3cda41e5473277556495185884
+Snapshot timestamp: 2026-11-27T20:22:38Z; retrieved 2026-11-27.
+AtlasData.lua SHA256: bf0b11e4304bdf7762d43c028fe1810eeb3287c7712bad4fed2183bdca85d037
+ZoneLevels.lua SHA256: fe8afe0a003bd21e7e4fdce63f18a5f6724b9eb6b8f1d6b5b677238e5ea35ba9
+ZoneNames.lua SHA256: bad78d6a192ffc7df65662ffd681f3ff9675e772b52e3f93971f9ab3103ee1b5
+Pinned files: https://github.com/rynmon/OneCast/tree/7b5c1342ad56ce3cda41e5473277556495185884
+
+Only factual samples and the author's stated recommendations are adapted.
+No OneCast behavior or implementation code is included. The four records are
+kept separately from all 53 Classic zone references and five exceptions:
+
+* Barrens, area 17: suggested 100. The 2026-11-25 atlas contains one report:
+  39 catches and 9 escapes at reported skill 75-99; 11 catches and no escapes
+  at 100-124. The Classic reference remains 1/75.
+* Zephras Isle, area 16593: suggested 25. Three reports in that atlas contain
+  70 catches and 9 escapes at 0-24, then 324 catches and no escapes in the
+  25-149 bins. This does not prove an exact minimum or universal success.
+* Riverglades, area 16591: suggested 225 only at Eastwind Shore, area 16728.
+  The dated 2026-11-10 narrative reports 3 escapes at 150-174 and 17 catches
+  with no escapes at 225-249. Unpublished low-skill catches remain unknown.
+  Later atlas totals cover the zone without preserving a named coast, so
+  those totals are not substituted for this location-specific sample.
+* City of Dalaran, area 16544: suggested 225 from the 2026-11-17 narrative:
+  3 escapes in 19 attempts at 200-224, 42 clean catches from 225 upward.
+  The upper observed skill bound and exact spot are unpublished. The newer
+  atlas has different, smaller bins; it is not pooled with this narrative.
+  No uiMapID is invented where the current area crosswalk has none.
+
+The sample client build is not published for each record. OneCast's area-name
+reference uses build 1.60.1.70862; that is not a sampled-fishing build claim.
+Eastwind Shore 16728 -> Riverglades 16591 is also in the already attributed
+LibQuestDB Forever crosswalk. It is not Wrath's same-named area 4212.
+
+All recommendations are provisional public player observations. Sampling uses
+25-point skill bins and source-reported bonuses (gear, lure and food); zero
+recorded escapes in a finite sample is not a no-escape guarantee. No casting
+minimum or exact full-catch threshold is derived. Map display applies these
+observations only in the player's actual zone and, for the coast, only after
+a public localized subzone match. Remote maps retain Classic references where
+present. The native skill-line subtotal is labeled reported; it does not prove
+that every fishing-equipment bonus is included.
+
+Independent guide reference, retrieved 2026-11-27:
+https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling
+The guide lists Barrens 1/75 and Zephras Isle 1/25 (minimum/no-escape figures).
+These are guide claims, not client observations. The Barrens discrepancy is
+explicit: recommendation 100 from player observations versus guide 75. Neither
+source is silently presented as an exact verified Forever threshold. No guide
+text, layout or implementation is copied. The other new zones have no numeric
+row in the reviewed guide; their values are not filled by inference.
+
+OneCast license evidence:
+https://www.curseforge.com/wow/addons/onecast/license
+The author selected MIT on CurseForge. The source checkout has no LICENSE file;
+the displayed license retains literal <year>/<copyright holders> placeholders.
+They are reproduced unchanged below, with rynmon separately credited above.
+This observation supplement does not change the combined GPL-3.0-only license.
+
+OneCast's displayed original license:
+
+The MIT License
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Original data license:
+
+MIT License
+
+Copyright (c) 2026 Erick Ihrig
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

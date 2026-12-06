@@ -1,0 +1,2924 @@
+{
+  "Druid": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 54
+    }
+  ],
+  "Warrior": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 52
+    }
+  ],
+  "Paladin": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 52
+    }
+  ],
+  "Hunter": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 52
+    }
+  ],
+  "Rogue": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 52
+    }
+  ],
+  "Priest": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 53
+    }
+  ],
+  "Shaman": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 53
+    }
+  ],
+  "Mage": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 54
+    }
+  ],
+  "Warlock": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 54
+    }
+  ],
+  "Quests": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 9
+    }
+  ],
+  "Recipes": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 9
+    },
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 122
+    }
+  ],
+  "Settings": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 9
+    }
+  ],
+  "Unknown error": [
+    {
+      "file": "PahnsCodex/Core/Core.lua",
+      "line": 117
+    }
+  ],
+  "Map ": [
+    {
+      "file": "PahnsCodex/Core/Core.lua",
+      "line": 341
+    }
+  ],
+  "Left-click: Open": [
+    {
+      "file": "PahnsCodex/Core/Broker.lua",
+      "line": 75
+    },
+    {
+      "file": "PahnsCodex/Core/Launcher.lua",
+      "line": 186
+    }
+  ],
+  "Right-click: Settings": [
+    {
+      "file": "PahnsCodex/Core/Broker.lua",
+      "line": 76
+    },
+    {
+      "file": "PahnsCodex/Core/Launcher.lua",
+      "line": 187
+    }
+  ],
+  "Hold Alt and drag with the left mouse button": [
+    {
+      "file": "PahnsCodex/Core/Launcher.lua",
+      "line": 188
+    }
+  ],
+  "Profession ranks": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 8
+    }
+  ],
+  "Profession cooldowns": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 8
+    }
+  ],
+  "Open dungeon map": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 8
+    }
+  ],
+  "Sources": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 9
+    }
+  ],
+  "Trainers": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 9
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 55
+    }
+  ],
+  "Dungeons": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 9
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 464
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 483
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 596
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 803
+    }
+  ],
+  "Browse map": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 10
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 51
+    }
+  ],
+  "Temporarily hide PahnsCodex markers. Your selections stay saved.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 10
+    }
+  ],
+  "PahnsCodex markers are hidden.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 11
+    }
+  ],
+  "Open map": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 12
+    }
+  ],
+  "Map": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 12
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 633
+    }
+  ],
+  "Destination": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 14
+    },
+    {
+      "file": "PahnsCodex/Map/Minimap.lua",
+      "line": 98
+    }
+  ],
+  "Navigate": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 14
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 905
+    }
+  ],
+  "Show on map": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 14
+    }
+  ],
+  "Remove": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 14
+    }
+  ],
+  "Stop navigation": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 15
+    }
+  ],
+  "Track": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 16
+    }
+  ],
+  "Untrack": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 16
+    }
+  ],
+  "Clear selection": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 16
+    }
+  ],
+  "Your quest log is empty.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 18
+    }
+  ],
+  "Active destination: ": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 19
+    }
+  ],
+  "Changes are available again after combat.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 20
+    }
+  ],
+  "Map size": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 21
+    }
+  ],
+  "Unlock map window movement": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 21
+    }
+  ],
+  "Show coordinates": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 22
+    }
+  ],
+  "Show zone level range": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 22
+    }
+  ],
+  "Show saved destinations": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 23
+    }
+  ],
+  "Show matching profession sources": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 23
+    }
+  ],
+  "Show quest destinations": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 24
+    }
+  ],
+  "Map group counts": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 24
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 44
+    }
+  ],
+  "Show profession sources in NPC tooltips": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 24
+    }
+  ],
+  "Quest display": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 25
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 61
+    }
+  ],
+  "Active quests": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 25
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 66
+    }
+  ],
+  "Tracked quests": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 25
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 67
+    }
+  ],
+  "Selection only": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 25
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 68
+    }
+  ],
+  "Passive quest targets only in the current zone": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 26
+    }
+  ],
+  "Quest objectives stay visible while browsing other areas. Available quests for your level appear in your current zone when their requirements are known.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 27
+    }
+  ],
+  "Show available quests on the viewed map": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 28
+    }
+  ],
+  "available": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 28
+    }
+  ],
+  "Mouse wheel: zoom · Drag: pan · Nearby markers are grouped.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 29
+    }
+  ],
+  "tracked": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 30
+    }
+  ],
+  "ready to turn in": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 30
+    }
+  ],
+  "Details": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 31
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 911
+    }
+  ],
+  "Copy diagnostics": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 31
+    }
+  ],
+  "Select the text and press Ctrl+C to copy.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 32
+    }
+  ],
+  "The map is currently unavailable.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 33
+    }
+  ],
+  "No matching entries.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 34
+    }
+  ],
+  "Missing": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 34
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 71
+    }
+  ],
+  "All": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 34
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 72
+    }
+  ],
+  "Known": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 36
+    },
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 10
+    }
+  ],
+  "Not learned": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 36
+    },
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 10
+    }
+  ],
+  "No source location is known for this destination yet.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 36
+    }
+  ],
+  "Choose source": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 37
+    }
+  ],
+  "Back": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 37
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 631
+    }
+  ],
+  "Enable destination displays": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 38
+    }
+  ],
+  "In-world destination diamond": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 38
+    }
+  ],
+  "Separate direction arrow": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 38
+    }
+  ],
+  "Lock direction arrow": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 38
+    }
+  ],
+  "Advance saved route on arrival": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 38
+    }
+  ],
+  "Use Dungeon Guide": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 39
+    }
+  ],
+  "Show class background for trainers": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 39
+    }
+  ],
+  "Class background brightness": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 39
+    }
+  ],
+  "Unexplored areas": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 39
+    }
+  ],
+  "Unexplored area darkness": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 39
+    }
+  ],
+  "Show minimap button": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 40
+    }
+  ],
+  "Extra minimap markers": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 40
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 47
+    }
+  ],
+  "Hint above matching NPCs": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 40
+    }
+  ],
+  "Reveal unexplored map areas": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 41
+    }
+  ],
+  "Show fishing requirements": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 41
+    }
+  ],
+  "Navigation size": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 42
+    }
+  ],
+  "Marker size": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 42
+    }
+  ],
+  "Maximum markers": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 42
+    }
+  ],
+  "Missing spells": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 43
+    }
+  ],
+  "All spells": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 43
+    }
+  ],
+  "Trainer locations": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 43
+    }
+  ],
+  "Choose trainer": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 43
+    }
+  ],
+  "General": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 44
+    }
+  ],
+  "World map": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 44
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 381
+    }
+  ],
+  "Markers": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 44
+    }
+  ],
+  "Navigation": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 44
+    }
+  ],
+  "Enable PahnsCodex": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 45
+    }
+  ],
+  "Enable map tools": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 45
+    }
+  ],
+  "Enable saved destinations and routes": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 45
+    }
+  ],
+  "Enable quest features": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 46
+    }
+  ],
+  "Enable profession and trainer info": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 46
+    }
+  ],
+  "Enable dungeon overview": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 46
+    }
+  ],
+  "Use explicit quest-log selections": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 47
+    }
+  ],
+  "Remember visited vendor and trainer offers": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 47
+    }
+  ],
+  "Show boss markers": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 48
+    }
+  ],
+  "Show dungeon routes": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 49
+    }
+  ],
+  "Show own dungeon position where available": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 49
+    }
+  ],
+  "Follow my dungeon floor": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 50
+    }
+  ],
+  "Dungeon view available in the map filter": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 50
+    }
+  ],
+  "Dungeon position": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 51
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 283
+    }
+  ],
+  "Show filters directly on the world map": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 53
+    }
+  ],
+  "This feature is disabled. You can enable it under Settings → General.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 54
+    }
+  ],
+  "Show recipe vendors": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 55
+    }
+  ],
+  "Show trainers as sources": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 55
+    }
+  ],
+  "Show drop sources": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 55
+    }
+  ],
+  "Show quests as recipe or training sources": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 56
+    }
+  ],
+  "Show objects and containers as sources": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 56
+    }
+  ],
+  "Backgrounds": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 59
+    }
+  ],
+  "Show window backgrounds": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 60
+    }
+  ],
+  "Window background brightness": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 61
+    }
+  ],
+  "Color strength of all backgrounds": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 62
+    }
+  ],
+  "Opacity of all background images": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 63
+    }
+  ],
+  " · Reference": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 338
+    }
+  ],
+  "Ready at ": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 463
+    }
+  ],
+  "Skill ": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 473
+    }
+  ],
+  "Level ": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 538
+    },
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 552
+    },
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 973
+    },
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 1225
+    }
+  ],
+  " · Skill ": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 549
+    }
+  ],
+  "Open each character's profession window once to record learned cooldowns.": [
+    {
+      "file": "PahnsCodex/Core/Broker.lua",
+      "line": 65
+    },
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 698
+    }
+  ],
+  "All recipes in this filter are already learned.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 702
+    }
+  ],
+  "Account-wide cooldowns · Open each character's profession window once.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 745
+    }
+  ],
+  "This view is unavailable.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 803
+    }
+  ],
+  "Turn each feature on or off independently. Saved destinations and settings stay stored.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 859
+    }
+  ],
+  "Nearby destinations are grouped. Click a group to choose a source. Browse map temporarily hides extra markers.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 864
+    }
+  ],
+  "Opacity makes only the images transparent. Text and controls remain fully visible.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 867
+    }
+  ],
+  "The normal view hides only learned recipes. Open your profession to compare learned recipes.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 869
+    }
+  ],
+  "Choose which source types to include. These filters apply to source lists, the map and NPC hints.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 871
+    }
+  ],
+  "Use the destination diamond and direction arrow independently. Automatic progression applies only to your saved route.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 873
+    }
+  ],
+  "Own position is displayed where the game client supports it. Missing map data stays clearly identified.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 875
+    }
+  ],
+  "Unexplored areas remain visible using their original textures. Darkness distinguishes them from explored areas.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 879
+    }
+  ],
+  "Confirmed drops": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 224
+    }
+  ],
+  "Raids": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 464
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 483
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 600
+    }
+  ],
+  "Dungeon Guide is disabled.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 471
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 554
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 602
+    }
+  ],
+  "Please try again after combat.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 472
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 555
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 191
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 322
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 708
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 149
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 209
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 262
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 406
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 603
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 623
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 648
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1301
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1325
+    },
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 427
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 405
+    },
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 161
+    },
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 525
+    },
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 580
+    },
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 748
+    }
+  ],
+  "The dungeon catalogue is unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 475
+    }
+  ],
+  "No raid records are available.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 485
+    }
+  ],
+  "No dungeon records are available.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 486
+    }
+  ],
+  "Unknown dungeon.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 557
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 136
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 211
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1303
+    }
+  ],
+  "Invalid boss selection.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 558
+    }
+  ],
+  "No boss is available for this selection.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 564
+    }
+  ],
+  "Boss information is unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 566
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 577
+    }
+  ],
+  "Dungeon Guide": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 588
+    }
+  ],
+  "Open in Blizzard journal": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 625
+    }
+  ],
+  "The world map is unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 636
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1328
+    },
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 170
+    }
+  ],
+  "Back to PahnsCodex": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 639
+    }
+  ],
+  "Loot": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 643
+    }
+  ],
+  "Item ": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 733
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 747
+    }
+  ],
+  "Unconfirmed reference drop; current availability may differ.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 735
+    }
+  ],
+  "No loot data is recorded for this boss yet. Its drops remain unknown.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 752
+    }
+  ],
+  "No matching loot is currently loaded for this boss. This does not mean the boss has no loot. Open the Blizzard journal to load its data.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 753
+    }
+  ],
+  "Navigation cleanup is unavailable. Choose My position to retry.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 129
+    }
+  ],
+  "Navigation is in use. Choose My position to resume.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 185
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 629
+    }
+  ],
+  "Navigation state is unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 278
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 303
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 337
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 366
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 526
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 625
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 650
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 662
+    }
+  ],
+  "The navigation target could not be measured.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 354
+    }
+  ],
+  "No instance selected.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 584
+    }
+  ],
+  "The instance changed. Choose My position again.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 586
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 700
+    }
+  ],
+  "You are not in the selected instance.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 594
+    }
+  ],
+  "No suitable measurement anchors are available.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 634
+    }
+  ],
+  "Measuring position…": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 542
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 566
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 641
+    }
+  ],
+  "The measurement clock changed.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 652
+    }
+  ],
+  "Choose a dungeon first.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 144
+    }
+  ],
+  "Dungeon maps are disabled in settings.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 148
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 208
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 261
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 405
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 622
+    }
+  ],
+  "Open the world map first.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 152
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 267
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 411
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 407
+    }
+  ],
+  "The dungeon selection is unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 154
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 166
+    }
+  ],
+  "Dungeon maps": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 159
+    }
+  ],
+  "The world map could not be opened.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 225
+    }
+  ],
+  "The dungeon map is unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 248
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 416
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 418
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 430
+    }
+  ],
+  "Return to the world map": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 388
+    }
+  ],
+  "Back to dungeon list": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 396
+    }
+  ],
+  "The dungeon map could not be opened.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonMap.lua",
+      "line": 425
+    }
+  ],
+  "Player display is disabled.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 155
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 261
+    }
+  ],
+  "You are not in a supported instance.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 161
+    }
+  ],
+  "No native map exists for this floor.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 222
+    }
+  ],
+  "The native map is unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 225
+    }
+  ],
+  "Native map alignment is unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 232
+    }
+  ],
+  "This native map is rotated against the dungeon image.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 239
+    }
+  ],
+  "Native map alignment is invalid.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 243
+    }
+  ],
+  "Dungeons are disabled.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 250
+    }
+  ],
+  "You are not in the displayed dungeon.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 514
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 266
+    }
+  ],
+  "The current floor is not confirmed.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 269
+    }
+  ],
+  "You are on a different floor.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 272
+    }
+  ],
+  "The client is not providing a public player position.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonPosition.lua",
+      "line": 297
+    }
+  ],
+  "%d dungeons · %d raids": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 202
+    }
+  ],
+  "Dungeons are disabled in settings.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 208
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1300
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1324
+    }
+  ],
+  "Live position is unavailable on this floor.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 212
+    }
+  ],
+  "This floor has no native position map.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 216
+    }
+  ],
+  "The native map display information is unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 223
+    }
+  ],
+  "The native position display is unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 236
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 260
+    }
+  ],
+  "Player position: controlled by the client, where supported.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 263
+    }
+  ],
+  "No position in this instance is available.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 285
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 323
+    }
+  ],
+  "Your position": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 368
+    }
+  ],
+  "Native position display": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 386
+    }
+  ],
+  "The client supplies no position for this floor.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 387
+    }
+  ],
+  "The current floor could not be determined. Calculated positioning can be enabled under Dungeon position.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 410
+    }
+  ],
+  "The client has no guide entry for this encounter.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 609
+    }
+  ],
+  "The guide could not be opened.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 612
+    }
+  ],
+  "No entrance map is recorded.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 625
+    }
+  ],
+  "Open the world map to view the original entrance marker.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 629
+    }
+  ],
+  "This map feature is disabled in settings.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 647
+    }
+  ],
+  "This destination is unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 651
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 655
+    }
+  ],
+  "No confirmed location is available for this destination.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 656
+    }
+  ],
+  "This floor supports static orientation only.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 659
+    }
+  ],
+  "Native navigation is unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 662
+    }
+  ],
+  "Encounter": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 742
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 765
+    }
+  ],
+  "Open in Blizzard guide": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 755
+    }
+  ],
+  "Route point": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 765
+    }
+  ],
+  "My position": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 824
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 77
+    }
+  ],
+  "Route: off": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 834
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1203
+    }
+  ],
+  "No map image is available for this floor.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 884
+    }
+  ],
+  "Entrance": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 914
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1194
+    },
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 515
+    },
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 1347
+    }
+  ],
+  "Next route": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 921
+    }
+  ],
+  "  (level %d–%d)": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1191
+    }
+  ],
+  "Access": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1194
+    }
+  ],
+  "Route: on": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1203
+    }
+  ],
+  "To ": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1260
+    }
+  ],
+  "Map alignment: confirm in game. ": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1288
+    }
+  ],
+  "Reference route": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1291
+    }
+  ],
+  "Some map images are unavailable. ": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1293
+    }
+  ],
+  "Select a boss marker for details.": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 1312
+    }
+  ],
+  "Fishing %d–%d": [
+    {
+      "file": "PahnsCodex/Map/Fishing.lua",
+      "line": 179
+    },
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 996
+    }
+  ],
+  "Fishing: suggested about %d (Forever observation, %d catches/0 escaped)": [
+    {
+      "file": "PahnsCodex/Map/Fishing.lua",
+      "line": 181
+    }
+  ],
+  " · Wowhead guide %d": [
+    {
+      "file": "PahnsCodex/Map/Fishing.lua",
+      "line": 185
+    }
+  ],
+  " · reported %d": [
+    {
+      "file": "PahnsCodex/Map/Fishing.lua",
+      "line": 193
+    }
+  ],
+  " · base %d": [
+    {
+      "file": "PahnsCodex/Map/Fishing.lua",
+      "line": 195
+    }
+  ],
+  " · not learned": [
+    {
+      "file": "PahnsCodex/Map/Fishing.lua",
+      "line": 198
+    }
+  ],
+  "Recipe vendor": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 106
+    },
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 18
+    }
+  ],
+  "Trainer": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 107
+    },
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 8
+    },
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 15
+    },
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 17
+    }
+  ],
+  "Dungeon entrance": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 109
+    }
+  ],
+  "Recipe drop": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 111
+    }
+  ],
+  "Container": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 113
+    },
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 15
+    }
+  ],
+  "Saved waypoint": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 114
+    }
+  ],
+  "Selected destination": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 254
+    }
+  ],
+  "Selected quest": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 255
+    }
+  ],
+  "%d destinations in this area.": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 259
+    }
+  ],
+  "Click to set a waypoint.": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 273
+    }
+  ],
+  "This destination is currently unavailable.": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 334
+    }
+  ],
+  "PahnsCodex is disabled.": [
+    {
+      "file": "PahnsCodex/Core/Broker.lua",
+      "line": 62
+    },
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 426
+    }
+  ],
+  "No location is available.": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 428
+    },
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 430
+    }
+  ],
+  "This feature is disabled.": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 433
+    }
+  ],
+  "The map is unavailable.": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 437
+    },
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 445
+    }
+  ],
+  "%d destinations": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 649
+    }
+  ],
+  "Fishing ": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 1003
+    }
+  ],
+  "Quest objectives": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 41
+    }
+  ],
+  "Available quests": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 42
+    }
+  ],
+  "Saved destinations": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 43
+    }
+  ],
+  "Profession sources": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 45
+    }
+  ],
+  "Boss positions": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 46
+    }
+  ],
+  "Zone level range": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 48
+    }
+  ],
+  "Fishing skill": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 49
+    }
+  ],
+  "Unexplored map areas": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 50
+    }
+  ],
+  "Recipe vendors": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 54
+    }
+  ],
+  "Drop sources": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 56
+    }
+  ],
+  "Quests as sources": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 57
+    }
+  ],
+  "Objects and containers": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 58
+    }
+  ],
+  "Source types": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 62
+    }
+  ],
+  "Recipe display": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 63
+    }
+  ],
+  "Only in the current zone": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 74
+    }
+  ],
+  "PahnsCodex settings": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 76
+    }
+  ],
+  "Map view: World map": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 90
+    }
+  ],
+  "Map view: Dungeon map": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 91
+    }
+  ],
+  "Map filters are disabled in settings.": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 404
+    }
+  ],
+  "Map filters are unavailable.": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 417
+    }
+  ],
+  "Map filter": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 475
+    }
+  ],
+  "Approximate location": [
+    {
+      "file": "PahnsCodex/Map/Minimap.lua",
+      "line": 348
+    }
+  ],
+  "Click: navigate": [
+    {
+      "file": "PahnsCodex/Map/Minimap.lua",
+      "line": 349
+    }
+  ],
+  "Tracked quest": [
+    {
+      "file": "PahnsCodex/Navigation/Navigation.lua",
+      "line": 226
+    }
+  ],
+  "Tracked waypoint": [
+    {
+      "file": "PahnsCodex/Navigation/Navigation.lua",
+      "line": 229
+    }
+  ],
+  "%d yd": [
+    {
+      "file": "PahnsCodex/Navigation/Navigation.lua",
+      "line": 689
+    }
+  ],
+  "Destinations cannot be changed in combat.": [
+    {
+      "file": "PahnsCodex/Navigation/Waypoints.lua",
+      "line": 8
+    }
+  ],
+  "Choose a valid map and coordinates between 0 and 100.": [
+    {
+      "file": "PahnsCodex/Navigation/Waypoints.lua",
+      "line": 9
+    }
+  ],
+  "Up to 200 destinations can be saved.": [
+    {
+      "file": "PahnsCodex/Navigation/Waypoints.lua",
+      "line": 10
+    }
+  ],
+  "This destination is no longer saved.": [
+    {
+      "file": "PahnsCodex/Navigation/Waypoints.lua",
+      "line": 11
+    }
+  ],
+  "Native waypoint navigation is unavailable for this map.": [
+    {
+      "file": "PahnsCodex/Navigation/Waypoints.lua",
+      "line": 12
+    }
+  ],
+  "The destination could not be activated.": [
+    {
+      "file": "PahnsCodex/Navigation/Waypoints.lua",
+      "line": 13
+    }
+  ],
+  "Custom destination": [
+    {
+      "file": "PahnsCodex/Navigation/Waypoints.lua",
+      "line": 14
+    }
+  ],
+  "Custom waypoints are disabled.": [
+    {
+      "file": "PahnsCodex/Navigation/Waypoints.lua",
+      "line": 15
+    }
+  ],
+  "This navigation feature is disabled.": [
+    {
+      "file": "PahnsCodex/Navigation/Waypoints.lua",
+      "line": 16
+    }
+  ],
+  "Salt Shaker": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionCooldowns.lua",
+      "line": 112
+    }
+  ],
+  "Ready": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionCooldowns.lua",
+      "line": 155
+    }
+  ],
+  "Ready in %dd %dh": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionCooldowns.lua",
+      "line": 156
+    }
+  ],
+  "Ready in %dh %dm": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionCooldowns.lua",
+      "line": 157
+    }
+  ],
+  "Ready in %dm %ds": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionCooldowns.lua",
+      "line": 158
+    }
+  ],
+  "Ready in %ds": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionCooldowns.lua",
+      "line": 159
+    }
+  ],
+  "Apprentice": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 7
+    }
+  ],
+  "Journeyman": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 7
+    }
+  ],
+  "Expert": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 7
+    }
+  ],
+  "Artisan": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 7
+    }
+  ],
+  "Book": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 8
+    }
+  ],
+  "From skill %d": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 34
+    }
+  ],
+  "Level %d": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 36
+    },
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 22
+    }
+  ],
+  "up to %d": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 87
+    },
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 115
+    }
+  ],
+  "Book: ": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 88
+    },
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 119
+    }
+  ],
+  "Quest: ": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 91
+    }
+  ],
+  "Learn the profession rank at this trainer.": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 93
+    }
+  ],
+  "Uldaman: between the Map Chamber and Temple Hall. Clear the scorpions so Annora appears.": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 95
+    }
+  ],
+  "%d more learning locations": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 128
+    }
+  ],
+  "Profession ranks 0–300 · Your professions. Search for a profession or trainer.": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 146
+    }
+  ],
+  "This learning location is unavailable.": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 162
+    }
+  ],
+  "Classic reference; not confirmed on Forever.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 11
+    }
+  ],
+  "Source observed on Forever; not current stock.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 11
+    }
+  ],
+  "Approximate location from an NPC encounter.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 13
+    }
+  ],
+  "One recorded spawn on this map.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 13
+    }
+  ],
+  "Vendor": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 15
+    }
+  ],
+  "Quest reward": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 15
+    }
+  ],
+  "Drop": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 15
+    }
+  ],
+  "No confirmed map position": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 16
+    }
+  ],
+  "Requires %s %d": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 16
+    }
+  ],
+  "Learnable at the currently open trainer": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 17
+    }
+  ],
+  "Not yet learnable at the currently open trainer": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 17
+    }
+  ],
+  "%d more recipes": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 18
+    }
+  ],
+  "%d recipes for your professions · %d learned.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 19
+    }
+  ],
+  "No own professions detected.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 20
+    }
+  ],
+  "Open your profession window to compare learned recipes.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 20
+    }
+  ],
+  "Profession features are disabled.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 21
+    },
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 23
+    }
+  ],
+  "Learned with the profession": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 22
+    }
+  ],
+  "Profession rank": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 22
+    },
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 123
+    }
+  ],
+  "Price on the recorded visit": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 22
+    }
+  ],
+  "Base price before reputation discount": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 23
+    }
+  ],
+  "Price at the open trainer": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 23
+    }
+  ],
+  "Learned from a class quest": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 24
+    }
+  ],
+  "Skill comparison; check other conditions and the current offer when learning.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 25
+    }
+  ],
+  "Spell ": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 220
+    },
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 710
+    }
+  ],
+  "Currency #": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 354
+    }
+  ],
+  "Item #": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 357
+    }
+  ],
+  "Published Forever source; not current stock.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 394
+    }
+  ],
+  "No recipes for your professions in the catalog.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 756
+    }
+  ],
+  "Observed on the last visit; not current stock.": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 11
+    }
+  ],
+  "Recorded near the visited NPC.": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 12
+    }
+  ],
+  "Already known": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 13
+    }
+  ],
+  "Learnable when visited": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 15
+    }
+  ],
+  "Not yet learnable when visited": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 16
+    }
+  ],
+  "%d more offers": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 19
+    }
+  ],
+  "First Aid": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 45
+    }
+  ],
+  "Blacksmithing": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 45
+    }
+  ],
+  "Leatherworking": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 45
+    }
+  ],
+  "Alchemy": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 46
+    }
+  ],
+  "Herbalism": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 46
+    }
+  ],
+  "Cooking": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 46
+    }
+  ],
+  "Mining": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 46
+    }
+  ],
+  "Tailoring": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 47
+    }
+  ],
+  "Engineering": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 47
+    }
+  ],
+  "Enchanting": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 47
+    }
+  ],
+  "Fishing": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 48
+    }
+  ],
+  "Skinning": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 48
+    }
+  ],
+  "Jewelcrafting": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 48
+    }
+  ],
+  "Inscription": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 48
+    }
+  ],
+  "Death Knight": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 53
+    }
+  ],
+  "Class trainer: ": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 107
+    }
+  ],
+  "Profession trainer": [
+    {
+      "file": "PahnsCodex/Professions/Sources.lua",
+      "line": 122
+    }
+  ],
+  "Seasonal vendor: ": [
+    {
+      "file": "PahnsCodex/Quests/Availability.lua",
+      "line": 76
+    },
+    {
+      "file": "PahnsCodex/Quests/Availability.lua",
+      "line": 78
+    },
+    {
+      "file": "PahnsCodex/Quests/Availability.lua",
+      "line": 80
+    }
+  ],
+  " is not currently active.": [
+    {
+      "file": "PahnsCodex/Quests/Availability.lua",
+      "line": 78
+    }
+  ],
+  "Quest features are disabled.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 45
+    }
+  ],
+  "reference": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 323
+    },
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 1218
+    }
+  ],
+  "Turn in quest": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 337
+    }
+  ],
+  "Quest objective": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 340
+    }
+  ],
+  "Approximate objective area": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 351
+    }
+  ],
+  "Quest ": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 441
+    },
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 720
+    },
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 1200
+    },
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 1215
+    }
+  ],
+  "This quest is no longer in your quest log.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 528
+    }
+  ],
+  "Quest tracking is currently unavailable.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 539
+    },
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 555
+    }
+  ],
+  "The quest could not be tracked. Check the number of tracked quests.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 543
+    }
+  ],
+  "Quest tracking could not be changed.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 559
+    }
+  ],
+  "Quest navigation could not be changed.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 617
+    }
+  ],
+  "This quest destination is no longer available.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 793
+    }
+  ],
+  "This destination belongs to a different quest.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 797
+    }
+  ],
+  "The quest destination has changed. Please select it again.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 807
+    }
+  ],
+  "The quest could not be selected as your destination.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 839
+    }
+  ],
+  "Available quest": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 1204
+    },
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 1225
+    }
+  ],
+  "Open the map to view the selected quest.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 1351
+    }
+  ],
+  "The quest log is currently unavailable.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 1390
+    }
+  ],
+  "No quests in your quest log.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 1393
+    }
+  ],
+  "%d quests · %d tracked": [
+    {
+      "file": "PahnsCodex/Core/Broker.lua",
+      "line": 33
+    },
+    {
+      "file": "PahnsCodex/Core/Broker.lua",
+      "line": 72
+    },
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 1402
+    }
+  ],
+  "Quest": [
+    {
+      "file": "PahnsCodex/Professions/ProfessionRanks.lua",
+      "line": 8
+    }
+  ],
+  "Infotext": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 860
+    }
+  ],
+  "Cooldowns: %d ready": [
+    {
+      "file": "PahnsCodex/Core/Broker.lua",
+      "line": 29
+    }
+  ],
+  "No cooldowns recorded.": [
+    {
+      "file": "PahnsCodex/Core/Broker.lua",
+      "line": 31
+    }
+  ],
+  "Choose what your infotext shows here. Its placement stays the same.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 861
+    }
+  ],
+  "Estimate position from visible markers (test)": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 52
+    }
+  ],
+  "Choose My position in the map filter.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 204
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 580
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 720
+    }
+  ],
+  "Marker coordinates are unavailable.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 528
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 609
+    }
+  ],
+  "Estimated position": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 501
+    },
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 367
+    }
+  ],
+  "Estimated position · direction of travel": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 367
+    }
+  ],
+  "Turn the camera and try My position again.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 520
+    }
+  ],
+  "Hold the camera steady.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 557
+    }
+  ],
+  "WoW blocked an action. Marker test stopped.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 190
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 203
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 576
+    }
+  ],
+  "Hide quest areas on square minimaps (/reload)": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 37
+    }
+  ],
+  "My professions": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 64
+    }
+  ],
+  "Filter trainers by skill": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 67
+    }
+  ],
+  "Filter vendors by skill": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 68
+    }
+  ],
+  "Area": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 404
+    }
+  ],
+  "Choose My position on the dungeon map. Estimation needs idle navigation and stops in combat or when you close the map.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 884
+    }
+  ],
+  "Floor": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 404
+    }
+  ],
+  "Last estimated position": [
+    {
+      "file": "PahnsCodex/Dungeons/Dungeons.lua",
+      "line": 378
+    }
+  ],
+  "Not enough usable markers. Turn the camera.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 489
+    }
+  ]
+}

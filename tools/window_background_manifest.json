@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "original-ai-generated-window-backgrounds",
+  "generator": "built-in image_gen",
+  "approval_date": "2026-11-29",
+  "prompts": "artwork/window-backgrounds/prompts.json",
+  "runtime_format": "BLP2-DXT1",
+  "assets": [
+    {
+      "page": "quests",
+      "source": "artwork/window-backgrounds/Quests.png",
+      "source_sha256": "18413079c10366618a90462262bbb4b75c8dad778e0ceb84c2d9376b85356fd0",
+      "runtime": "PahnsCodex/Media/Windows/Quests.blp",
+      "runtime_sha256": "012ebb242e9dc4508f3edad548af9eba1d8dbf838e9adeb5c71d1624234401ca",
+      "texture": {
+        "width": 1024,
+        "height": 1024,
+        "mip_levels": 11,
+        "texture_bytes": 699064,
+        "file_bytes": 700236
+      }
+    },
+    {
+      "page": "recipes",
+      "source": "artwork/window-backgrounds/Recipes.png",
+      "source_sha256": "feba3838e1cb7fd163dd2048587cc789ed6b51eb70b0c8920b74ebefe897b748",
+      "runtime": "PahnsCodex/Media/Windows/Recipes.blp",
+      "runtime_sha256": "11ff67e2542fde5d6fe54f63acbfc9a20106814207940b5fb580cc5dae9a252f",
+      "texture": {
+        "width": 1024,
+        "height": 1024,
+        "mip_levels": 11,
+        "texture_bytes": 699064,
+        "file_bytes": 700236
+      }
+    },
+    {
+      "page": "settings",
+      "source": "artwork/window-backgrounds/Settings.png",
+      "source_sha256": "ff7e015ec2c4134a3b1d6afb4357f77e67d26cf4f752758ecb918d4b450cfea6",
+      "runtime": "PahnsCodex/Media/Windows/Settings.blp",
+      "runtime_sha256": "8992f9183a703be3aa75550a2d52afd4e163a32b5d5871c6726175513ffb1820",
+      "texture": {
+        "width": 1024,
+        "height": 1024,
+        "mip_levels": 11,
+        "texture_bytes": 699064,
+        "file_bytes": 700236
+      }
+    }
+  ]
+}

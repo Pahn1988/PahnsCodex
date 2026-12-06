@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-06",
+  "version": "0.1.0-beta.34",
+  "uiSource": {
+    "repository": "https://github.com/Gethe/wow-ui-source",
+    "revision": "e52e9b10ac9a55e7e3a7956f407da0872bf8a922",
+    "reviewedFiles": {
+      "Interface_AddOns_Blizzard_APIDocumentationGenerated_EncounterJournalDocumentation.lua": "aa16d0aef562b74167174bdff95672b284c1a55c6caf61ee6d5a0905d38acc4c",
+      "Interface_AddOns_Blizzard_APIDocumentationGenerated_MapDocumentation.lua": "b73a2ed1d1552c1b38bc59df0a586a0986dfad54991efc905abc87799cecce57",
+      "Interface_AddOns_Blizzard_APIDocumentationGenerated_QuestInfoSharedDocumentation.lua": "deaaa5d8314dee77bfda96b6652a3520657961cdba1163b941bc20dc56266b18",
+      "Interface_AddOns_Blizzard_APIDocumentationGenerated_SkillInfoDocumentation.lua": "5d7853c927bdf555c2b2679c31b8cfa0ef7f016ec88e1b0253bc86231bff4f7f",
+      "Interface_AddOns_Blizzard_MapCanvasSecureUtil_Blizzard_MapCanvasSecureUtil.lua": "01b8b601c9b5d8fa62a3b70e926483907b143e4f4308046525a55d00cfa7474c",
+      "Interface_AddOns_Blizzard_MapCanvas_Blizzard_MapCanvas.lua": "1360239aa43996f74b1793e800bc384a1baa8eb2b307ea61a8873ea5ec461143",
+      "Interface_AddOns_Blizzard_MapCanvas_MapCanvas_DataProviderBase.lua": "22d116c7d374116623ca1f4adab12a5dea48a6f94485606712578b96a59df7a0",
+      "Interface_AddOns_Blizzard_MapCanvas_MapCanvas_PinFrameLevelsManager.lua": "4ce209d3412a3ca3f6d1a4c0d2fa87b054fa5aa2bd7aa1029d009c498fd75777",
+      "Interface_AddOns_Blizzard_MapCanvas_MapCanvas_ScrollContainerMixin.lua": "f6a6497ad3208c7cc96cc00721ed5e858b4cbffc376bc93b49180b0b44202ff0",
+      "Interface_AddOns_Blizzard_SharedMapDataProviders_QuestDataProvider.lua": "be7610338144886df30a6ad6ad597981f1f49ab309644024c0d9574fab5776ab",
+      "Interface_AddOns_Blizzard_UIPanels_Game_Camelot_QuestMapFrameOverrides.lua": "7f767ffc1da5a5f1de149b0edfa01819823f19954b6ffe44d6b22f0593d15ecc",
+      "Interface_AddOns_Blizzard_UIPanels_Game_Camelot_QuestMapFrameUtils.lua": "632aac00f45b8dff2077b3bc951b29a61540885075f13181d6be081552578bf2",
+      "Interface_AddOns_Blizzard_UIPanels_Game_Mainline_QuestMapFrame.lua": "9685c713d6df62fa67f8774b55736025baadb2a219ed50ac3b421e7efefdd241",
+      "Interface_AddOns_Blizzard_UIPanels_Game_Mainline_QuestMapFrameOverrides.lua": "5be54065012c0c287d8cafb04ec346d6ba538cd3c55f97ed7056a1693bbfae2a",
+      "Interface_AddOns_Blizzard_UIPanels_Game_Mainline_QuestMapFrameUtils.lua": "e0c99ae0154a98d5c656e99cebd0b2ea1f294c457d4f7cace238002d0995fc5c",
+      "Interface_AddOns_Blizzard_WorldMap_Blizzard_WorldMap.lua": "6281cb391d1e09f3737f86c112e8e474549bd024d3cad397684f815174fe7ae9",
+      "Interface_AddOns_Blizzard_WorldMap_Blizzard_WorldMap.xml": "910a471cded69e18c1477f43127bf47937c9ad20969247d58ba42e97610f15d6",
+      "Interface_AddOns_Blizzard_WorldMap_Camelot_Blizzard_WorldMap.lua": "966289fef060d5355b438b74e89868c01d23d73e1b5c3aa6b23e36a1db8d3aa9",
+      "Interface_AddOns_Blizzard_WorldMap_Camelot_Blizzard_WorldMapConstants.lua": "6c7c030dd95ec9e2f17641a4f0e52680bc5bd2516e12d00310df2bdd83664755"
+    }
+  },
+  "runtimeLuaFiles": 42,
+  "review": {
+    "nativeMapOpen": "C_Map.OpenWorldMap has priority; main-window/slash legacy gap corrected; explicit addon map changes blocked in combat. Older-client fallbacks retained only if public native opener is absent.",
+    "nativePins": "No Blizzard pin function replacement or SetPassThroughButtons call. Own AcquirePin refresh and load-on-demand controls guarded in combat. Native providers/CVars untouched.",
+    "secretValues": "Existing public-value checks retained before arithmetic, comparisons and identity use. No secret getter bypass. Distance location remains existing explicit opt-in and does not automate movement.",
+    "questDetails": "Existing QuestMapFrame_OpenToQuestDetails / OpenQuestLog UI fallback retained outside combat to preserve normal detail behavior. In current native source the details helper can reach SetMapID and native pin refresh indirectly; this path needs live-client taint reproduction. No documented public native quest-details opener found in the reviewed generated QuestLog API.",
+    "passiveNavigation": "Full zone, guide, map-filter and floor-button audits write no navigation; only existing explicit user navigation actions may request a native waypoint/supertrack.",
+    "policy": "Readable free addon code, attributed numeric facts/native asset references, retained licenses; no chat spam, purchases, secure action automation, taint suppression or protected-function bypass found in runtime."
+  },
+  "limitations": [
+    "Read-only source review and local public-API fixtures are not a live client test or Blizzard approval.",
+    "Actual taint propagation after prior native quest-detail actions remains unverified.",
+    "The host-only Lua memory profile is not game memory/FPS or a guaranteed limit."
+  ]
+}

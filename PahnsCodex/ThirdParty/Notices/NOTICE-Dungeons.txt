@@ -1,0 +1,62 @@
+Supplemental dungeon entrance and access references
+=================================================
+
+The reproducible numerical input is tools/dungeon_supplement.json in the full
+source project. Its file hash and source revisions are retained in
+Data/Dungeons.lua. These additions do not replace the existing dungeon geometry,
+routes or original entrance data. No foreign addon runtime is included.
+
+AllTheThings, MIT, Copyright (c) 2026 AllTheThings WoW Addon
+https://github.com/ATTWoWAddon/AllTheThings
+Reviewed commit: 789b0feb395396c181999063b691f854167595c6
+Full license: ../Licenses/AllTheThings-LICENSE.txt
+Four instance-root coordinate references are used: Excavation Site, City of
+Dalaran, The Drowned City and The Shaper's Terrace. Their map constants were
+checked against the Forever map table. The Drowned City point is the cavern
+access, not a separately verified location of the portal farther inside.
+
+DonData 1.7.0, MIT, Copyright (c) 2026 DonCoohd
+https://github.com/WoW-Forever-Addons/DonData
+Commit: 4e36d3af05afc2611e0ad7e533d94e4587670b63
+Full license: ../Licenses/DonData-LICENSE.txt
+Data/Dungeon_Entrances.lua supplies the Hall of Thanes walk-in point and the
+Lordaeron courtyard point on both Tirisfal and Undercity maps. Its author reports
+hand checking the locations on 2026-10-11; the same positions remain in the
+2026-11-26 release. This is source-reported evidence, not a new PahnsCodex capture.
+The High Seat approach and the doorway below Ironforge are different locations.
+
+Wowhead Forever guides
+https://www.wowhead.com/forever/guide/riverglades-zone-overview
+https://www.wowhead.com/forever/guide/alcaz-prison-dungeon-overview-location-rewards
+https://www.wowhead.com/forever/guide/blackmaw-hold-dungeon-overview-location-rewards
+Reviewed on 2026-11-27. Only three factual numerical location references and
+their area identities are used; no guide prose, images, website code, bulk
+database export or site layout is included. Authors, modification dates and
+retrieved-page hashes are in the numerical supplement's provenance.
+The Riverglades guide gives the Krol'dok entrance at 37.5,37.5. Alcaz and
+Blackmaw use published approach points: the keep and tunnel respectively.
+Their actual portals are farther inside. Area IDs are mapped through the
+separately attributed LibQuestDB Forever crosswalk, not Retail/Era map guesses.
+
+All ten added map points remain labeled reference/approximate. Lordaeron's two
+map points describe the same doorway, not two physical portals. These references
+give every catalogued dungeon an entrance or access destination, but do not
+claim newly measured exact portal coordinates.
+
+Map pictures use references to original files installed in the game client.
+No artwork is distributed, and no artist-drawn replacement map is used. A floor
+without a verified original-client image remains explicitly unavailable.
+
+Beta 23 display correction (2026-12-01)
+-------------------------------------
+All 42 existing entrance/access map bindings retain exactly their previous
+coordinates. Current published source facts are accepted independently of a
+personal PahnsCodex capture. The retained raw reference flags describe provenance;
+reviewed sources in dungeon_supplement.json may supply displayed fallback facts.
+Explicitly unconfirmed or unreviewed sources remain excluded. An approach stays
+labeled access and is never relabeled a precise portal coordinate.
+
+Public native GetDungeonEntrancesForMap results take precedence, with exact
+GetInstanceForGameMap identity binding. Existing native pins, click handlers,
+providers, CVars and locations are not modified. PahnsCodex suppresses its own
+fallbacks beside a visible native entrance. No additional artwork is included.

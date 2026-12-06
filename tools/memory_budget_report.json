@@ -1,0 +1,470 @@
+{
+  "date": "2026-11-30",
+  "runtime": "separate Lua 5.1 development VM; actual project modules with public API/widget stubs",
+  "unit": "MiB retained after host-only collection; not an in-game WoW maximum",
+  "phases": {
+    "before": {
+      "trainers": 47.9645,
+      "startup": 47.7916,
+      "return": 48.2707,
+      "recipes": 48.8922,
+      "quests": 47.9465,
+      "dungeons": 48.2705
+    },
+    "after": {
+      "trainers": 27.4616,
+      "startup": 27.2887,
+      "return": 27.7678,
+      "recipes": 28.3892,
+      "quests": 27.4436,
+      "dungeons": 27.7675
+    },
+    "beta15": {
+      "trainers": 27.4976,
+      "startup": 27.3247,
+      "return": 27.6924,
+      "recipes": 28.4253,
+      "quests": 27.4796,
+      "dungeons": 27.6921
+    },
+    "beta16": {
+      "trainers": 27.502,
+      "startup": 27.3291,
+      "return": 27.6967,
+      "recipes": 28.4297,
+      "quests": 27.484,
+      "dungeons": 27.6965
+    },
+    "beta17": {
+      "trainers": 27.5055,
+      "startup": 27.3327,
+      "return": 27.7003,
+      "recipes": 28.4332,
+      "quests": 27.4875,
+      "dungeons": 27.7
+    },
+    "beta20": {
+      "trainers": 13.966,
+      "startup": 13.8108,
+      "return": 14.3345,
+      "recipes": 13.9659,
+      "quests": 13.9656,
+      "dungeons": 14.3343
+    },
+    "beta21": {
+      "trainers": 14.2687,
+      "startup": 14.0987,
+      "return": 14.6373,
+      "recipes": 14.5753,
+      "quests": 14.2508,
+      "dungeons": 14.637
+    },
+    "beta22": {
+      "trainers": 14.7738,
+      "startup": 14.6037,
+      "return": 15.1423,
+      "recipes": 15.0803,
+      "quests": 14.7559,
+      "dungeons": 15.1421
+    },
+    "beta23": {
+      "trainers": 14.785,
+      "startup": 14.615,
+      "return": 15.1536,
+      "recipes": 15.0916,
+      "quests": 14.7671,
+      "dungeons": 15.1533
+    },
+    "beta24": {
+      "trainers": 14.7889,
+      "startup": 14.6188,
+      "return": 15.1574,
+      "recipes": 15.0954,
+      "quests": 14.771,
+      "dungeons": 15.1572
+    },
+    "beta26": {
+      "trainers": 16.904,
+      "startup": 16.7305,
+      "return": 17.2725,
+      "dungeons": 17.2724,
+      "recipes": 17.2392,
+      "quests": 16.8837,
+      "profession_ranks": 17.0267
+    },
+    "beta29": {
+      "trainers": 16.9094,
+      "startup": 16.736,
+      "return": 17.278,
+      "dungeons": 17.2779,
+      "recipes": 17.2446,
+      "quests": 16.8891,
+      "profession_ranks": 17.0321
+    },
+    "beta30": {
+      "trainers": 16.9121,
+      "startup": 16.7403,
+      "return": 17.2806,
+      "dungeons": 17.2805,
+      "recipes": 17.249,
+      "quests": 16.8934,
+      "profession_ranks": 16.9225
+    },
+    "beta32": {
+      "trainers": 16.9235,
+      "startup": 16.7524,
+      "return": 17.292,
+      "dungeons": 17.2919,
+      "recipes": 17.2604,
+      "quests": 16.9048,
+      "profession_ranks": 16.9339
+    },
+    "beta33": {
+      "trainers": 16.9287,
+      "startup": 16.7577,
+      "return": 17.2972,
+      "dungeons": 17.2971,
+      "recipes": 17.2657,
+      "quests": 16.9102,
+      "profession_ranks": 16.936
+    }
+  },
+  "allCurrentMeasuredPhasesBelow30": true,
+  "questFacts": {
+    "equalNamedFacts": true,
+    "equalTableIdentities": true,
+    "uniqueTables": 89224,
+    "tableReferencesAndScalarSlots": 802370,
+    "uniqueSourcePoints": 71052,
+    "beforeSHA256": "a789f8bca1f5e34f1a1d1e75bbfff5a2462d7d7a85afacb0134c36d6c566f2f1",
+    "afterSHA256": "814a457e187a9d58aa4a83af73a93f5c15a34b641ca654f1e5e3712518ad11a1",
+    "beforeBytes": 13103843,
+    "afterBytes": 8632627
+  },
+  "professionFacts": {
+    "equalNamedFacts": true,
+    "comparedTablePairs": 30413,
+    "comparedReferencesAndScalarSlots": 110740,
+    "beforeBytes": 1852535,
+    "afterBytes": 1223856,
+    "beforeSHA256": "07637d7b9f15ee8f102d34e26bbd6c75d078a77cbc897dbac1f09237d7833109",
+    "afterSHA256": "aef1bc2549ab89698000ee5523f083130042fe332fac4271339bd5d5ac8a8860"
+  },
+  "currentVersion": "0.1.0-beta.29",
+  "measurementLimit": "Separate Lua 5.1 VM with actual modules and public API/widget fixtures; host-only GC; no live client or WoW memory ceiling.",
+  "beta20": {
+    "change": "Unconfirmed quest placement references excluded from shipping; full original reference catalog retained offline; exact on-demand packed point decoding.",
+    "excludedUnconfirmedPointReferences": 425100,
+    "sourcePointIdentities": 71052,
+    "questMetadataCount": 6085,
+    "comparedLosslessPointStorageFacts": {
+      "equalAllFacts": true,
+      "sourceIdentitiesPreserved": true,
+      "comparedTablePairs": 89224,
+      "points": 71052,
+      "bytes": 5232648
+    },
+    "dataHashes": {
+      "tools/reference_quests.lua": "814a457e187a9d58aa4a83af73a93f5c15a34b641ca654f1e5e3712518ad11a1",
+      "PahnMaps/Data/Quests.lua": "13ea03a57e0335da4a30a7ed51ba945898acf3ff5764224dad04e5ef1f8e28f6",
+      "PahnMaps/Data/GuideSupplement.lua": "30f09278b02e4aba79ff05a3487d5d05e8b7574eaa297992abc9abea82b4aed3",
+      "PahnMaps/QuestPoints.lua": "62007f8fa5a9f138d2ac378edf39fcc475b8c7ef1f0fdc5c5380ef8c82be8466"
+    },
+    "shippingLocationCoverage": {
+      "questsWithEnds": 0,
+      "questsWithObjectivePoints": 43,
+      "questsWithStarts": 0
+    }
+  },
+  "beta21": {
+    "catalogKnowledgeIndependent": true,
+    "currentGuideSourceFactsAllowed": true,
+    "sourceVerifiedDoesNotMeanOwnPlayerCapture": true,
+    "phases": {
+      "trainers": 14.2687,
+      "startup": 14.0987,
+      "return": 14.6373,
+      "recipes": 14.5753,
+      "quests": 14.2508,
+      "dungeons": 14.637
+    },
+    "dataHashes": {
+      "PahnMaps/Data/Quests.lua": "13ea03a57e0335da4a30a7ed51ba945898acf3ff5764224dad04e5ef1f8e28f6",
+      "PahnMaps/Data/GuideSupplement.lua": "c3a673fbf395f14b8de56094597292d54603133d9e8b0fe598f7b5cbac1cb352",
+      "PahnMaps/Data/FishingVerified.lua": "c17710d0d0f63d908f2e740ca3bd16e99d13f6aa19ccb1f4a77b49035123886b",
+      "PahnMaps/Data/Zones.lua": "7f7d2b93a3e0a8c202dd3906c2c7c7ea371638b3a211419ee4efdce73383d7e4"
+    }
+  },
+  "beta22": {
+    "nativeAcceptedQuestMapCoverage": true,
+    "nativeMapSnapshotLimit": 4,
+    "reviewedQuestSupplementActive": true,
+    "reviewedQuestSupplementPoints": 1570,
+    "artworkBossPositionsIndependentOfNativeAPI": true,
+    "phases": {
+      "trainers": 14.7738,
+      "startup": 14.6037,
+      "return": 15.1423,
+      "recipes": 15.0803,
+      "quests": 14.7559,
+      "dungeons": 15.1421
+    },
+    "dataHashes": {
+      "PahnMaps/Data/Quests.lua": "13ea03a57e0335da4a30a7ed51ba945898acf3ff5764224dad04e5ef1f8e28f6",
+      "PahnMaps/Data/Wowhead.lua": "5cc62a36c2e1631b3f750fb89e5316331d9b57a985156597bc3605c32b571eca",
+      "PahnMaps/Data/Dungeons.lua": "1582276f755f9cfa445973f2d8013f71293d27d2452e21334d9ed2365ea4e5b7",
+      "PahnMaps/Data/GuideSupplement.lua": "c3a673fbf395f14b8de56094597292d54603133d9e8b0fe598f7b5cbac1cb352",
+      "PahnMaps/Quests.lua": "6eb2575598cb13adfdfc49c6a262e8053954325ecae79283c11843cc471d05fe",
+      "PahnMaps/Dungeons.lua": "e38b25fc6413e209aeabf935162650b64f56c71c4516eabe50ea847f6d6da451"
+    }
+  },
+  "beta23": {
+    "questObjectiveSummaries": true,
+    "nativeMainQuestTargetPreferred": true,
+    "existingEntranceBindingsUnchanged": 42,
+    "nativeEntrancePinsUntouched": true,
+    "phases": {
+      "trainers": 14.785,
+      "startup": 14.615,
+      "return": 15.1536,
+      "recipes": 15.0916,
+      "quests": 14.7671,
+      "dungeons": 15.1533
+    },
+    "dataHashes": {
+      "PahnMaps/Map.lua": "5870f1a465362fc76b1ec70f0934db92eba73f54a92d8f2d051e213b4672d25c",
+      "PahnMaps/Quests.lua": "07ea159b996ff172ca7ce0a910fb2a496636fcc6f2725627ca81b9399b88ac06",
+      "PahnMaps/Dungeons.lua": "d71ad40caec4d8f56c1e326d1d46f8b807d393f20665eab5f96201aaeed375d8",
+      "PahnMaps/Data/Dungeons.lua": "abd04d45f965ea43b5c9e76610162611fe8f30b3a9fc98a94975fb70d0bb8da7"
+    }
+  },
+  "beta24": {
+    "questClickOpensDetailsWithoutWaypoint": true,
+    "phases": {
+      "trainers": 14.7889,
+      "startup": 14.6188,
+      "return": 15.1574,
+      "recipes": 15.0954,
+      "quests": 14.771,
+      "dungeons": 15.1572
+    },
+    "runtimeHashes": {
+      "PahnMaps/Map.lua": "b883945e8f4ded794d1b3ecd8aaad9126c65ef0ef33b0fc12d82a2bd5b0cc79d",
+      "PahnMaps/Quests.lua": "46fb7850b2f942a90a93ddef495dae4174aee685267f5fb9225f5c820c6a14e3",
+      "PahnMaps/Minimap.lua": "6e1b039a9f4e483ddf5474aa377de51c13d1bb5c0649053b682e5d50b520aff7",
+      "PahnMaps/UI.lua": "6147e12dfa372155f44915034309efe17d40f1b82e5c1dbffdc16800fd5aed0e"
+    }
+  },
+  "beta25": {
+    "workflow": {
+      "unit": "MiB retained after host-only collection",
+      "runtime": "separate Lua 5.1 VM with public API/widget stubs; not a WoW maximum",
+      "phases": {
+        "trainers": 16.6357,
+        "startup": 16.4645,
+        "return": 17.0043,
+        "recipes": 16.9733,
+        "quests": 16.6178,
+        "dungeons": 17.004
+      }
+    },
+    "dataSHA256": {
+      "PahnMaps/Data/Dungeons.lua": "abd04d45f965ea43b5c9e76610162611fe8f30b3a9fc98a94975fb70d0bb8da7",
+      "PahnMaps/Data/Fishing.lua": "8322fc337e5e32cd70d6a25af029433b4cbafed899b11c162fc304f2ea72c6fa",
+      "PahnMaps/Data/FishingVerified.lua": "4f6ee148248e7a2e4a2748a35663733ededaec7e1e4a73a105f7b199b8d6f315",
+      "PahnMaps/Data/Fog.lua": "90fc72bcc88b8a851c1228bc89fc4f24eaa19ff35035328c1ebbba48aee6064b",
+      "PahnMaps/Data/ForeverNPCs.lua": "3128d948e7c5255e1fd7da6b1598019abb9af54b164e03209910b1223051012f",
+      "PahnMaps/Data/GuideArt.lua": "a2ec8b6f39fe32a4528eee7209dd4d000235d130b1c0d7c5c874ae921915ad78",
+      "PahnMaps/Data/GuideSupplement.lua": "c3a673fbf395f14b8de56094597292d54603133d9e8b0fe598f7b5cbac1cb352",
+      "PahnMaps/Data/Journal.lua": "857ef172d304faf493f8cd4ea862825a22c95770a462d7555cb9395504a13dcd",
+      "PahnMaps/Data/NavigationAnchors.lua": "9d544e5af153b78bfdb0dee6e1d35ccde63e24b78d8f5d0f2cbc83a99db01e8b",
+      "PahnMaps/Data/NavigationArrow.lua": "ebb4eed5161b9111fc1d04dad83d6e1f1aed70deff6898b56b75e190ada3bc3a",
+      "PahnMaps/Data/NavigationArt.lua": "dc1d65f80f8334b28f8e6cb58bd41013784ca44ac6372b2541edf2f6f00db907",
+      "PahnMaps/Data/Professions.lua": "aef1bc2549ab89698000ee5523f083130042fe332fac4271339bd5d5ac8a8860",
+      "PahnMaps/Data/Quests.lua": "13ea03a57e0335da4a30a7ed51ba945898acf3ff5764224dad04e5ef1f8e28f6",
+      "PahnMaps/Data/Wowhead.lua": "5cc62a36c2e1631b3f750fb89e5316331d9b57a985156597bc3605c32b571eca",
+      "PahnMaps/Data/ZoneSources.lua": "c4f348184aac865e3270b170eddacd4933b4f533712584e8199388907d98ceb7",
+      "PahnMaps/Data/Zones.lua": "7f7d2b93a3e0a8c202dd3906c2c7c7ea371638b3a211419ee4efdce73383d7e4"
+    },
+    "meaning": "Separate development VM only, not a live WoW measurement or memory maximum. No addon GC calls."
+  },
+  "updated": "2026-12-05",
+  "beta26": {
+    "workflow": {
+      "unit": "MiB retained after host-only collection",
+      "runtime": "separate Lua 5.1 VM with public API/widget stubs; not a WoW maximum",
+      "phases": {
+        "trainers": 16.904,
+        "startup": 16.7305,
+        "return": 17.2725,
+        "dungeons": 17.2724,
+        "recipes": 17.2392,
+        "quests": 16.8837,
+        "profession_ranks": 17.0267
+      }
+    },
+    "dataSHA256": {
+      "PahnMaps/Data/Dungeons.lua": "abd04d45f965ea43b5c9e76610162611fe8f30b3a9fc98a94975fb70d0bb8da7",
+      "PahnMaps/Data/Fishing.lua": "8322fc337e5e32cd70d6a25af029433b4cbafed899b11c162fc304f2ea72c6fa",
+      "PahnMaps/Data/FishingVerified.lua": "4f6ee148248e7a2e4a2748a35663733ededaec7e1e4a73a105f7b199b8d6f315",
+      "PahnMaps/Data/Fog.lua": "90fc72bcc88b8a851c1228bc89fc4f24eaa19ff35035328c1ebbba48aee6064b",
+      "PahnMaps/Data/ForeverNPCs.lua": "3128d948e7c5255e1fd7da6b1598019abb9af54b164e03209910b1223051012f",
+      "PahnMaps/Data/GuideArt.lua": "a2ec8b6f39fe32a4528eee7209dd4d000235d130b1c0d7c5c874ae921915ad78",
+      "PahnMaps/Data/GuideSupplement.lua": "c3a673fbf395f14b8de56094597292d54603133d9e8b0fe598f7b5cbac1cb352",
+      "PahnMaps/Data/Journal.lua": "857ef172d304faf493f8cd4ea862825a22c95770a462d7555cb9395504a13dcd",
+      "PahnMaps/Data/NavigationAnchors.lua": "9d544e5af153b78bfdb0dee6e1d35ccde63e24b78d8f5d0f2cbc83a99db01e8b",
+      "PahnMaps/Data/NavigationArrow.lua": "ebb4eed5161b9111fc1d04dad83d6e1f1aed70deff6898b56b75e190ada3bc3a",
+      "PahnMaps/Data/NavigationArt.lua": "dc1d65f80f8334b28f8e6cb58bd41013784ca44ac6372b2541edf2f6f00db907",
+      "PahnMaps/Data/ProfessionRanks.lua": "19be176920ed0734e8cdbb5451b42abcbff93ee4e2665d4b2d154fcef8e31474",
+      "PahnMaps/Data/Professions.lua": "aef1bc2549ab89698000ee5523f083130042fe332fac4271339bd5d5ac8a8860",
+      "PahnMaps/Data/Quests.lua": "13ea03a57e0335da4a30a7ed51ba945898acf3ff5764224dad04e5ef1f8e28f6",
+      "PahnMaps/Data/Wowhead.lua": "5cc62a36c2e1631b3f750fb89e5316331d9b57a985156597bc3605c32b571eca",
+      "PahnMaps/Data/ZoneSources.lua": "c4f348184aac865e3270b170eddacd4933b4f533712584e8199388907d98ceb7",
+      "PahnMaps/Data/Zones.lua": "7f7d2b93a3e0a8c202dd3906c2c7c7ea371638b3a211419ee4efdce73383d7e4"
+    },
+    "meaning": "Separate development VM only, not a live WoW measurement or memory maximum. No addon GC calls."
+  },
+  "beta29": {
+    "workflow": {
+      "unit": "MiB retained after host-only collection",
+      "runtime": "separate Lua 5.1 VM with public API/widget stubs; not a WoW maximum",
+      "phases": {
+        "trainers": 16.9094,
+        "startup": 16.736,
+        "return": 17.278,
+        "dungeons": 17.2779,
+        "recipes": 17.2446,
+        "quests": 16.8891,
+        "profession_ranks": 17.0321
+      }
+    },
+    "dataSHA256": {
+      "PahnMaps/Data/Dungeons.lua": "abd04d45f965ea43b5c9e76610162611fe8f30b3a9fc98a94975fb70d0bb8da7",
+      "PahnMaps/Data/Fishing.lua": "8322fc337e5e32cd70d6a25af029433b4cbafed899b11c162fc304f2ea72c6fa",
+      "PahnMaps/Data/FishingVerified.lua": "f5eb89c74733f2fd0a3922ef5bafd0bf71063825bde089f4e2945fd53a9bb893",
+      "PahnMaps/Data/Fog.lua": "90fc72bcc88b8a851c1228bc89fc4f24eaa19ff35035328c1ebbba48aee6064b",
+      "PahnMaps/Data/ForeverNPCs.lua": "3128d948e7c5255e1fd7da6b1598019abb9af54b164e03209910b1223051012f",
+      "PahnMaps/Data/GuideArt.lua": "a2ec8b6f39fe32a4528eee7209dd4d000235d130b1c0d7c5c874ae921915ad78",
+      "PahnMaps/Data/GuideSupplement.lua": "bd622d096b235474f10df270607b06ca0ecd33b6b63ddc321b8f4024c58cf7ca",
+      "PahnMaps/Data/Journal.lua": "857ef172d304faf493f8cd4ea862825a22c95770a462d7555cb9395504a13dcd",
+      "PahnMaps/Data/NavigationAnchors.lua": "9d544e5af153b78bfdb0dee6e1d35ccde63e24b78d8f5d0f2cbc83a99db01e8b",
+      "PahnMaps/Data/NavigationArrow.lua": "ebb4eed5161b9111fc1d04dad83d6e1f1aed70deff6898b56b75e190ada3bc3a",
+      "PahnMaps/Data/NavigationArt.lua": "dc1d65f80f8334b28f8e6cb58bd41013784ca44ac6372b2541edf2f6f00db907",
+      "PahnMaps/Data/ProfessionRanks.lua": "19be176920ed0734e8cdbb5451b42abcbff93ee4e2665d4b2d154fcef8e31474",
+      "PahnMaps/Data/Professions.lua": "aef1bc2549ab89698000ee5523f083130042fe332fac4271339bd5d5ac8a8860",
+      "PahnMaps/Data/Quests.lua": "13ea03a57e0335da4a30a7ed51ba945898acf3ff5764224dad04e5ef1f8e28f6",
+      "PahnMaps/Data/Wowhead.lua": "5cc62a36c2e1631b3f750fb89e5316331d9b57a985156597bc3605c32b571eca",
+      "PahnMaps/Data/ZoneSources.lua": "c4f348184aac865e3270b170eddacd4933b4f533712584e8199388907d98ceb7",
+      "PahnMaps/Data/Zones.lua": "7f7d2b93a3e0a8c202dd3906c2c7c7ea371638b3a211419ee4efdce73383d7e4"
+    },
+    "meaning": "Separate development VM only; no live WoW memory ceiling or addon-forced GC."
+  },
+  "beta30": {
+    "date": "2026-12-05",
+    "workflow": {
+      "unit": "MiB retained after host-only collection",
+      "runtime": "separate Lua 5.1 VM with public API/widget stubs; not a WoW maximum",
+      "phases": {
+        "trainers": 16.9121,
+        "startup": 16.7403,
+        "return": 17.2806,
+        "dungeons": 17.2805,
+        "recipes": 17.249,
+        "quests": 16.8934,
+        "profession_ranks": 16.9225
+      }
+    },
+    "dataSHA256": {
+      "PahnMaps/Data/ProfessionRanks.lua": "19be176920ed0734e8cdbb5451b42abcbff93ee4e2665d4b2d154fcef8e31474",
+      "PahnMaps/Data/Zones.lua": "7f7d2b93a3e0a8c202dd3906c2c7c7ea371638b3a211419ee4efdce73383d7e4",
+      "PahnMaps/Data/Professions.lua": "aef1bc2549ab89698000ee5523f083130042fe332fac4271339bd5d5ac8a8860",
+      "PahnMaps/Data/GuideSupplement.lua": "bd622d096b235474f10df270607b06ca0ecd33b6b63ddc321b8f4024c58cf7ca",
+      "PahnMaps/Data/Wowhead.lua": "5cc62a36c2e1631b3f750fb89e5316331d9b57a985156597bc3605c32b571eca",
+      "PahnMaps/Data/NavigationArrow.lua": "ebb4eed5161b9111fc1d04dad83d6e1f1aed70deff6898b56b75e190ada3bc3a",
+      "PahnMaps/Data/FishingVerified.lua": "f5eb89c74733f2fd0a3922ef5bafd0bf71063825bde089f4e2945fd53a9bb893",
+      "PahnMaps/Data/NavigationAnchors.lua": "9d544e5af153b78bfdb0dee6e1d35ccde63e24b78d8f5d0f2cbc83a99db01e8b",
+      "PahnMaps/Data/Quests.lua": "13ea03a57e0335da4a30a7ed51ba945898acf3ff5764224dad04e5ef1f8e28f6",
+      "PahnMaps/Data/Dungeons.lua": "abd04d45f965ea43b5c9e76610162611fe8f30b3a9fc98a94975fb70d0bb8da7",
+      "PahnMaps/Data/ForeverNPCs.lua": "3128d948e7c5255e1fd7da6b1598019abb9af54b164e03209910b1223051012f",
+      "PahnMaps/Data/Journal.lua": "857ef172d304faf493f8cd4ea862825a22c95770a462d7555cb9395504a13dcd",
+      "PahnMaps/Data/GuideArt.lua": "a2ec8b6f39fe32a4528eee7209dd4d000235d130b1c0d7c5c874ae921915ad78",
+      "PahnMaps/Data/NavigationArt.lua": "dc1d65f80f8334b28f8e6cb58bd41013784ca44ac6372b2541edf2f6f00db907",
+      "PahnMaps/Data/Fishing.lua": "8322fc337e5e32cd70d6a25af029433b4cbafed899b11c162fc304f2ea72c6fa",
+      "PahnMaps/Data/ZoneSources.lua": "c4f348184aac865e3270b170eddacd4933b4f533712584e8199388907d98ceb7",
+      "PahnMaps/Data/Fog.lua": "90fc72bcc88b8a851c1228bc89fc4f24eaa19ff35035328c1ebbba48aee6064b"
+    },
+    "meaning": "Separate development VM only; no live WoW memory ceiling or addon-forced GC."
+  },
+  "beta32": {
+    "date": "2026-12-05",
+    "workflow": {
+      "unit": "MiB retained after host-only collection",
+      "runtime": "separate Lua 5.1 VM with public API/widget stubs; not a WoW maximum",
+      "phases": {
+        "trainers": 16.9235,
+        "startup": 16.7524,
+        "return": 17.292,
+        "dungeons": 17.2919,
+        "recipes": 17.2604,
+        "quests": 16.9048,
+        "profession_ranks": 16.9339
+      }
+    },
+    "dataSHA256": {
+      "PahnMaps/Data/NavigationAnchors.lua": "9d544e5af153b78bfdb0dee6e1d35ccde63e24b78d8f5d0f2cbc83a99db01e8b",
+      "PahnMaps/Data/FishingVerified.lua": "f5eb89c74733f2fd0a3922ef5bafd0bf71063825bde089f4e2945fd53a9bb893",
+      "PahnMaps/Data/ZoneSources.lua": "c4f348184aac865e3270b170eddacd4933b4f533712584e8199388907d98ceb7",
+      "PahnMaps/Data/Fog.lua": "90fc72bcc88b8a851c1228bc89fc4f24eaa19ff35035328c1ebbba48aee6064b",
+      "PahnMaps/Data/Journal.lua": "857ef172d304faf493f8cd4ea862825a22c95770a462d7555cb9395504a13dcd",
+      "PahnMaps/Data/GuideArt.lua": "a2ec8b6f39fe32a4528eee7209dd4d000235d130b1c0d7c5c874ae921915ad78",
+      "PahnMaps/Data/Quests.lua": "13ea03a57e0335da4a30a7ed51ba945898acf3ff5764224dad04e5ef1f8e28f6",
+      "PahnMaps/Data/NavigationArrow.lua": "ebb4eed5161b9111fc1d04dad83d6e1f1aed70deff6898b56b75e190ada3bc3a",
+      "PahnMaps/Data/Fishing.lua": "8322fc337e5e32cd70d6a25af029433b4cbafed899b11c162fc304f2ea72c6fa",
+      "PahnMaps/Data/Zones.lua": "7f7d2b93a3e0a8c202dd3906c2c7c7ea371638b3a211419ee4efdce73383d7e4",
+      "PahnMaps/Data/Wowhead.lua": "5cc62a36c2e1631b3f750fb89e5316331d9b57a985156597bc3605c32b571eca",
+      "PahnMaps/Data/NavigationArt.lua": "dc1d65f80f8334b28f8e6cb58bd41013784ca44ac6372b2541edf2f6f00db907",
+      "PahnMaps/Data/ForeverNPCs.lua": "3128d948e7c5255e1fd7da6b1598019abb9af54b164e03209910b1223051012f",
+      "PahnMaps/Data/ProfessionRanks.lua": "19be176920ed0734e8cdbb5451b42abcbff93ee4e2665d4b2d154fcef8e31474",
+      "PahnMaps/Data/GuideSupplement.lua": "bd622d096b235474f10df270607b06ca0ecd33b6b63ddc321b8f4024c58cf7ca",
+      "PahnMaps/Data/Dungeons.lua": "abd04d45f965ea43b5c9e76610162611fe8f30b3a9fc98a94975fb70d0bb8da7",
+      "PahnMaps/Data/Professions.lua": "aef1bc2549ab89698000ee5523f083130042fe332fac4271339bd5d5ac8a8860"
+    },
+    "meaning": "Separate development VM only; no live WoW memory ceiling or addon-forced GC."
+  },
+  "beta33": {
+    "date": "2026-12-05",
+    "workflow": {
+      "unit": "MiB retained after host-only collection",
+      "runtime": "separate Lua 5.1 VM with public API/widget stubs; not a WoW maximum",
+      "phases": {
+        "trainers": 16.9287,
+        "startup": 16.7577,
+        "return": 17.2972,
+        "dungeons": 17.2971,
+        "recipes": 17.2657,
+        "quests": 16.9102,
+        "profession_ranks": 16.936
+      }
+    },
+    "dataSHA256": {
+      "PahnMaps/Data/NavigationAnchors.lua": "9d544e5af153b78bfdb0dee6e1d35ccde63e24b78d8f5d0f2cbc83a99db01e8b",
+      "PahnMaps/Data/FishingVerified.lua": "f5eb89c74733f2fd0a3922ef5bafd0bf71063825bde089f4e2945fd53a9bb893",
+      "PahnMaps/Data/ZoneSources.lua": "c4f348184aac865e3270b170eddacd4933b4f533712584e8199388907d98ceb7",
+      "PahnMaps/Data/Fog.lua": "90fc72bcc88b8a851c1228bc89fc4f24eaa19ff35035328c1ebbba48aee6064b",
+      "PahnMaps/Data/Journal.lua": "857ef172d304faf493f8cd4ea862825a22c95770a462d7555cb9395504a13dcd",
+      "PahnMaps/Data/GuideArt.lua": "a2ec8b6f39fe32a4528eee7209dd4d000235d130b1c0d7c5c874ae921915ad78",
+      "PahnMaps/Data/Quests.lua": "13ea03a57e0335da4a30a7ed51ba945898acf3ff5764224dad04e5ef1f8e28f6",
+      "PahnMaps/Data/NavigationArrow.lua": "ebb4eed5161b9111fc1d04dad83d6e1f1aed70deff6898b56b75e190ada3bc3a",
+      "PahnMaps/Data/Fishing.lua": "8322fc337e5e32cd70d6a25af029433b4cbafed899b11c162fc304f2ea72c6fa",
+      "PahnMaps/Data/Zones.lua": "7f7d2b93a3e0a8c202dd3906c2c7c7ea371638b3a211419ee4efdce73383d7e4",
+      "PahnMaps/Data/Wowhead.lua": "5cc62a36c2e1631b3f750fb89e5316331d9b57a985156597bc3605c32b571eca",
+      "PahnMaps/Data/NavigationArt.lua": "dc1d65f80f8334b28f8e6cb58bd41013784ca44ac6372b2541edf2f6f00db907",
+      "PahnMaps/Data/ForeverNPCs.lua": "3128d948e7c5255e1fd7da6b1598019abb9af54b164e03209910b1223051012f",
+      "PahnMaps/Data/ProfessionRanks.lua": "19be176920ed0734e8cdbb5451b42abcbff93ee4e2665d4b2d154fcef8e31474",
+      "PahnMaps/Data/GuideSupplement.lua": "bd622d096b235474f10df270607b06ca0ecd33b6b63ddc321b8f4024c58cf7ca",
+      "PahnMaps/Data/Dungeons.lua": "abd04d45f965ea43b5c9e76610162611fe8f30b3a9fc98a94975fb70d0bb8da7",
+      "PahnMaps/Data/Professions.lua": "aef1bc2549ab89698000ee5523f083130042fe332fac4271339bd5d5ac8a8860"
+    },
+    "meaning": "Separate development VM only; no live WoW memory ceiling or addon-forced GC."
+  }
+}

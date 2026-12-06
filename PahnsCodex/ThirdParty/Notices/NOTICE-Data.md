@@ -1,0 +1,144 @@
+# Profession and class-training data
+
+PahnsCodex compiles the factual data described below into its own table format.
+The original license texts are included beside this notice. None of the upstream
+addons, communication modules, purchase actions, version checkers or UI code is
+required or loaded by PahnsCodex.
+
+## LibProfessionDB 1.10.1
+
+- Author: Pimptasty. MIT, copyright 2026.
+- Official release: <https://www.curseforge.com/wow/addons/libprofessiondb/files/9653856>
+- Archive: `ProfessionDB-ProfessionDB-v1.10.1.zip`, SHA-256
+  `fa3add2bf667b1499cdac7f9c0abe323571620536ec72ee26c6dec26d3ae98d6`.
+- Download: <https://mediafilez.forgecdn.net/files/9653/856/ProfessionDB-ProfessionDB-v1.10.1.zip>
+- Imported: Forever `_core` recipe records, real teaching item links,
+  acquisition methods, source IDs/names, vendor costs/factions, borrowed-field
+  markers, and enUS/deDE recipe names.
+- Catalog: 2,516 distinct craft spell IDs and 2,517 profession memberships across
+  12 professions. Spell 461692 belongs to both Tailoring and Leatherworking.
+- Recipe facts come from the Forever client, build `1.60.1.70938`, exported by
+  the upstream author through wago.tools. These are a pinned snapshot, not an
+  assertion that no later hotfix or newly discovered recipe exists.
+- Upstream has 134 captured Forever trainer skill requirements. Other required
+  skill values can come from teaching items/client facts or a Vanilla donor;
+  donor values retain `borrowed.requiredSkill="Vanilla"` and are labeled.
+- There are 318 captured vendor/recipe pairs covering 316 recipes at nine
+  Alliance vendors. Costs are historical captured prices, not current stock or
+  a promise that the player satisfies purchase requirements. Horde trade-hub
+  vendors were not captured in this release.
+- Historical acquisition sets for 1,170 shared recipes are explicitly borrowed
+  from Vanilla. Their upstream headers cite factual extraction from the
+  TrinityCore Cataclysm and AzerothCore Wrath world databases. PahnsCodex uses the
+  independently generated MIT release tables, retains this provenance and the
+  Vanilla donor markers, and includes no original emulator SQL or source code.
+  These trainer/vendor/drop/quest/container references are not verified Forever
+  availability. Lists can contain at most 12 examples of one source kind;
+  preserved totals describe the upstream reference's full count.
+- Container source IDs are openable **item** IDs, such as lockboxes. They are
+  never joined to creature/gameobject coordinates. Native cached item names are
+  used when available; absent locations remain absent.
+- The upstream historical never-implemented list is not used to hide Forever
+  recipes. A Vanilla exclusion alone does not prove a Forever recipe unavailable.
+
+## AllTheThings 5.4.19 recipe requirement references
+
+- Project: <https://github.com/ATTWoWAddon/AllTheThings>.
+- Release: <https://github.com/ATTWoWAddon/AllTheThings/releases/tag/5.4.19>,
+  published 2026-11-25, commit `0c78f3f66eb873acfe827e05a23f17b5f17eb5f2`.
+- MIT, copyright 2026 AllTheThings WoW Addon. Exact upstream text is in
+  `../Licenses/AllTheThings-LICENSE.txt` (SHA-256
+  `955281b9174e0f66b08c8e83d31e0f38b2fcaa247ca3af92d1723d81a13cddfb`).
+- The importer reads only the pinned Forever teaching-item/spell pairs in
+  `.contrib/.db/forever/profession db/enchanting.lua` (SHA-256
+  `e404fcb9ebfd038d9ba52a8643d1e66a2eb728bcd7bc711148fd952ce286688a`)
+  and `.contrib/.db/forever/.config/exports/Skill Level Requirements.lua`
+  (SHA-256 `df72b8a7eb4d5b4ab00f560eb8a40e0be8194694c90670c519182a4e06d77cbb`).
+  No upstream addon or parser code is executed or redistributed.
+- The release's Forever client-data snapshot is `1.60.1.71091`. Only four
+  already cataloged Enchanting recipes are supplemented: craft spells
+  `1219579`, `1219580`, `1219587`, `1220624`, taught by items `274393`, `274394`,
+  `274399`, `274401` respectively. Exact spell, item and profession identities
+  must match before any row changes.
+- These item-learning requirement references say skill **300**. The previous
+  LibProfessionDB snapshot says **320**; that previous value and its build
+  remain in each row's `requiredSkillProvenance`. The current ATT reference is
+  used for the displayed requirement. This is not an independently observed
+  server learnability result, does not change craft difficulty thresholds, and
+  does not prove availability or a character's knowledge.
+- The bounded comparison found no other requirement gap among the 1,436
+  exact teaching-item/spell pairs checked. ATT's own release-note correction
+  counts are not counts of new PahnsCodex records. Trainer-only requirements,
+  uncataloged recipes and other client fields are not imported by this supplement.
+- All recipe source confirmations, borrowed source flags, vendor captures and
+  character knowledge retain their existing meaning. The base catalog remains
+  2,516 craft spells from build `1.60.1.70938`; it has not become a complete
+  `1.60.1.71091` catalog.
+
+## LibQuestDB 0.2.0 positions and roles
+
+- Author: Pimptasty. MIT, copyright 2026.
+- Official project: <https://www.curseforge.com/wow/addons/questdb>
+- Archive: `QuestDB-QuestDB-v0.2.0.zip`, SHA-256
+  `f61039d23b5cee0e25c5fda9cc104528c313e91106cb1d36d2e364ad11681622`.
+- Download: <https://mediafilez.forgecdn.net/files/9768/606/QuestDB-QuestDB-v0.2.0.zip>
+- Profession-data compilation imports only source-relevant NPC names/spawns,
+  area-to-map geometry, faction/trainer roles and harvested NPC positions.
+  Parent PahnsCodex quest tables additionally supply quest reward/start points.
+- Historical NPC roles/spawns are independently generated factual records from
+  CMaNGOS `classic-db` (upstream GPL-3.0 source acknowledged by the MIT release),
+  mapped through the actual Forever client's area/map rectangles. They remain
+  labeled Classic references, not exact verified Forever locations or offers.
+  No original SQL, Questie code or Questie data is redistributed.
+- The source entity dictionary contains 882 entities and 250 class-trainer role
+  references. A class role does not establish that this NPC teaches every spell.
+- Thirty Forever-native NPC records in the upstream harvested layer come from
+  the author's TOGTools player-target captures, including the trade hub. Their
+  positions are the **player's nearby position**, explicitly approximate. An
+  absent instance position or invalid sentinel is never converted into a pin.
+- One actually recorded representative spawn per source and map is retained;
+  multiple map variants are preserved. It is not a complete patrol/spawn cloud.
+
+## What's Training? class spell references
+
+- Project: <https://github.com/fusionpit/WhatsTraining>
+- Primary release listing: <https://www.curseforge.com/wow/addons/whats-training>
+- Commit: `59763c2105428ccf99926919824c23d850bfbaa4`.
+- MIT license, copyright 2019; exact notice in `../Licenses/WhatsTraining-LICENSE.txt`.
+- Imported only declarative `Classes/Camelot` tables for the nine classes and
+  `QuestSpells.lua`: 1,449 class spell/quest entries with levels, reference
+  copper costs, prerequisite spell/talent IDs, race/faction conditions,
+  explicit rank-override groups and race-specific class quest IDs.
+- These are curated references for Forever, not a verified exhaustive live
+  server catalog. The upstream README still notes gathering class/race/faction
+  specific spells as work in progress. No ARR TrainerSpells data is included.
+- The client supplies localized spell/rank names, current positive or negative
+  class-spell knowledge, and current level requirements where exposed.
+  Explicit later-known override ranks cover earlier replaced ranks.
+- Base costs are labeled references before reputation discounts. Generic class
+  trainer roles provide possible destinations, never confirmation that each
+  spell is offered at each NPC. Learnable-now status is confirmed only from
+  the player's currently open native trainer window. Class quest spells point
+  to their recorded quest starts instead of generic trainers.
+
+## Runtime evidence rules
+
+Recipe knowledge is compared only with exact native `GetRecipeInfo` responses
+for the player's own open profession window, or positive spell/item-tooltip
+knowledge evidence. An absent row, an active filter, a nil response, another
+player's linked window or a secret value does not mean a recipe is missing.
+No profession/trainer filter is changed. Unlearned snapshots are session-local
+and invalidated when learning/skill state changes. Dropping a profession clears
+its learned evidence.
+
+Local merchant/trainer observations supplement the catalog. They state what was
+observed on a visit and use the nearby player's public outdoor map position.
+Historical observations never imply current stock. NPC "learnable" badges use
+confirmed evidence; generic historical class roles do not establish offers.
+No purchase, training, movement, combat action or chat transmission is automated.
+
+## Beta 21 display correction
+
+A valid Forever recipe record remains visible before this character's learned state is known. The normal view hides only positive learned evidence. Source availability, profession requirements and personal knowledge are independent facts.
+
+Class training rows can show the documented base copper cost from the pinned Forever What's Training tables, explicitly before reputation discount. An exact native live trainer spell/rank price replaces that base while the matching trainer is open. An unknown price, another rank or a secret value is never substituted as a current price. Mere spell existence establishes no specific trainer offer.

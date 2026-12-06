@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "reviewedDate": "2026-11-27",
+  "sources": {
+    "AllTheThings": {
+      "name": "AllTheThings",
+      "revision": "789b0feb395396c181999063b691f854167595c6",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings",
+      "license": "MIT",
+      "licenseSHA256": "955281b9174e0f66b08c8e83d31e0f38b2fcaa247ca3af92d1723d81a13cddfb"
+    },
+    "DonData": {
+      "name": "DonData",
+      "version": "1.7.0",
+      "revision": "4e36d3af05afc2611e0ad7e533d94e4587670b63",
+      "url": "https://github.com/WoW-Forever-Addons/DonData",
+      "releaseURL": "https://www.curseforge.com/wow/addons/dondata/files/9830671",
+      "license": "MIT",
+      "licenseSHA256": "159aefd1bfcc18a5ca99d0e1d1ac5521efa7e5a860e688b9e14da342fb8793f2",
+      "dataFile": "Data/Dungeon_Entrances.lua",
+      "dataSHA256": "e1e3b6c64a2ee09eaa42416f077a83b1afa25e3031f281431e65d5f33834e561",
+      "sourceVerification": "Author reports hand checking these positions in the Forever client on 2026-10-11; retained in the 2026-11-26 release. Not a PahnsCodex live capture."
+    },
+    "Wowhead": {
+      "name": "Wowhead Forever",
+      "url": "https://www.wowhead.com/forever",
+      "license": "Factual numerical locations only; no guide text, artwork or website code redistributed.",
+      "references": [
+        {
+          "name": "Wowhead Forever",
+          "url": "https://www.wowhead.com/forever/guide/alcaz-prison-dungeon-overview-location-rewards",
+          "author": "Jurdi",
+          "dateModified": "2026-11-15T02:53:32-06:00",
+          "accessed": "2026-11-27",
+          "sha256": "311109ae1501e88ae9d2503496b2b1d4cb92998d88b915d65fb2143742190ea5",
+          "section": "Location of Alcaz Prison in WoW Forever",
+          "license": "Factual coordinate reference; guide has no open-source content license stated."
+        },
+        {
+          "name": "Wowhead Forever",
+          "url": "https://www.wowhead.com/forever/guide/blackmaw-hold-dungeon-overview-location-rewards",
+          "author": "Jurdi",
+          "dateModified": "2026-11-21T19:25:03-06:00",
+          "accessed": "2026-11-27",
+          "sha256": "cb5184577c3b915422c4912682c5114aed172d3da5d4536f25f2acc3133dde8e",
+          "section": "Location of Blackmaw Hold in WoW Forever",
+          "license": "Factual coordinate reference; guide has no open-source content license stated."
+        },
+        {
+          "name": "Wowhead Forever",
+          "url": "https://www.wowhead.com/forever/guide/riverglades-zone-overview",
+          "author": "Nodge",
+          "dateModified": "2026-11-19T08:05:04-06:00",
+          "accessed": "2026-11-27",
+          "sha256": "cd0799e1c9cbfd123fce164eb68564220130f5c785330efce6fd9c02b5bd90b2",
+          "section": "Dungeons in Riverglades",
+          "license": "Factual coordinate reference; guide has no open-source content license stated."
+        }
+      ]
+    },
+    "BlizzardUnderbelly": {
+      "name": "Blizzard original Dalaran Underbelly client map",
+      "url": "https://raw.githubusercontent.com/tekkub/wow-ui-source/3.3.5/FrameXML/GlobalStrings.lua",
+      "license": "Original Blizzard artwork remains installed in the client; only factual FileDataIDs and original registration math are distributed.",
+      "clientVersion": "3.3.5",
+      "floorProof": {
+        "symbol": "DUNGEON_FLOOR_DALARAN2",
+        "value": "The Underbelly",
+        "sha256": "1d6662e6e77945a1d82d91dbc2fec70a5dffeb31e123c392e24adf7548d17dec"
+      },
+      "texturePathProof": {
+        "url": "https://raw.githubusercontent.com/tekkub/wow-ui-source/3.3.5/FrameXML/WorldMapFrame.lua",
+        "sha256": "fcfd6ba1214111be9112fdfcc298296a3802ac928ac579c8d0afe283400ed275",
+        "pathTemplate": "interface/worldmap/dalaran/dalaran2_%d.blp"
+      },
+      "fileDataIDProof": {
+        "url": "https://github.com/wowdev/wow-listfile/releases/download/202611251712/verified-listfile.csv",
+        "release": "202611251712",
+        "publishedAt": "2026-11-25T17:13:48Z"
+      },
+      "referenceImage": {
+        "url": "https://static.wikia.nocookie.net/wowwiki/images/f/f1/WorldMap-DalaranCity2.jpg/revision/latest",
+        "sha256": "cff67cdcecc1aed42e49e899e2782271b7ede0b306806b96cd8fd6170cfbe7ea",
+        "width": 1002,
+        "height": 668
+      },
+      "referenceImageAlternative": "https://wow.zamimg.com/images/wow/maps/enus/original/4395-2.jpg"
+    }
+  },
+  "entrances": [
+    {
+      "dungeonID": "excavationsite",
+      "instanceID": 2998,
+      "mapID": 1437,
+      "x": 0.481,
+      "y": 0.564,
+      "sourceKey": "AllTheThings",
+      "locationType": "entrance",
+      "reference": true,
+      "isApproximate": true,
+      "source": {
+        "repository": "https://github.com/ATTWoWAddon/AllTheThings",
+        "revision": "789b0feb395396c181999063b691f854167595c6",
+        "path": ".contrib/.db/forever/dungeons & raids/excavation site - wetlands.lua",
+        "line": 8,
+        "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/dungeons%20%26%20raids/excavation%20site%20-%20wetlands.lua",
+        "sha256": "3e368d1f6284941a8d6fb56cf18eafad6218d07d234bbdbf4cabe5c0a35baa90"
+      },
+      "mapSource": {
+        "path": ".contrib/.db/forever/.config/constants/maps.lua",
+        "line": 118,
+        "constant": "MAP.WETLANDS",
+        "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/.config/constants/maps.lua",
+        "sha256": "22506f7ddd613ee845cf39976c3a2a3da0a986d1f594728cc852d8cbaab8686f"
+      }
+    },
+    {
+      "dungeonID": "dalaran",
+      "instanceID": 2959,
+      "mapID": 1416,
+      "x": 0.091,
+      "y": 0.6,
+      "sourceKey": "AllTheThings",
+      "locationType": "entrance",
+      "reference": true,
+      "isApproximate": true,
+      "source": {
+        "repository": "https://github.com/ATTWoWAddon/AllTheThings",
+        "revision": "789b0feb395396c181999063b691f854167595c6",
+        "path": ".contrib/.db/forever/dungeons & raids/city of dalaran.lua",
+        "line": 8,
+        "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/dungeons%20%26%20raids/city%20of%20dalaran.lua",
+        "sha256": "cbbba9d38b021504e6a632182658fa52cf4613a63414ba42f9723f5c405a72d5"
+      },
+      "mapSource": {
+        "path": ".contrib/.db/forever/.config/constants/maps.lua",
+        "line": 90,
+        "constant": "MAP.ALTERAC_MOUNTAINS",
+        "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/.config/constants/maps.lua",
+        "sha256": "22506f7ddd613ee845cf39976c3a2a3da0a986d1f594728cc852d8cbaab8686f"
+      }
+    },
+    {
+      "dungeonID": "drownedcity",
+      "instanceID": 2970,
+      "mapID": 1434,
+      "x": 0.215,
+      "y": 0.278,
+      "sourceKey": "AllTheThings",
+      "locationType": "approach",
+      "reference": true,
+      "isApproximate": true,
+      "source": {
+        "repository": "https://github.com/ATTWoWAddon/AllTheThings",
+        "revision": "789b0feb395396c181999063b691f854167595c6",
+        "path": ".contrib/.db/forever/dungeons & raids/the drowned city.lua",
+        "line": 9,
+        "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/dungeons%20%26%20raids/the%20drowned%20city.lua",
+        "sha256": "01dedea36d18253b1d6d53afd3f9cf40d6942a8ce9c7d5b870c8af4e69a0076a"
+      },
+      "mapSource": {
+        "path": ".contrib/.db/forever/.config/constants/maps.lua",
+        "line": 111,
+        "constant": "MAP.STRANGLETHORN_VALE",
+        "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/.config/constants/maps.lua",
+        "sha256": "22506f7ddd613ee845cf39976c3a2a3da0a986d1f594728cc852d8cbaab8686f"
+      }
+    },
+    {
+      "dungeonID": "shapersterrace",
+      "instanceID": 3001,
+      "mapID": 1449,
+      "x": 0.482,
+      "y": 0.06,
+      "sourceKey": "AllTheThings",
+      "locationType": "entrance",
+      "reference": true,
+      "isApproximate": true,
+      "source": {
+        "repository": "https://github.com/ATTWoWAddon/AllTheThings",
+        "revision": "789b0feb395396c181999063b691f854167595c6",
+        "path": ".contrib/.db/forever/dungeons & raids/the shaper's terrace.lua",
+        "line": 9,
+        "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+        "sha256": "81c206fbf8868e809df8d46952b9068cd167c8f39d4738f204904f3aed8d8b62"
+      },
+      "mapSource": {
+        "path": ".contrib/.db/forever/.config/constants/maps.lua",
+        "line": 85,
+        "constant": "MAP.UNGORO_CRATER",
+        "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/.config/constants/maps.lua",
+        "sha256": "22506f7ddd613ee845cf39976c3a2a3da0a986d1f594728cc852d8cbaab8686f"
+      }
+    },
+    {
+      "dungeonID": "hallofthanes",
+      "instanceID": 3065,
+      "mapID": 1455,
+      "x": 0.2763,
+      "y": 0.4783,
+      "sourceKey": "DonData",
+      "locationType": "entrance",
+      "reference": true,
+      "isApproximate": true
+    },
+    {
+      "dungeonID": "ruinsoflordaeron",
+      "instanceID": 2999,
+      "mapID": 1420,
+      "x": 0.6319,
+      "y": 0.6745,
+      "sourceKey": "DonData",
+      "locationType": "entrance",
+      "reference": true,
+      "isApproximate": true
+    },
+    {
+      "dungeonID": "ruinsoflordaeron",
+      "instanceID": 2999,
+      "mapID": 1458,
+      "x": 0.7248,
+      "y": 0.1133,
+      "sourceKey": "DonData",
+      "locationType": "entrance",
+      "reference": true,
+      "isApproximate": true
+    },
+    {
+      "dungeonID": "alcazprison",
+      "instanceID": 2994,
+      "mapID": 1445,
+      "x": 0.75,
+      "y": 0.15,
+      "sourceKey": "Wowhead",
+      "locationType": "approach",
+      "reference": true,
+      "isApproximate": true,
+      "source": {
+        "name": "Wowhead Forever",
+        "url": "https://www.wowhead.com/forever/guide/alcaz-prison-dungeon-overview-location-rewards",
+        "author": "Jurdi",
+        "dateModified": "2026-11-15T02:53:32-06:00",
+        "accessed": "2026-11-27",
+        "sha256": "311109ae1501e88ae9d2503496b2b1d4cb92998d88b915d65fb2143742190ea5",
+        "section": "Location of Alcaz Prison in WoW Forever",
+        "license": "Factual coordinate reference; guide has no open-source content license stated."
+      },
+      "mapSource": {
+        "name": "LibQuestDB 0.2.0 captured Forever area-to-UiMap mapping, also current project Data/Quests.lua",
+        "areaID": 15,
+        "mapID": 1445,
+        "license": "MIT"
+      }
+    },
+    {
+      "dungeonID": "blackmawhold",
+      "instanceID": 2974,
+      "mapID": 1447,
+      "x": 0.39,
+      "y": 0.33,
+      "sourceKey": "Wowhead",
+      "locationType": "approach",
+      "reference": true,
+      "isApproximate": true,
+      "source": {
+        "name": "Wowhead Forever",
+        "url": "https://www.wowhead.com/forever/guide/blackmaw-hold-dungeon-overview-location-rewards",
+        "author": "Jurdi",
+        "dateModified": "2026-11-21T19:25:03-06:00",
+        "accessed": "2026-11-27",
+        "sha256": "cb5184577c3b915422c4912682c5114aed172d3da5d4536f25f2acc3133dde8e",
+        "section": "Location of Blackmaw Hold in WoW Forever",
+        "license": "Factual coordinate reference; guide has no open-source content license stated."
+      },
+      "mapSource": {
+        "name": "LibQuestDB 0.2.0 captured Forever area-to-UiMap mapping, also current project Data/Quests.lua",
+        "areaID": 16,
+        "mapID": 1447,
+        "license": "MIT"
+      }
+    },
+    {
+      "dungeonID": "kroldok",
+      "instanceID": 3039,
+      "mapID": 2548,
+      "x": 0.375,
+      "y": 0.375,
+      "sourceKey": "Wowhead",
+      "locationType": "entrance",
+      "reference": true,
+      "isApproximate": true,
+      "source": {
+        "name": "Wowhead Forever",
+        "url": "https://www.wowhead.com/forever/guide/riverglades-zone-overview",
+        "author": "Nodge",
+        "dateModified": "2026-11-19T08:05:04-06:00",
+        "accessed": "2026-11-27",
+        "sha256": "cd0799e1c9cbfd123fce164eb68564220130f5c785330efce6fd9c02b5bd90b2",
+        "section": "Dungeons in Riverglades",
+        "license": "Factual coordinate reference; guide has no open-source content license stated."
+      },
+      "mapSource": {
+        "name": "LibQuestDB 0.2.0 captured Forever area-to-UiMap mapping, also current project Data/Quests.lua",
+        "areaID": 16591,
+        "mapID": 2548,
+        "license": "MIT"
+      }
+    }
+  ],
+  "nativeMaps": [
+    {
+      "dungeonID": "dalaran",
+      "instanceID": 2959,
+      "floorID": 1029592,
+      "sourceKey": "BlizzardUnderbelly",
+      "fileIDs": [
+        237732,
+        237736,
+        237737,
+        237738,
+        237739,
+        237740,
+        237741,
+        237742,
+        237743,
+        237733,
+        237734,
+        237735
+      ],
+      "width": 1002,
+      "height": 668,
+      "calibration": {
+        "kind": "static-reference-landmarks",
+        "reference": true,
+        "isApproximate": true,
+        "verifiedInClient": false,
+        "method": "Original least-squares affine fit from the existing MIT route reference landmarks to matching features on Blizzard's original 1002 by 668 parchment. This is a static map registration, not a live client capture.",
+        "maxResidualPixels": 3,
+        "measurementUncertaintyPixels": 12,
+        "landmarks": [
+          {
+            "name": "Southwest sewer mouth / route start",
+            "source": [
+              0.1875,
+              0.8375
+            ],
+            "pixel": [
+              141,
+              511
+            ]
+          },
+          {
+            "name": "Central ritual circle / Atrexis reference",
+            "source": [
+              0.5371,
+              0.5124
+            ],
+            "pixel": [
+              481,
+              307
+            ]
+          },
+          {
+            "name": "Northeast wooden chamber / Lyn reference",
+            "source": [
+              0.6855,
+              0.1757
+            ],
+            "pixel": [
+              615,
+              87
+            ]
+          },
+          {
+            "name": "Eastern exit pipe / route transition",
+            "source": [
+              0.7354,
+              0.5461
+            ],
+            "pixel": [
+              686,
+              341
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-05",
+  "version": "0.1.0-beta.29",
+  "attRevision": "ee629c531431370afd0dc8b3d0b69dc4d0690f0c",
+  "currentInstanceFilesChecked": 40,
+  "previousItemRelationshipsPreserved": true,
+  "previousNPCModelsPreserved": true,
+  "exactAdditionalRelationships": [
+    {
+      "dungeon": "uldaman",
+      "stopID": "uldaman:1:1",
+      "added": [
+        7453
+      ]
+    }
+  ],
+  "candidatePolicy": "Only exact current same-instance NPC/member matches; no AtlasLoot implementation, wholesale Classic tables, zero-ID raid placeholders or ambiguous generic recipes imported.",
+  "unresolvedRaidTablesRemainExcluded": true
+}

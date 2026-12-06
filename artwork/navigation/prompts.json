@@ -1,0 +1,14 @@
+{
+  "mode": "built-in image generation",
+  "transparent_background": true,
+  "prompts": [
+    {
+      "name": "DirectionArrow",
+      "prompt": "Create one standalone premium fantasy MMORPG navigation arrow icon, pointing straight upward, centered on a genuinely transparent background. This is an original small HUD game asset, not a screenshot or mockup. One broad sturdy filled upward arrow, a broad triangular arrowhead seamlessly joined to a thick short rectangular shaft. The bottom of the shaft must be one clean straight horizontal edge: no fork, no notch, no fangs, no dangling points. Deep vivid crimson red with tasteful lighter red bevels, a subtle near-black contour for contrast and a clean restrained dimensional finish. Simple symmetrical readable silhouette, continuous fully opaque filled interior with absolutely no gaps, holes, stripes, cutouts or disconnected pieces. The head should be roughly twice the shaft width; generous transparent margin around the icon for rotation. Straight-on front view, no perspective lean. Crisp clean smooth edges, polished game UI quality that remains legible at 80 pixels tall. Do not add letters, text, symbols, numbers, particles, background scene, checkerboard, watermark, pedestal, glow cloud or ornamental appendages."
+    },
+    {
+      "name": "WaypointDiamond",
+      "prompt": "Create ONE small polished fantasy MMORPG waypoint HUD icon on a genuinely transparent background: an upright GOLD DIAMOND / rhombus shape, centered, with equal top/right/bottom/left points, straight-on front view. A premium clean gold quest destination marker, compact and immediately readable at 36 screen pixels. Continuous fully opaque filled golden interior, a restrained raised gold rim, subtle four broad facets from warm gold to bright yellow-gold, and a thin near-black outer contour for strong contrast on both bright ground and dark walls. Bilateral and vertical symmetry; no perspective distortion. The diamond should occupy about 72% of the square image height and width, with transparent margins. Crisp smooth edges and clean simple game UI finish. No text, number, distance, exclamation mark, dot, rune, hole, gap, particles, diffuse glow, surrounding circle, stand, scenery, checkerboard, watermark, extra icons or decorative appendages. This is an original high-quality game navigation marker sprite, not a screenshot or mockup."
+    }
+  ]
+}

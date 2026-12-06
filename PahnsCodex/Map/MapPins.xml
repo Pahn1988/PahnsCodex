@@ -1,0 +1,36 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <!-- Created and reused only by the addon on the map art canvas. -->
+    <Button name="PahnsCodexMapPinTemplate" mixin="PahnsCodexMapPinMixin" virtual="true" enableMouse="true">
+        <Size x="22" y="22"/>
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture parentKey="QuestBackground" hidden="true">
+                    <Anchors><Anchor point="TOPLEFT"/><Anchor point="BOTTOMRIGHT"/></Anchors>
+                </Texture>
+            </Layer>
+            <Layer level="ARTWORK">
+                <Texture parentKey="Icon">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" x="2" y="-2"/>
+                        <Anchor point="BOTTOMRIGHT" x="-2" y="2"/>
+                    </Anchors>
+                </Texture>
+            </Layer>
+            <Layer level="OVERLAY">
+                <FontString parentKey="Count" inherits="GameFontNormalSmall" justifyH="RIGHT" hidden="true">
+                    <Anchors><Anchor point="BOTTOMRIGHT" x="3" y="-3"/></Anchors>
+                    <Color r="1" g="1" b="1" a="1"/>
+                </FontString>
+            </Layer>
+            <Layer level="BACKGROUND" textureSubLevel="-2">
+                <Texture parentKey="Selected" file="Interface\Buttons\UI-ActionButton-Border" alphaMode="ADD" hidden="true">
+                    <Size x="38" y="38"/>
+                    <Anchors>
+                        <Anchor point="CENTER"/>
+                    </Anchors>
+                    <Color r="1" g="0.82" b="0" a="1"/>
+                </Texture>
+            </Layer>
+        </Layers>
+    </Button>
+</Ui>

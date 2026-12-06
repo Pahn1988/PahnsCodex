@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-06",
+  "version": "0.1.0-beta.35",
+  "baselineVersion": "0.1.0-beta.34",
+  "baselineSourceSHA256": "0011b26134c16eb08ff97915c74674862b79b034d0fa5d607e7d39becf402dde",
+  "scope": [
+    "Local offer placement",
+    "One requested account-wide learned profession cooldown subview",
+    "English addon-owned text across the addon",
+    "Repeated-tab memory allocation",
+    "Foreign-continent quest distance and false arrival",
+    "Quest-focus taint entry path"
+  ],
+  "unchangedDataCatalogs": {
+    "PahnMaps/Data/Dungeons.lua": "abd04d45f965ea43b5c9e76610162611fe8f30b3a9fc98a94975fb70d0bb8da7",
+    "PahnMaps/Data/Fishing.lua": "8322fc337e5e32cd70d6a25af029433b4cbafed899b11c162fc304f2ea72c6fa",
+    "PahnMaps/Data/FishingVerified.lua": "f5eb89c74733f2fd0a3922ef5bafd0bf71063825bde089f4e2945fd53a9bb893",
+    "PahnMaps/Data/Fog.lua": "90fc72bcc88b8a851c1228bc89fc4f24eaa19ff35035328c1ebbba48aee6064b",
+    "PahnMaps/Data/ForeverNPCs.lua": "3128d948e7c5255e1fd7da6b1598019abb9af54b164e03209910b1223051012f",
+    "PahnMaps/Data/GuideArt.lua": "a2ec8b6f39fe32a4528eee7209dd4d000235d130b1c0d7c5c874ae921915ad78",
+    "PahnMaps/Data/GuideSupplement.lua": "a1c99630bf95d51e39fbad0b051c1398197453e46f8c85c5910e1f391890f72a",
+    "PahnMaps/Data/Journal.lua": "857ef172d304faf493f8cd4ea862825a22c95770a462d7555cb9395504a13dcd",
+    "PahnMaps/Data/NavigationAnchors.lua": "9d544e5af153b78bfdb0dee6e1d35ccde63e24b78d8f5d0f2cbc83a99db01e8b",
+    "PahnMaps/Data/NavigationArrow.lua": "ebb4eed5161b9111fc1d04dad83d6e1f1aed70deff6898b56b75e190ada3bc3a",
+    "PahnMaps/Data/NavigationArt.lua": "dc1d65f80f8334b28f8e6cb58bd41013784ca44ac6372b2541edf2f6f00db907",
+    "PahnMaps/Data/ProfessionRanks.lua": "19be176920ed0734e8cdbb5451b42abcbff93ee4e2665d4b2d154fcef8e31474",
+    "PahnMaps/Data/Professions.lua": "aef1bc2549ab89698000ee5523f083130042fe332fac4271339bd5d5ac8a8860",
+    "PahnMaps/Data/Quests.lua": "13ea03a57e0335da4a30a7ed51ba945898acf3ff5764224dad04e5ef1f8e28f6",
+    "PahnMaps/Data/Wowhead.lua": "5cc62a36c2e1631b3f750fb89e5316331d9b57a985156597bc3605c32b571eca",
+    "PahnMaps/Data/ZoneSources.lua": "c4f348184aac865e3270b170eddacd4933b4f533712584e8199388907d98ceb7",
+    "PahnMaps/Data/Zones.lua": "7f7d2b93a3e0a8c202dd3906c2c7c7ea371638b3a211419ee4efdce73383d7e4"
+  },
+  "appearanceReview": "tools/appearance_review_beta35.json",
+  "apiReview": "tools/api_review_beta35.json",
+  "memoryReview": "tools/performance_beta35.json",
+  "checks": {
+    "luaSuites": 34,
+    "pythonCases": 124,
+    "manifestFiles": 44,
+    "luaFiles": 43,
+    "mapScenarios": 61,
+    "mapAssertions": 3056,
+    "navScenarios": 63,
+    "navAssertions": 1074,
+    "cooldownAssertions": 41,
+    "questFocusSafetyAssertions": 17,
+    "tabMemoryAssertions": 15,
+    "fullReviewScenarios": 10,
+    "fullReviewAssertions": 13219,
+    "filterChanges": 550,
+    "zoneMaps": 50,
+    "questEligibilityCases": 700,
+    "professionFactionZoneCases": 1200,
+    "instances": 41,
+    "floors": 88
+  },
+  "memorySummary": {
+    "recipeTabAllocatedKiBBefore": 1356.2900390625,
+    "recipeTabAllocatedKiBAfter": 20.95703125,
+    "allocationReductionPercent": 98.45,
+    "sourceExpansionsBefore": 671,
+    "sourceExpansionsAfter": 0,
+    "retainedMiBAfter": [
+      {
+        "guideCards": 34,
+        "uiRows": 7,
+        "mib": 18.2431583404541,
+        "cycles": 1
+      },
+      {
+        "guideCards": 34,
+        "uiRows": 7,
+        "mib": 18.24357795715332,
+        "cycles": 11
+      },
+      {
+        "guideCards": 34,
+        "uiRows": 7,
+        "mib": 18.24394416809082,
+        "cycles": 31
+      },
+      {
+        "guideCards": 34,
+        "uiRows": 7,
+        "mib": 18.24418830871582,
+        "cycles": 61
+      }
+    ],
+    "meaning": "A bounded minimal row cache costs about 0.93 MiB retained in this fixture; repeated reopening allocates about 98.45% less. These are isolated host figures, not the user WoW counter."
+  },
+  "limitations": [
+    "Live taint test remains required after restart; existing runtime taint cannot be erased by merely closing the map.",
+    "Old incomplete confirmed raid loot coverage remains unchanged.",
+    "Unknown offline characters and unrecorded abilities are not invented."
+  ]
+}

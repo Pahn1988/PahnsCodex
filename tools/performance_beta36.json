@@ -1,0 +1,69 @@
+{
+  "method": "Separate Lua5.1 VM using real modules and public API/widget fixtures; collection is host-only, never added to addon. Not an actual WoW memory measurement.",
+  "baselineArchive": "PahnMaps_Source_0.1.0-beta.35.zip",
+  "clientLocale": "deDE",
+  "baseline": {
+    "navigationWrites": 0,
+    "recipeTabSourceExpansions": 0,
+    "recipeTabAllocatedKiB": 20.95703125,
+    "samples": [
+      {
+        "guideCards": 34,
+        "uiRows": 7,
+        "mib": 18.24326992034912,
+        "cycles": 1
+      },
+      {
+        "guideCards": 34,
+        "uiRows": 7,
+        "mib": 18.24368953704834,
+        "cycles": 11
+      },
+      {
+        "guideCards": 34,
+        "uiRows": 7,
+        "mib": 18.24405574798584,
+        "cycles": 31
+      },
+      {
+        "guideCards": 34,
+        "uiRows": 7,
+        "mib": 18.24429988861084,
+        "cycles": 61
+      }
+    ],
+    "runtimeErrors": 0
+  },
+  "current": {
+    "navigationWrites": 0,
+    "recipeTabSourceExpansions": 0,
+    "recipeTabAllocatedKiB": 20.5400390625,
+    "samples": [
+      {
+        "guideCards": 34,
+        "uiRows": 7,
+        "mib": 18.295713424682617,
+        "cycles": 1
+      },
+      {
+        "guideCards": 34,
+        "uiRows": 7,
+        "mib": 18.296133041381836,
+        "cycles": 11
+      },
+      {
+        "guideCards": 34,
+        "uiRows": 7,
+        "mib": 18.296499252319336,
+        "cycles": 31
+      },
+      {
+        "guideCards": 34,
+        "uiRows": 7,
+        "mib": 18.296743392944336,
+        "cycles": 61
+      }
+    ],
+    "runtimeErrors": 0
+  }
+}

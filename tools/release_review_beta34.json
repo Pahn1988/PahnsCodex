@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-06",
+  "version": "0.1.0-beta.34",
+  "baselineVersion": "0.1.0-beta.33",
+  "baselineSourceSHA256": "e8696b48174b7ab4a7762ea55b3119fb82df59b112401fd919b91ac0d822db2c",
+  "baselineInstallSHA256": "5312a0ab46deda685c18c4063f0fb4e9167a6f9d8a299afb5c08e0c62ffedbeb",
+  "scope": "Audit and corrections only; no new user feature. No profession cooldown implementation. Baseline archives unchanged.",
+  "changedRuntimeFiles": [
+    {
+      "path": "PahnMaps/Core.lua",
+      "beforeSHA256": "3be7798f27af4c98b6f081a1947a62152680827227727389557fb37a5e026b75",
+      "afterSHA256": "43a253d166d161f6b63002c14c8f5d00450a93bb6e3aa94c50ca3ae7436a24f4"
+    },
+    {
+      "path": "PahnMaps/Data/GuideSupplement.lua",
+      "beforeSHA256": "bd622d096b235474f10df270607b06ca0ecd33b6b63ddc321b8f4024c58cf7ca",
+      "afterSHA256": "a1c99630bf95d51e39fbad0b051c1398197453e46f8c85c5910e1f391890f72a"
+    },
+    {
+      "path": "PahnMaps/DungeonMap.lua",
+      "beforeSHA256": "b0fac51d130ed4b26d92754bfac32f0c605644ad0c034b3fc38634eab1ada283",
+      "afterSHA256": "8508bb9a48e84ee791ff6e02e65bde0da1f7472f0aa3ddd3cd09d5a1f35fab6b"
+    },
+    {
+      "path": "PahnMaps/Dungeons.lua",
+      "beforeSHA256": "a24f829918b76d4f63ad11aecf19f6c622f0c3bfcdfedf6b557a31e00d1dad64",
+      "afterSHA256": "c90b566adb2baaf64679914826d67b9a4fe613c1b2d03d15d7982699b2ac8871"
+    },
+    {
+      "path": "PahnMaps/PahnMaps.toc",
+      "beforeSHA256": "adf2e9ac11c88d301e1c952e74dc1e791c200cbb048a0580397475440ea3e88a",
+      "afterSHA256": "e625ff3747475946f6f06a37c0b986279c3a9a14d4d7dcab1a83c82311ab63d4"
+    },
+    {
+      "path": "PahnMaps/Professions.lua",
+      "beforeSHA256": "b7064593c2699d63a17b3a19b51124895295720d37d876348ef7ba5302269027",
+      "afterSHA256": "743aa3ebd3743ef7d960cb881e956d7db32917e53df4145dffaf67b952d4054f"
+    },
+    {
+      "path": "PahnMaps/Quests.lua",
+      "beforeSHA256": "05beb9e877ea4ae94bbd9ff1f59f625e6a0f64a7030c713a12119c8cb92fb17c",
+      "afterSHA256": "34214a01c5a22d5b5cd5034c2ecd1d3a6b888d479e3274ea9badc42752a9066d"
+    },
+    {
+      "path": "PahnMaps/README.md",
+      "beforeSHA256": "4dfaedae39c1668f088f546c25c4fb22a811441aefb71da4e784c777eb9aa9f8",
+      "afterSHA256": "a47a761efa914fb2e45437ebb7363f09b46c42f9c9e8137a4178e8a635bc2f4f"
+    },
+    {
+      "path": "PahnMaps/Sources.lua",
+      "beforeSHA256": "3354c36471e5285de837ec8f3b926d6fdb449230d69eeec9e885b873f1eef8d4",
+      "afterSHA256": "634eeb955c8d11cba53105444d25a5749cfcadcd7b1f127522d6627be307c51a"
+    },
+    {
+      "path": "PahnMaps/ThirdParty/NOTICE-GuideSupplement.md",
+      "beforeSHA256": "e97725f23a8a8a4a2900afddaa005bb305c19c05945ec44aa837ec4b4efcafb9",
+      "afterSHA256": "46cdc45e2db18f335292364d7fe37587d121a63b2bf9aea946186ee972aec140"
+    },
+    {
+      "path": "PahnMaps/UI.lua",
+      "beforeSHA256": "e954485df68672d513ff767fd57bcb1476524334195145ac88cd6295137825d6",
+      "afterSHA256": "618fe8b0c640c54ed49df208f5b6a48247149451a46468337b3b0ab92428872e"
+    }
+  ],
+  "otherChangedPaths": [
+    "DEVELOPMENT.md",
+    "README.md",
+    "TESTING.md",
+    "docs/REVIEW_BETA33_2026-12-06.md",
+    "docs/check-beta34.log",
+    "docs/history/ADDON-README-beta33.md",
+    "docs/history/DEVELOPMENT-beta33.md",
+    "docs/history/README-beta33.md",
+    "docs/history/TESTING-beta33.md",
+    "docs/zone-audit-beta34.log",
+    "tests/test_filter_workflows.lua",
+    "tests/test_full_review.lua",
+    "tests/test_guide_supplement.py",
+    "tests/test_integration.lua",
+    "tests/test_professions.lua",
+    "tools/api_review_beta34.json",
+    "tools/audit_zone_layers.py",
+    "tools/guide_runtime_review_beta34.json",
+    "tools/guide_supplement_facts.json",
+    "tools/guide_supplement_manifest.json",
+    "tools/import_guide_supplement.py",
+    "tools/performance_beta34.json",
+    "tools/raid_loot_review_beta34.json",
+    "tools/zone_layers_review.json"
+  ],
+  "unchangedDataCatalogs": {
+    "PahnMaps/Data/NavigationAnchors.lua": "9d544e5af153b78bfdb0dee6e1d35ccde63e24b78d8f5d0f2cbc83a99db01e8b",
+    "PahnMaps/Data/FishingVerified.lua": "f5eb89c74733f2fd0a3922ef5bafd0bf71063825bde089f4e2945fd53a9bb893",
+    "PahnMaps/Data/ZoneSources.lua": "c4f348184aac865e3270b170eddacd4933b4f533712584e8199388907d98ceb7",
+    "PahnMaps/Data/Fog.lua": "90fc72bcc88b8a851c1228bc89fc4f24eaa19ff35035328c1ebbba48aee6064b",
+    "PahnMaps/Data/Journal.lua": "857ef172d304faf493f8cd4ea862825a22c95770a462d7555cb9395504a13dcd",
+    "PahnMaps/Data/GuideArt.lua": "a2ec8b6f39fe32a4528eee7209dd4d000235d130b1c0d7c5c874ae921915ad78",
+    "PahnMaps/Data/Quests.lua": "13ea03a57e0335da4a30a7ed51ba945898acf3ff5764224dad04e5ef1f8e28f6",
+    "PahnMaps/Data/NavigationArrow.lua": "ebb4eed5161b9111fc1d04dad83d6e1f1aed70deff6898b56b75e190ada3bc3a",
+    "PahnMaps/Data/Fishing.lua": "8322fc337e5e32cd70d6a25af029433b4cbafed899b11c162fc304f2ea72c6fa",
+    "PahnMaps/Data/Zones.lua": "7f7d2b93a3e0a8c202dd3906c2c7c7ea371638b3a211419ee4efdce73383d7e4",
+    "PahnMaps/Data/Wowhead.lua": "5cc62a36c2e1631b3f750fb89e5316331d9b57a985156597bc3605c32b571eca",
+    "PahnMaps/Data/NavigationArt.lua": "dc1d65f80f8334b28f8e6cb58bd41013784ca44ac6372b2541edf2f6f00db907",
+    "PahnMaps/Data/ForeverNPCs.lua": "3128d948e7c5255e1fd7da6b1598019abb9af54b164e03209910b1223051012f",
+    "PahnMaps/Data/ProfessionRanks.lua": "19be176920ed0734e8cdbb5451b42abcbff93ee4e2665d4b2d154fcef8e31474",
+    "PahnMaps/Data/Dungeons.lua": "abd04d45f965ea43b5c9e76610162611fe8f30b3a9fc98a94975fb70d0bb8da7",
+    "PahnMaps/Data/Professions.lua": "aef1bc2549ab89698000ee5523f083130042fe332fac4271339bd5d5ac8a8860"
+  },
+  "checks": {
+    "luaSuites": 31,
+    "pythonCases": 124,
+    "manifestFiles": 43,
+    "luaFiles": 42,
+    "fullReviewScenarios": 10,
+    "fullReviewAssertions": 13219,
+    "filterChangesAcross50Maps": 550,
+    "instances": 41,
+    "floors": 88,
+    "guideVisibleRows": 341,
+    "guideRowsWithConfirmedLoot": 279,
+    "guideItemAssociations": 2742,
+    "duplicateVisibleNPCs": 0,
+    "navigationWritesInAudits": 0,
+    "runtimeErrorsInAudits": 0,
+    "questEligibilityCases": 700,
+    "professionFactionZoneCases": 1200,
+    "levelMaps": 44,
+    "fishingMaps": 45,
+    "allKnownRecipeSourceChecks": 50
+  },
+  "limitations": [
+    "58 of 59 existing raid boss rows still lack a confirmed current table; four active Onyxia items are not a full equipment catalog.",
+    "Not all current Forever raid instances are represented in the existing Beta 33 map catalog.",
+    "Public API fixtures cannot establish live WoW taint safety, render correctness, FPS or actual memory usage. Native quest-details helper remains a required live taint case."
+  ],
+  "memoryProfile": "tools/performance_beta34.json",
+  "apiReview": "tools/api_review_beta34.json",
+  "raidReview": "tools/raid_loot_review_beta34.json",
+  "guideReview": "tools/guide_runtime_review_beta34.json",
+  "delivery": "Corrected private source checkpoint and review report; no installation ZIP produced.",
+  "sourceSnapshotIncludesReport": "docs/REVIEW_BETA33_2026-12-06.md"
+}

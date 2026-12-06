@@ -1,0 +1,128 @@
+"""Verify every instance is audited and guide additions have positive evidence."""
+from pathlib import Path
+import hashlib
+import json
+import sys
+import unittest
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tools'))
+import import_guide_supplement as guide
+from import_journal_data import own_table
+
+
+class ConfirmedGuide(unittest.TestCase):
+    def setUp(self):
+        self.facts=json.loads((ROOT/'tools/guide_supplement_facts.json').read_text())
+
+    def test_every_dungeon_and_raid_has_an_explicit_audit_result(self):
+        source=own_table(ROOT/'PahnsCodex/Data/Dungeons.lua','PC.DungeonData')
+        expected={d['id']for d in source['dungeons'].values()}
+        self.assertEqual(len(expected),41)
+        self.assertEqual({r['dungeon']for r in self.facts['audit']},expected)
+        for row in self.facts['audit']:
+            self.assertIsInstance(row['confirmedPortrait'],bool)
+            self.assertGreaterEqual(row['confirmedLootItems'],0)
+
+    def test_the_butcher_alias_has_current_portrait_and_positive_forever_drops(self):
+        row=self.facts['bosses']['ruinsoflordaeron']['ruinsoflordaeron:1:2']
+        self.assertEqual(row['creatureID'],250660)
+        self.assertEqual(row['sourceEncounterID'],3355)
+        self.assertEqual(self.facts['npcs']['250660']['displayID'],144188)
+        self.assertTrue({271204,271205,271206}.issubset(row['itemIDs']))
+        self.assertFalse(row['reference'])
+
+    def test_no_item_is_guessed_from_a_classic_or_disabled_source(self):
+        for rows in self.facts['bosses'].values():
+            for row in rows.values():
+                observed={item for npc in row['memberCreatureIDs']if str(npc)in self.facts['npcs']
+                          for item in self.facts['npcs'][str(npc)]['itemIDs']}
+                for key in row.get('sourceEvidenceKeys',[]):
+                    source=self.facts['activeSources'][key]
+                    self.assertTrue(source['activeForever'])
+                    self.assertEqual(source['fileSHA256'],self.facts['attFiles'][source['file']])
+                    observed.update(source['itemIDs'])
+                self.assertTrue(set(row['itemIDs'])<=observed)
+                self.assertEqual(row['itemIDs'],sorted(set(row['itemIDs'])))
+                if row.get('portraitCreatureID')is not None:self.assertIn(row['portraitCreatureID'],row['memberCreatureIDs'])
+        self.assertEqual(self.facts['npcs']['12118']['itemIDs'],[])
+
+    def test_every_audited_route_boss_has_a_current_portrait_and_extras_have_no_guessed_position(self):
+        self.assertTrue(all(r['confirmedPortrait']for r in self.facts['audit']))
+        self.assertEqual(len(self.facts['audit']),343)
+        for dungeon,rows in self.facts['extraBosses'].items():
+            seen=set()
+            for row in rows:
+                self.assertNotIn(row['creatureID'],seen)
+                seen.add(row['creatureID'])
+                self.assertNotIn('x',row)
+                self.assertNotIn('floorID',row)
+                self.assertTrue(self.facts['bosses'][dungeon][row['id']]['confirmed'])
+        blackmaw={r['creatureID']for r in self.facts['extraBosses']['blackmawhold']}
+        self.assertTrue({247412,250034,269151}<=blackmaw)
+
+    def test_drowned_city_main_creature_and_missing_rare_use_current_model_and_drop_evidence(self):
+        group=self.facts['bosses']['drownedcity']['drownedcity:1:7']
+        self.assertEqual(group['portraitCreatureID'],260202)
+        self.assertEqual(group['memberCreatureIDs'],[260202,260213,268478])
+        self.assertTrue({274606,274607,274614}<=set(group['itemIDs']))
+        rare=self.facts['bosses']['drownedcity']['guide:npc:264172']
+        self.assertEqual(rare['memberCreatureIDs'],[264172])
+        self.assertEqual(rare['itemIDs'],[271718,286658,286662])
+        for npc,display in [(260202,142245),(264172,144022)]:
+            row=self.facts['npcs'][str(npc)]
+            self.assertEqual(row['displayID'],display)
+            self.assertEqual(row['itemIDs'],[],'Model evidence alone is not drop evidence')
+            source=self.facts['modelSources'][row['modelSourceKey']]
+            self.assertEqual(source['version'],'v3.2.0-fix7')
+            self.assertEqual(len(source['dataSHA256']),64)
+
+    def test_release_is_reproducible_without_fetching_or_executing_foreign_code(self):
+        self.assertEqual(guide.build(),(ROOT/'PahnsCodex/Data/GuideSupplement.lua').read_text())
+        manifest=json.loads((ROOT/'tools/guide_supplement_manifest.json').read_text())
+        self.assertEqual(manifest['factsSHA256'],hashlib.sha256((ROOT/'tools/guide_supplement_facts.json').read_bytes()).hexdigest())
+
+    def test_explicitly_unconfirmed_drops_are_withheld_without_positive_npc_observation(self):
+        cases=[('blackrockdepths',2,11768),('blackrockdepths',14,11743),
+               ('lowerblackrock',4,13175),('lowerblackrock',15,13148),
+               ('upperblackrock',5,12588),('upperblackrock',6,12731),
+               ('scholomance',2,14543),('scholomance',14,13950)]
+        for dungeon,index,item in cases:
+            row=self.facts['bosses'][dungeon][f'{dungeon}:1:{index}']
+            self.assertNotIn(item,row['itemIDs'])
+            sources=[self.facts['activeSources'][key] for key in row['sourceEvidenceKeys']]
+            self.assertTrue(any(item in source.get('unconfirmedItemIDs',[]) for source in sources))
+        for rows in self.facts['bosses'].values():
+            for row in rows.values():
+                observed={item for npc in row['memberCreatureIDs'] for item in self.facts['npcs'].get(str(npc),{}).get('itemIDs',[])}
+                candidates=set()
+                for key in row.get('sourceEvidenceKeys',[]):
+                    source=self.facts['activeSources'][key]
+                    candidates.update(set(source['itemIDs'])-set(source.get('unconfirmedItemIDs',[])))
+                self.assertTrue(set(row['itemIDs'])<=observed|candidates)
+
+    def test_ring_of_law_includes_theldrens_exact_existing_source(self):
+        row=self.facts['bosses']['blackrockdepths']['blackrockdepths:1:7']
+        self.assertIn(16059,row['memberCreatureIDs'])
+        self.assertIn('ATT:blackrock depths.lua:n:16059',row['sourceEvidenceKeys'])
+        self.assertTrue({22305,22317,22318,22330}<=set(row['itemIDs']))
+
+    def test_individual_dragons_and_illucia_have_their_own_identity_and_loot(self):
+        cases=[('sunkentemple',3,5721),('sunkentemple',4,5720),
+               ('sunkentemple',5,5719),('sunkentemple',6,5722),('scholomance',13,10502)]
+        for dungeon,index,npc in cases:
+            row=self.facts['bosses'][dungeon][f'{dungeon}:1:{index}']
+            self.assertEqual(row['memberCreatureIDs'],[npc])
+            self.assertEqual(row['creatureID'],npc)
+            self.assertEqual(row['portraitCreatureID'],npc)
+            self.assertEqual(row['name'].casefold(),self.facts['npcs'][str(npc)]['name'].casefold())
+        for index,npc in [(3,5721),(4,5720),(5,5719),(6,5722)]:
+            row=self.facts['bosses']['sunkentemple'][f'sunkentemple:1:{index}']
+            self.assertEqual(row['itemIDs'],self.facts['npcs'][str(npc)]['itemIDs'])
+        for rows in self.facts['bosses'].values():
+            for row in rows.values():
+                keys=row['sourceEvidenceKeys']
+                self.assertEqual(len(keys),len(set(k.replace(':n:COMMON_BOSS_DROPS',':shared:COMMON_BOSS_DROPS') for k in keys)))
+
+
+if __name__=='__main__':unittest.main()

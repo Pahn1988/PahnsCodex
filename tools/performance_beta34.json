@@ -1,0 +1,13 @@
+{
+  "unit": "MiB retained after host-only collection",
+  "runtime": "separate Lua 5.1 VM with public API/widget stubs; not a WoW maximum",
+  "phases": {
+    "trainers": 16.9327,
+    "startup": 16.7617,
+    "return": 17.3012,
+    "dungeons": 17.3011,
+    "recipes": 17.2697,
+    "quests": 16.9142,
+    "profession_ranks": 16.94
+  }
+}

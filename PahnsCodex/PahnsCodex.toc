@@ -1,0 +1,63 @@
+## Interface: 16001
+## Title: PahnsCodex
+## Notes: Quiet map tools, saved destinations and native quest navigation for WoW Forever.
+## Author: Pahn
+## Version: 0.1.0-beta.46
+## SavedVariables: PahnsCodexDB
+## IconTexture: Interface\Icons\INV_Misc_Map_01
+## X-License: GPL-3.0-only
+
+Core/Localization.lua
+Locales/deDE.lua
+Locales/ruRU.lua
+Locales/frFR.lua
+Locales/esES.lua
+Locales/itIT.lua
+Locales/ptBR.lua
+Locales/koKR.lua
+Locales/zhCN.lua
+Locales/zhTW.lua
+Core/Core.lua
+Core/Backgrounds.lua
+Core/Portraits.lua
+Quests/QuestPoints.lua
+Data/Quests.lua
+Data/Professions.lua
+Data/Wowhead.lua
+Data/ZoneSources.lua
+Data/ProfessionRanks.lua
+Data/Fog.lua
+Data/Dungeons.lua
+Data/DungeonGuide.lua
+Data/GuideArt.lua
+Data/ForeverNPCs.lua
+Data/GuideSupplement.lua
+Data/Fishing.lua
+Data/FishingVerified.lua
+Data/Zones.lua
+Data/NavigationAnchors.lua
+Data/NavigationArt.lua
+Navigation/Waypoints.lua
+Navigation/Navigation.lua
+Quests/Availability.lua
+Professions/Professions.lua
+Professions/ProfessionCooldowns.lua
+Professions/ProfessionRanks.lua
+Professions/Sources.lua
+Quests/Quests.lua
+Dungeons/MarkerPosition.lua
+Dungeons/DungeonLocator.lua
+Dungeons/DungeonPosition.lua
+Dungeons/Dungeons.lua
+Dungeons/DungeonGuide.lua
+Map/Map.lua
+Dungeons/DungeonMap.lua
+Map/MapFilters.lua
+Map/MapPins.xml
+Map/Fog.lua
+Map/Fishing.lua
+Map/Minimap.lua
+Professions/NPCs.lua
+Core/UI.lua
+Core/Launcher.lua
+Core/Broker.lua

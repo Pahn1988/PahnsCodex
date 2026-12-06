@@ -1,0 +1,215 @@
+{
+  "kind": "reviewed-wowhead-forever-gap-supplement",
+  "retrievedDate": "2026-11-29",
+  "factsSHA256": "7c867684d43699589fa1b27d3bffc1f9b77b6a373c73b073bbaee8a1838813cc",
+  "approvedQuestFrames": {
+    "33": 1434,
+    "405": 1443,
+    "16591": 2548,
+    "440": 1446
+  },
+  "pages": {
+    "item-268346": {
+      "sha256": "3224418740edf8547d0f89844e4abe8f0d847648f5d0adc98eb5581a3d47f858",
+      "url": "https://www.wowhead.com/forever/item=268346"
+    },
+    "item-274393": {
+      "sha256": "edbe46a691fe7632781166cccbf59f1d189b73a383ad4303234e194fe7e9813c",
+      "url": "https://www.wowhead.com/forever/item=274393"
+    },
+    "item-274394": {
+      "sha256": "6fd15a1fbb34037d1c4e7056dae6eed0c1316b2469071b6fd920d4fa88a9b5e5",
+      "url": "https://www.wowhead.com/forever/item=274394"
+    },
+    "item-274399": {
+      "sha256": "9ce00b1d0144e12e043ccec625054a8b3607bb9c18b0c16452e6e798d9bc4a80",
+      "url": "https://www.wowhead.com/forever/item=274399"
+    },
+    "item-274401": {
+      "sha256": "1aa27388b43e964fb36e2070779022575efe33be9da1faa8152b5bfba2094291",
+      "url": "https://www.wowhead.com/forever/item=274401"
+    },
+    "item-274971": {
+      "sha256": "b0282aa0a4dafdc09dca9b6954cfa211704b2ad3401f9088ab09649ef17578e7",
+      "url": "https://www.wowhead.com/forever/item=274971"
+    },
+    "item-274972": {
+      "sha256": "a6780215060498e7034b7899744c6d8fc4542b5ff30b4470e0446696a4d2a14a",
+      "url": "https://www.wowhead.com/forever/item=274972"
+    },
+    "item-4600": {
+      "sha256": "b0d9b9a63be85af05cb75ce6031aef9a41c1d65ca3950c41f39f500cf9b4b595",
+      "url": "https://www.wowhead.com/forever/item=4600"
+    },
+    "item-7994": {
+      "sha256": "fdeb4ca590d5432c298e06c671d26a5f0f419b88d0d47bae615aa95076ae9d04",
+      "url": "https://www.wowhead.com/forever/item=7994"
+    },
+    "npc-248199": {
+      "sha256": "fefd8199e971d68152564cd43e62d88b2dce3c0966f945ffa1fa035d086fe395",
+      "url": "https://www.wowhead.com/forever/npc=248199"
+    },
+    "npc-255769": {
+      "sha256": "d1ecab51762b618ba6cdf86aa64dff2105316b5eeede282bdfc1515da3579885",
+      "url": "https://www.wowhead.com/forever/npc=255769"
+    },
+    "npc-255770": {
+      "sha256": "4989cf1118f4f582fa62f0c75fa75d8e543a709f92613cf3bc6f4461b8132bd8",
+      "url": "https://www.wowhead.com/forever/npc=255770"
+    },
+    "npc-255772": {
+      "sha256": "92eeefed065525bb0d734a14051c3be81bca1d70af75151e44f18a3387016b27",
+      "url": "https://www.wowhead.com/forever/npc=255772"
+    },
+    "npc-2832": {
+      "sha256": "1695cac68a97506bf6ab241e9c065eec628e7edccb4723647394edcb13ff1a4d",
+      "url": "https://www.wowhead.com/forever/npc=2832"
+    },
+    "npc-3356": {
+      "sha256": "51aa4f4ea1ffbca398c5589b552909922a8028140412053c82902e7f44010ffb",
+      "url": "https://www.wowhead.com/forever/npc=3356"
+    },
+    "object-629451": {
+      "sha256": "1ff5389fc17aae16b770d4eb61cefd3f92227ad1193436b4ec2ddaf5bb49f4de",
+      "url": "https://www.wowhead.com/forever/object=629451"
+    },
+    "quest-6134": {
+      "sha256": "c8089c4bdc1c694671270926f346a01fec4e5dbbb0263afc0fe6ca86e93d53b6",
+      "url": "https://www.wowhead.com/forever/quest=6134"
+    },
+    "quest-79236": {
+      "sha256": "a9f866a3ca296791b195f3a29b27fae464a302bc393812e1c27b7bd1f7c53bdd",
+      "url": "https://www.wowhead.com/forever/quest=79236"
+    },
+    "quest-93224": {
+      "sha256": "60c01a48e6287db737365184e349fc1ed6a7bae1ac887d9ef824dc767b2e20f3",
+      "url": "https://www.wowhead.com/forever/quest=93224"
+    },
+    "quest-93225": {
+      "sha256": "78b6c58d732b30227eebefea108dfaad40e4e93d9424150276c863baeca16951",
+      "url": "https://www.wowhead.com/forever/quest=93225"
+    },
+    "quest-94532": {
+      "sha256": "dbfd50c7a22e56f8fe89aab170ecdb41bdee9d8a95beb7f8f1bed1627304e4e1",
+      "url": "https://www.wowhead.com/forever/quest=94532"
+    },
+    "quest-94535": {
+      "sha256": "cdfd22b7c7f3a9f0c3b224d3da97105026cb1fe2aa25783c1477ad8a3382ff07",
+      "url": "https://www.wowhead.com/forever/quest=94535"
+    },
+    "quest-94678": {
+      "sha256": "6eb82d6740c25522fe561e0762796fa7585419e0497219af8901fec93240017d",
+      "url": "https://www.wowhead.com/forever/quest=94678"
+    },
+    "quest-94727": {
+      "sha256": "684510dce3b2ba23c547c9b1ff900a1e8a498eb264bc4841a9589e3fce6ddf5d",
+      "url": "https://www.wowhead.com/forever/quest=94727"
+    },
+    "quest-95122": {
+      "sha256": "de8167824bdd965403622d6926db95c2f3e79140821ea573903cada47756b513",
+      "url": "https://www.wowhead.com/forever/quest=95122"
+    },
+    "quest-95123": {
+      "sha256": "b796ff689c3480a4bb8154f7ad803c91c15a3c8b430e12bef5426c7bc2cc1953",
+      "url": "https://www.wowhead.com/forever/quest=95123"
+    },
+    "quest-95321": {
+      "sha256": "2ce0696d970db1e52b67017f620511514bfc6efa183554a6a8edc2542ae7d7c4",
+      "url": "https://www.wowhead.com/forever/quest=95321"
+    },
+    "quest-95322": {
+      "sha256": "03f2e86ff09c46b6e8aa0b10a2c5dd6d23dbcb9276f3b6e2c6dfcdf5b3078e30",
+      "url": "https://www.wowhead.com/forever/quest=95322"
+    },
+    "quest-95982": {
+      "sha256": "07550cef1f3cf3ef3b9bfd172da1db4c21046f477702e83a1953c35ae9e8d915",
+      "url": "https://www.wowhead.com/forever/quest=95982"
+    },
+    "spell-1213513": {
+      "sha256": "74f20e84266628cc9954dabc56fb8cce71435615c0c3d115bf1990deaebdd6db",
+      "url": "https://www.wowhead.com/forever/spell=1213513"
+    },
+    "spell-1213519": {
+      "sha256": "cfd26ae4ed6ab42910017d356394d830c94df2e93f876182c8fbe0bb4a6ce2ab",
+      "url": "https://www.wowhead.com/forever/spell=1213519"
+    },
+    "spell-1213521": {
+      "sha256": "8dca894cb04df9441ea182e330f94c08551aae00df64575c1266a5276a4e5b07",
+      "url": "https://www.wowhead.com/forever/spell=1213521"
+    },
+    "spell-1213523": {
+      "sha256": "17744b66e4868ebd71588c8d421af6d7354999da35df08da297180259341ee98",
+      "url": "https://www.wowhead.com/forever/spell=1213523"
+    },
+    "spell-1213525": {
+      "sha256": "aa5b977d9d32cc5cbc0eee3d4cd9abc952b9744c2251485dca97a1665e21a191",
+      "url": "https://www.wowhead.com/forever/spell=1213525"
+    },
+    "spell-1219579": {
+      "sha256": "6390521abb6ae880fb5ea63cdd924bb400e159b2384a137a6a08325059f8210d",
+      "url": "https://www.wowhead.com/forever/spell=1219579"
+    },
+    "spell-1219580": {
+      "sha256": "6f7194350abdd972339bca190c5df72f9ca1da61853ce8bc224287e27360b56d",
+      "url": "https://www.wowhead.com/forever/spell=1219580"
+    },
+    "spell-1219587": {
+      "sha256": "d833735c0589b7718830a1e561cf92908438f5bfe5fddc42970dfb6b272ea666",
+      "url": "https://www.wowhead.com/forever/spell=1219587"
+    },
+    "spell-1220624": {
+      "sha256": "18f53667dff087d48230d1cceb3f7fa1a3ca9699ff18444f0ebf0ff5f262750d",
+      "url": "https://www.wowhead.com/forever/spell=1220624"
+    },
+    "spell-1295805": {
+      "sha256": "ee9e7a1d3e92fe4095d0949fde0b897407b8e9d95ac386c6c8560377c8835ce1",
+      "url": "https://www.wowhead.com/forever/spell=1295805"
+    },
+    "spell-2329": {
+      "sha256": "407d10f6480911e50470272ccc9d91afe8bc4b7a41ce314c342ccc2a82eb1fb0",
+      "url": "https://www.wowhead.com/forever/spell=2329"
+    },
+    "spell-2671": {
+      "sha256": "be5d6ae6c836d62adbe867b6f529d408e019a40cd7bb845e35109f11e0afff3e",
+      "url": "https://www.wowhead.com/forever/spell=2671"
+    },
+    "spell-7636": {
+      "sha256": "5264e40cbddf033a88434cb8b2f1c127b0a3b758e3ddb0629c422273f729993c",
+      "url": "https://www.wowhead.com/forever/spell=7636"
+    },
+    "spell-8366": {
+      "sha256": "40eaafe5191fedd1ca0765422e993bc9da8307d2e866e980be28d31280157841",
+      "url": "https://www.wowhead.com/forever/spell=8366"
+    },
+    "spell-8368": {
+      "sha256": "6535194b25c62a651d4206c259673e8a10d7ae9e312df6c922011a6dfaf4ca38",
+      "url": "https://www.wowhead.com/forever/spell=8368"
+    },
+    "spell-8778": {
+      "sha256": "b3297d484aa8a9d2fffd40b1e03e9d573c2c7af6632b6264deb30dfc165686c0",
+      "url": "https://www.wowhead.com/forever/spell=8778"
+    },
+    "spell-9942": {
+      "sha256": "e9e13250b1bc23a2263c35c1bde77b0d8976cb6858e9845d93e5ef6dba68c824",
+      "url": "https://www.wowhead.com/forever/spell=9942"
+    },
+    "spell-9957": {
+      "sha256": "ccdf6a81c5f5b57f03fcd823186376ae6e68498970cabe43e9a033b13e28787f",
+      "url": "https://www.wowhead.com/forever/spell=9957"
+    },
+    "spell-9972": {
+      "sha256": "19eac448946c118518eab0efb99f99e18445fd6e08e69e33991a3440d1b4bcd4",
+      "url": "https://www.wowhead.com/forever/spell=9972"
+    },
+    "spell-9979": {
+      "sha256": "e810916972ec58d13b2e16cc156e9c9b1de6bdaee480434b12ce13370aee3938",
+      "url": "https://www.wowhead.com/forever/spell=9979"
+    },
+    "npc-259962": {
+      "sha256": "a3d21d19259fb6d94249ff0e53a3a923692df3fce59b00a404293206e6222b77",
+      "url": "https://www.wowhead.com/forever/npc=259962"
+    }
+  },
+  "frameReview": "Existing Forever AreaID/UiMapID bindings; Riverglades questgiver anchors agree. Ambiguous Redridge-area objective coordinates are excluded pending an exact native frame proof.",
+  "extractionErrors": []
+}

@@ -1,0 +1,37 @@
+{
+  "method": "separate Lua 5.1 VM; public API/widget fixtures; no live WoW or FPS claim",
+  "fixture": "actual static data, Alchemy, level-45 Horde Druid, map 1434; three fixture quests",
+  "workflows": {
+    "source_repeat": {
+      "seconds": 0.006496000000000002,
+      "count": 0,
+      "temporaryKiB": 37.708984375
+    },
+    "doorway": {
+      "seconds": 0.00017699999999998273,
+      "count": 2,
+      "temporaryKiB": 5.8388671875
+    },
+    "map_refresh": {
+      "seconds": 0.006809999999999983,
+      "count": 2,
+      "temporaryKiB": 47.6806640625
+    },
+    "doorwayCalls": {
+      "quests.Refresh": 1
+    },
+    "source_first": {
+      "seconds": 0.006335000000000007,
+      "count": 0,
+      "temporaryKiB": 37.708984375
+    }
+  },
+  "stationaryNativeDirtyCycle": {
+    "nativeCycles": 30,
+    "rebuilds": 1,
+    "sourceReads": 1,
+    "nativeCanvasDirty": false,
+    "pendingTimers": 0,
+    "visiblePins": 3
+  }
+}

@@ -1,0 +1,47 @@
+Referenced quest starts from DonData 1.7.0 / AllTheThings
+
+DonData source: https://github.com/WoW-Forever-Addons/dondata
+Pinned commit: 4e36d3af05afc2611e0ad7e533d94e4587670b63
+Commit date: 2026-11-26 (DonData-1.7.0)
+Data file: Data/ATT_Quests.lua
+SHA-256: 684669171786f92cda2d0c3f4880e3b0b3d4a3293fcb97e908e7b3acbf019126
+Recorded upstream ATT commit: a0a956a8fbbd11291dba42bc463fea48f192b294
+
+This file explicitly attributes its quest data to AllTheThings under MIT,
+Copyright (c) 2026 AllTheThings WoW Addon. The derived dataset is provided by
+DonCoohd; DonData's own code is MIT, Copyright (c) 2026 DonCoohd. Exact notices
+are retained in ../Licenses/AllTheThings-LICENSE.txt and ../Licenses/DonData-LICENSE.txt.
+DonData LICENSE.txt SHA-256:
+46421fde2380c5c2df80c068738e40e12dabebd6f4c766af991009029febf71a
+DonData THIRD_PARTY_LICENSES.txt SHA-256:
+625ac27343d09e14eb870976c3f59c843695f5319ad7e704c2b4fe70f0cd0439
+
+Only the MIT ATT_Quests.lua starter table is read. No DonData runtime code,
+Extra_Quests.lua, Spawns.lua, player recordings, CMaNGOS tables, ForeverDB
+tables or Questie content is imported by this supplement.
+
+Scope: 1,233 referenced single-NPC giver points fill empty starts on 1,233
+already cataloged Forever harvested quests. Existing placed starts and every
+Classic record are preserved. Quests with item starts, multiple or absent
+giver IDs, an old/zzOLD origin, invalid coordinates or an unknown quest ID
+are excluded. Quest names, levels, restrictions, prerequisite chains,
+finishers, objectives and objective indices are not imported or inferred.
+The quest count remains 6,085; the 43 observed Forever objective records and
+all existing objective and finisher placements remain unchanged.
+
+The source explicitly states its coordinates have been converted into the
+Forever map frames, including Mulgore, Eastern Plaguelands, Redridge and
+Stormwind. Its UiMap IDs and 0-100 map percentages are used as supplied and
+normalized to 0-1, without an Era-frame substitution or a second conversion.
+This is upstream reference geometry, not independent in-game validation.
+
+New points retain source="AllTheThings", sourceDataset="DonData", the pinned
+DonData revision, locationReference="ATTReference" and reference=true.
+They are not live confirmation that a quest is currently offered to this
+character. A starter location is never used as its objective or turn-in.
+The supplement does not add unaccepted quest markers or change map filters.
+
+Reproduction:
+python3 tools/import_quest_data.py --archive /path/QuestDB-v0.2.0.zip --dondata /path/DonData-1.7.0
+The importer verifies all three pinned DonData file hashes, parses only the
+selected literal table and executes no upstream Lua code.

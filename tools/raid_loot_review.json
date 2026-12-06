@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-30",
+  "meaning": "A zero current-observation count is an unknown loot catalog, not proof of no drops. Classic Era fallback and override-only rows are excluded.",
+  "raidSamples": {
+    "12118": {
+      "total": 0,
+      "specific_current_observed_items": [],
+      "sourceURL": "https://www.wowhead.com/forever/npc=12118",
+      "sourceSHA256": "fedcfdbdab56c11ed84c9651cc0c4f15f699583ca268f080cda392bd928427de"
+    },
+    "10184": {
+      "total": 0,
+      "specific_current_observed_items": [],
+      "sourceURL": "https://www.wowhead.com/forever/npc=10184",
+      "sourceSHA256": "1005fc6a7d821177457492221a93ba4bab247684facba91d74f7c6f8135fc469"
+    },
+    "12435": {
+      "total": 0,
+      "specific_current_observed_items": [],
+      "sourceURL": "https://www.wowhead.com/forever/npc=12435",
+      "sourceSHA256": "c2cc65cb49c935812339e3efbdab73b66758fe17b2a9216233e5801c4963a439"
+    },
+    "14517": {
+      "total": 0,
+      "specific_current_observed_items": [],
+      "sourceURL": "https://www.wowhead.com/forever/npc=14517",
+      "sourceSHA256": "0760c646533b271b88ca0e5569558c3646a756ac9ccc9038fc2d51092e13cd5b"
+    },
+    "15348": {
+      "total": 0,
+      "specific_current_observed_items": [],
+      "sourceURL": "https://www.wowhead.com/forever/npc=15348",
+      "sourceSHA256": "d710ed3d9c21a0d7bc60885716a33dec34b40616fcfedb1128bf0ce0f711b637"
+    },
+    "15263": {
+      "total": 0,
+      "specific_current_observed_items": [],
+      "sourceURL": "https://www.wowhead.com/forever/npc=15263",
+      "sourceSHA256": "3e6917ba4174b3e768676b87b81245db2102ddf1a81a7349c09cb7e60130b490"
+    },
+    "15956": {
+      "total": 0,
+      "specific_current_observed_items": [],
+      "sourceURL": "https://www.wowhead.com/forever/npc=15956",
+      "sourceSHA256": "a62b59179536f3820d72b76ff0b9e8e3113e0016dd9beb2fd1c9920cff2df13c"
+    }
+  }
+}

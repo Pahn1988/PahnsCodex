@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-01",
+  "target": "WoW Forever, Interface 16001",
+  "purpose": "Read-only display sources and Questie behavior reference; no foreign runtime code or assets imported",
+  "nativeSources": [
+    {
+      "file": "DungeonEntranceDataProvider.lua",
+      "url": "https://raw.githubusercontent.com/Gethe/wow-ui-source/forever/Interface/AddOns/Blizzard_SharedMapDataProviders/DungeonEntranceDataProvider.lua",
+      "bytes": 3092,
+      "sha256": "3f912566f6cdf176a1c3ea58b0189f5044ca87d556d356374a3fc823297334b1"
+    },
+    {
+      "file": "EncounterJournalDocumentation.lua",
+      "url": "https://raw.githubusercontent.com/Gethe/wow-ui-source/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated/EncounterJournalDocumentation.lua",
+      "bytes": 10471,
+      "sha256": "aa16d0aef562b74167174bdff95672b284c1a55c6caf61ee6d5a0905d38acc4c"
+    },
+    {
+      "file": "QuestDataProvider.lua",
+      "url": "https://raw.githubusercontent.com/Gethe/wow-ui-source/forever/Interface/AddOns/Blizzard_SharedMapDataProviders/QuestDataProvider.lua",
+      "bytes": 10651,
+      "sha256": "be7610338144886df30a6ad6ad597981f1f49ab309644024c0d9574fab5776ab"
+    }
+  ],
+  "questie": {
+    "repository": "https://github.com/Questie/Questie",
+    "revision": "7d9da65031be3cae23b640a34b928a763f6fa97b",
+    "files": [
+      {
+        "file": "Modules/Map/QuestieMap.lua",
+        "url": "https://github.com/Questie/Questie/blob/7d9da65031be3cae23b640a34b928a763f6fa97b/Modules/Map/QuestieMap.lua",
+        "sha256": "17948e964b10c5a3d1914ab0f159b737fc6e359e34e82f818f05624175e8b285",
+        "gitBlobSHA": "f40e73f7426183672a0b9e244a2df8798b9c9896"
+      },
+      {
+        "file": "Modules/Quest/QuestieQuest.lua",
+        "url": "https://github.com/Questie/Questie/blob/7d9da65031be3cae23b640a34b928a763f6fa97b/Modules/Quest/QuestieQuest.lua",
+        "sha256": "f97c267dad2a916e0d4e037660664a052b39335194226dfed30e79cd6028dc8c",
+        "gitBlobSHA": "0633a07cedec4b6b1d336a30c288246ed1ac3839"
+      },
+      {
+        "file": "Modules/Options/QuestieOptionsDefaults.lua",
+        "url": "https://github.com/Questie/Questie/blob/7d9da65031be3cae23b640a34b928a763f6fa97b/Modules/Options/QuestieOptionsDefaults.lua",
+        "sha256": "8330c6b6d0e3704d5c8ddf2bf7673999a4a62c25a3d9a6ad60034b31a7beb1a4",
+        "gitBlobSHA": "fbedef918549d1832b8bc51950610526832e5678"
+      }
+    ],
+    "observedBehavior": [
+      "objective drawing is grouped by objective and zone",
+      "nearby objective locations have a distance filter",
+      "separate quest/objective identities and real dungeon entrance bindings are preserved"
+    ],
+    "pahnMapsImplementation": "Independent implementation: prefer actual native quest target; otherwise one real source representative per objective and map, with all source points retained."
+  },
+  "contracts": {
+    "entrances": "GetDungeonEntrancesForMap(uiMapID) returns areaPoiID, journalInstanceID, name and public vector2 position; exact GetInstanceForGameMap identity links native rows to the existing catalog.",
+    "questDeduplication": "Visible native QuestPinTemplate uses public GetQuestID; identity is used only for display deduplication, never navigation.",
+    "nativeOwnership": "No native pin/provider removal, relocation, filter/CVar writes or changes to native click behavior."
+  }
+}

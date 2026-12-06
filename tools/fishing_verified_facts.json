@@ -1,0 +1,425 @@
+{
+  "kind": "reviewed-forever-fishing-guide",
+  "date": "2026-12-05",
+  "sourceURL": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+  "sourceSHA256": "8abe700bcedd5a09b6266713ebaf76e3795730646ddc77fb56a1fe1e2d07a7c4",
+  "sourceDateModified": "2026-12-04T13:27:59-06:00",
+  "zones": {
+    "1": {
+      "min": 1,
+      "full": 25,
+      "sourceVerified": true
+    },
+    "12": {
+      "min": 1,
+      "full": 25,
+      "sourceVerified": true
+    },
+    "14": {
+      "min": 1,
+      "full": 25,
+      "sourceVerified": true
+    },
+    "85": {
+      "min": 1,
+      "full": 25,
+      "sourceVerified": true
+    },
+    "141": {
+      "min": 1,
+      "full": 25,
+      "sourceVerified": true
+    },
+    "215": {
+      "min": 1,
+      "full": 25,
+      "sourceVerified": true
+    },
+    "17": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "38": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "40": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "130": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "148": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "718": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "719": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "1497": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "1519": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "1537": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "1581": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "1637": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "1638": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "1657": {
+      "min": 1,
+      "full": 75,
+      "sourceVerified": true
+    },
+    "10": {
+      "min": 55,
+      "full": 150,
+      "sourceVerified": true
+    },
+    "11": {
+      "min": 55,
+      "full": 150,
+      "sourceVerified": true
+    },
+    "44": {
+      "min": 55,
+      "full": 150,
+      "sourceVerified": true
+    },
+    "267": {
+      "min": 55,
+      "full": 150,
+      "sourceVerified": true
+    },
+    "331": {
+      "min": 55,
+      "full": 150,
+      "sourceVerified": true
+    },
+    "406": {
+      "min": 55,
+      "full": 150,
+      "sourceVerified": true
+    },
+    "8": {
+      "min": 130,
+      "full": 225,
+      "sourceVerified": true
+    },
+    "15": {
+      "min": 130,
+      "full": 225,
+      "sourceVerified": true
+    },
+    "33": {
+      "min": 130,
+      "full": 225,
+      "sourceVerified": true
+    },
+    "36": {
+      "min": 130,
+      "full": 225,
+      "sourceVerified": true
+    },
+    "45": {
+      "min": 130,
+      "full": 225,
+      "sourceVerified": true
+    },
+    "400": {
+      "min": 130,
+      "full": 225,
+      "sourceVerified": true
+    },
+    "405": {
+      "min": 130,
+      "full": 225,
+      "sourceVerified": true
+    },
+    "796": {
+      "min": 130,
+      "full": 225,
+      "sourceVerified": true
+    },
+    "16": {
+      "min": 205,
+      "full": 300,
+      "sourceVerified": true
+    },
+    "28": {
+      "min": 205,
+      "full": 300,
+      "sourceVerified": true
+    },
+    "47": {
+      "min": 205,
+      "full": 300,
+      "sourceVerified": true
+    },
+    "357": {
+      "min": 205,
+      "full": 300,
+      "sourceVerified": true
+    },
+    "361": {
+      "min": 205,
+      "full": 300,
+      "sourceVerified": true
+    },
+    "440": {
+      "min": 205,
+      "full": 300,
+      "sourceVerified": true
+    },
+    "490": {
+      "min": 205,
+      "full": 300,
+      "sourceVerified": true
+    },
+    "493": {
+      "min": 205,
+      "full": 300,
+      "sourceVerified": true
+    },
+    "1417": {
+      "min": 205,
+      "full": 300,
+      "sourceVerified": true
+    },
+    "1477": {
+      "min": 205,
+      "full": 300,
+      "sourceVerified": true
+    },
+    "2100": {
+      "min": 205,
+      "full": 300,
+      "sourceVerified": true
+    },
+    "297": {
+      "min": 205,
+      "full": 300,
+      "sourceVerified": true
+    },
+    "41": {
+      "min": 330,
+      "full": 425,
+      "sourceVerified": true
+    },
+    "46": {
+      "min": 330,
+      "full": 425,
+      "sourceVerified": true
+    },
+    "139": {
+      "min": 330,
+      "full": 425,
+      "sourceVerified": true
+    },
+    "618": {
+      "min": 330,
+      "full": 425,
+      "sourceVerified": true
+    },
+    "1377": {
+      "min": 330,
+      "full": 425,
+      "sourceVerified": true
+    },
+    "1977": {
+      "min": 330,
+      "full": 425,
+      "sourceVerified": true
+    },
+    "2017": {
+      "min": 330,
+      "full": 425,
+      "sourceVerified": true
+    },
+    "2057": {
+      "min": 330,
+      "full": 425,
+      "sourceVerified": true
+    },
+    "1112": {
+      "min": 330,
+      "full": 425,
+      "sourceVerified": true
+    },
+    "1222": {
+      "min": 330,
+      "full": 425,
+      "sourceVerified": true
+    },
+    "1227": {
+      "min": 330,
+      "full": 425,
+      "sourceVerified": true
+    },
+    "3140": {
+      "min": 330,
+      "full": 425,
+      "sourceVerified": true
+    },
+    "16593": {
+      "min": 1,
+      "full": 25,
+      "sourceVerified": true
+    },
+    "16591": {
+      "min": 126,
+      "full": 225,
+      "sourceVerified": true,
+      "sourceName": "Warcraft Tavern",
+      "sourceURL": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/",
+      "sourceSHA256": "e4242644499a56432754a7ac85db0def77b7b913a7015ba96664b872345dadb8"
+    }
+  },
+  "rows": [
+    {
+      "min": 1,
+      "full": 25,
+      "areaIDs": [
+        1,
+        12,
+        14,
+        85,
+        141,
+        215
+      ]
+    },
+    {
+      "min": 1,
+      "full": 75,
+      "areaIDs": [
+        17,
+        38,
+        40,
+        130,
+        148,
+        718,
+        719,
+        1497,
+        1519,
+        1537,
+        1581,
+        1637,
+        1638,
+        1657
+      ]
+    },
+    {
+      "min": 55,
+      "full": 150,
+      "areaIDs": [
+        10,
+        11,
+        44,
+        267,
+        331,
+        406
+      ]
+    },
+    {
+      "min": 130,
+      "full": 225,
+      "areaIDs": [
+        8,
+        15,
+        33,
+        36,
+        45,
+        400,
+        405,
+        796
+      ]
+    },
+    {
+      "min": 205,
+      "full": 300,
+      "areaIDs": [
+        16,
+        28,
+        47,
+        297,
+        357,
+        361,
+        440,
+        490,
+        493,
+        1417,
+        1477,
+        2100
+      ]
+    },
+    {
+      "min": 330,
+      "full": 425,
+      "areaIDs": [
+        41,
+        46,
+        139,
+        618,
+        1112,
+        1222,
+        1227,
+        1377,
+        1977,
+        2017,
+        2057,
+        3140
+      ]
+    }
+  ],
+  "note": "Published Forever guide ranges; actual source observations can override conflicting recommendations. No claim of PahnsCodex in-client testing.",
+  "reviewedRowsEqualPrevious": true,
+  "additionalSources": {
+    "Warcraft Tavern": {
+      "sourceURL": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/",
+      "sourceSHA256": "e4242644499a56432754a7ac85db0def77b7b913a7015ba96664b872345dadb8",
+      "retrieved": "2026-12-05",
+      "author": "Luxrah",
+      "explicitZones": {
+        "16591": {
+          "min": 126,
+          "full": 225
+        }
+      },
+      "meaning": "Explicit Riverglades row in the authored Forever guide; a published guide range, not a PahnsCodex live capture or a value calculated from catch observations."
+    }
+  }
+}

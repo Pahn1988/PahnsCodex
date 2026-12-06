@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01",
+  "version": "0.1.0-beta.23",
+  "baseline": "0.1.0-beta.22",
+  "baselineSHA256": "fc9737e84ced0cda79e3f12eab1accdb616a94d8d14384f7fd69742fb8132c00",
+  "allDungeonRecordsAndCoordinatesUnchanged": true,
+  "allFloorGeometryUnchanged": true,
+  "entranceBindingsChecked": 42,
+  "instancesChecked": 41,
+  "artworkFilesByteIdentical": 29,
+  "navigationCodeAndArrowByteIdentical": true,
+  "questCatalogAndGuideLootAndFishingDataUnchanged": true
+}

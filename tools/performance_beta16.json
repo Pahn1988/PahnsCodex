@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-30",
+  "baseline": "0.1.0-beta.15",
+  "current": "0.1.0-beta.16",
+  "before": {
+    "method": "separate Lua 5.1 VM; public API/widget fixtures; no live WoW or FPS claim",
+    "fixture": "actual static data, Alchemy, level-45 Horde Druid, map 1434; three fixture quests",
+    "workflows": {
+      "source_repeat": {
+        "seconds": 0.015109000000000039,
+        "count": 28,
+        "temporaryKiB": 1045.234375
+      },
+      "doorway": {
+        "seconds": 0.03306500000000001,
+        "count": 17,
+        "temporaryKiB": 2146.4482421875
+      },
+      "map_refresh": {
+        "seconds": 0.017365000000000075,
+        "count": 17,
+        "temporaryKiB": 1101.9033203125
+      },
+      "doorwayCalls": {
+        "quests.BuildCatalogDestinations": 3,
+        "professions.SourceRows": 388,
+        "quests.GetEntries": 2,
+        "sources.GetEntries": 2,
+        "professions.GetEntries": 2,
+        "quests.Refresh": 1
+      },
+      "source_first": {
+        "seconds": 0.015685000000000004,
+        "count": 28,
+        "temporaryKiB": 1045.2314453125
+      }
+    },
+    "stationaryNativeDirtyCycle": {
+      "nativeCycles": 30,
+      "rebuilds": 31,
+      "sourceReads": 31,
+      "nativeCanvasDirty": true,
+      "pendingTimers": 0,
+      "visiblePins": 3
+    }
+  },
+  "after": {
+    "method": "separate Lua 5.1 VM; public API/widget fixtures; no live WoW or FPS claim",
+    "fixture": "actual static data, Alchemy, level-45 Horde Druid, map 1434; three fixture quests",
+    "workflows": {
+      "source_repeat": {
+        "seconds": 0.011136000000000035,
+        "count": 28,
+        "temporaryKiB": 214.0302734375
+      },
+      "doorway": {
+        "seconds": 0.000200000000000089,
+        "count": 17,
+        "temporaryKiB": 5.8388671875
+      },
+      "map_refresh": {
+        "seconds": 0.00968099999999994,
+        "count": 17,
+        "temporaryKiB": 270.69921875
+      },
+      "doorwayCalls": {
+        "quests.Refresh": 1
+      },
+      "source_first": {
+        "seconds": 0.009785000000000044,
+        "count": 28,
+        "temporaryKiB": 214.02734375
+      }
+    },
+    "stationaryNativeDirtyCycle": {
+      "nativeCycles": 30,
+      "rebuilds": 1,
+      "sourceReads": 1,
+      "nativeCanvasDirty": false,
+      "pendingTimers": 0,
+      "visiblePins": 3
+    }
+  },
+  "integrity": {
+    "allDataFilesByteIdentical": true,
+    "approvedImagesByteIdentical": 25,
+    "arrowCodeAndBoundsByteIdentical": true
+  },
+  "nativeSource": {
+    "repository": "https://github.com/Gethe/wow-ui-source",
+    "revision": "d9c22e32cb240afb82bb2ecefbb78ef935333f59",
+    "files": [
+      "Interface/AddOns/Blizzard_MapCanvas/Blizzard_MapCanvas.lua",
+      "Interface/AddOns/Blizzard_MapCanvas/MapCanvas_ScrollContainerMixin.lua"
+    ]
+  }
+}

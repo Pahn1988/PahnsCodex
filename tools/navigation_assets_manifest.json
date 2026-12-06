@@ -1,0 +1,22 @@
+{
+  "kind": "original-generated-navigation-sprites",
+  "version": 1,
+  "generation": "built-in image generation",
+  "runtime_format": "BLP2-DXT5 alpha with complete mipmaps",
+  "assets": [
+    {
+      "name": "DirectionArrow",
+      "source": "artwork/navigation/DirectionArrow.png",
+      "source_sha256": "a76abd25f6158b7d299555d0df12dc8b182f5ffb4a91ee6a146cc168c4b61b8d",
+      "runtime": "PahnsCodex/Media/Navigation/DirectionArrow.blp",
+      "runtime_sha256": "86ab13269ae65ad37f30d281af1a9b9e53ab2ff98faa9f58727830a69265bf52",
+      "texture": {
+        "width": 256,
+        "height": 256,
+        "mip_levels": 9,
+        "file_bytes": 88580,
+        "texture_bytes": 87408
+      }
+    }
+  ]
+}

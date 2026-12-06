@@ -1,0 +1,6166 @@
+{
+  "kind": "reviewed-forever-profession-ranks",
+  "date": "2026-12-05",
+  "revision": "0c78f3f66eb873acfe827e05a23f17b5f17eb5f2",
+  "attInputSHA256": {
+    ".contrib/.db/forever/.config/constants/maps.lua": "22506f7ddd613ee845cf39976c3a2a3da0a986d1f594728cc852d8cbaab8686f",
+    ".contrib/.db/forever/.config/exports/ItemDB.lua": "60b804dc835f62715364b09a4749ae81ca9e724fcf715487d82ca518e0cd54f0",
+    ".contrib/.db/forever/.config/exports/Skill Level Requirements.lua": "df72b8a7eb4d5b4ab00f560eb8a40e0be8194694c90670c519182a4e06d77cbb",
+    ".contrib/.db/forever/dungeons & raids/uldaman.lua": "7473f3b658d9fd015a72ff6c5441c6be36c4faa782562f852737d866030ee949",
+    ".contrib/.db/forever/profession db/alchemy.lua": "7f88dc600d3f6d1375bc10a7867596edb0e67eae0fd3d49b54fc05b694480403",
+    ".contrib/.db/forever/profession db/blacksmithing.lua": "a57c75bb592bb096ccbecee792420326ad8b5ccbe97388638733fa5ec4f32147",
+    ".contrib/.db/forever/profession db/cooking.lua": "f8aabcda085b4cdd9f84680a668a85440637027e7c1e71c75e5e2afb9f0b535e",
+    ".contrib/.db/forever/profession db/enchanting.lua": "e404fcb9ebfd038d9ba52a8643d1e66a2eb728bcd7bc711148fd952ce286688a",
+    ".contrib/.db/forever/profession db/engineering.lua": "ad7ca8691922a00703fe50a4b37320c6b06a40872c44719bffcc6334d5e41a4a",
+    ".contrib/.db/forever/profession db/first aid.lua": "4f4af53ae09adc6c6af45eb363992ffdfa29285fa7da0cca901a639491537ca7",
+    ".contrib/.db/forever/profession db/fishing.lua": "b0224c95398237168289583bc3b139c44a7a6678ba5aaf371f4f8e9cb9a4aa66",
+    ".contrib/.db/forever/profession db/herbalism.lua": "a8e0defe9bfcd6ab7d9e5ec6e5c4106e6386b8fccc220b63bb1d2c391832dc2b",
+    ".contrib/.db/forever/profession db/leatherworking.lua": "f4172981d3970ccb559c5585a01260fd802e7b4d4185cd0e234ee742520be4ee",
+    ".contrib/.db/forever/profession db/mining.lua": "4c60ac350d5e5ff04ced62d01247ef4e94f63bc74ba85cd6aa74363990edce1f",
+    ".contrib/.db/forever/profession db/skinning.lua": "3c06ee96370a43d585415172a04a5cd99ce295f973968a5cc11b42e93b7b26e6",
+    ".contrib/.db/forever/profession db/tailoring.lua": "04cd773c0d67dd995e1e19f8ef1d6fec3ff109e7787d6a17d8971d6c0f1cc834",
+    ".contrib/.db/forever/professions/alchemy.lua": "d9bd940b4f29b7d6877cc023d69dcb3e6a81fb766ab0b4e33ac5ae6310cfc648",
+    ".contrib/.db/forever/professions/blacksmithing.lua": "0140ac27a2b33676bb4596fbfa70e5f545563bcefe0573d52ddd6b6f65d48a48",
+    ".contrib/.db/forever/professions/cooking.lua": "9bfb21160866489df8596f7782155fcc68f9591fa17d5e7915c00ccf8555b0c2",
+    ".contrib/.db/forever/professions/enchanting.lua": "1de7337769c798b4b804008898502344e65007cb82c058b7e5abdf6c71b2ef16",
+    ".contrib/.db/forever/professions/engineering.lua": "53029796892fd2038dfd47be0f3e5787e3bf656c320e7de89fbb4ce7d8b3b8a5",
+    ".contrib/.db/forever/professions/first aid.lua": "79b76a0087cbf9d191c7019feadbfa510b8d64c018f10dd89b15b3e457826208",
+    ".contrib/.db/forever/professions/fishing.lua": "ce7acdb25cf5abc394bd6d2489f2bdf5e77cb52cc2e86a582022dce4ad9ae3a9",
+    ".contrib/.db/forever/professions/herbalism.lua": "b6a3213af3d145aa8d1ad9cb59d2734988bd7addb5d451b73761b728ba1dd5b0",
+    ".contrib/.db/forever/professions/leatherworking.lua": "f20cdb1a976e8f2a1593dec726fe6d531aae6ea48737cb666e840a8c32605d23",
+    ".contrib/.db/forever/professions/mining.lua": "c8de12e07d6b8132570a24c0b468269c69b0f78e83e2fe41393b7a2a88ea4948",
+    ".contrib/.db/forever/professions/skinning.lua": "2de9e25cdd2e8c8974bad15be94d642194c953c9e32e1fa491cc92b701055374",
+    ".contrib/.db/forever/professions/tailoring.lua": "e6ee452487e14e2ba7c962cf8700ff9565ae9c40dd445fa71b3cfabcaadcb3dd",
+    ".contrib/.db/forever/zones/common vendor items.lua": "dcaed4b6878bcca8433de59c22800b9113ead3bf73ca242bdd42b2df88d57303",
+    ".contrib/.db/forever/zones/eastern kingdoms/.metadata.lua": "6f3d668b4be686d1c78b296e57f241b899c07d6c1f7bb9705b09d80d369e62a7",
+    ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua": "edf8a11e3fecc02359c1018a45ffeff1074df64d56200924c4d46f114c8d422a",
+    ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua": "48dc4503997ed1310cc137681b675b2ecaa55d5723804819b5caa8e70de17f0f",
+    ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua": "96234012016237ed79d79ebb4c0c0934b05180c4b8839cf5b6892c298aa7929d",
+    ".contrib/.db/forever/zones/eastern kingdoms/alterac mountains.lua": "48df32d56c672d84c18d4cfc6da6371e6986e84ae7a510f5481b290a2e4a448a",
+    ".contrib/.db/forever/zones/eastern kingdoms/arathi highlands.lua": "afcc3d10b778790c404ee210e82461b4d0dd2040fe9405265ebe95c66ab9c04a",
+    ".contrib/.db/forever/zones/eastern kingdoms/badlands.lua": "74c699d523758a1fb80c189eda0d09e73c14ee532a2cf174741d72a631554c78",
+    ".contrib/.db/forever/zones/eastern kingdoms/blackrock mountain.lua": "90c8e08b0cfda7207e28a9c290df8c0821ac963f6369a0d6e002c8d3889ecb02",
+    ".contrib/.db/forever/zones/eastern kingdoms/blasted lands.lua": "d362f1b768fa47394f81ace5b82d990861602775e5ac2df661e9ac28e61ce69e",
+    ".contrib/.db/forever/zones/eastern kingdoms/burning steppes.lua": "05548e5720c333caaf59bb130fbda334edaea55fb9ac27efdcd325466f50c309",
+    ".contrib/.db/forever/zones/eastern kingdoms/deadwind pass.lua": "e9839238d68e199119a9f31616141fa0613e0b7dc65a507ad7b89f7aed9a7b37",
+    ".contrib/.db/forever/zones/eastern kingdoms/deeprun tram.lua": "585b58c97a764d702a7ec1c2a5b46e9b0616f6cf19912cafcf7267959b1323ff",
+    ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua": "ea731019134b9b898f64706f9a860b770f82d8b9cbdee9488711bbc5bf64d439",
+    ".contrib/.db/forever/zones/eastern kingdoms/duskwood.lua": "c47219dbb99862f7bd9948b15319da4f88daba096b215c7c2e78c9e01bb13fac",
+    ".contrib/.db/forever/zones/eastern kingdoms/eastern plaguelands.lua": "72640e1e705924d381478258b7a2e35811be36bc16c0367d1025cc390eed8dab",
+    ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua": "cf90fd2b790f478488ec059756558304d342617d104b97b1c1e63fa9c33d4ac1",
+    ".contrib/.db/forever/zones/eastern kingdoms/hillsbrad foothills.lua": "ad90397184de726832dea63d311e2e5ae1516a99d7c1e75afb05b99404c3c9ca",
+    ".contrib/.db/forever/zones/eastern kingdoms/loch modan.lua": "35a2a31167adde1b68d01e5cc6d50c6abf4c067c23d164877b5f60dd0c3b03a6",
+    ".contrib/.db/forever/zones/eastern kingdoms/redridge mountains.lua": "396e9db2e1130e190b0597bd307c01fa8a00e18398b8c51062de64279bd8789d",
+    ".contrib/.db/forever/zones/eastern kingdoms/riverglades.lua": "e3774e6eb460bbd663a7c7c98afefda939004f7433298a79f509d00fa5806461",
+    ".contrib/.db/forever/zones/eastern kingdoms/searing gorge.lua": "a9bc62ac014937db759b44a0f119f80170ded87591266a11b830c3d733a6b4c6",
+    ".contrib/.db/forever/zones/eastern kingdoms/silverpine forest.lua": "2a94d953e171778bd7d526544d683b32b676f56633c5bae5e6ba44b6098ccc7f",
+    ".contrib/.db/forever/zones/eastern kingdoms/stranglethorn vale.lua": "da139abe65a03dbc51f62cb90a8daf7d8a51999da2fa4f1e2a82eba567b9fd09",
+    ".contrib/.db/forever/zones/eastern kingdoms/swamp of sorrows.lua": "23f4552f083406492de8b187bbe7bbee6125a2875a1003b53988e701f1f7d2c8",
+    ".contrib/.db/forever/zones/eastern kingdoms/the hinterlands.lua": "6649351422efbdd885f71aa9e98b5832e2ae1a4815f1f667018ac1780c780024",
+    ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua": "084f68d7b8aabbd0d760a8ac834fa040e5104eef541e23247a0cb58509e18770",
+    ".contrib/.db/forever/zones/eastern kingdoms/western plaguelands.lua": "c0cd59c0aa91534ef94a283b4d4590cb263e51c1209329e6dcea3da06b90c82e",
+    ".contrib/.db/forever/zones/eastern kingdoms/westfall.lua": "e2fe1f5a85721bb4d8e33324ab3779fd926b2c5de4917e91f221cc8c75b38031",
+    ".contrib/.db/forever/zones/eastern kingdoms/wetlands.lua": "95ce8560e1b8c853c06e4cbcf02d4dd20f4e34368771676e39be35e264a19f0a",
+    ".contrib/.db/forever/zones/kalimdor/.metadata.lua": "e01b7494b888e57131aa1dc16996322db1a7c671babe31a1e0687e5a762aff3c",
+    ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua": "b27085e4f604cb001063bb3db2aef32c00f023aa66230f532e098520b6af4b90",
+    ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua": "3274d25661952ffb4ad11a9d60c7cc6efabfbaf71cec8e7b4d747eb69a3033ae",
+    ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua": "f3dcc38317fdf45f6afd9a0ee280306bdc5d54afcd873832b6505647a6a323d1",
+    ".contrib/.db/forever/zones/kalimdor/ashenvale.lua": "cfe54863f0a2ed38360851b96df77b1a5cb9312797647a148b2f435dd19f9d39",
+    ".contrib/.db/forever/zones/kalimdor/azshara.lua": "f2c57687327fb61e13dedceb3e9fe35567b8106ee896ad6df13005c211f3e321",
+    ".contrib/.db/forever/zones/kalimdor/darkshore.lua": "452230ca31e2991862ce94afd113c6adaf9d3da67087874f89c3413628331f69",
+    ".contrib/.db/forever/zones/kalimdor/desolace.lua": "8863028b38d684c09c74accf15c9cc6b80c83c0f1e12b72a5890f79e6ebdad24",
+    ".contrib/.db/forever/zones/kalimdor/durotar.lua": "88f09a41d88d7c47080a87bb29065ab48667cf69dd7963c52ea13a07b323f6f8",
+    ".contrib/.db/forever/zones/kalimdor/dustwallow marsh.lua": "ea30f43150ea7aaa73806e11bfd5372ea6848a3efa3ae172510bf250fd32dd1d",
+    ".contrib/.db/forever/zones/kalimdor/felwood.lua": "b4f59ba4072835e7a564c2348faaeba7f5dc6403d4a9c00e334c0cdf197495f8",
+    ".contrib/.db/forever/zones/kalimdor/feralas.lua": "02e8ff47d025182c1154d093e310b2fcbd4a3b9e499a6e5308a2c70eeac4a8f1",
+    ".contrib/.db/forever/zones/kalimdor/moonglade.lua": "cccc3779824adaf4b032598467c98e0e643604432f09ca765f439a49321b33d1",
+    ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua": "40e381e381ee1739abd3d2f2fcbb24394611a97bfc230137ab97d4c415282760",
+    ".contrib/.db/forever/zones/kalimdor/mulgore.lua": "10e20f47e86549a7b06bd3772aee5b1154170161312bd07699b7061a2e5167ad",
+    ".contrib/.db/forever/zones/kalimdor/shendralas.lua": "0a2ae33053f3c72aec24ff38fca60d645ba6c2d1be487a5d3c678cceb5622178",
+    ".contrib/.db/forever/zones/kalimdor/silithus.lua": "a5bca46c967b096f864611e7e552e58eec87fede844454fc406eccbc94a50c2a",
+    ".contrib/.db/forever/zones/kalimdor/stonetalon mountains.lua": "a50ce2eaae5fb4f85fe0ec64f002e1bc465bf9111421c3cf60f09bd88a6622fa",
+    ".contrib/.db/forever/zones/kalimdor/tanaris.lua": "2993edc11da86d1d160b52123b185e54ec6423909d8b41e5f239a0a0be073bb3",
+    ".contrib/.db/forever/zones/kalimdor/teldrassil.lua": "fc6f3bacbb7a0d4bf8268de0b3ac531e4c4d085173824483a83cd5591e2132d5",
+    ".contrib/.db/forever/zones/kalimdor/the barrens.lua": "e6cad8175ac96a207ee98437640f89e12816d48817ff933475b08259beeb0709",
+    ".contrib/.db/forever/zones/kalimdor/thousand needles.lua": "7eb4eba3d435cb57e88db91bb234324f506ca015c46c70c41d904449d770185b",
+    ".contrib/.db/forever/zones/kalimdor/timbermaw hold.lua": "720be2df0d749ae347f7ade53a905c93e5569419c84164579ac84312105f3311",
+    ".contrib/.db/forever/zones/kalimdor/un'goro crater.lua": "753d692535e2c593e9dcd40abedfc0f950f0cff28ceba25e586c4463037186fe",
+    ".contrib/.db/forever/zones/kalimdor/winterspring.lua": "60c1f7a7027f0dcde579f0611795b8cc2f9a028d1baaf3540c7ddbafe2975283",
+    ".contrib/.db/forever/zones/zephras isle.lua": "2173d9673c44125f2ac39ca88f3b956f41221e865ece197e0dc04a68bfd824af"
+  },
+  "guides": [
+    {
+      "professionID": 171,
+      "url": "https://www.wowhead.com/forever/guide/professions/alchemy-overview-trainer-locations-recipes",
+      "sha256": "d4d08abcc5c410792902a6a8b23e0798971fdadfa01a5a1f6c798f74f71d5aea"
+    },
+    {
+      "professionID": 164,
+      "url": "https://www.wowhead.com/forever/guide/professions/blacksmithing/overview",
+      "sha256": "2c518b4b9b287f145cd2b8a250ed154603e6794c8a28641cef3649ecb53d6248"
+    },
+    {
+      "professionID": 333,
+      "url": "https://www.wowhead.com/forever/guide/professions/enchanting/overview",
+      "sha256": "899289dccf9bee401136c012d351da65122e51d0ad9118cfb6e80f1e5e622385"
+    },
+    {
+      "professionID": 202,
+      "url": "https://www.wowhead.com/forever/guide/professions/engineering-overview-trainer-locations-recipes",
+      "sha256": "38cf75b739cedf494d971e15224cc87a69dd59b8d3bfaec172e6233d00875668"
+    },
+    {
+      "professionID": 165,
+      "url": "https://www.wowhead.com/forever/guide/professions/leatherworking-overview-trainer-locations-recipes",
+      "sha256": "18fef47af640bcf1e46849dd1f846e939e90a42a57c9be4aef208fc90718e159"
+    },
+    {
+      "professionID": 197,
+      "url": "https://www.wowhead.com/forever/guide/professions/tailoring-overview-trainer-locations-recipes",
+      "sha256": "1002b3d466db80b0af19e2253aaaae2ca7f93856469f7db26fd9e1dd959a436e"
+    },
+    {
+      "professionID": 182,
+      "url": "https://www.wowhead.com/forever/guide/professions/herbalism/overview-leveling",
+      "sha256": "a28382f06053c3efedbb63b62cb7683d1176aad44fda7215f93e8d1c2e3c4394"
+    },
+    {
+      "professionID": 186,
+      "url": "https://www.wowhead.com/forever/guide/professions/mining/overview-leveling",
+      "sha256": "36ffa183903de35555b44d34387fd7ecb0b72ef97bd20be5d3299f356ebaf936"
+    },
+    {
+      "professionID": 393,
+      "url": "https://www.wowhead.com/forever/guide/professions/skinning/overview-leveling",
+      "sha256": "139dd9c0a0e665b9434401beb51658ec4522ae2b97f2ac04c9ddc2399a2ea12e"
+    },
+    {
+      "professionID": 185,
+      "url": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling",
+      "sha256": "60f195d6a569cc8f36142ff8bb773338cddaa328df42c21b9d760c93e3e2a8aa"
+    },
+    {
+      "professionID": 129,
+      "url": "https://www.wowhead.com/forever/guide/professions/first-aid/overview",
+      "sha256": "125b8f5375e315d75c2afe2f5f65b278a1c83eb1d27a6296f0469414959d2e59"
+    },
+    {
+      "professionID": 356,
+      "url": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+      "sha256": "e293a4b2152defcae30f07f7d00046133948d07d27e40354b2e85f2d9d907ade"
+    }
+  ],
+  "professions": {
+    "129": {
+      "id": 129,
+      "names": {
+        "enUS": "First Aid",
+        "deDE": "Erste Hilfe"
+      },
+      "ranks": [
+        {
+          "tier": 1,
+          "spellID": 3273,
+          "cap": 75,
+          "method": "trainer",
+          "requiredSkill": 0,
+          "sourceRefs": [
+            {
+              "npcID": 2326,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 2327,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 2329,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 2798,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 3181,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 3373,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 4211,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 4591,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 5150,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 5759,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 5939,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 5943,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 6094,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 251977,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 257007,
+              "selector": "FIRST_AID_APPRENTICE"
+            },
+            {
+              "npcID": 257018,
+              "selector": "FIRST_AID_APPRENTICE"
+            }
+          ],
+          "requiredLevel": 5,
+          "id": "rank:129:1"
+        },
+        {
+          "tier": 2,
+          "spellID": 3274,
+          "cap": 150,
+          "method": "trainer",
+          "requiredSkill": 50,
+          "sourceRefs": [
+            {
+              "npcID": 2326,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 2327,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 2329,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 2798,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 3181,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 3373,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 4211,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 4591,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 5150,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 5759,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 5939,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 5943,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 6094,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 251977,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 257007,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            },
+            {
+              "npcID": 257018,
+              "selector": "FIRST_AID_JOURNEYMAN"
+            }
+          ],
+          "requiredLevel": 10,
+          "id": "rank:129:2"
+        },
+        {
+          "tier": 3,
+          "spellID": 7924,
+          "cap": 225,
+          "method": "book",
+          "requiredSkill": 125,
+          "sourceRefs": [
+            {
+              "npcID": 2805
+            },
+            {
+              "npcID": 13476
+            }
+          ],
+          "itemID": 16084,
+          "itemName": "Expert First Aid - Under Wraps",
+          "id": "rank:129:3"
+        },
+        {
+          "tier": 4,
+          "spellID": 10846,
+          "cap": 300,
+          "method": "quest",
+          "requiredSkill": 225,
+          "sourceRefs": [
+            {
+              "npcID": 12939,
+              "questID": 6624,
+              "questName": "Triage"
+            },
+            {
+              "npcID": 12920,
+              "questID": 6622,
+              "questName": "Triage"
+            }
+          ],
+          "requiredLevel": 35,
+          "id": "rank:129:4"
+        }
+      ]
+    },
+    "164": {
+      "id": 164,
+      "names": {
+        "enUS": "Blacksmithing",
+        "deDE": "Schmiedekunst"
+      },
+      "ranks": [
+        {
+          "tier": 1,
+          "spellID": 2018,
+          "cap": 75,
+          "method": "trainer",
+          "requiredSkill": 0,
+          "sourceRefs": [
+            {
+              "npcID": 514,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 957,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 1241,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 3174,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 3557,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 4605,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 5513,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 6299,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 10266,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 10277,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 10278,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 251913,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 256658,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            },
+            {
+              "npcID": 259250,
+              "selector": "BLACKSMITHING_APPRENTICE"
+            }
+          ],
+          "requiredLevel": 5,
+          "id": "rank:164:1"
+        },
+        {
+          "tier": 2,
+          "spellID": 3100,
+          "cap": 150,
+          "method": "trainer",
+          "requiredSkill": 50,
+          "sourceRefs": [
+            {
+              "npcID": 1383,
+              "selector": "BLACKSMITHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 2998,
+              "selector": "BLACKSMITHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3136,
+              "selector": "BLACKSMITHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3478,
+              "selector": "BLACKSMITHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 4596,
+              "selector": "BLACKSMITHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5511,
+              "selector": "BLACKSMITHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 10276,
+              "selector": "BLACKSMITHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 252479,
+              "selector": "BLACKSMITHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 276067,
+              "selector": "BLACKSMITHING_JOURNEYMAN"
+            }
+          ],
+          "requiredLevel": 10,
+          "id": "rank:164:2"
+        },
+        {
+          "tier": 3,
+          "spellID": 3538,
+          "cap": 225,
+          "method": "trainer",
+          "requiredSkill": 125,
+          "sourceRefs": [
+            {
+              "npcID": 3355,
+              "selector": "BLACKSMITHING_EXPERT"
+            },
+            {
+              "npcID": 4258,
+              "selector": "BLACKSMITHING_EXPERT"
+            },
+            {
+              "npcID": 28694,
+              "selector": "BLACKSMITHING_EXPERT"
+            }
+          ],
+          "requiredLevel": 20,
+          "id": "rank:164:3"
+        },
+        {
+          "tier": 4,
+          "spellID": 9785,
+          "cap": 300,
+          "method": "trainer",
+          "requiredSkill": 200,
+          "sourceRefs": [
+            {
+              "npcID": 2836,
+              "selector": "BLACKSMITHING_ARTISAN"
+            }
+          ],
+          "requiredLevel": 35,
+          "id": "rank:164:4"
+        }
+      ]
+    },
+    "165": {
+      "id": 165,
+      "names": {
+        "enUS": "Leatherworking",
+        "deDE": "Lederverarbeitung"
+      },
+      "ranks": [
+        {
+          "tier": 1,
+          "spellID": 2108,
+          "cap": 75,
+          "method": "trainer",
+          "requiredSkill": 0,
+          "sourceRefs": [
+            {
+              "npcID": 223,
+              "selector": "LEATHERWORKING_APPRENTICE"
+            },
+            {
+              "npcID": 1466,
+              "selector": "LEATHERWORKING_APPRENTICE"
+            },
+            {
+              "npcID": 1632,
+              "selector": "LEATHERWORKING_APPRENTICE"
+            },
+            {
+              "npcID": 3008,
+              "selector": "LEATHERWORKING_APPRENTICE"
+            },
+            {
+              "npcID": 3069,
+              "selector": "LEATHERWORKING_APPRENTICE"
+            },
+            {
+              "npcID": 3549,
+              "selector": "LEATHERWORKING_APPRENTICE"
+            },
+            {
+              "npcID": 3605,
+              "selector": "LEATHERWORKING_APPRENTICE"
+            },
+            {
+              "npcID": 5811,
+              "selector": "LEATHERWORKING_APPRENTICE"
+            },
+            {
+              "npcID": 7088,
+              "selector": "LEATHERWORKING_APPRENTICE"
+            },
+            {
+              "npcID": 11083,
+              "selector": "LEATHERWORKING_APPRENTICE"
+            },
+            {
+              "npcID": 11096,
+              "selector": "LEATHERWORKING_APPRENTICE"
+            },
+            {
+              "npcID": 251993,
+              "selector": "LEATHERWORKING_APPRENTICE"
+            }
+          ],
+          "requiredLevel": 5,
+          "id": "rank:165:1"
+        },
+        {
+          "tier": 2,
+          "spellID": 3104,
+          "cap": 150,
+          "method": "trainer",
+          "requiredSkill": 50,
+          "sourceRefs": [
+            {
+              "npcID": 1385,
+              "selector": "LEATHERWORKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3365,
+              "selector": "LEATHERWORKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3703,
+              "selector": "LEATHERWORKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3967,
+              "selector": "LEATHERWORKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 4588,
+              "selector": "LEATHERWORKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5127,
+              "selector": "LEATHERWORKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5564,
+              "selector": "LEATHERWORKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 8153,
+              "selector": "LEATHERWORKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 11081,
+              "selector": "LEATHERWORKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 11084,
+              "selector": "LEATHERWORKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 252376,
+              "selector": "LEATHERWORKING_JOURNEYMAN"
+            }
+          ],
+          "requiredLevel": 10,
+          "id": "rank:165:2"
+        },
+        {
+          "tier": 3,
+          "spellID": 3811,
+          "cap": 225,
+          "method": "trainer",
+          "requiredSkill": 125,
+          "sourceRefs": [
+            {
+              "npcID": 3007,
+              "selector": "LEATHERWORKING_EXPERT"
+            },
+            {
+              "npcID": 4212,
+              "selector": "LEATHERWORKING_EXPERT"
+            },
+            {
+              "npcID": 255721,
+              "selector": "LEATHERWORKING_EXPERT"
+            }
+          ],
+          "requiredLevel": 20,
+          "id": "rank:165:3"
+        },
+        {
+          "tier": 4,
+          "spellID": 10662,
+          "cap": 300,
+          "method": "trainer",
+          "requiredSkill": 200,
+          "sourceRefs": [
+            {
+              "npcID": 11097,
+              "selector": "LEATHERWORKING_ARTISAN"
+            },
+            {
+              "npcID": 11098,
+              "selector": "LEATHERWORKING_ARTISAN"
+            }
+          ],
+          "requiredLevel": 35,
+          "id": "rank:165:4"
+        }
+      ]
+    },
+    "171": {
+      "id": 171,
+      "names": {
+        "enUS": "Alchemy",
+        "deDE": "Alchemie"
+      },
+      "ranks": [
+        {
+          "tier": 1,
+          "spellID": 2259,
+          "cap": 75,
+          "method": "trainer",
+          "requiredSkill": 0,
+          "sourceRefs": [
+            {
+              "npcID": 1215,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 1246,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 1470,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 2132,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 3184,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 3603,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 5500,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 11041,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 11044,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 11046,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 11047,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 253004,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 257005,
+              "selector": "ALCHEMY_APPRENTICE"
+            },
+            {
+              "npcID": 257019,
+              "selector": "ALCHEMY_APPRENTICE"
+            }
+          ],
+          "requiredLevel": 5,
+          "id": "rank:171:1"
+        },
+        {
+          "tier": 2,
+          "spellID": 3101,
+          "cap": 150,
+          "method": "trainer",
+          "requiredSkill": 50,
+          "sourceRefs": [
+            {
+              "npcID": 2391,
+              "selector": "ALCHEMY_JOURNEYMAN"
+            },
+            {
+              "npcID": 2837,
+              "selector": "ALCHEMY_JOURNEYMAN"
+            },
+            {
+              "npcID": 3009,
+              "selector": "ALCHEMY_JOURNEYMAN"
+            },
+            {
+              "npcID": 3347,
+              "selector": "ALCHEMY_JOURNEYMAN"
+            },
+            {
+              "npcID": 3964,
+              "selector": "ALCHEMY_JOURNEYMAN"
+            },
+            {
+              "npcID": 4609,
+              "selector": "ALCHEMY_JOURNEYMAN"
+            },
+            {
+              "npcID": 4900,
+              "selector": "ALCHEMY_JOURNEYMAN"
+            },
+            {
+              "npcID": 5177,
+              "selector": "ALCHEMY_JOURNEYMAN"
+            },
+            {
+              "npcID": 5499,
+              "selector": "ALCHEMY_JOURNEYMAN"
+            }
+          ],
+          "requiredLevel": 10,
+          "id": "rank:171:2"
+        },
+        {
+          "tier": 3,
+          "spellID": 3464,
+          "cap": 225,
+          "method": "trainer",
+          "requiredSkill": 125,
+          "sourceRefs": [
+            {
+              "npcID": 4160,
+              "selector": "ALCHEMY_EXPERT"
+            },
+            {
+              "npcID": 4611,
+              "selector": "ALCHEMY_EXPERT"
+            },
+            {
+              "npcID": 11042,
+              "selector": "ALCHEMY_EXPERT"
+            },
+            {
+              "npcID": 246795,
+              "selector": "ALCHEMY_EXPERT"
+            },
+            {
+              "npcID": 275322,
+              "selector": "ALCHEMY_EXPERT"
+            }
+          ],
+          "requiredLevel": 20,
+          "id": "rank:171:3"
+        },
+        {
+          "tier": 4,
+          "spellID": 11611,
+          "cap": 300,
+          "method": "trainer",
+          "requiredSkill": 200,
+          "sourceRefs": [
+            {
+              "npcID": 1386,
+              "selector": "ALCHEMY_ARTISAN"
+            },
+            {
+              "npcID": 7948,
+              "selector": "ALCHEMY_ARTISAN"
+            },
+            {
+              "npcID": 259585,
+              "selector": "ALCHEMY_ARTISAN"
+            }
+          ],
+          "requiredLevel": 35,
+          "id": "rank:171:4"
+        }
+      ]
+    },
+    "182": {
+      "id": 182,
+      "names": {
+        "enUS": "Herbalism",
+        "deDE": "Kräuterkunde"
+      },
+      "ranks": [
+        {
+          "tier": 1,
+          "spellID": 2366,
+          "cap": 75,
+          "method": "trainer",
+          "requiredSkill": 0,
+          "sourceRefs": [
+            {
+              "npcID": 812,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 908,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 1218,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 1458,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 1473,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 2114,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 2390,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 2856,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 3013,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 3185,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 3404,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 3604,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 3965,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 4204,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 4614,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 4898,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 5137,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 5500,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 5502,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 5566,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 8146,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 12025,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 247223,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 254345,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 257021,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 267326,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 267329,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 267332,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 267335,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 267338,
+              "selector": "HERBALISM_APPRENTICE"
+            },
+            {
+              "npcID": 275321,
+              "selector": "HERBALISM_APPRENTICE"
+            }
+          ],
+          "requiredLevel": 5,
+          "id": "rank:182:1"
+        },
+        {
+          "tier": 2,
+          "spellID": 2368,
+          "cap": 150,
+          "method": "trainer",
+          "requiredSkill": 50,
+          "sourceRefs": [
+            {
+              "npcID": 812,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 908,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 1218,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 1458,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 1473,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 2114,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 2390,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 2856,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 3013,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 3185,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 3404,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 3604,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 3965,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 4204,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 4614,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 4898,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 5137,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 5500,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 5502,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 5566,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 8146,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 12025,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 254345,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 257021,
+              "selector": "HERBALISM_JOURNEYMAN"
+            },
+            {
+              "npcID": 275321,
+              "selector": "HERBALISM_JOURNEYMAN"
+            }
+          ],
+          "requiredLevel": 10,
+          "id": "rank:182:2"
+        },
+        {
+          "tier": 3,
+          "spellID": 3570,
+          "cap": 225,
+          "method": "trainer",
+          "requiredSkill": 125,
+          "sourceRefs": [
+            {
+              "npcID": 812,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 908,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 1218,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 1458,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 1473,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 2114,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 2390,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 2856,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 3013,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 3185,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 3404,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 3604,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 3965,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 4204,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 4614,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 4898,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 5137,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 5500,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 5502,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 5566,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 8146,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 12025,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 254345,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 257021,
+              "selector": "HERBALISM_EXPERT"
+            },
+            {
+              "npcID": 275321,
+              "selector": "HERBALISM_EXPERT"
+            }
+          ],
+          "requiredLevel": 20,
+          "id": "rank:182:3"
+        },
+        {
+          "tier": 4,
+          "spellID": 11993,
+          "cap": 300,
+          "method": "trainer",
+          "requiredSkill": 200,
+          "sourceRefs": [
+            {
+              "npcID": 812,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 908,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 1218,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 1458,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 1473,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 2114,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 2390,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 2856,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 3013,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 3185,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 3404,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 3604,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 3965,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 4204,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 4614,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 4898,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 5137,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 5500,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 5502,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 5566,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 8146,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 12025,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 254345,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 257021,
+              "selector": "HERBALISM_ARTISAN"
+            },
+            {
+              "npcID": 275321,
+              "selector": "HERBALISM_ARTISAN"
+            }
+          ],
+          "requiredLevel": 35,
+          "id": "rank:182:4"
+        }
+      ]
+    },
+    "185": {
+      "id": 185,
+      "names": {
+        "enUS": "Cooking",
+        "deDE": "Kochkunst"
+      },
+      "ranks": [
+        {
+          "tier": 1,
+          "spellID": 2550,
+          "cap": 75,
+          "method": "trainer",
+          "requiredSkill": 0,
+          "sourceRefs": [
+            {
+              "npcID": 1355,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 1382,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 1430,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 1699,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 3026,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 3067,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 3087,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 3191,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 3399,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 4210,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 4552,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 5159,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 5482,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 6286,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 8306,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 244512,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 249968,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 251905,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 252084,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 256655,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 257006,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 265944,
+              "selector": "COOKING_APPRENTICE"
+            },
+            {
+              "npcID": 267000,
+              "selector": "COOKING_APPRENTICE"
+            }
+          ],
+          "requiredLevel": 5,
+          "id": "rank:185:1"
+        },
+        {
+          "tier": 2,
+          "spellID": 3102,
+          "cap": 150,
+          "method": "trainer",
+          "requiredSkill": 50,
+          "sourceRefs": [
+            {
+              "npcID": 1355,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 1382,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 1430,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 1699,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3026,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3067,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3087,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3191,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3399,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 4210,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 4552,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5159,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5482,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 6286,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 8306,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 244512,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 249968,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 251905,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 252084,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 256655,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 257006,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 265944,
+              "selector": "COOKING_JOURNEYMAN"
+            },
+            {
+              "npcID": 267000,
+              "selector": "COOKING_JOURNEYMAN"
+            }
+          ],
+          "requiredLevel": 10,
+          "id": "rank:185:2"
+        },
+        {
+          "tier": 3,
+          "spellID": 3413,
+          "cap": 225,
+          "method": "book",
+          "requiredSkill": 125,
+          "sourceRefs": [
+            {
+              "npcID": 3955
+            },
+            {
+              "npcID": 12033
+            }
+          ],
+          "itemID": 16072,
+          "itemName": "Expert Cookbook",
+          "id": "rank:185:3"
+        },
+        {
+          "tier": 4,
+          "spellID": 18260,
+          "cap": 300,
+          "method": "quest",
+          "requiredSkill": 225,
+          "sourceRefs": [
+            {
+              "npcID": 8125,
+              "questID": 6610,
+              "questName": "Clamlette Surprise"
+            }
+          ],
+          "requiredLevel": 35,
+          "id": "rank:185:4"
+        }
+      ]
+    },
+    "186": {
+      "id": 186,
+      "names": {
+        "enUS": "Mining",
+        "deDE": "Bergbau"
+      },
+      "ranks": [
+        {
+          "tier": 1,
+          "spellID": 2575,
+          "cap": 75,
+          "method": "trainer",
+          "requiredSkill": 0,
+          "sourceRefs": [
+            {
+              "npcID": 1681,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 1701,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 3001,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 3137,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 3175,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 3357,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 3555,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 4254,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 4598,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 5392,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 5513,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 6297,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 8128,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 247226,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 252388,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 255891,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 257022,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 267325,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 267328,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 267331,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 267334,
+              "selector": "MINING_APPRENTICE"
+            },
+            {
+              "npcID": 267337,
+              "selector": "MINING_APPRENTICE"
+            }
+          ],
+          "requiredLevel": 5,
+          "id": "rank:186:1"
+        },
+        {
+          "tier": 2,
+          "spellID": 2576,
+          "cap": 150,
+          "method": "trainer",
+          "requiredSkill": 50,
+          "sourceRefs": [
+            {
+              "npcID": 1681,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 1701,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3001,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3137,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3175,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3357,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3555,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 4254,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 4598,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5392,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5513,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 6297,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 8128,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 252388,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 255891,
+              "selector": "MINING_JOURNEYMAN"
+            },
+            {
+              "npcID": 257022,
+              "selector": "MINING_JOURNEYMAN"
+            }
+          ],
+          "requiredLevel": 10,
+          "id": "rank:186:2"
+        },
+        {
+          "tier": 3,
+          "spellID": 3564,
+          "cap": 225,
+          "method": "trainer",
+          "requiredSkill": 125,
+          "sourceRefs": [
+            {
+              "npcID": 1681,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 1701,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 3001,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 3137,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 3175,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 3357,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 3555,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 4254,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 4598,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 5392,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 5513,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 6297,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 8128,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 252388,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 255891,
+              "selector": "MINING_EXPERT"
+            },
+            {
+              "npcID": 257022,
+              "selector": "MINING_EXPERT"
+            }
+          ],
+          "requiredLevel": 20,
+          "id": "rank:186:3"
+        },
+        {
+          "tier": 4,
+          "spellID": 10248,
+          "cap": 300,
+          "method": "trainer",
+          "requiredSkill": 200,
+          "sourceRefs": [
+            {
+              "npcID": 1681,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 1701,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 3001,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 3137,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 3175,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 3357,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 3555,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 4254,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 4598,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 5392,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 5513,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 6297,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 8128,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 252388,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 255891,
+              "selector": "MINING_ARTISAN"
+            },
+            {
+              "npcID": 257022,
+              "selector": "MINING_ARTISAN"
+            }
+          ],
+          "requiredLevel": 35,
+          "id": "rank:186:4"
+        }
+      ]
+    },
+    "197": {
+      "id": 197,
+      "names": {
+        "enUS": "Tailoring",
+        "deDE": "Schneiderei"
+      },
+      "ranks": [
+        {
+          "tier": 1,
+          "spellID": 3908,
+          "cap": 75,
+          "method": "trainer",
+          "requiredSkill": 0,
+          "sourceRefs": [
+            {
+              "npcID": 1103,
+              "selector": "TAILORING_APPRENTICE"
+            },
+            {
+              "npcID": 1703,
+              "selector": "TAILORING_APPRENTICE"
+            },
+            {
+              "npcID": 2855,
+              "selector": "TAILORING_APPRENTICE"
+            },
+            {
+              "npcID": 3484,
+              "selector": "TAILORING_APPRENTICE"
+            },
+            {
+              "npcID": 3523,
+              "selector": "TAILORING_APPRENTICE"
+            },
+            {
+              "npcID": 4193,
+              "selector": "TAILORING_APPRENTICE"
+            },
+            {
+              "npcID": 11048,
+              "selector": "TAILORING_APPRENTICE"
+            },
+            {
+              "npcID": 11050,
+              "selector": "TAILORING_APPRENTICE"
+            },
+            {
+              "npcID": 11051,
+              "selector": "TAILORING_APPRENTICE"
+            }
+          ],
+          "requiredLevel": 5,
+          "id": "rank:197:1"
+        },
+        {
+          "tier": 2,
+          "spellID": 3909,
+          "cap": 150,
+          "method": "trainer",
+          "requiredSkill": 50,
+          "sourceRefs": [
+            {
+              "npcID": 2627,
+              "selector": "TAILORING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3004,
+              "selector": "TAILORING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3363,
+              "selector": "TAILORING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3704,
+              "selector": "TAILORING_JOURNEYMAN"
+            },
+            {
+              "npcID": 4159,
+              "selector": "TAILORING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5153,
+              "selector": "TAILORING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5567,
+              "selector": "TAILORING_JOURNEYMAN"
+            },
+            {
+              "npcID": 11049,
+              "selector": "TAILORING_JOURNEYMAN"
+            },
+            {
+              "npcID": 251991,
+              "selector": "TAILORING_JOURNEYMAN"
+            },
+            {
+              "npcID": 252380,
+              "selector": "TAILORING_JOURNEYMAN"
+            }
+          ],
+          "requiredLevel": 10,
+          "id": "rank:197:2"
+        },
+        {
+          "tier": 3,
+          "spellID": 3910,
+          "cap": 225,
+          "method": "trainer",
+          "requiredSkill": 125,
+          "sourceRefs": [
+            {
+              "npcID": 1300,
+              "selector": "TAILORING_EXPERT"
+            },
+            {
+              "npcID": 1346,
+              "selector": "TAILORING_EXPERT"
+            },
+            {
+              "npcID": 4576,
+              "selector": "TAILORING_EXPERT"
+            },
+            {
+              "npcID": 251972,
+              "selector": "TAILORING_EXPERT"
+            },
+            {
+              "npcID": 255724,
+              "selector": "TAILORING_EXPERT"
+            }
+          ],
+          "requiredLevel": 20,
+          "id": "rank:197:3"
+        },
+        {
+          "tier": 4,
+          "spellID": 12180,
+          "cap": 300,
+          "method": "trainer",
+          "requiredSkill": 200,
+          "sourceRefs": [
+            {
+              "npcID": 2399,
+              "selector": "TAILORING_ARTISAN"
+            },
+            {
+              "npcID": 11052,
+              "selector": "TAILORING_ARTISAN"
+            },
+            {
+              "npcID": 11557,
+              "selector": "TAILORING_ARTISAN"
+            }
+          ],
+          "requiredLevel": 35,
+          "id": "rank:197:4"
+        }
+      ]
+    },
+    "202": {
+      "id": 202,
+      "names": {
+        "enUS": "Engineering",
+        "deDE": "Ingenieurskunst"
+      },
+      "ranks": [
+        {
+          "tier": 1,
+          "spellID": 4036,
+          "cap": 75,
+          "method": "trainer",
+          "requiredSkill": 0,
+          "sourceRefs": [
+            {
+              "npcID": 1702,
+              "selector": "ENGINEERING_APPRENTICE"
+            },
+            {
+              "npcID": 2857,
+              "selector": "ENGINEERING_APPRENTICE"
+            },
+            {
+              "npcID": 3290,
+              "selector": "ENGINEERING_APPRENTICE"
+            },
+            {
+              "npcID": 3494,
+              "selector": "ENGINEERING_APPRENTICE"
+            },
+            {
+              "npcID": 4586,
+              "selector": "ENGINEERING_APPRENTICE"
+            },
+            {
+              "npcID": 10993,
+              "selector": "ENGINEERING_APPRENTICE"
+            },
+            {
+              "npcID": 11025,
+              "selector": "ENGINEERING_APPRENTICE"
+            },
+            {
+              "npcID": 11026,
+              "selector": "ENGINEERING_APPRENTICE"
+            },
+            {
+              "npcID": 11028,
+              "selector": "ENGINEERING_APPRENTICE"
+            },
+            {
+              "npcID": 11037,
+              "selector": "ENGINEERING_APPRENTICE"
+            },
+            {
+              "npcID": 251684,
+              "selector": "ENGINEERING_APPRENTICE"
+            }
+          ],
+          "requiredLevel": 5,
+          "id": "rank:202:1"
+        },
+        {
+          "tier": 2,
+          "spellID": 4037,
+          "cap": 150,
+          "method": "trainer",
+          "requiredSkill": 50,
+          "sourceRefs": [
+            {
+              "npcID": 1676,
+              "selector": "ENGINEERING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3412,
+              "selector": "ENGINEERING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5518,
+              "selector": "ENGINEERING_JOURNEYMAN"
+            },
+            {
+              "npcID": 11029,
+              "selector": "ENGINEERING_JOURNEYMAN"
+            },
+            {
+              "npcID": 11031,
+              "selector": "ENGINEERING_JOURNEYMAN"
+            }
+          ],
+          "requiredLevel": 10,
+          "id": "rank:202:2"
+        },
+        {
+          "tier": 3,
+          "spellID": 4038,
+          "cap": 225,
+          "method": "trainer",
+          "requiredSkill": 125,
+          "sourceRefs": [
+            {
+              "npcID": 5174,
+              "selector": "ENGINEERING_EXPERT"
+            },
+            {
+              "npcID": 11017,
+              "selector": "ENGINEERING_EXPERT"
+            }
+          ],
+          "requiredLevel": 20,
+          "id": "rank:202:3"
+        },
+        {
+          "tier": 4,
+          "spellID": 12656,
+          "cap": 300,
+          "method": "trainer",
+          "requiredSkill": 200,
+          "sourceRefs": [
+            {
+              "npcID": 8736,
+              "selector": "ENGINEERING_ARTISAN"
+            },
+            {
+              "npcID": 249235,
+              "selector": "ENGINEERING_ARTISAN"
+            }
+          ],
+          "requiredLevel": 35,
+          "id": "rank:202:4"
+        }
+      ]
+    },
+    "333": {
+      "id": 333,
+      "names": {
+        "enUS": "Enchanting",
+        "deDE": "Verzauberkunst"
+      },
+      "ranks": [
+        {
+          "tier": 1,
+          "spellID": 7411,
+          "cap": 75,
+          "method": "trainer",
+          "requiredSkill": 0,
+          "sourceRefs": [
+            {
+              "npcID": 3606,
+              "selector": "ENCHANTING_APPRENTICE"
+            },
+            {
+              "npcID": 5695,
+              "selector": "ENCHANTING_APPRENTICE"
+            },
+            {
+              "npcID": 11065,
+              "selector": "ENCHANTING_APPRENTICE"
+            },
+            {
+              "npcID": 11066,
+              "selector": "ENCHANTING_APPRENTICE"
+            },
+            {
+              "npcID": 11067,
+              "selector": "ENCHANTING_APPRENTICE"
+            },
+            {
+              "npcID": 11068,
+              "selector": "ENCHANTING_APPRENTICE"
+            },
+            {
+              "npcID": 11070,
+              "selector": "ENCHANTING_APPRENTICE"
+            },
+            {
+              "npcID": 11071,
+              "selector": "ENCHANTING_APPRENTICE"
+            },
+            {
+              "npcID": 257004,
+              "selector": "ENCHANTING_APPRENTICE"
+            },
+            {
+              "npcID": 257020,
+              "selector": "ENCHANTING_APPRENTICE"
+            },
+            {
+              "npcID": 266881,
+              "selector": "ENCHANTING_APPRENTICE"
+            }
+          ],
+          "requiredLevel": 5,
+          "id": "rank:333:1"
+        },
+        {
+          "tier": 2,
+          "spellID": 7412,
+          "cap": 150,
+          "method": "trainer",
+          "requiredSkill": 50,
+          "sourceRefs": [
+            {
+              "npcID": 1317,
+              "selector": "ENCHANTING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3011,
+              "selector": "ENCHANTING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3345,
+              "selector": "ENCHANTING_JOURNEYMAN"
+            },
+            {
+              "npcID": 4213,
+              "selector": "ENCHANTING_JOURNEYMAN"
+            },
+            {
+              "npcID": 4616,
+              "selector": "ENCHANTING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5157,
+              "selector": "ENCHANTING_JOURNEYMAN"
+            },
+            {
+              "npcID": 7949,
+              "selector": "ENCHANTING_JOURNEYMAN"
+            }
+          ],
+          "requiredLevel": 10,
+          "id": "rank:333:2"
+        },
+        {
+          "tier": 3,
+          "spellID": 7413,
+          "cap": 225,
+          "method": "trainer",
+          "requiredSkill": 125,
+          "sourceRefs": [
+            {
+              "npcID": 11072,
+              "selector": "ENCHANTING_EXPERT"
+            },
+            {
+              "npcID": 11074,
+              "selector": "ENCHANTING_EXPERT"
+            },
+            {
+              "npcID": 251978,
+              "selector": "ENCHANTING_EXPERT"
+            },
+            {
+              "npcID": 259287,
+              "selector": "ENCHANTING_EXPERT"
+            }
+          ],
+          "requiredLevel": 20,
+          "id": "rank:333:3"
+        },
+        {
+          "tier": 4,
+          "spellID": 13920,
+          "cap": 300,
+          "method": "trainer",
+          "requiredSkill": 225,
+          "sourceRefs": [
+            {
+              "npcID": 11073,
+              "selector": "ENCHANTING_ARTISAN"
+            }
+          ],
+          "requiredLevel": 35,
+          "id": "rank:333:4",
+          "abilitySkillBoundary": 200,
+          "requirementSource": "ForeverEnchantingGuide"
+        }
+      ]
+    },
+    "356": {
+      "id": 356,
+      "names": {
+        "enUS": "Fishing",
+        "deDE": "Angeln"
+      },
+      "ranks": [
+        {
+          "tier": 1,
+          "spellID": 7620,
+          "cap": 75,
+          "method": "trainer",
+          "requiredSkill": 0,
+          "sourceRefs": [
+            {
+              "npcID": 1651,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 1680,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 1683,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 1700,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 2367,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 2834,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 3028,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 3179,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 3332,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 3607,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 4156,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 4573,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 5161,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 5493,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 5690,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 5938,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 5941,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 7946,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 12032,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 12961,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 14740,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 251992,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 255877,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 257008,
+              "selector": "FISHING_APPRENTICE"
+            },
+            {
+              "npcID": 260558,
+              "selector": "FISHING_APPRENTICE"
+            }
+          ],
+          "requiredLevel": 5,
+          "id": "rank:356:1"
+        },
+        {
+          "tier": 2,
+          "spellID": 7731,
+          "cap": 150,
+          "method": "trainer",
+          "requiredSkill": 50,
+          "sourceRefs": [
+            {
+              "npcID": 1651,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 1680,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 1683,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 1700,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 2367,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 2834,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3028,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3179,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3332,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 3607,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 4156,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 4573,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5161,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5493,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5690,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5938,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 5941,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 7946,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 12032,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 12961,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 14740,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 251992,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 255877,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 257008,
+              "selector": "FISHING_JOURNEYMAN"
+            },
+            {
+              "npcID": 260558,
+              "selector": "FISHING_JOURNEYMAN"
+            }
+          ],
+          "requiredLevel": 10,
+          "id": "rank:356:2"
+        },
+        {
+          "tier": 3,
+          "spellID": 7732,
+          "cap": 225,
+          "sourceRefs": [
+            {
+              "npcID": 2626
+            }
+          ],
+          "method": "book",
+          "itemID": 16083,
+          "itemName": "Expert Fishing - The Bass and You",
+          "requiredSkill": 125,
+          "requiredLevel": 20,
+          "id": "rank:356:3"
+        },
+        {
+          "tier": 4,
+          "cap": 300,
+          "sourceRefs": [
+            {
+              "npcID": 12919,
+              "questID": 6607,
+              "questName": "Nat Pagle, Angler Extreme"
+            }
+          ],
+          "method": "quest",
+          "requiredSkill": 225,
+          "requiredLevel": 35,
+          "id": "rank:356:4"
+        }
+      ]
+    },
+    "393": {
+      "id": 393,
+      "names": {
+        "enUS": "Skinning",
+        "deDE": "Kürschnerei"
+      },
+      "ranks": [
+        {
+          "tier": 1,
+          "spellID": 8613,
+          "cap": 75,
+          "method": "trainer",
+          "requiredSkill": 0,
+          "sourceRefs": [
+            {
+              "npcID": 1292,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 6287,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 6288,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 6289,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 6290,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 6291,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 6292,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 6295,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 6306,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 6387,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 7087,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 7088,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 7089,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 8144,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 12030,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 247227,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 257003,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 257024,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 267324,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 267327,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 267330,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 267333,
+              "selector": "SKINNING_APPRENTICE"
+            },
+            {
+              "npcID": 267336,
+              "selector": "SKINNING_APPRENTICE"
+            }
+          ],
+          "requiredLevel": 5,
+          "id": "rank:393:1"
+        },
+        {
+          "tier": 2,
+          "spellID": 8617,
+          "cap": 150,
+          "method": "trainer",
+          "requiredSkill": 50,
+          "sourceRefs": [
+            {
+              "npcID": 1292,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 6287,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 6288,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 6289,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 6290,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 6291,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 6292,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 6295,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 6306,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 6387,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 7087,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 7088,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 7089,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 8144,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 12030,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 257003,
+              "selector": "SKINNING_JOURNEYMAN"
+            },
+            {
+              "npcID": 257024,
+              "selector": "SKINNING_JOURNEYMAN"
+            }
+          ],
+          "requiredLevel": 10,
+          "id": "rank:393:2"
+        },
+        {
+          "tier": 3,
+          "spellID": 8618,
+          "cap": 225,
+          "method": "trainer",
+          "requiredSkill": 125,
+          "sourceRefs": [
+            {
+              "npcID": 1292,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 6287,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 6288,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 6289,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 6290,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 6291,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 6292,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 6295,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 6306,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 6387,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 7087,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 7088,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 7089,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 8144,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 12030,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 257003,
+              "selector": "SKINNING_EXPERT"
+            },
+            {
+              "npcID": 257024,
+              "selector": "SKINNING_EXPERT"
+            }
+          ],
+          "requiredLevel": 20,
+          "id": "rank:393:3"
+        },
+        {
+          "tier": 4,
+          "spellID": 10768,
+          "cap": 300,
+          "method": "trainer",
+          "requiredSkill": 200,
+          "sourceRefs": [
+            {
+              "npcID": 1292,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 6287,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 6288,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 6289,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 6290,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 6291,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 6292,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 6295,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 6306,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 6387,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 7087,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 7088,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 7089,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 8144,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 12030,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 257003,
+              "selector": "SKINNING_ARTISAN"
+            },
+            {
+              "npcID": 257024,
+              "selector": "SKINNING_ARTISAN"
+            }
+          ],
+          "requiredLevel": 35,
+          "id": "rank:393:4"
+        }
+      ]
+    }
+  },
+  "sources": {
+    "259250": {
+      "npcID": 259250,
+      "name": "Alphonse Dumas",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/riverglades.lua",
+      "mapID": 2548,
+      "x": 0.644,
+      "y": 0.82
+    },
+    "256658": {
+      "npcID": 256658,
+      "name": "Gur'dok",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/riverglades.lua",
+      "mapID": 2548,
+      "x": 0.6,
+      "y": 0.462
+    },
+    "256655": {
+      "npcID": 256655,
+      "name": "Gorg",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/riverglades.lua",
+      "mapID": 2548,
+      "x": 0.586,
+      "y": 0.444
+    },
+    "259287": {
+      "npcID": 259287,
+      "name": "Melanie Sable",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/riverglades.lua",
+      "mapID": 2548,
+      "x": 0.662,
+      "y": 0.8320000000000001
+    },
+    "260558": {
+      "npcID": 260558,
+      "name": "Krix",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/riverglades.lua",
+      "mapID": 2548,
+      "x": 0.792,
+      "y": 0.5479999999999999
+    },
+    "255891": {
+      "npcID": 255891,
+      "name": "Grungle",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/riverglades.lua",
+      "mapID": 2548,
+      "x": 0.7759999999999999,
+      "y": 0.518
+    },
+    "2837": {
+      "npcID": 2837,
+      "name": "Jaxin Chong",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/stranglethorn vale.lua",
+      "mapID": 1434,
+      "x": 0.28,
+      "y": 0.78
+    },
+    "2836": {
+      "npcID": 2836,
+      "name": "Brikk Keencraft",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/stranglethorn vale.lua",
+      "mapID": 1434,
+      "x": 0.29,
+      "y": 0.754
+    },
+    "1382": {
+      "npcID": 1382,
+      "name": "Mudduk",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/stranglethorn vale.lua",
+      "mapID": 1434,
+      "x": 0.314,
+      "y": 0.28
+    },
+    "2834": {
+      "npcID": 2834,
+      "name": "Myizz Luckycatch",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/stranglethorn vale.lua",
+      "mapID": 1434,
+      "x": 0.27399999999999997,
+      "y": 0.77
+    },
+    "2856": {
+      "npcID": 2856,
+      "name": "Angrun",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/stranglethorn vale.lua",
+      "mapID": 1434,
+      "x": 0.322,
+      "y": 0.27399999999999997
+    },
+    "908": {
+      "npcID": 908,
+      "name": "Flora Silverwind",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/stranglethorn vale.lua",
+      "mapID": 1434,
+      "x": 0.276,
+      "y": 0.778
+    },
+    "1385": {
+      "npcID": 1385,
+      "name": "Brawn",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/stranglethorn vale.lua",
+      "mapID": 1434,
+      "x": 0.316,
+      "y": 0.28800000000000003
+    },
+    "2627": {
+      "npcID": 2627,
+      "name": "Grarnik Goodstitch",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/stranglethorn vale.lua",
+      "mapID": 1434,
+      "x": 0.28600000000000003,
+      "y": 0.768
+    },
+    "5177": {
+      "npcID": 5177,
+      "name": "Tally Berryfizz",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.664,
+      "y": 0.552
+    },
+    "1246": {
+      "npcID": 1246,
+      "name": "Vosur Brakthel",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.664,
+      "y": 0.552
+    },
+    "4258": {
+      "npcID": 4258,
+      "name": "Bengus Deepforge",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.526,
+      "y": 0.408
+    },
+    "10277": {
+      "npcID": 10277,
+      "name": "Groum Stonebeard",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.512,
+      "y": 0.424
+    },
+    "10276": {
+      "npcID": 10276,
+      "name": "Rotgath Stonebeard",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.512,
+      "y": 0.424
+    },
+    "5159": {
+      "npcID": 5159,
+      "name": "Daryl Riknussun",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.6,
+      "y": 0.368
+    },
+    "5157": {
+      "npcID": 5157,
+      "name": "Gimble Thistlefuzz",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.59,
+      "y": 0.452
+    },
+    "11065": {
+      "npcID": 11065,
+      "name": "Thonys Pillarstone",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.59,
+      "y": 0.452
+    },
+    "11028": {
+      "npcID": 11028,
+      "name": "Jemma Quikswitch",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.6779999999999999,
+      "y": 0.434
+    },
+    "5174": {
+      "npcID": 5174,
+      "name": "Springspindle Fizzlegear",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.688,
+      "y": 0.452
+    },
+    "11029": {
+      "npcID": 11029,
+      "name": "Trixie Quikswitch",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.674,
+      "y": 0.43200000000000005
+    },
+    "5150": {
+      "npcID": 5150,
+      "name": "Nissa Firestone",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.5479999999999999,
+      "y": 0.584
+    },
+    "5161": {
+      "npcID": 5161,
+      "name": "Grimnur Stonebrand",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.48200000000000004,
+      "y": 0.066
+    },
+    "5137": {
+      "npcID": 5137,
+      "name": "Reyna Stonebranch",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.5539999999999999,
+      "y": 0.584
+    },
+    "5127": {
+      "npcID": 5127,
+      "name": "Fimble Finespindle",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.39399999999999996,
+      "y": 0.33399999999999996
+    },
+    "1466": {
+      "npcID": 1466,
+      "name": "Gretta Finespindle",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.39,
+      "y": 0.324
+    },
+    "4254": {
+      "npcID": 4254,
+      "name": "Geofram Bouldertoe",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.502,
+      "y": 0.26
+    },
+    "6291": {
+      "npcID": 6291,
+      "name": "Balthus Stoneflayer",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.39399999999999996,
+      "y": 0.324
+    },
+    "5153": {
+      "npcID": 5153,
+      "name": "Jormund Stonebrow",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.43200000000000005,
+      "y": 0.284
+    },
+    "1703": {
+      "npcID": 1703,
+      "name": "Uthrar Threx",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
+      "mapID": 1455,
+      "x": 0.434,
+      "y": 0.282
+    },
+    "5499": {
+      "npcID": 5499,
+      "name": "Lilyssia Nightbreeze",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.556,
+      "y": 0.858
+    },
+    "5500": {
+      "npcID": 5500,
+      "name": "Tel'Athir",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.556,
+      "y": 0.856
+    },
+    "957": {
+      "npcID": 957,
+      "name": "Dane Lindgren",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.64,
+      "y": 0.37200000000000005
+    },
+    "5513": {
+      "npcID": 5513,
+      "name": "Gelman Stonehand",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.59,
+      "y": 0.37799999999999995
+    },
+    "5511": {
+      "npcID": 5511,
+      "name": "Therum Deepforge",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.638,
+      "y": 0.376
+    },
+    "5482": {
+      "npcID": 5482,
+      "name": "Stephen Ryback",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.782,
+      "y": 0.53
+    },
+    "11068": {
+      "npcID": 11068,
+      "name": "Betty Quin",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.53,
+      "y": 0.738
+    },
+    "1317": {
+      "npcID": 1317,
+      "name": "Lucan Cordell",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.53,
+      "y": 0.742
+    },
+    "5518": {
+      "npcID": 5518,
+      "name": "Lilliam Sparkspindle",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.622,
+      "y": 0.306
+    },
+    "11026": {
+      "npcID": 11026,
+      "name": "Sprite Jumpsprocket",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.62,
+      "y": 0.306
+    },
+    "2327": {
+      "npcID": 2327,
+      "name": "Shaina Fuller",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.528,
+      "y": 0.44799999999999995
+    },
+    "5493": {
+      "npcID": 5493,
+      "name": "Arnold Leland",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.55,
+      "y": 0.696
+    },
+    "5502": {
+      "npcID": 5502,
+      "name": "Shylamiir",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.314,
+      "y": 0.63
+    },
+    "5566": {
+      "npcID": 5566,
+      "name": "Tannysa",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.44799999999999995,
+      "y": 0.77
+    },
+    "11096": {
+      "npcID": 11096,
+      "name": "Randal Worth",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.7240000000000001,
+      "y": 0.622
+    },
+    "5564": {
+      "npcID": 5564,
+      "name": "Simon Tanner",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.718,
+      "y": 0.628
+    },
+    "1292": {
+      "npcID": 1292,
+      "name": "Maris Granger",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.726,
+      "y": 0.62
+    },
+    "1346": {
+      "npcID": 1346,
+      "name": "Georgio Bolero",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.532,
+      "y": 0.816
+    },
+    "1300": {
+      "npcID": 1300,
+      "name": "Lawrence Schneider",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.536,
+      "y": 0.816
+    },
+    "5567": {
+      "npcID": 5567,
+      "name": "Sellandus",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
+      "mapID": 1453,
+      "x": 0.522,
+      "y": 0.836
+    },
+    "4611": {
+      "npcID": 4611,
+      "name": "Doctor Herbert Halsey",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.47600000000000003,
+      "y": 0.73
+    },
+    "4609": {
+      "npcID": 4609,
+      "name": "Doctor Marsh",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.512,
+      "y": 0.75
+    },
+    "11044": {
+      "npcID": 11044,
+      "name": "Doctor Martin Felben",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.45799999999999996,
+      "y": 0.732
+    },
+    "4605": {
+      "npcID": 4605,
+      "name": "Basil Frye",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.5920000000000001,
+      "y": 0.294
+    },
+    "4596": {
+      "npcID": 4596,
+      "name": "James Van Brunt",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.612,
+      "y": 0.292
+    },
+    "4552": {
+      "npcID": 4552,
+      "name": "Eunice Burch",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.622,
+      "y": 0.444
+    },
+    "4616": {
+      "npcID": 4616,
+      "name": "Lavinia Crowe",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.622,
+      "y": 0.616
+    },
+    "11067": {
+      "npcID": 11067,
+      "name": "Malcomb Wynn",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.622,
+      "y": 0.604
+    },
+    "11031": {
+      "npcID": 11031,
+      "name": "Franklin Lloyd",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.754,
+      "y": 0.73
+    },
+    "4586": {
+      "npcID": 4586,
+      "name": "Graham Van Talen",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.752,
+      "y": 0.7240000000000001
+    },
+    "4591": {
+      "npcID": 4591,
+      "name": "Mary Edras",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.7340000000000001,
+      "y": 0.5539999999999999
+    },
+    "4573": {
+      "npcID": 4573,
+      "name": "Armand Cromwell",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.804,
+      "y": 0.312
+    },
+    "4614": {
+      "npcID": 4614,
+      "name": "Martha Alliestar",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.542,
+      "y": 0.494
+    },
+    "4588": {
+      "npcID": 4588,
+      "name": "Arthur Moore",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.7040000000000001,
+      "y": 0.574
+    },
+    "223": {
+      "npcID": 223,
+      "name": "Dan Golthas",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.7040000000000001,
+      "y": 0.584
+    },
+    "4598": {
+      "npcID": 4598,
+      "name": "Brom Killian",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.5539999999999999,
+      "y": 0.36200000000000004
+    },
+    "7087": {
+      "npcID": 7087,
+      "name": "Killian Hagey",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.7040000000000001,
+      "y": 0.584
+    },
+    "4576": {
+      "npcID": 4576,
+      "name": "Josef Gregorian",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.708,
+      "y": 0.292
+    },
+    "11049": {
+      "npcID": 11049,
+      "name": "Rhiannon Davis",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.7020000000000001,
+      "y": 0.302
+    },
+    "11048": {
+      "npcID": 11048,
+      "name": "Victor Ward",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
+      "mapID": 1458,
+      "x": 0.7020000000000001,
+      "y": 0.29600000000000004
+    },
+    "246795": {
+      "npcID": 246795,
+      "name": "Linzy Blackbolt",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/alterac mountains.lua",
+      "mapID": 1416,
+      "x": 0.184,
+      "y": 0.624
+    },
+    "275322": {
+      "npcID": 275322,
+      "name": "Patricia Egan",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/alterac mountains.lua",
+      "mapID": 1416,
+      "x": 0.184,
+      "y": 0.624
+    },
+    "28694": {
+      "npcID": 28694,
+      "name": "Alard Schmied",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/alterac mountains.lua",
+      "mapID": 1416,
+      "x": 0.19399999999999998,
+      "y": 0.632
+    },
+    "252084": {
+      "npcID": 252084,
+      "name": "Katherine Lee",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/alterac mountains.lua",
+      "mapID": 1416,
+      "x": 0.124,
+      "y": 0.6579999999999999
+    },
+    "267000": {
+      "npcID": 267000,
+      "name": "Paige",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/alterac mountains.lua",
+      "mapID": 1416,
+      "x": 0.20800000000000002,
+      "y": 0.746
+    },
+    "251978": {
+      "npcID": 251978,
+      "name": "Vanessa Sellers",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/alterac mountains.lua",
+      "mapID": 1416,
+      "x": 0.166,
+      "y": 0.626
+    },
+    "251977": {
+      "npcID": 251977,
+      "name": "Angelique Butler",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/alterac mountains.lua",
+      "mapID": 1416,
+      "x": 0.172,
+      "y": 0.61
+    },
+    "275321": {
+      "npcID": 275321,
+      "name": "Edward Egan",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/alterac mountains.lua",
+      "mapID": 1416,
+      "x": 0.184,
+      "y": 0.632
+    },
+    "251972": {
+      "npcID": 251972,
+      "name": "Charles Worth",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/alterac mountains.lua",
+      "mapID": 1416,
+      "x": 0.17600000000000002,
+      "y": 0.602
+    },
+    "1241": {
+      "npcID": 1241,
+      "name": "Tognus Flintfire",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
+      "mapID": 1426,
+      "x": 0.452,
+      "y": 0.52
+    },
+    "1355": {
+      "npcID": 1355,
+      "name": "Cook Ghilm",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
+      "mapID": 1426,
+      "x": 0.684,
+      "y": 0.544
+    },
+    "1699": {
+      "npcID": 1699,
+      "name": "Gremlock Pilsnor",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
+      "mapID": 1426,
+      "x": 0.47600000000000003,
+      "y": 0.524
+    },
+    "1702": {
+      "npcID": 1702,
+      "name": "Bronk Guzzlegear",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
+      "mapID": 1426,
+      "x": 0.502,
+      "y": 0.504
+    },
+    "2326": {
+      "npcID": 2326,
+      "name": "Thamner Pol",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
+      "mapID": 1426,
+      "x": 0.47200000000000003,
+      "y": 0.524
+    },
+    "1700": {
+      "npcID": 1700,
+      "name": "Paxton Ganter",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
+      "mapID": 1426,
+      "x": 0.354,
+      "y": 0.402
+    },
+    "267338": {
+      "npcID": 267338,
+      "name": "Emrys Flintbeard",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
+      "mapID": 1426,
+      "x": 0.28800000000000003,
+      "y": 0.664
+    },
+    "1701": {
+      "npcID": 1701,
+      "name": "Dank Drizzlecut",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
+      "mapID": 1426,
+      "x": 0.6920000000000001,
+      "y": 0.5539999999999999
+    },
+    "267337": {
+      "npcID": 267337,
+      "name": "Sally Swiftwrench",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
+      "mapID": 1426,
+      "x": 0.28800000000000003,
+      "y": 0.6779999999999999
+    },
+    "5392": {
+      "npcID": 5392,
+      "name": "Yarr Hammerstone",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
+      "mapID": 1426,
+      "x": 0.5,
+      "y": 0.502
+    },
+    "267336": {
+      "npcID": 267336,
+      "name": "Brighid Stormflayer",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
+      "mapID": 1426,
+      "x": 0.29,
+      "y": 0.674
+    },
+    "3136": {
+      "npcID": 3136,
+      "name": "Clarise Gnarltree",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/duskwood.lua",
+      "mapID": 1431,
+      "x": 0.738,
+      "y": 0.486
+    },
+    "1676": {
+      "npcID": 1676,
+      "name": "Finbus Geargrind",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/duskwood.lua",
+      "mapID": 1431,
+      "x": 0.774,
+      "y": 0.484
+    },
+    "3137": {
+      "npcID": 3137,
+      "name": "Matt Johnson",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/duskwood.lua",
+      "mapID": 1431,
+      "x": 0.74,
+      "y": 0.494
+    },
+    "1215": {
+      "npcID": 1215,
+      "name": "Alchemist Mallory",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.39799999999999996,
+      "y": 0.484
+    },
+    "514": {
+      "npcID": 514,
+      "name": "Smith Argus",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.41600000000000004,
+      "y": 0.654
+    },
+    "1430": {
+      "npcID": 1430,
+      "name": "Tomas",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.442,
+      "y": 0.66
+    },
+    "11072": {
+      "npcID": 11072,
+      "name": "Kitta Firewind",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.648,
+      "y": 0.706
+    },
+    "2329": {
+      "npcID": 2329,
+      "name": "Michelle Belle",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.434,
+      "y": 0.6559999999999999
+    },
+    "1651": {
+      "npcID": 1651,
+      "name": "Lee Brown",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.474,
+      "y": 0.622
+    },
+    "1218": {
+      "npcID": 1218,
+      "name": "Herbalist Pomeroy",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.39799999999999996,
+      "y": 0.484
+    },
+    "247223": {
+      "npcID": 247223,
+      "name": "Nancy Songflower",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.522,
+      "y": 0.434
+    },
+    "1632": {
+      "npcID": 1632,
+      "name": "Adele Fielder",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.46399999999999997,
+      "y": 0.622
+    },
+    "247226": {
+      "npcID": 247226,
+      "name": "Kelsey Fargo",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.47200000000000003,
+      "y": 0.322
+    },
+    "6306": {
+      "npcID": 6306,
+      "name": "Helene Peltskinner",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.462,
+      "y": 0.622
+    },
+    "247227": {
+      "npcID": 247227,
+      "name": "Riley Peltskinner",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.47,
+      "y": 0.39799999999999996
+    },
+    "1103": {
+      "npcID": 1103,
+      "name": "Eldrin",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
+      "mapID": 1429,
+      "x": 0.792,
+      "y": 0.69
+    },
+    "2391": {
+      "npcID": 2391,
+      "name": "Serge Hinott",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/hillsbrad foothills.lua",
+      "mapID": 1424,
+      "x": 0.614,
+      "y": 0.192
+    },
+    "2367": {
+      "npcID": 2367,
+      "name": "Donald Rabonne",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/hillsbrad foothills.lua",
+      "mapID": 1424,
+      "x": 0.504,
+      "y": 0.61
+    },
+    "255877": {
+      "npcID": 255877,
+      "name": "Hunter Moore",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/hillsbrad foothills.lua",
+      "mapID": 1424,
+      "x": 0.54,
+      "y": 0.802
+    },
+    "2390": {
+      "npcID": 2390,
+      "name": "Aranae Venomblood",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/hillsbrad foothills.lua",
+      "mapID": 1424,
+      "x": 0.614,
+      "y": 0.198
+    },
+    "2399": {
+      "npcID": 2399,
+      "name": "Daryl Stack",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/hillsbrad foothills.lua",
+      "mapID": 1424,
+      "x": 0.636,
+      "y": 0.20800000000000002
+    },
+    "1470": {
+      "npcID": 1470,
+      "name": "Ghak Healtouch",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/loch modan.lua",
+      "mapID": 1432,
+      "x": 0.37,
+      "y": 0.49200000000000005
+    },
+    "3290": {
+      "npcID": 3290,
+      "name": "Deek Fizzlebizz",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/loch modan.lua",
+      "mapID": 1432,
+      "x": 0.45799999999999996,
+      "y": 0.134
+    },
+    "1683": {
+      "npcID": 1683,
+      "name": "Warg Deepwater",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/loch modan.lua",
+      "mapID": 1432,
+      "x": 0.40399999999999997,
+      "y": 0.39399999999999996
+    },
+    "1473": {
+      "npcID": 1473,
+      "name": "Kali Healtouch",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/loch modan.lua",
+      "mapID": 1432,
+      "x": 0.364,
+      "y": 0.484
+    },
+    "1681": {
+      "npcID": 1681,
+      "name": "Brock Stoneseeker",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/loch modan.lua",
+      "mapID": 1432,
+      "x": 0.37,
+      "y": 0.478
+    },
+    "3087": {
+      "npcID": 3087,
+      "name": "Crystal Boughman",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/redridge mountains.lua",
+      "mapID": 1433,
+      "x": 0.17600000000000002,
+      "y": 0.434
+    },
+    "1680": {
+      "npcID": 1680,
+      "name": "Matthew Hooper",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/redridge mountains.lua",
+      "mapID": 1433,
+      "x": 0.212,
+      "y": 0.504
+    },
+    "812": {
+      "npcID": 812,
+      "name": "Alma Jainrose",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/redridge mountains.lua",
+      "mapID": 1433,
+      "x": 0.16399999999999998,
+      "y": 0.456
+    },
+    "6295": {
+      "npcID": 6295,
+      "name": "Wilma Ranthal",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/redridge mountains.lua",
+      "mapID": 1433,
+      "x": 0.836,
+      "y": 0.71
+    },
+    "3557": {
+      "npcID": 3557,
+      "name": "Guillaume Sorouy",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/silverpine forest.lua",
+      "mapID": 1421,
+      "x": 0.43,
+      "y": 0.40399999999999997
+    },
+    "3555": {
+      "npcID": 3555,
+      "name": "Johan Focht",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/silverpine forest.lua",
+      "mapID": 1421,
+      "x": 0.434,
+      "y": 0.40399999999999997
+    },
+    "1386": {
+      "npcID": 1386,
+      "name": "Rogvar",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/swamp of sorrows.lua",
+      "mapID": 1435,
+      "x": 0.498,
+      "y": 0.56
+    },
+    "14740": {
+      "npcID": 14740,
+      "name": "Katoom the Angler",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/the hinterlands.lua",
+      "mapID": 1425,
+      "x": 0.802,
+      "y": 0.8140000000000001
+    },
+    "11097": {
+      "npcID": 11097,
+      "name": "Drakk Stonehand",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/the hinterlands.lua",
+      "mapID": 1425,
+      "x": 0.134,
+      "y": 0.434
+    },
+    "2132": {
+      "npcID": 2132,
+      "name": "Carolai Anise",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.594,
+      "y": 0.522
+    },
+    "276067": {
+      "npcID": 276067,
+      "name": "Angus Hammerhand",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.212,
+      "y": 0.45799999999999996
+    },
+    "265944": {
+      "npcID": 265944,
+      "name": "William Pickman",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.618,
+      "y": 0.514
+    },
+    "5695": {
+      "npcID": 5695,
+      "name": "Vance Undergloom",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.616,
+      "y": 0.514
+    },
+    "5759": {
+      "npcID": 5759,
+      "name": "Nurse Neela",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.618,
+      "y": 0.528
+    },
+    "5690": {
+      "npcID": 5690,
+      "name": "Clyde Kellen",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.672,
+      "y": 0.51
+    },
+    "2114": {
+      "npcID": 2114,
+      "name": "Faruza",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.598,
+      "y": 0.52
+    },
+    "267326": {
+      "npcID": 267326,
+      "name": "Florence Nightshade",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.324,
+      "y": 0.652
+    },
+    "3549": {
+      "npcID": 3549,
+      "name": "Shelene Rhobart",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.654,
+      "y": 0.6
+    },
+    "267325": {
+      "npcID": 267325,
+      "name": "Walter Mason",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.322,
+      "y": 0.654
+    },
+    "267324": {
+      "npcID": 267324,
+      "name": "Margaret Weaver",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.324,
+      "y": 0.6559999999999999
+    },
+    "6289": {
+      "npcID": 6289,
+      "name": "Rand Rhobart",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.654,
+      "y": 0.6
+    },
+    "3523": {
+      "npcID": 3523,
+      "name": "Bowen Brisboise",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
+      "mapID": 1420,
+      "x": 0.524,
+      "y": 0.556
+    },
+    "3181": {
+      "npcID": 3181,
+      "name": "Fremal Doohickey",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/wetlands.lua",
+      "mapID": 1437,
+      "x": 0.10800000000000001,
+      "y": 0.612
+    },
+    "3179": {
+      "npcID": 3179,
+      "name": "Harold Riggs",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/wetlands.lua",
+      "mapID": 1437,
+      "x": 0.08,
+      "y": 0.584
+    },
+    "1458": {
+      "npcID": 1458,
+      "name": "Telurinon Moonshadow",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/eastern kingdoms/wetlands.lua",
+      "mapID": 1437,
+      "x": 0.08,
+      "y": 0.5579999999999999
+    },
+    "4160": {
+      "npcID": 4160,
+      "name": "Ainethil",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.556,
+      "y": 0.24600000000000002
+    },
+    "11041": {
+      "npcID": 11041,
+      "name": "Milla Fairancora",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.552,
+      "y": 0.214
+    },
+    "11042": {
+      "npcID": 11042,
+      "name": "Sylvanna Forestmoon",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.556,
+      "y": 0.23399999999999999
+    },
+    "4210": {
+      "npcID": 4210,
+      "name": "Alegorn",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.484,
+      "y": 0.212
+    },
+    "11070": {
+      "npcID": 11070,
+      "name": "Lalina Summermoon",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.584,
+      "y": 0.132
+    },
+    "4213": {
+      "npcID": 4213,
+      "name": "Taladan",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.584,
+      "y": 0.132
+    },
+    "4211": {
+      "npcID": 4211,
+      "name": "Dannelor",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.514,
+      "y": 0.124
+    },
+    "4156": {
+      "npcID": 4156,
+      "name": "Astaia",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.474,
+      "y": 0.564
+    },
+    "4204": {
+      "npcID": 4204,
+      "name": "Firodren Mooncaller",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.48,
+      "y": 0.684
+    },
+    "11083": {
+      "npcID": 11083,
+      "name": "Darianna",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.642,
+      "y": 0.21600000000000003
+    },
+    "11081": {
+      "npcID": 11081,
+      "name": "Faldron",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.644,
+      "y": 0.214
+    },
+    "4212": {
+      "npcID": 4212,
+      "name": "Telonis",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.6459999999999999,
+      "y": 0.21600000000000003
+    },
+    "6292": {
+      "npcID": 6292,
+      "name": "Eladriel",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.642,
+      "y": 0.218
+    },
+    "4159": {
+      "npcID": 4159,
+      "name": "Me'lynn",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.624,
+      "y": 0.22399999999999998
+    },
+    "11050": {
+      "npcID": 11050,
+      "name": "Trianna",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
+      "mapID": 1457,
+      "x": 0.634,
+      "y": 0.214
+    },
+    "11046": {
+      "npcID": 11046,
+      "name": "Whuut",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.56,
+      "y": 0.33799999999999997
+    },
+    "3347": {
+      "npcID": 3347,
+      "name": "Yelmak",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.556,
+      "y": 0.466
+    },
+    "3355": {
+      "npcID": 3355,
+      "name": "Saru Steelfury",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.764,
+      "y": 0.344
+    },
+    "1383": {
+      "npcID": 1383,
+      "name": "Snarl",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.7979999999999999,
+      "y": 0.23399999999999999
+    },
+    "10266": {
+      "npcID": 10266,
+      "name": "Ug'thok",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.8059999999999999,
+      "y": 0.23600000000000002
+    },
+    "3399": {
+      "npcID": 3399,
+      "name": "Zamja",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.574,
+      "y": 0.536
+    },
+    "3345": {
+      "npcID": 3345,
+      "name": "Godan",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.5379999999999999,
+      "y": 0.386
+    },
+    "11066": {
+      "npcID": 11066,
+      "name": "Jhag",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.536,
+      "y": 0.382
+    },
+    "3412": {
+      "npcID": 3412,
+      "name": "Nogg",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.758,
+      "y": 0.252
+    },
+    "11017": {
+      "npcID": 11017,
+      "name": "Roxxik",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.76,
+      "y": 0.25
+    },
+    "2857": {
+      "npcID": 2857,
+      "name": "Thund",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.758,
+      "y": 0.24600000000000002
+    },
+    "3373": {
+      "npcID": 3373,
+      "name": "Arnok",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.34,
+      "y": 0.8440000000000001
+    },
+    "3332": {
+      "npcID": 3332,
+      "name": "Lumak",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.6659999999999999,
+      "y": 0.41600000000000004
+    },
+    "3404": {
+      "npcID": 3404,
+      "name": "Jandi",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.556,
+      "y": 0.396
+    },
+    "5811": {
+      "npcID": 5811,
+      "name": "Kamari",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.632,
+      "y": 0.444
+    },
+    "3365": {
+      "npcID": 3365,
+      "name": "Karolek",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.628,
+      "y": 0.446
+    },
+    "7088": {
+      "npcID": 7088,
+      "name": "Thuwd",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.632,
+      "y": 0.452
+    },
+    "3357": {
+      "npcID": 3357,
+      "name": "Makaru",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.73,
+      "y": 0.27
+    },
+    "3363": {
+      "npcID": 3363,
+      "name": "Magar",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.636,
+      "y": 0.5
+    },
+    "2855": {
+      "npcID": 2855,
+      "name": "Snang",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
+      "mapID": 1454,
+      "x": 0.63,
+      "y": 0.496
+    },
+    "3009": {
+      "npcID": 3009,
+      "name": "Bena Winterhoof",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.46799999999999997,
+      "y": 0.33399999999999996
+    },
+    "11047": {
+      "npcID": 11047,
+      "name": "Kray",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.46799999999999997,
+      "y": 0.342
+    },
+    "2998": {
+      "npcID": 2998,
+      "name": "Karn Stonehoof",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.38799999999999996,
+      "y": 0.54
+    },
+    "10278": {
+      "npcID": 10278,
+      "name": "Thrag Stonehoof",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.39,
+      "y": 0.578
+    },
+    "3026": {
+      "npcID": 3026,
+      "name": "Aska Mistrunner",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.508,
+      "y": 0.524
+    },
+    "11071": {
+      "npcID": 11071,
+      "name": "Mot Dawnstrider",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.43799999999999994,
+      "y": 0.37799999999999995
+    },
+    "3011": {
+      "npcID": 3011,
+      "name": "Teg Dawnstrider",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.44799999999999995,
+      "y": 0.374
+    },
+    "2798": {
+      "npcID": 2798,
+      "name": "Pand Stonebinder",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.294,
+      "y": 0.214
+    },
+    "3028": {
+      "npcID": 3028,
+      "name": "Kah Mistrunner",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.5579999999999999,
+      "y": 0.47600000000000003
+    },
+    "3013": {
+      "npcID": 3013,
+      "name": "Komin Winterhoof",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.494,
+      "y": 0.392
+    },
+    "3008": {
+      "npcID": 3008,
+      "name": "Mak",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.42200000000000004,
+      "y": 0.43200000000000005
+    },
+    "11084": {
+      "npcID": 11084,
+      "name": "Tarn",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.424,
+      "y": 0.43
+    },
+    "3007": {
+      "npcID": 3007,
+      "name": "Una",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.418,
+      "y": 0.426
+    },
+    "3001": {
+      "npcID": 3001,
+      "name": "Brek Stonehoof",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.344,
+      "y": 0.574
+    },
+    "7089": {
+      "npcID": 7089,
+      "name": "Mooranta",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.444,
+      "y": 0.424
+    },
+    "3004": {
+      "npcID": 3004,
+      "name": "Tepa",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.43799999999999994,
+      "y": 0.444
+    },
+    "11051": {
+      "npcID": 11051,
+      "name": "Vhan",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
+      "mapID": 1456,
+      "x": 0.434,
+      "y": 0.436
+    },
+    "3964": {
+      "npcID": 3964,
+      "name": "Kylanna",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/ashenvale.lua",
+      "mapID": 1440,
+      "x": 0.508,
+      "y": 0.67
+    },
+    "12961": {
+      "npcID": 12961,
+      "name": "Kil'Hiwana",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/ashenvale.lua",
+      "mapID": 1440,
+      "x": 0.10800000000000001,
+      "y": 0.33399999999999996
+    },
+    "3965": {
+      "npcID": 3965,
+      "name": "Cylania Rootstalker",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/ashenvale.lua",
+      "mapID": 1440,
+      "x": 0.504,
+      "y": 0.67
+    },
+    "3967": {
+      "npcID": 3967,
+      "name": "Aayndia Floralwind",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/ashenvale.lua",
+      "mapID": 1440,
+      "x": 0.358,
+      "y": 0.52
+    },
+    "6288": {
+      "npcID": 6288,
+      "name": "Jayla",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/ashenvale.lua",
+      "mapID": 1440,
+      "x": 0.5,
+      "y": 0.672
+    },
+    "6299": {
+      "npcID": 6299,
+      "name": "Delfrum Flintbeard",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/darkshore.lua",
+      "mapID": 1439,
+      "x": 0.382,
+      "y": 0.41
+    },
+    "11037": {
+      "npcID": 11037,
+      "name": "Jenna Lemkenilli",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/darkshore.lua",
+      "mapID": 1439,
+      "x": 0.382,
+      "y": 0.41
+    },
+    "6297": {
+      "npcID": 6297,
+      "name": "Kurdram Stonehammer",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/darkshore.lua",
+      "mapID": 1439,
+      "x": 0.382,
+      "y": 0.41
+    },
+    "4193": {
+      "npcID": 4193,
+      "name": "Grondal Moonbreeze",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/darkshore.lua",
+      "mapID": 1439,
+      "x": 0.382,
+      "y": 0.40399999999999997
+    },
+    "12032": {
+      "npcID": 12032,
+      "name": "Lui'Mala",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/desolace.lua",
+      "mapID": 1443,
+      "x": 0.226,
+      "y": 0.726
+    },
+    "8153": {
+      "npcID": 8153,
+      "name": "Narv Hidecrafter",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/desolace.lua",
+      "mapID": 1443,
+      "x": 0.552,
+      "y": 0.562
+    },
+    "12030": {
+      "npcID": 12030,
+      "name": "Malux",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/desolace.lua",
+      "mapID": 1443,
+      "x": 0.23199999999999998,
+      "y": 0.698
+    },
+    "3184": {
+      "npcID": 3184,
+      "name": "Miao'zan",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
+      "mapID": 1411,
+      "x": 0.5539999999999999,
+      "y": 0.74
+    },
+    "3174": {
+      "npcID": 3174,
+      "name": "Dwukk",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
+      "mapID": 1411,
+      "x": 0.52,
+      "y": 0.406
+    },
+    "3191": {
+      "npcID": 3191,
+      "name": "Cook Torka",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
+      "mapID": 1411,
+      "x": 0.512,
+      "y": 0.424
+    },
+    "266881": {
+      "npcID": 266881,
+      "name": "Pa'zula",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
+      "mapID": 1411,
+      "x": 0.564,
+      "y": 0.736
+    },
+    "11025": {
+      "npcID": 11025,
+      "name": "Mukdrak",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
+      "mapID": 1411,
+      "x": 0.522,
+      "y": 0.408
+    },
+    "5943": {
+      "npcID": 5943,
+      "name": "Rawrk",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
+      "mapID": 1411,
+      "x": 0.54,
+      "y": 0.42
+    },
+    "5941": {
+      "npcID": 5941,
+      "name": "Lau'Tiki",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
+      "mapID": 1411,
+      "x": 0.532,
+      "y": 0.8140000000000001
+    },
+    "3185": {
+      "npcID": 3185,
+      "name": "Mishiki",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
+      "mapID": 1411,
+      "x": 0.5539999999999999,
+      "y": 0.75
+    },
+    "267329": {
+      "npcID": 267329,
+      "name": "Zor'la",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
+      "mapID": 1411,
+      "x": 0.426,
+      "y": 0.674
+    },
+    "3175": {
+      "npcID": 3175,
+      "name": "Krunn",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
+      "mapID": 1411,
+      "x": 0.518,
+      "y": 0.408
+    },
+    "267328": {
+      "npcID": 267328,
+      "name": "Norzsh",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
+      "mapID": 1411,
+      "x": 0.40399999999999997,
+      "y": 0.68
+    },
+    "267327": {
+      "npcID": 267327,
+      "name": "Kagil",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
+      "mapID": 1411,
+      "x": 0.408,
+      "y": 0.6779999999999999
+    },
+    "4900": {
+      "npcID": 4900,
+      "name": "Alchemist Narett",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/dustwallow marsh.lua",
+      "mapID": 1445,
+      "x": 0.64,
+      "y": 0.47600000000000003
+    },
+    "4898": {
+      "npcID": 4898,
+      "name": "Brant Jasperbloom",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/dustwallow marsh.lua",
+      "mapID": 1445,
+      "x": 0.64,
+      "y": 0.47600000000000003
+    },
+    "11052": {
+      "npcID": 11052,
+      "name": "Timothy Worthington",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/dustwallow marsh.lua",
+      "mapID": 1445,
+      "x": 0.662,
+      "y": 0.516
+    },
+    "259585": {
+      "npcID": 259585,
+      "name": "Master Mycologist Shurome",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/felwood.lua",
+      "mapID": 1448,
+      "x": 0.514,
+      "y": 0.82
+    },
+    "11557": {
+      "npcID": 11557,
+      "name": "Meilosh",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/felwood.lua",
+      "mapID": 1448,
+      "x": 0.652,
+      "y": 0.015
+    },
+    "7948": {
+      "npcID": 7948,
+      "name": "Kylanna Windwhisper",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/feralas.lua",
+      "mapID": 1444,
+      "x": 0.326,
+      "y": 0.43799999999999994
+    },
+    "7949": {
+      "npcID": 7949,
+      "name": "Xylinnia Starshine",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/feralas.lua",
+      "mapID": 1444,
+      "x": 0.314,
+      "y": 0.442
+    },
+    "7946": {
+      "npcID": 7946,
+      "name": "Brannock",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/feralas.lua",
+      "mapID": 1444,
+      "x": 0.322,
+      "y": 0.414
+    },
+    "8146": {
+      "npcID": 8146,
+      "name": "Ruw",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/feralas.lua",
+      "mapID": 1444,
+      "x": 0.76,
+      "y": 0.434
+    },
+    "11098": {
+      "npcID": 11098,
+      "name": "Hahrana Ironhide",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/feralas.lua",
+      "mapID": 1444,
+      "x": 0.7440000000000001,
+      "y": 0.43
+    },
+    "8144": {
+      "npcID": 8144,
+      "name": "Kulleg Stonehorn",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/feralas.lua",
+      "mapID": 1444,
+      "x": 0.7440000000000001,
+      "y": 0.43
+    },
+    "12025": {
+      "npcID": 12025,
+      "name": "Malvor",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/moonglade.lua",
+      "mapID": 1450,
+      "x": 0.45399999999999996,
+      "y": 0.47
+    },
+    "249968": {
+      "npcID": 249968,
+      "name": "Hnaz Blunderflame",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua",
+      "mapID": 2482,
+      "x": 0.154,
+      "y": 0.5
+    },
+    "244512": {
+      "npcID": 244512,
+      "name": "Ortak Lomgok",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua",
+      "mapID": 2482,
+      "x": 0.13,
+      "y": 0.528
+    },
+    "249235": {
+      "npcID": 249235,
+      "name": "Kaylaena Springwhisper",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua",
+      "mapID": 2482,
+      "x": 0.599,
+      "y": 0.627
+    },
+    "3067": {
+      "npcID": 3067,
+      "name": "Pyall Silentstride",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/mulgore.lua",
+      "mapID": 1412,
+      "x": 0.45,
+      "y": 0.616
+    },
+    "10993": {
+      "npcID": 10993,
+      "name": "Twizwick Sprocketgrind",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/mulgore.lua",
+      "mapID": 1412,
+      "x": 0.586,
+      "y": 0.39399999999999996
+    },
+    "5939": {
+      "npcID": 5939,
+      "name": "Vira Younghoof",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/mulgore.lua",
+      "mapID": 1412,
+      "x": 0.46,
+      "y": 0.638
+    },
+    "5938": {
+      "npcID": 5938,
+      "name": "Uthan Stillwater",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/mulgore.lua",
+      "mapID": 1412,
+      "x": 0.442,
+      "y": 0.638
+    },
+    "267332": {
+      "npcID": 267332,
+      "name": "Garan Sunstrider",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/mulgore.lua",
+      "mapID": 1412,
+      "x": 0.442,
+      "y": 0.778
+    },
+    "3069": {
+      "npcID": 3069,
+      "name": "Chaw Stronghide",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/mulgore.lua",
+      "mapID": 1412,
+      "x": 0.45,
+      "y": 0.614
+    },
+    "267331": {
+      "npcID": 267331,
+      "name": "Vartha Rockmane",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/mulgore.lua",
+      "mapID": 1412,
+      "x": 0.442,
+      "y": 0.782
+    },
+    "267330": {
+      "npcID": 267330,
+      "name": "Nawka Wildsong",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/mulgore.lua",
+      "mapID": 1412,
+      "x": 0.444,
+      "y": 0.768
+    },
+    "6290": {
+      "npcID": 6290,
+      "name": "Yonn Deepcut",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/mulgore.lua",
+      "mapID": 1412,
+      "x": 0.45,
+      "y": 0.614
+    },
+    "255721": {
+      "npcID": 255721,
+      "name": "Jarael",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/shendralas.lua",
+      "mapID": 2652,
+      "x": 0.424,
+      "y": 0.78
+    },
+    "255724": {
+      "npcID": 255724,
+      "name": "Melanori",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/shendralas.lua",
+      "mapID": 2652,
+      "x": 0.434,
+      "y": 0.778
+    },
+    "11074": {
+      "npcID": 11074,
+      "name": "Hgarth",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/stonetalon mountains.lua",
+      "mapID": 1442,
+      "x": 0.49200000000000005,
+      "y": 0.5720000000000001
+    },
+    "8736": {
+      "npcID": 8736,
+      "name": "Buzzek Bracketswing",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/tanaris.lua",
+      "mapID": 1446,
+      "x": 0.522,
+      "y": 0.276
+    },
+    "8128": {
+      "npcID": 8128,
+      "name": "Pikkle",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/tanaris.lua",
+      "mapID": 1446,
+      "x": 0.51,
+      "y": 0.28
+    },
+    "3603": {
+      "npcID": 3603,
+      "name": "Cyndra Kindwhisper",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "mapID": 1438,
+      "x": 0.5760000000000001,
+      "y": 0.606
+    },
+    "6286": {
+      "npcID": 6286,
+      "name": "Zarrin",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "mapID": 1438,
+      "x": 0.57,
+      "y": 0.612
+    },
+    "3606": {
+      "npcID": 3606,
+      "name": "Alanna Raveneye",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "mapID": 1438,
+      "x": 0.368,
+      "y": 0.342
+    },
+    "6094": {
+      "npcID": 6094,
+      "name": "Byancie",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "mapID": 1438,
+      "x": 0.552,
+      "y": 0.568
+    },
+    "3607": {
+      "npcID": 3607,
+      "name": "Androl Oakhand",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "mapID": 1438,
+      "x": 0.5579999999999999,
+      "y": 0.934
+    },
+    "267335": {
+      "npcID": 267335,
+      "name": "Eleyna Duskbreeze",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "mapID": 1438,
+      "x": 0.598,
+      "y": 0.414
+    },
+    "3604": {
+      "npcID": 3604,
+      "name": "Malorne Bladeleaf",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "mapID": 1438,
+      "x": 0.574,
+      "y": 0.606
+    },
+    "3605": {
+      "npcID": 3605,
+      "name": "Nadyia Maneweaver",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "mapID": 1438,
+      "x": 0.418,
+      "y": 0.494
+    },
+    "267334": {
+      "npcID": 267334,
+      "name": "Fanorran Stilloak",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "mapID": 1438,
+      "x": 0.5820000000000001,
+      "y": 0.414
+    },
+    "6287": {
+      "npcID": 6287,
+      "name": "Radnaal Maneweaver",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "mapID": 1438,
+      "x": 0.42,
+      "y": 0.5
+    },
+    "267333": {
+      "npcID": 267333,
+      "name": "Terunne Bearshaper",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "mapID": 1438,
+      "x": 0.594,
+      "y": 0.386
+    },
+    "3478": {
+      "npcID": 3478,
+      "name": "Traugh",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/the barrens.lua",
+      "mapID": 1413,
+      "x": 0.512,
+      "y": 0.28800000000000003
+    },
+    "8306": {
+      "npcID": 8306,
+      "name": "Duhng",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/the barrens.lua",
+      "mapID": 1413,
+      "x": 0.552,
+      "y": 0.318
+    },
+    "3494": {
+      "npcID": 3494,
+      "name": "Tinkerwiz",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/the barrens.lua",
+      "mapID": 1413,
+      "x": 0.626,
+      "y": 0.36200000000000004
+    },
+    "3703": {
+      "npcID": 3703,
+      "name": "Krulmoo Fullmoon",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/the barrens.lua",
+      "mapID": 1413,
+      "x": 0.44799999999999995,
+      "y": 0.594
+    },
+    "6387": {
+      "npcID": 6387,
+      "name": "Dranh",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/the barrens.lua",
+      "mapID": 1413,
+      "x": 0.45,
+      "y": 0.59
+    },
+    "3484": {
+      "npcID": 3484,
+      "name": "Kil'hala",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/the barrens.lua",
+      "mapID": 1413,
+      "x": 0.522,
+      "y": 0.316
+    },
+    "3704": {
+      "npcID": 3704,
+      "name": "Mahani",
+      "kind": "trainer",
+      "faction": "Horde",
+      "sourceFile": ".contrib/.db/forever/zones/kalimdor/the barrens.lua",
+      "mapID": 1413,
+      "x": 0.44799999999999995,
+      "y": 0.594
+    },
+    "253004": {
+      "npcID": 253004,
+      "name": "Iaadaria Bitterwind",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.662,
+      "y": 0.794
+    },
+    "257019": {
+      "npcID": 257019,
+      "name": "Nyassa Swiftdraught",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.436,
+      "y": 0.434
+    },
+    "257005": {
+      "npcID": 257005,
+      "name": "Valiena Swiftgale",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.5920000000000001,
+      "y": 0.762
+    },
+    "251913": {
+      "npcID": 251913,
+      "name": "Aedi Thriceforged",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.44799999999999995,
+      "y": 0.444
+    },
+    "252479": {
+      "npcID": 252479,
+      "name": "Daeann Steelwind",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.654,
+      "y": 0.802
+    },
+    "257006": {
+      "npcID": 257006,
+      "name": "Nyalah Brightfire",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.606,
+      "y": 0.726
+    },
+    "251905": {
+      "npcID": 251905,
+      "name": "Zerril Softbreeze",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.43799999999999994,
+      "y": 0.43799999999999994
+    },
+    "257004": {
+      "npcID": 257004,
+      "name": "Eaysaa Brightgust",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.5920000000000001,
+      "y": 0.762
+    },
+    "257020": {
+      "npcID": 257020,
+      "name": "Nasalanna Windsinger",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.43200000000000005,
+      "y": 0.43200000000000005
+    },
+    "251684": {
+      "npcID": 251684,
+      "name": "Strange Hermit",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.54,
+      "y": 0.39
+    },
+    "257007": {
+      "npcID": 257007,
+      "name": "Melasa Fairmend",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.63,
+      "y": 0.7240000000000001
+    },
+    "257018": {
+      "npcID": 257018,
+      "name": "Naleeia Tattermend",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.43,
+      "y": 0.462
+    },
+    "257008": {
+      "npcID": 257008,
+      "name": "Baelann Swiftcurrent",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.632,
+      "y": 0.754
+    },
+    "251992": {
+      "npcID": 251992,
+      "name": "Fenn Fairweather",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.45,
+      "y": 0.484
+    },
+    "257021": {
+      "npcID": 257021,
+      "name": "Halassa Fernbreeze",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.43,
+      "y": 0.434
+    },
+    "254345": {
+      "npcID": 254345,
+      "name": "Syriel Nightrain",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.578,
+      "y": 0.754
+    },
+    "252376": {
+      "npcID": 252376,
+      "name": "Emerii Tallgust",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.638,
+      "y": 0.804
+    },
+    "251993": {
+      "npcID": 251993,
+      "name": "Indari Sunseam",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.446,
+      "y": 0.444
+    },
+    "252388": {
+      "npcID": 252388,
+      "name": "Halavuul Cragwind",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.654,
+      "y": 0.804
+    },
+    "257022": {
+      "npcID": 257022,
+      "name": "Messana Crestwind",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.446,
+      "y": 0.446
+    },
+    "257003": {
+      "npcID": 257003,
+      "name": "Ishlee Breezewhisper",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.594,
+      "y": 0.76
+    },
+    "257024": {
+      "npcID": 257024,
+      "name": "Mendalass Tattermend",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.43200000000000005,
+      "y": 0.434
+    },
+    "252380": {
+      "npcID": 252380,
+      "name": "Othesia Evengale",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.644,
+      "y": 0.81
+    },
+    "251991": {
+      "npcID": 251991,
+      "name": "Taleen Shimmerthread",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/zones/zephras isle.lua",
+      "mapID": 2521,
+      "x": 0.44799999999999995,
+      "y": 0.442
+    },
+    "11073": {
+      "npcID": 11073,
+      "name": "Annora",
+      "kind": "trainer",
+      "faction": null,
+      "sourceFile": ".contrib/.db/forever/dungeons & raids/uldaman.lua",
+      "dungeonID": "uldaman",
+      "mapID": 230,
+      "zoneName": "Uldaman",
+      "note": "annora"
+    },
+    "2805": {
+      "npcID": 2805,
+      "name": "Deneb Walker",
+      "kind": "vendor",
+      "faction": "Alliance",
+      "mapID": 1417,
+      "x": 0.2697,
+      "y": 0.5883,
+      "sourceGuide": 129
+    },
+    "13476": {
+      "npcID": 13476,
+      "name": "Balai Lok'Wein",
+      "kind": "vendor",
+      "faction": "Horde",
+      "mapID": 1445,
+      "x": 0.3649,
+      "y": 0.3036,
+      "sourceGuide": 129
+    },
+    "3955": {
+      "npcID": 3955,
+      "name": "Shandrina",
+      "kind": "vendor",
+      "faction": "Alliance",
+      "mapID": 1440,
+      "x": 0.4948,
+      "y": 0.6709,
+      "sourceGuide": 185
+    },
+    "12033": {
+      "npcID": 12033,
+      "name": "Wulan",
+      "kind": "vendor",
+      "faction": "Horde",
+      "mapID": 1443,
+      "x": 0.2617,
+      "y": 0.6965,
+      "sourceGuide": 185
+    },
+    "2626": {
+      "npcID": 2626,
+      "name": "Old Man Heming",
+      "kind": "vendor",
+      "faction": null,
+      "mapID": 1434,
+      "x": 0.2742,
+      "y": 0.7716,
+      "sourceGuide": 356
+    },
+    "12939": {
+      "npcID": 12939,
+      "name": "Doctor Gustaf VanHowzen",
+      "kind": "trainer",
+      "faction": "Alliance",
+      "mapID": 1445,
+      "x": 0.6776,
+      "y": 0.4897,
+      "sourceGuide": 129
+    },
+    "12920": {
+      "npcID": 12920,
+      "name": "Doctor Gregory Victor",
+      "kind": "trainer",
+      "faction": "Horde",
+      "mapID": 1417,
+      "x": 0.7341,
+      "y": 0.3689,
+      "sourceGuide": 129
+    },
+    "8125": {
+      "npcID": 8125,
+      "name": "Dirge Quikcleave",
+      "kind": "trainer",
+      "faction": null,
+      "mapID": 1446,
+      "x": 0.5263,
+      "y": 0.2811,
+      "sourceGuide": 185
+    },
+    "12919": {
+      "npcID": 12919,
+      "name": "Nat Pagle",
+      "kind": "trainer",
+      "faction": null,
+      "mapID": 1445,
+      "x": 0.5861,
+      "y": 0.6006,
+      "sourceGuide": 356
+    }
+  },
+  "teacherGroups": {
+    "FIRST_AID_APPRENTICE": {
+      "file": ".contrib/.db/forever/professions/first aid.lua",
+      "spellID": 3273
+    },
+    "FIRST_AID_JOURNEYMAN": {
+      "file": ".contrib/.db/forever/professions/first aid.lua",
+      "spellID": 3274
+    },
+    "BLACKSMITHING_APPRENTICE": {
+      "file": ".contrib/.db/forever/professions/blacksmithing.lua",
+      "spellID": 2018
+    },
+    "BLACKSMITHING_JOURNEYMAN": {
+      "file": ".contrib/.db/forever/professions/blacksmithing.lua",
+      "spellID": 3100
+    },
+    "BLACKSMITHING_EXPERT": {
+      "file": ".contrib/.db/forever/professions/blacksmithing.lua",
+      "spellID": 3538
+    },
+    "BLACKSMITHING_ARTISAN": {
+      "file": ".contrib/.db/forever/professions/blacksmithing.lua",
+      "spellID": 9785
+    },
+    "LEATHERWORKING_APPRENTICE": {
+      "file": ".contrib/.db/forever/professions/leatherworking.lua",
+      "spellID": 2108
+    },
+    "LEATHERWORKING_JOURNEYMAN": {
+      "file": ".contrib/.db/forever/professions/leatherworking.lua",
+      "spellID": 3104
+    },
+    "LEATHERWORKING_EXPERT": {
+      "file": ".contrib/.db/forever/professions/leatherworking.lua",
+      "spellID": 3811
+    },
+    "LEATHERWORKING_ARTISAN": {
+      "file": ".contrib/.db/forever/professions/leatherworking.lua",
+      "spellID": 10662
+    },
+    "ALCHEMY_APPRENTICE": {
+      "file": ".contrib/.db/forever/professions/alchemy.lua",
+      "spellID": 2259
+    },
+    "ALCHEMY_JOURNEYMAN": {
+      "file": ".contrib/.db/forever/professions/alchemy.lua",
+      "spellID": 3101
+    },
+    "ALCHEMY_EXPERT": {
+      "file": ".contrib/.db/forever/professions/alchemy.lua",
+      "spellID": 3464
+    },
+    "ALCHEMY_ARTISAN": {
+      "file": ".contrib/.db/forever/professions/alchemy.lua",
+      "spellID": 11611
+    },
+    "HERBALISM_APPRENTICE": {
+      "file": ".contrib/.db/forever/professions/herbalism.lua",
+      "spellID": 2366
+    },
+    "HERBALISM_JOURNEYMAN": {
+      "file": ".contrib/.db/forever/professions/herbalism.lua",
+      "spellID": 2368
+    },
+    "HERBALISM_EXPERT": {
+      "file": ".contrib/.db/forever/professions/herbalism.lua",
+      "spellID": 3570
+    },
+    "HERBALISM_ARTISAN": {
+      "file": ".contrib/.db/forever/professions/herbalism.lua",
+      "spellID": 11993
+    },
+    "COOKING_APPRENTICE": {
+      "file": ".contrib/.db/forever/professions/cooking.lua",
+      "spellID": 2550
+    },
+    "COOKING_JOURNEYMAN": {
+      "file": ".contrib/.db/forever/professions/cooking.lua",
+      "spellID": 3102
+    },
+    "MINING_APPRENTICE": {
+      "file": ".contrib/.db/forever/professions/mining.lua",
+      "spellID": 2575
+    },
+    "MINING_JOURNEYMAN": {
+      "file": ".contrib/.db/forever/professions/mining.lua",
+      "spellID": 2576
+    },
+    "MINING_EXPERT": {
+      "file": ".contrib/.db/forever/professions/mining.lua",
+      "spellID": 3564
+    },
+    "MINING_ARTISAN": {
+      "file": ".contrib/.db/forever/professions/mining.lua",
+      "spellID": 10248
+    },
+    "TAILORING_APPRENTICE": {
+      "file": ".contrib/.db/forever/professions/tailoring.lua",
+      "spellID": 3908
+    },
+    "TAILORING_JOURNEYMAN": {
+      "file": ".contrib/.db/forever/professions/tailoring.lua",
+      "spellID": 3909
+    },
+    "TAILORING_EXPERT": {
+      "file": ".contrib/.db/forever/professions/tailoring.lua",
+      "spellID": 3910
+    },
+    "TAILORING_ARTISAN": {
+      "file": ".contrib/.db/forever/professions/tailoring.lua",
+      "spellID": 12180
+    },
+    "ENGINEERING_APPRENTICE": {
+      "file": ".contrib/.db/forever/professions/engineering.lua",
+      "spellID": 4036
+    },
+    "ENGINEERING_JOURNEYMAN": {
+      "file": ".contrib/.db/forever/professions/engineering.lua",
+      "spellID": 4037
+    },
+    "ENGINEERING_EXPERT": {
+      "file": ".contrib/.db/forever/professions/engineering.lua",
+      "spellID": 4038
+    },
+    "ENGINEERING_ARTISAN": {
+      "file": ".contrib/.db/forever/professions/engineering.lua",
+      "spellID": 12656
+    },
+    "ENCHANTING_APPRENTICE": {
+      "file": ".contrib/.db/forever/professions/enchanting.lua",
+      "spellID": 7411
+    },
+    "ENCHANTING_JOURNEYMAN": {
+      "file": ".contrib/.db/forever/professions/enchanting.lua",
+      "spellID": 7412
+    },
+    "ENCHANTING_EXPERT": {
+      "file": ".contrib/.db/forever/professions/enchanting.lua",
+      "spellID": 7413
+    },
+    "ENCHANTING_ARTISAN": {
+      "file": ".contrib/.db/forever/professions/enchanting.lua",
+      "spellID": 13920
+    },
+    "FISHING_APPRENTICE": {
+      "file": ".contrib/.db/forever/professions/fishing.lua",
+      "spellID": 7620
+    },
+    "FISHING_JOURNEYMAN": {
+      "file": ".contrib/.db/forever/professions/fishing.lua",
+      "spellID": 7731
+    },
+    "SKINNING_APPRENTICE": {
+      "file": ".contrib/.db/forever/professions/skinning.lua",
+      "spellID": 8613
+    },
+    "SKINNING_JOURNEYMAN": {
+      "file": ".contrib/.db/forever/professions/skinning.lua",
+      "spellID": 8617
+    },
+    "SKINNING_EXPERT": {
+      "file": ".contrib/.db/forever/professions/skinning.lua",
+      "spellID": 8618
+    },
+    "SKINNING_ARTISAN": {
+      "file": ".contrib/.db/forever/professions/skinning.lua",
+      "spellID": 10768
+    }
+  },
+  "rules": [
+    "Exact rank spell inside the selected trainer group required; recipe group title alone is insufficient.",
+    "No generic inheritance of lower ranks, Classic NPC titles or cross-profession skills.",
+    "Expert secondary books and Artisan reward quests are separate learning methods.",
+    "Annora is a known dungeon location without fabricated NPC coordinates."
+  ]
+}

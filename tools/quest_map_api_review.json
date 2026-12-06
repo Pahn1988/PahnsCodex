@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-30",
+  "target": "WoW Forever, Interface 16001",
+  "source": "Client-generated public API documentation mirrored by Gethe/wow-ui-source, forever branch",
+  "apiFiles": [
+    {
+      "file": "QuestInfoSharedDocumentation.lua",
+      "url": "https://raw.githubusercontent.com/Gethe/wow-ui-source/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated/QuestInfoSharedDocumentation.lua",
+      "gitBlobSHA": "dc6382cb61efc3b313416c637706e52f30bddec8",
+      "sha256": "deaaa5d8314dee77bfda96b6652a3520657961cdba1163b941bc20dc56266b18",
+      "bytes": 1950
+    },
+    {
+      "file": "QuestLogDocumentation.lua",
+      "url": "https://raw.githubusercontent.com/Gethe/wow-ui-source/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated/QuestLogDocumentation.lua",
+      "gitBlobSHA": "587006566ca7de68deeb8fb044f8e3bcbc999931",
+      "sha256": "e637368f36d153f8b432455cfa247d0c67c84996dce8d591bc1eb4d1cd7bc098",
+      "bytes": 36588
+    }
+  ],
+  "contracts": {
+    "GetQuestsOnMap": {
+      "arguments": [
+        "uiMapID"
+      ],
+      "returns": "QuestPOIMapInfo[] or nothing",
+      "requiredIdentity": [
+        "questID accepted in current log",
+        "row.mapID equals explicitly requested map",
+        "public normalized x/y",
+        "not isQuestStart"
+      ]
+    },
+    "GetNextWaypointForMap": {
+      "arguments": [
+        "questID",
+        "uiMapID"
+      ],
+      "returns": [
+        "x",
+        "y"
+      ],
+      "mayReturnNothing": true
+    },
+    "GetNextWaypoint": {
+      "arguments": [
+        "questID"
+      ],
+      "returns": [
+        "mapID",
+        "x",
+        "y"
+      ],
+      "mayReturnNothing": true
+    }
+  },
+  "runtimeLimits": {
+    "mapSnapshots": 4,
+    "maxPOIRowsPerMap": 1000,
+    "queriesMutateTracking": false,
+    "unchangedPOIsRebuildPins": false
+  },
+  "testCoverage": {
+    "acceptedUnwatchedQuestFixture": 33,
+    "allDungeonRaidInstances": 41,
+    "renderedFloors": 88,
+    "nativeBossPositionAPIRequiredForOwnMap": false
+  },
+  "limit": "API existence is tested at runtime; source documentation and local fixtures are not a live client test. Unknown coordinates remain unavailable."
+}

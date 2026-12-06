@@ -1,0 +1,226 @@
+{
+  "assets": {
+    "LFGIcon-OnyxiaEncounter.PNG": {
+      "gitBlob": "78914ca4207904bdc8970623e876751432d92204",
+      "height": 128,
+      "sha256": "50da3360bc54bb00624777d7979e277690a2997f5f537b219386ef6d83228408",
+      "sourcePath": "LFGFRAME/LFGIcon-OnyxiaEncounter.PNG",
+      "width": 128
+    },
+    "UI-LFG-BACKGROUND-AQRUINS.PNG": {
+      "gitBlob": "1a6db640eaa8ba0a3e7be8c249c77931948c23d7",
+      "height": 128,
+      "sha256": "fa5348121cf6817252e0e35bc3e7734d5e71a4653c0162c280c9946b46e8ceb1",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-AQRUINS.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-AQTEMPLE.PNG": {
+      "gitBlob": "191d3503c6d8af3074cad7c1ced120c2bffef1ce",
+      "height": 128,
+      "sha256": "4c4585ca6eb35eb7e3e2b9d0108d1c3de6b7c08ab84824527a5ac09a733d0dc5",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-AQTEMPLE.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-BLACKFATHOMDEEPS.PNG": {
+      "gitBlob": "29e42bb45fe0843978a8d7621f8a7ec725e0b5b3",
+      "height": 128,
+      "sha256": "6d600d0c7bb250c3626bd20329b6daa6175a2fce256d24f23b0d94b32be8b9a6",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-BLACKFATHOMDEEPS.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-BLACKROCKDEPTHS.PNG": {
+      "gitBlob": "731ecc844bb9f4d01e46af3aa68fb2bf5fc89123",
+      "height": 128,
+      "sha256": "20679ff3be8f570ef224b325c5a2181148e3925ba391ff7d2e60f4d925b75c18",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-BLACKROCKDEPTHS.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-BLACKROCKSPIRE.PNG": {
+      "gitBlob": "a1db5ba9054751550eb9c84e14fcc5341744fb70",
+      "height": 128,
+      "sha256": "9f28be84133bf7c3a7454cf19fca7f127161dc8b0e02b3723c39e893e1587c52",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-BLACKROCKSPIRE.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-BLACKWINGLAIR.PNG": {
+      "gitBlob": "9b3567fa0ccf2633df7fec7e6078d3ecf1d9c8ed",
+      "height": 128,
+      "sha256": "0ee999ab3566658f38f386178bc66c0997e3714e0836162f2a0430b6bfa85cf0",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-BLACKWINGLAIR.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-DEADMINES.PNG": {
+      "gitBlob": "6a1c5e06357d64ba38c11857fcfe4cbe931b31c7",
+      "height": 128,
+      "sha256": "e06e4e96154a3be570e7cff00918270b3cd8ccd20447b917e77df96e40f93f7c",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-DEADMINES.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-DIREMAUL.PNG": {
+      "gitBlob": "37a07f068f3c53471d2c9ccdbc41c1ec1dea2afc",
+      "height": 128,
+      "sha256": "dd2326d19a5dd7e06aa91859a006a4e8666444fe87a72366dff18e550c757e43",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-DIREMAUL.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-GNOMEREGAN.PNG": {
+      "gitBlob": "bd32d9b2ab6dd6dff7ff64e2fd07e4f28067a9ac",
+      "height": 128,
+      "sha256": "9feeb5248253ddf474c6ba5f00bd95179df7a355d72030314f4f70c1a532bd05",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-GNOMEREGAN.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-MARAUDON.PNG": {
+      "gitBlob": "3c6caffe580d3efa40dd6a93921f104cdc275790",
+      "height": 128,
+      "sha256": "17a70c0674e2a97602ba7514c4ca98e7b7518aca109f0bfa48ac88104f805619",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-MARAUDON.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-MOLTENCORE.PNG": {
+      "gitBlob": "5f7bd216585c8e5189407fa32b335ec66f3ccf1d",
+      "height": 128,
+      "sha256": "c1f432bc54ea5dd886f42c8b69be97f28ad90b22cf3d2fbd552f7eef1cab4bce",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-MOLTENCORE.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-NAXXRAMAS.PNG": {
+      "gitBlob": "14396a854eb4614bdb7b6ac1d91e8fd5e4e28d60",
+      "height": 128,
+      "sha256": "8b38dfb8fefc70c5695cc9b5bf760cde5920327d1491e73d7e3a0be60e276ce9",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-NAXXRAMAS.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-RAGEFIRECHASM.PNG": {
+      "gitBlob": "0f39f0b14edccff607872af4affa94fad86c9000",
+      "height": 128,
+      "sha256": "69183701c64b0bc32f39a023e9168eb85e151999e828eb9ab43bafed538e0756",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-RAGEFIRECHASM.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-RAZORFENDOWNS.PNG": {
+      "gitBlob": "e5a91c0f26f1825fd34e085abbdff2dfa7bf23d0",
+      "height": 128,
+      "sha256": "25c5b0531ece4352e124dfe0c8b6c44c258c06ec016351a18bf6f8a60e3375b1",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-RAZORFENDOWNS.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-RAZORFENKRAUL.PNG": {
+      "gitBlob": "1831269b5a9eac548c4a4700eeddbcfc4f23b20c",
+      "height": 128,
+      "sha256": "3107af6f3ed9e44a1ded786e70df6c462b115b7d8523732b3ce0f710b6f96172",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-RAZORFENKRAUL.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-SCARLETMONASTERY.PNG": {
+      "gitBlob": "a736976725d8142091d021d492218cacb8b5b3bf",
+      "height": 128,
+      "sha256": "31de601465bbb601c991bccc2aaa929246743856faea4401b430403b5ca8c0a8",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-SCARLETMONASTERY.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-SCHOLOMANCE.PNG": {
+      "gitBlob": "6ed053c12a46051aee0b163852d25c46aa6d075e",
+      "height": 128,
+      "sha256": "f6d10b4aab9098dc6cd5e631417c4e2482a305fcc57ac3d57ec318f281314039",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-SCHOLOMANCE.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-SHADOWFANGKEEP.PNG": {
+      "gitBlob": "966950877899448c41aaac489c958810b6949631",
+      "height": 128,
+      "sha256": "54d055dc0533fcdb84c78c210cc63affc6be4a12f44bdedced5346fa0a0305f7",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-SHADOWFANGKEEP.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-STORMWINDSTOCKADES.PNG": {
+      "gitBlob": "5bb6f1f9c4dd7d7cc75f6c26aa45a74164481e52",
+      "height": 128,
+      "sha256": "87fc0f4d1d5fa39639b1cae8c3f818385ade2b597f32659be0cb060c1b75ca65",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-STORMWINDSTOCKADES.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-STRATHOLME.PNG": {
+      "gitBlob": "22907b91de6a520d56bf6519a5ab1ae2b0cc2dca",
+      "height": 128,
+      "sha256": "0b151425cce8e343b7c0f9158937c4f27f8f662b0a34abd94795f3c3c2294e11",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-STRATHOLME.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-SUNKENTEMPLE.PNG": {
+      "gitBlob": "004df9228f633266eee16df548798d988f7b2227",
+      "height": 128,
+      "sha256": "ea9b31f1320ec0696e8a55c77192ce7b4d23b89a57259c1ca4ae3fed79f48480",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-SUNKENTEMPLE.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-ULDAMAN.PNG": {
+      "gitBlob": "486493161ac3fb5599120a95874c94ce8001dc75",
+      "height": 128,
+      "sha256": "a7d33c46621a34898e7076bf41c279ed7a9a0ef69fbf1cbcdf3a98ee3ad176fa",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-ULDAMAN.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-WAILINGCAVERNS.PNG": {
+      "gitBlob": "ead92e59b6dd03f7a5033aabb4b2452dbcacc948",
+      "height": 128,
+      "sha256": "fa8d0644929dae8418023ad0ed8a1d007e425d358b5291d824c78383bbfa2366",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-WAILINGCAVERNS.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-ZULFARAK.PNG": {
+      "gitBlob": "7139410ed5e8c184a1da518792010bb8c8f8e5e2",
+      "height": 128,
+      "sha256": "34094b9783086dae35c3f20dd0c2e6feefec47617ba07a52b1ecbb8d771a150d",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-ZULFARAK.PNG",
+      "width": 256
+    },
+    "UI-LFG-BACKGROUND-ZULGURUB.PNG": {
+      "gitBlob": "38a5c165977c30d3f09fea9c0c264bc9607c6c3e",
+      "height": 128,
+      "sha256": "26a3395db8a7d687b9fce5818a76efc07bca64e86ba44ffa1230cac58edf14dc",
+      "sourcePath": "LFGFRAME/UI-LFG-BACKGROUND-ZULGURUB.PNG",
+      "width": 256
+    }
+  },
+  "instances": {
+    "blackfathom": "UI-LFG-BACKGROUND-BLACKFATHOMDEEPS.PNG",
+    "blackrockdepths": "UI-LFG-BACKGROUND-BLACKROCKDEPTHS.PNG",
+    "blackwinglair": "UI-LFG-BACKGROUND-BLACKWINGLAIR.PNG",
+    "deadmines": "UI-LFG-BACKGROUND-DEADMINES.PNG",
+    "diremaul_east": "UI-LFG-BACKGROUND-DIREMAUL.PNG",
+    "diremaul_north": "UI-LFG-BACKGROUND-DIREMAUL.PNG",
+    "diremaul_west": "UI-LFG-BACKGROUND-DIREMAUL.PNG",
+    "gnomeregan": "UI-LFG-BACKGROUND-GNOMEREGAN.PNG",
+    "lowerblackrock": "UI-LFG-BACKGROUND-BLACKROCKSPIRE.PNG",
+    "maraudon": "UI-LFG-BACKGROUND-MARAUDON.PNG",
+    "moltencore": "UI-LFG-BACKGROUND-MOLTENCORE.PNG",
+    "naxxramas": "UI-LFG-BACKGROUND-NAXXRAMAS.PNG",
+    "onyxia": "LFGIcon-OnyxiaEncounter.PNG",
+    "ragefire": "UI-LFG-BACKGROUND-RAGEFIRECHASM.PNG",
+    "razorfendowns": "UI-LFG-BACKGROUND-RAZORFENDOWNS.PNG",
+    "razorfenkraul": "UI-LFG-BACKGROUND-RAZORFENKRAUL.PNG",
+    "ruinsofahnqiraj": "UI-LFG-BACKGROUND-AQRUINS.PNG",
+    "scholomance": "UI-LFG-BACKGROUND-SCHOLOMANCE.PNG",
+    "shadowfang": "UI-LFG-BACKGROUND-SHADOWFANGKEEP.PNG",
+    "sm_armory": "UI-LFG-BACKGROUND-SCARLETMONASTERY.PNG",
+    "sm_cathedral": "UI-LFG-BACKGROUND-SCARLETMONASTERY.PNG",
+    "sm_graveyard": "UI-LFG-BACKGROUND-SCARLETMONASTERY.PNG",
+    "sm_library": "UI-LFG-BACKGROUND-SCARLETMONASTERY.PNG",
+    "stockade": "UI-LFG-BACKGROUND-STORMWINDSTOCKADES.PNG",
+    "stratholme": "UI-LFG-BACKGROUND-STRATHOLME.PNG",
+    "sunkentemple": "UI-LFG-BACKGROUND-SUNKENTEMPLE.PNG",
+    "templeofahnqiraj": "UI-LFG-BACKGROUND-AQTEMPLE.PNG",
+    "uldaman": "UI-LFG-BACKGROUND-ULDAMAN.PNG",
+    "upperblackrock": "UI-LFG-BACKGROUND-BLACKROCKSPIRE.PNG",
+    "wailingcaverns": "UI-LFG-BACKGROUND-WAILINGCAVERNS.PNG",
+    "zulfarrak": "UI-LFG-BACKGROUND-ZULFARAK.PNG",
+    "zulgurub": "UI-LFG-BACKGROUND-ZULGURUB.PNG"
+  },
+  "source": {
+    "name": "Original Blizzard client LFG artwork paths",
+    "repository": "https://github.com/Gethe/wow-ui-textures",
+    "revision": "d23deaf8f44a7d280dc974a5c9d5321c013db59b",
+    "scope": "Only asset names, dimensions and hashes; no image bytes redistributed."
+  }
+}

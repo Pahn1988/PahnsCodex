@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+"""Compile the explicitly MIT-licensed ProfessionDB/QuestDB factual releases.
+
+This evaluates only the release's declarative Data/*.lua into a capture object;
+no addon bootstrap, bundled library, version checker, SQL or game code is copied.
+Requires lupa (Lua 5.1). Historical acquisition facts retain their donor marker.
+Download pins and provenance are written into the output and THIRD_PARTY.md.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+
+from lupa.lua51 import LuaRuntime, lua_type
+
+
+ATT_REVISION = "0c78f3f66eb873acfe827e05a23f17b5f17eb5f2"
+ATT_URL = "https://github.com/ATTWoWAddon/AllTheThings/tree/" + ATT_REVISION
+ATT_REQUIREMENTS = ".contrib/.db/forever/.config/exports/Skill Level Requirements.lua"
+ATT_ENCHANTING = ".contrib/.db/forever/profession db/enchanting.lua"
+ATT_HASHES = {
+    "LICENSE": "955281b9174e0f66b08c8e83d31e0f38b2fcaa247ca3af92d1723d81a13cddfb",
+    ATT_REQUIREMENTS: "df72b8a7eb4d5b4ab00f560eb8a40e0be8194694c90670c519182a4e06d77cbb",
+    ATT_ENCHANTING: "e404fcb9ebfd038d9ba52a8643d1e66a2eb728bcd7bc711148fd952ce286688a",
+}
+# A reviewed, deliberately bounded set. These are item-learning requirements,
+# not a promise that the spell can be crafted or obtained on a live server.
+ATT_ITEM_REQUIREMENTS = {
+    1219579: (274393, 300),  # Enchant Off-Hand - Wisdom
+    1219580: (274394, 300),  # Enchant 2H Weapon - Spellblasting
+    1219587: (274399, 300),  # Enchant Cloak - Agility
+    1220624: (274401, 300),  # Enchant Bracer - Greater Spellpower
+}
+
+
+def apply_att_requirements(recipes: dict, source: Path) -> dict:
+    """Join four pinned ATT item requirements without importing addon code.
+
+    Keep the earlier value and both snapshots' provenance. Neither recipe
+    acquisition evidence nor character knowledge is inferred from this join.
+    """
+    texts = {}
+    for name, expected in ATT_HASHES.items():
+        raw = (source / name).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != expected:
+            raise ValueError(f"Unreviewed AllTheThings source: {name}")
+        texts[name] = raw.decode("utf-8-sig")
+    if "MIT License" not in texts["LICENSE"]:
+        raise ValueError("The reviewed AllTheThings MIT license is required")
+    pairs = {(int(item), int(spell)) for item, spell in
+             re.findall(r"^\s*i\((\d+),\s*(\d+)(?:,|\))", texts[ATT_ENCHANTING], re.M)}
+    ranks = {}
+    for spell, rank in re.findall(r"^\s*\[(\d+)\]\s*=\s*(\d+),", texts[ATT_REQUIREMENTS], re.M):
+        spell, rank = int(spell), int(rank)
+        if spell in ranks and ranks[spell] != rank:
+            raise ValueError(f"Conflicting ATT requirement for spell {spell}")
+        ranks[spell] = rank
+    changes = []
+    for spell, (item, rank) in sorted(ATT_ITEM_REQUIREMENTS.items()):
+        record = recipes.get(spell)
+        if (item, spell) not in pairs or ranks.get(spell) != rank:
+            raise ValueError(f"ATT teaching item and requirement disagree for {spell}")
+        if not record or record.get("itemID") != item or record.get("professionID") != 333:
+            raise ValueError(f"Recipe identity changed for ATT requirement {spell}")
+        if record.get("requiredSkill") not in (320, rank) or record.get("borrowed", {}).get("requiredSkill"):
+            raise ValueError(f"Review the existing requirement before replacing spell {spell}")
+        changes.append({"spellID": spell, "itemID": item, "previousRequiredSkill": 320, "requiredSkill": rank})
+    # Validate the whole bounded join before making any changes.
+    for change in changes:
+        record = recipes[change["spellID"]]
+        record["requiredSkill"] = change["requiredSkill"]
+        record["requiredSkillProvenance"] = {
+            "source": "AllTheThings", "version": "5.4.19", "clientBuild": "1.60.1.71091",
+            "itemID": change["itemID"], "reference": True,
+            "previousRequiredSkill": 320, "previousClientBuild": "1.60.1.70938",
+        }
+    return {"name": "AllTheThings", "version": "5.4.19", "revision": ATT_REVISION,
+            "url": ATT_URL, "releaseDate": "2026-11-25", "clientBuild": "1.60.1.71091",
+            "license": "MIT", "sha256": ATT_HASHES, "requirements": changes,
+            "meaning": "Item-learning requirement references; no live availability or character knowledge"}
+
+
+def plain(value):
+    if lua_type(value) == "table":
+        return {plain(k): plain(v) for k, v in value.items()}
+    return value
+
+
+def lua(value):
+    if value is None:
+        return "nil"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (int, float)):
+        return str(value)
+    if isinstance(value, str):
+        return json.dumps(value, ensure_ascii=False).replace("\\u001f", "\\031")
+    if isinstance(value, (list, tuple)):
+        return "{" + ",".join(lua(v) for v in value) + "}"
+    return "{" + ",".join("[" + lua(k) + "]=" + lua(v) for k, v in sorted(value.items(), key=lambda p: (str(type(p[0])), p[0]))) + "}"
+
+
+def read_release(root: Path, methods: list[str], files: list[Path], locale="enUS"):
+    runtime = LuaRuntime(unpack_returned_tuples=True)
+    runtime.execute("captured={}; lib={}; function LibStub() return lib end; function GetLocale() return '" + locale + "' end; function lib:IsGameVersion() return true end; function lib:WantsLocale() return true end")
+    for method in methods:
+        runtime.execute("function lib:" + method + "(...) local a={...}; local r=captured['" + method + "'] or {}; captured['" + method + "']=r; r[#r+1]=a end")
+    for file in files:
+        runtime.execute(file.read_text(encoding="utf-8-sig"))
+    return plain(runtime.globals().captured)
+
+
+def calls(captured, name):
+    return [v for _, v in sorted(captured.get(name, {}).items())]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profession-db", type=Path, required=True)
+    parser.add_argument("--quest-db", type=Path, required=True)
+    parser.add_argument("--whats-training", type=Path, required=True)
+    parser.add_argument("--att-source", type=Path, required=True,
+                        help="Reviewed AllTheThings 5.4.19 source (only three pinned files are read)")
+    parser.add_argument("--output", type=Path, default=Path("PahnsCodex/Data/Professions.lua"))
+    args = parser.parse_args()
+    p, q = args.profession_db, args.quest_db
+    core = p / "Data/Forever/_core"
+    prof_files = [x for x in sorted(core.glob("*.lua")) if "lib:LoadCore(" in x.read_text(encoding="utf-8-sig")]
+    methods = ["LoadEnchantsCore", "LoadEnchantsNames", "LoadSyntheticRecipes", "LoadCore", "LoadNames", "LoadBorrowed", "LoadRecipeItems", "LoadSkillRankBooks", "LoadAcquireMethods", "LoadSources", "LoadSourceNames", "LoadVendorCosts", "LoadSourceFactions", "LoadHiddenRecipes"]
+    data = read_release(p, methods, prof_files + [core / x for x in ["RecipeItems.lua", "AcquireMethods.lua", "Sources.lua", "SourceNames.lua", "VendorSources.lua", "HiddenRecipes.lua"]])
+    recipes, borrowed = {}, {}
+    for row in calls(data, "LoadCore"):
+        for spell, raw in row[2].items():
+            record = {"id": spell, "professionID": row[1], "requiredSkill": raw.get("requiredSkill"), "requiredSpec": raw.get("requiredSpec"), "craftedItemID": raw.get("craftedItemId")}
+            record["professionIDs"] = sorted(set(recipes.get(spell, {}).get("professionIDs", []) + [row[1]]))
+            recipes[spell] = {k: v for k, v in record.items() if v is not None}
+    for row in calls(data, "LoadBorrowed"):
+        for spell in row[3].values():
+            borrowed.setdefault(spell, {})[row[1]] = row[2]
+    for locale in ["enUS", "deDE"]:
+        names = read_release(p, methods, [p / "Data/Forever" / locale / f.name for f in prof_files], locale)
+        for row in calls(names, "LoadNames"):
+            for spell, raw in row[2].items():
+                if spell in recipes:
+                    recipes[spell].setdefault("names", {})[locale] = raw["name"]
+    items, source_names, factions, costs, source_sets = {}, {}, {}, {}, {}
+    for row in calls(data, "LoadRecipeItems"):
+        items.update(row[1])
+    for row in calls(data, "LoadAcquireMethods"):
+        for spell, method in row[1].items():
+            if spell in recipes:
+                recipes[spell]["autoTaught"] = method == 1
+    for row in calls(data, "LoadSourceNames"):
+        source_names.update(row[1])
+    for row in calls(data, "LoadSourceFactions"):
+        factions.update(row[1])
+    for row in calls(data, "LoadVendorCosts"):
+        costs.update(row[1])
+    # Keep which exact vendor pairs were seen on Forever, independent of a
+    # spell's borrowed general source set. Do not promote the other pairs.
+    vendor_only = read_release(p, methods, [core / "VendorSources.lua"])
+    confirmed = set()
+    for row in calls(vendor_only, "LoadSources"):
+        for spell, raw in row[1].items():
+            confirmed.update((spell, npc) for npc in raw.get("v", {}).values())
+    for row in calls(data, "LoadSources"):
+        for spell, raw in row[1].items():
+            target = source_sets.setdefault(spell, {})
+            for key, values in raw.items():
+                if isinstance(values, dict):
+                    target.setdefault(key, set()).update(values.values())
+                else:
+                    target[key] = max(target.get(key, 0), values)
+    qcore = q / "Data/Forever/_core"
+    qmethods = ["LoadTradeHubs", "LoadAreaTriggers", "LoadAreas", "LoadDungeons", "LoadExploreTriggers", "LoadNPCSpawns", "LoadObjectSpawns", "LoadNPCs", "LoadNPCText", "LoadObjectText"]
+    qfiles = [qcore / x for x in ["Zones.lua", "NPCSpawns.lua", "ObjectSpawns.lua", "NPCs.lua", "HarvestNPCs.lua"]]
+    qfiles += [q / "Data/Forever/enUS" / x for x in ["NPCText.lua", "ObjectText.lua"]]
+    qdata = read_release(q, qmethods, qfiles)
+    areas, npcs, objects, npc_headers, npc_text, object_text = {}, {}, {}, {}, {}, {}
+    for method, dest in [("LoadAreas", areas), ("LoadNPCSpawns", npcs), ("LoadObjectSpawns", objects), ("LoadNPCs", npc_headers)]:
+        for row in calls(qdata, method):
+            dest.update(row[1])
+    for method, dest in [("LoadNPCText", npc_text), ("LoadObjectText", object_text)]:
+        for row in calls(qdata, method):
+            dest.update(row[2])
+    def map_for(area):
+        seen = set()
+        while area in areas and area not in seen:
+            seen.add(area)
+            fields = areas[area].split("\x1f")
+            if len(fields) > 1 and fields[1]:
+                return int(fields[1])
+            area = int(fields[0]) if fields[0] else 0
+    def locations(raw):
+        result, seen = [], set()
+        for group in (raw or "").split("|"):
+            if ":" not in group:
+                continue
+            area, points = group.split(":", 1)
+            map_id = map_for(int(area))
+            if not map_id:
+                continue
+            # One actually recorded representative spawn per map. Additional
+            # spawn points are not turned into a screen full of duplicate pins.
+            for point in points.split(";"):
+                x, y = map(int, point.split(","))
+                if map_id not in seen and 0 <= x <= 10000 and 0 <= y <= 10000:
+                    result.append({"mapID": map_id, "x": x / 10000, "y": y / 10000})
+                    seen.add(map_id)
+        return result
+    kind_map = {"t": "trainer", "v": "vendor", "q": "quest", "c": "container", "d": "drop"}
+    sources = {}
+    for spell, record in recipes.items():
+        if spell in items:
+            record["itemID"] = items[spell]
+        if spell in borrowed:
+            record["borrowed"] = borrowed[spell]
+        record["sources"] = []
+        for key, kind in kind_map.items():
+            values = source_sets.get(spell, {}).get(key, set())
+            for source_id in sorted(values):
+                is_confirmed = (spell, source_id) in confirmed and kind == "vendor"
+                ref = {"kind": kind, "sourceID": source_id, "confirmed": is_confirmed}
+                if not is_confirmed:
+                    ref["borrowed"] = "Vanilla"
+                vendor_cost = costs.get(spell, {}).get(source_id)
+                if vendor_cost:
+                    ref["cost"] = [v for _, v in sorted(vendor_cost.items())]
+                record["sources"].append(ref)
+                # ProfessionDB's c ids are OPENABLE ITEMS (e.g. lockboxes),
+                # not gameobjects. Joining them to ObjectSpawns would create
+                # plausible but false map positions from unrelated ID spaces.
+                source_key = ("item:" if kind == "container" else "quest:" if kind == "quest" else "npc:") + str(source_id)
+                if source_key not in sources:
+                    is_npc = kind in {"trainer", "vendor", "drop"}
+                    raw_text = npc_text.get(source_id, "") if is_npc else ""
+                    source = {"id": source_id, "name": (raw_text.split("\x1f")[0] or source_names.get(source_id, "")) if is_npc else "", "locations": locations(npcs.get(source_id)) if is_npc else []}
+                    if source_id in factions and kind != "container":
+                        source["faction"] = factions[source_id]
+                    elif kind in {"vendor", "trainer", "drop"}:
+                        header = npc_headers.get(source_id, "").split("\x1f")
+                        if len(header) > 5 and header[5] in {"A", "H"}:
+                            source["faction"] = {"A": "Alliance", "H": "Horde"}[header[5]]
+                    source["approximate"] = source_id >= 200000 and kind != "container"
+                    source["locationReference"] = "ForeverCapture" if source["approximate"] else "ClassicReference"
+                    sources[source_key] = source
+        totals = {kind_map[k]: source_sets[spell].get(k + "n", len(v)) for k, v in source_sets.get(spell, {}).items() if k in kind_map}
+        if totals:
+            record["sourceTotals"] = totals
+    # Class trainer roles are a reference layer, never evidence that the
+    # player is missing a spell. Actual service availability is read live.
+    trainers = {}
+    for npc, raw in npc_headers.items():
+        fields = raw.split("\x1f")
+        if len(fields) >= 9 and fields[7] == "0" and fields[8]:
+            trainers[npc] = {"id": npc, "classID": int(fields[8]), "name": npc_text.get(npc, "").split("\x1f")[0], "locations": locations(npcs.get(npc)), "borrowed": "Vanilla"}
+            if fields[5] in {"A", "H"}:
+                trainers[npc]["faction"] = {"A": "Alliance", "H": "Horde"}[fields[5]]
+    runtime = LuaRuntime(unpack_returned_tuples=True)
+    runtime.execute("wt={ClassData={}}; function wt.forClass(name) wt.ClassData[name]=wt.ClassData[name] or {}; return wt.ClassData[name] end")
+    for class_name in ["Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid"]:
+        file = args.whats_training / "Classes/Camelot" / (class_name + ".lua")
+        runtime.execute("assert(loadstring(...))('PahnsCodex',wt)", file.read_text(encoding="utf-8-sig"))
+    runtime.execute("assert(loadstring(...))('PahnsCodex',wt)", (args.whats_training / "Classes/Camelot/QuestSpells.lua").read_text(encoding="utf-8-sig"))
+    class_data, quest_spells = plain(runtime.globals().wt.ClassData), plain(runtime.globals().wt.QuestSpells)
+    training, overrides = {}, {}
+    for class_token, raw in class_data.items():
+        training[class_token] = {}
+        for level, rows in raw.get("spellsByLevel", {}).items():
+            for row in rows.values():
+                entry = dict(row)
+                entry["requiredLevel"] = level
+                if "requiredIds" in entry:
+                    entry["requiredIds"] = [v for _, v in sorted(entry["requiredIds"].items())]
+                training[class_token][entry["id"]] = entry
+        overrides[class_token] = [[v for _, v in sorted(group.items())] for _, group in sorted(raw.get("overriddenGroups", {}).items())]
+        for spell, hints in quest_spells.get(class_token, {}).items():
+            for hint in hints.values():
+                for field in ["races", "quests", "areas"]:
+                    if field in hint:
+                        hint[field] = [v for _, v in sorted(hint[field].items())]
+            training[class_token].setdefault(spell, {"id": spell})["questHints"] = [v for _, v in sorted(hints.items())]
+    supplement = apply_att_requirements(recipes, args.att_source)
+    result = {"schema": 1, "build": "1.60.1.70938", "release": "LibProfessionDB 1.10.1 / LibQuestDB 0.2.0 / WhatsTraining 59763c2", "supplements": {"recipeRequirements": supplement}, "recipes": recipes, "sources": sources, "classTrainers": trainers, "training": training, "trainingOverrides": overrides}
+    assert len(recipes) == 2516, f"Recipe count changed: {len(recipes)}"
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    from import_quest_data import pooled_catalog
+    comments = ["-- Generated by tools/import_profession_data.py; do not edit.",
+                "-- MIT: LibProfessionDB/LibQuestDB, Copyright (c) 2026 Pimptasty;",
+                "-- WhatsTraining, Copyright (c) 2019. See ThirdParty/Notices/NOTICE-Data.md and exact licenses.",
+                "-- Four item-learning requirement references: AllTheThings 5.4.19, build 1.60.1.71091, MIT.",
+                "-- Other client recipe facts build 1.60.1.70938; acquisition/spawns marked ClassicReference",
+                "-- are historical references, not verified Forever availability. Capture points approximate."]
+    args.output.write_text(pooled_catalog({"ProfessionData": result}, namespace="PC", preamble=comments), encoding="utf-8")
+    print(json.dumps({"recipes": len(recipes), "sources": len(sources), "classTrainers": len(trainers), "trainingSpells": sum(len(v) for v in training.values()), "confirmedVendorPairs": len(confirmed), "supplementedRequirements": len(supplement["requirements"]), "bytes": args.output.stat().st_size}))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-05",
+  "version": "0.1.0-beta.28",
+  "acceptedAddition": {
+    "areaID": 16591,
+    "mapID": 2548,
+    "min": 126,
+    "full": 225,
+    "sourceURL": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/",
+    "sourceSHA256": "e4242644499a56432754a7ac85db0def77b7b913a7015ba96664b872345dadb8",
+    "author": "Luxrah",
+    "evidence": "Riverglades is explicitly listed under the guide group Minimum Skill to Cast 126 / Skill for 100% Success 225. No inference from fish species, player skill seen, or zone level."
+  },
+  "existingRanges": {
+    "areaRecords": 59,
+    "sourceURL": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+    "currentTableMatchesExistingRows": true,
+    "unchanged": true
+  },
+  "onecastReview": {
+    "head": "49157dc4a810ca94a36312e00da391e3a48863bc",
+    "headDate": "2026-12-02T01:42:20Z",
+    "ZoneLevelsSHA256": "fe8afe0a003bd21e7e4fdce63f18a5f6724b9eb6b8f1d6b5b677238e5ea35ba9",
+    "AtlasDataSHA256": "bf0b11e4304bdf7762d43c028fe1810eeb3287c7712bad4fed2183bdca85d037",
+    "sameFishingDataAsExistingSnapshot": true,
+    "conclusion": "OneCast still contains skill-bin observations and a recommendation, not an exact casting minimum. No new threshold imported from the samples."
+  },
+  "rejectedThresholdEvidence": [
+    {
+      "sourceURL": "https://www.foreverdroprate.com/fishing/292",
+      "reason": "150–225 is the contributors' skill range seen in catches, not the zone casting/catch threshold."
+    },
+    {
+      "sourceURL": "https://www.foreverdroprate.com/fishing/238",
+      "reason": "219–224 is skill seen in catches, not the zone casting/catch threshold."
+    },
+    {
+      "sourceURL": "https://github.com/ClassicWoWCommunity/forever-bugs/issues/189",
+      "reason": "Open historical bug report from September; an expected 225 is not a measured zone range."
+    }
+  ],
+  "outdoorMapsWithoutCompleteRange": [
+    2652,
+    1418,
+    1419,
+    1427,
+    2482
+  ],
+  "meaning": "Published guide facts and attributed data, not a PahnMaps live capture or a server-wide guarantee. No external code executed or new runtime service added."
+}

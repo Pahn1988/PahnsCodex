@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-06",
+  "version": "0.1.0-beta.35",
+  "uiRevision": "e52e9b10ac9a55e7e3a7956f407da0872bf8a922",
+  "nativeRecipeCooldownEvidence": {
+    "source": "https://github.com/Gethe/wow-ui-source/blob/e52e9b10ac9a55e7e3a7956f407da0872bf8a922/Interface/AddOns/Blizzard_ProfessionsTemplates/Blizzard_ProfessionsRecipeSchematicForm.lua",
+    "sha256": "f79f176896b65b5be7468d696533eed84b0f9fbe4daef866a279dfe030224be7",
+    "returns": "remainingSeconds?, isDayCooldown, charges?, maxCharges?",
+    "usage": "Only own learned observations create a recipe record. Other contexts cannot clear a timer from a nil/zero recipe result; public positive own spell cooldowns may refresh it. Individual transmute expiry values are never grouped by an assumed Classic category."
+  },
+  "saltShaker": {
+    "itemID": 15846,
+    "professionID": 165,
+    "requiredSkill": 250,
+    "source": "https://nether.wowhead.com/tooltip/item/15846?dataEnv=16&locale=0",
+    "sha256": "9a1eb364009cceea3550b4f35673ac4cba4dc4f24a5d7fdce01d03d0279ab76c",
+    "usage": "Owned tool, learned Leatherworking 250, actual native item timer; no hardcoded duration."
+  },
+  "questFocusFix": {
+    "reportedStack": "ClearFocusedQuestID -> QuestDataProvider refresh -> AcquirePin -> CheckMouseButtonPassthrough -> protected SetPassThroughButtons, while closing through Escape.",
+    "removedCalls": [
+      "QuestMapFrame_OpenToQuestDetails",
+      "OpenQuestLog",
+      "EventRegistry:TriggerEvent(MapCanvas.PingQuestID)"
+    ],
+    "behavior": "Addon quest marker actions open the existing own quest view; native quest buttons unchanged. No native focus setter or protected-function override is introduced.",
+    "evidence": "Current native QuestMapFrame_ShowQuestDetails writes DetailsFrame.questID, SetFocusedQuestID and SetMapID; these Lua entry points are no longer called from addon quest actions. Tests trap all old entry points and native setters.",
+    "liveClientVerified": false,
+    "restartRequiredToRetest": true
+  },
+  "rules": {
+    "readOnlyCooldowns": true,
+    "existingAccountSavedVariables": true,
+    "noCraftingAutomation": true,
+    "noChatOrSyncMessages": true,
+    "noAlertsOrNewSettingsFramework": true,
+    "restrictedScalarsRejected": true,
+    "cooldownReadsDeferredInCombat": true,
+    "noProtectedFunctionPatchOrErrorSuppression": true,
+    "noInGameForcedCollection": true
+  },
+  "limitations": [
+    "Local Lua/API fixtures do not recreate actual WoW taint propagation or game memory.",
+    "Only characters whose own professions were recorded can appear account-wide.",
+    "Actual repeated combat open/close/Escape must be retested after a fresh restart."
+  ]
+}

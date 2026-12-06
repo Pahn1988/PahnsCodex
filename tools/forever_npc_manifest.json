@@ -1,0 +1,643 @@
+{
+  "schema_version": 1,
+  "kind": "wowhead-forever-npc-facts",
+  "retrievedDate": "2026-11-29",
+  "files": {
+    "261306": {
+      "sha256": "3baff8f68094ecc2449d8218899b2b9934931a701674b9346f8aa1d410cd9829",
+      "expectedNames": [
+        "Faldrim Anvilmar"
+      ]
+    },
+    "261311": {
+      "sha256": "c5695b450f16c056b5c0c1496285956449e04f50da3177fbfb7c9f5e72a34a2d",
+      "expectedNames": [
+        "Plunder"
+      ]
+    },
+    "261319": {
+      "sha256": "31f08672bb715d7f69ca8c1d444071c583e019c2571ed2995213c9c329cb7477",
+      "expectedNames": [
+        "Durgen Dirgehammer"
+      ]
+    },
+    "250483": {
+      "sha256": "6cf387c1f418d9036f422821fb113646892d88852de03201acb50ebf7b0b1c89",
+      "expectedNames": [
+        "Witherfang"
+      ]
+    },
+    "256035": {
+      "sha256": "c2e79a76fbe8b6f34d36516f619501e0f63b5dd3e92bb89e2e689f6ae5608594",
+      "expectedNames": [
+        "Viktor the Vile"
+      ]
+    },
+    "250631": {
+      "sha256": "2390cec27d67e08e3adaf061054ec04257956626a5edf11b48ddca92d4e3c793",
+      "expectedNames": [
+        "The Abandoned"
+      ]
+    },
+    "256097": {
+      "sha256": "84ab66be9cfb21c3002a32736904ade5b22a2ff49f6a43c8939b27553731181a",
+      "expectedNames": [
+        "Bjork"
+      ]
+    },
+    "250657": {
+      "sha256": "f56e7aded200bec629946ba5b05e81d7f60fcab6793076990873639a5d116686",
+      "expectedNames": [
+        "Rath'mael"
+      ]
+    },
+    "255699": {
+      "sha256": "4b7cbdd00526f7fa9bca906221ed2698dedcbd230b6ae67e3bd3c6d2e4c7c974",
+      "expectedNames": [
+        "Lordaeron Captain"
+      ]
+    },
+    "260322": {
+      "sha256": "3e0e833d6b38b061c5756d07ab086d3ea01a9a54975bd092dae600a0831a42d2",
+      "expectedNames": [
+        "Saltspine"
+      ]
+    },
+    "260325": {
+      "sha256": "205135bc313c13ed223252e1b601936b48277362e3992e2725099c085b01471e",
+      "expectedNames": [
+        "Shadetooth"
+      ]
+    },
+    "260808": {
+      "sha256": "0194058685850fa084ed6b68e7ae1100e1c506b3afdf626a3ac13089026ce738",
+      "expectedNames": [
+        "Highland Horror"
+      ]
+    },
+    "260326": {
+      "sha256": "83b40d957cc949059f454a6a04000009cac11d3c2c0de93f05952f491a0b0177",
+      "expectedNames": [
+        "Relic Guardian"
+      ]
+    },
+    "247126": {
+      "sha256": "6302377e315857025ed50d2f06a471a63a52ac4ff472e5f5cae73e5e349ceeed",
+      "expectedNames": [
+        "Atrexis the Grave Knight"
+      ]
+    },
+    "247032": {
+      "sha256": "25e2e8cdbfc2908dad384410b5a0e78bf4371ec689af57d651c0130342832d2d",
+      "expectedNames": [
+        "Lyn the Ignored"
+      ]
+    },
+    "245999": {
+      "sha256": "c165ff1c218bb67a55eabc89172db6062f45af7a64ecd00007897a689faf78bb",
+      "expectedNames": [
+        "Arcane Anomaly"
+      ]
+    },
+    "246008": {
+      "sha256": "b459d934b92150813d764edfd71a907bc378207e7f611807e40131603e07ad73",
+      "expectedNames": [
+        "Mana Devourer"
+      ]
+    },
+    "246003": {
+      "sha256": "7ababd9707df8e8aa6e1e6fe77f521e612657484a9dad8a635bfb03ee6cf3dcc",
+      "expectedNames": [
+        "Fel Ancient"
+      ]
+    },
+    "246017": {
+      "sha256": "4ed38040080add50cd85f460e6b11aee21f098a0b194b86860276e0d3ffdf185",
+      "expectedNames": [
+        "Unstable Sentinel"
+      ]
+    },
+    "246020": {
+      "sha256": "80d90d530c07b8e495ea562ae18f679cda8768e35cd8c99a63e62404e52b77c7",
+      "expectedNames": [
+        "Shade of the Archmage"
+      ]
+    },
+    "258905": {
+      "sha256": "7804e0ff473c7f545ca96011354e7c40d91c41d9709476810c1e8d39fd3d539f",
+      "expectedNames": [
+        "Zul'Alai"
+      ]
+    },
+    "258924": {
+      "sha256": "a054941d6e009ad9abe3c900e3cc50f7766ea24c663c9f47957ab1bc6221d677",
+      "expectedNames": [
+        "Var'Taka"
+      ]
+    },
+    "260042": {
+      "sha256": "bc1b789e61c2ae1508a7884f6c5b75e6d858ff43aef58736ea4cb702f588367c",
+      "expectedNames": [
+        "Captain Dreadrise"
+      ]
+    },
+    "258966": {
+      "sha256": "8d6b60e510a3262d7acde07827d604526050b09a217cbc32dcca17ff059aea76",
+      "expectedNames": [
+        "Slavecrusher Grox"
+      ]
+    },
+    "258972": {
+      "sha256": "fdd32b3e89443d482ef028bb63d044adc334f46c5db585659b67b7bbf0692153",
+      "expectedNames": [
+        "Twilight Commander Zarmok"
+      ]
+    },
+    "259281": {
+      "sha256": "400c319d51809f183b267c6fcca2455d5bcd563a1c0a8069d9a61c7cde65a8d2",
+      "expectedNames": [
+        "Handler Ashka",
+        "War Handler Ashka"
+      ],
+      "reviewedNameUpdate": {
+        "previous": "Handler Ashka",
+        "current": "War Handler Ashka",
+        "reason": "Exact established NPC ID; current Forever page name differs from the earlier route label."
+      }
+    },
+    "258964": {
+      "sha256": "aa66b865ed238ab9225342c26c4794f3c1f4ab5954590fbeed2623020677a30d",
+      "expectedNames": [
+        "Nar'gurk"
+      ]
+    },
+    "264773": {
+      "sha256": "551c8c5eca43ad83793fde3b5e78b0a53980c0bb7e74d6b08dcb6d2a80cbbeb0",
+      "expectedNames": [
+        "Bossman Toof"
+      ]
+    },
+    "258968": {
+      "sha256": "fd67e2dd1839841192f08d699a74c1bc56be546f7b5f612cc288dc9d30737ebd",
+      "expectedNames": [
+        "Overseer Mugg",
+        "Overlord Mugg"
+      ],
+      "reviewedNameUpdate": {
+        "previous": "Overseer Mugg",
+        "current": "Overlord Mugg",
+        "reason": "Exact established NPC ID; current Forever page name differs from the earlier route label."
+      }
+    },
+    "255997": {
+      "sha256": "24d912dfb53e7034875af9448bbc23bbe0e52c7848a740a9f81ad257eb353ff8",
+      "expectedNames": [
+        "Tidemistress Ca'zass"
+      ]
+    },
+    "255391": {
+      "sha256": "bc670e348fec49d57f337a30348f867b8269f75db8e01672974f4e28d68a2de5",
+      "expectedNames": [
+        "Overseer Wrex"
+      ]
+    },
+    "257016": {
+      "sha256": "d2e7aed566e8582dfb45aff2799304644c631e52a3f4bf5fe71befa2d19e999d",
+      "expectedNames": [
+        "Katerina the Cleaner"
+      ]
+    },
+    "255702": {
+      "sha256": "06b859edb87b37bf770e093d2dfbc6b93a4e51e8c3f8f6d454592b79be3e128f",
+      "expectedNames": [
+        "Blazeroar"
+      ]
+    },
+    "256236": {
+      "sha256": "bf60e7f3e074df76d6005422ecb5eefa107cfa7e1f7a074ce6d9c4e292c7ae21",
+      "expectedNames": [
+        "The Questioner"
+      ]
+    },
+    "10096": {
+      "sha256": "31ab1a0abd0e4921957823681fb01e5ebb7ae9a21f2e75ccff9c0eec3cbf2bc8",
+      "expectedNames": [
+        "Ring of Law"
+      ]
+    },
+    "9039": {
+      "sha256": "99a13650752796d33915ee689f0ced27df077520e5fc1b039efc89105d0aef69",
+      "expectedNames": [
+        "The Seven"
+      ]
+    },
+    "9499": {
+      "sha256": "81a267c4427d1a1b3801f2c42c88a0cfad313d83d36b513df38b295313da3e21",
+      "expectedNames": [
+        "Plugger Spazzring"
+      ]
+    },
+    "11491": {
+      "sha256": "088f86dc7d28dc581a64420076017ef5c3951fda4ea14f4e9bb9e8bdafca597b",
+      "expectedNames": [
+        "Old Ironbark"
+      ]
+    },
+    "10257": {
+      "sha256": "976b398cdd13436c00ca01d106f49916bb773e06500cf97711b6be535517f549",
+      "expectedNames": [
+        "Bijou"
+      ]
+    },
+    "247195": {
+      "sha256": "f3af1cad066fbd9631673d498083fc762cd1fe328331d0f2bb2c0a5b1aab28ae",
+      "expectedNames": [
+        "Withermaw"
+      ]
+    },
+    "247206": {
+      "sha256": "ff30b657edcab323121f70e81f3b747cacb5a9db7fb87f135a20c03223766711",
+      "expectedNames": [
+        "Impaan the Imprisoner"
+      ]
+    },
+    "247198": {
+      "sha256": "cad56035a7f0d7ea4cdcb1ab64f515dfcf0b76cedf6c0ea425bf76f3f978a39f",
+      "expectedNames": [
+        "Bonesnout the Unbroken"
+      ]
+    },
+    "269104": {
+      "sha256": "5da4be8717471c7f6e0b50868160f8d0cec182c269a4b671faf869231ff0e06c",
+      "expectedNames": [
+        "Moontouched Wanderer"
+      ]
+    },
+    "247207": {
+      "sha256": "288f371d71bb3922737bd1bf2626f415e12a8f0c12e2ed9e1ac50ab655d7cfae",
+      "expectedNames": [
+        "Blackmaw Behemoth"
+      ]
+    },
+    "247234": {
+      "sha256": "fbbced227d9d1eca63e129d8250c05ed6ce35800df405ef74b2737bdeb5f6796",
+      "expectedNames": [
+        "Varrox Bleakhoof"
+      ]
+    },
+    "247209": {
+      "sha256": "19857085444b120f02f4d126dd5a753fbd9dff9e3c3417e3c90f670ccbda3c47",
+      "expectedNames": [
+        "Elder Shaman Bloodmane"
+      ]
+    },
+    "247231": {
+      "sha256": "a0058fc5b15caf3ad4cb583b12dd725ea88a628fcd60d47ea4e14fe4dba7f097",
+      "expectedNames": [
+        "Unbound Spirit"
+      ]
+    },
+    "14338": {
+      "sha256": "ff88d2fca5094be76faaa9420f9f7a1aacf1f7a7ae6f9c7c7201c62f0dac0fd6",
+      "expectedNames": [
+        "Knot Thimblejack"
+      ]
+    },
+    "253201": {
+      "sha256": "58624043ae94fff6cb3af64f1f252f5668b03f552a5af8faed0e000ca7d125f2",
+      "expectedNames": [
+        "Titanosaur"
+      ]
+    },
+    "261974": {
+      "sha256": "27dd53345679bbec31d67b5b76d6476c20a828cadeb5fa58c873664ca3f9b3af",
+      "expectedNames": [
+        "Cinder"
+      ]
+    },
+    "262127": {
+      "sha256": "a2949c63d8bdaf9948749fa69f3ff0635ec0dd1cbeea55cc8c5bdee117904c6d",
+      "expectedNames": [
+        "Direhorn Matriarch"
+      ]
+    },
+    "261812": {
+      "sha256": "0acf9e8cf56de91889712ffac8783880bf9432b05362d86c21e9d759df0470ac",
+      "expectedNames": [
+        "Thunderhoof"
+      ]
+    },
+    "261813": {
+      "sha256": "b4b6ce3de4eabf3d6cef9a801e7f53391627eb997aaf39eb02ac437158a677d0",
+      "expectedNames": [
+        "Venomridge"
+      ]
+    },
+    "262081": {
+      "sha256": "2c6416d9e03464ab40162e2c100d39df080ede006156f86667a91bfb4be55e88",
+      "expectedNames": [
+        "Bolt"
+      ]
+    },
+    "262297": {
+      "sha256": "19ff2e0cd16fae59cec70ccd46dff9b2f2efed684eda4b3ff7f1b4b1f3eb7762",
+      "expectedNames": [
+        "Snowtalon"
+      ]
+    },
+    "272561": {
+      "sha256": "811f94a35dbd50a9acf901a5f7060409f547a4235494977e1734f5973cd6d8b7",
+      "expectedNames": [
+        "Vitrix"
+      ]
+    },
+    "261809": {
+      "sha256": "70f55db7ddaa838d8c516f8f2bf91da825667bab644d0afc4fce134487052860",
+      "expectedNames": [
+        "Nanaya"
+      ]
+    },
+    "261993": {
+      "sha256": "a51373625ed7fd409e8c3e5e59b66029d8f0b07110b0b0861d58e17af9700aed",
+      "expectedNames": [
+        "King Op"
+      ]
+    },
+    "12118": {
+      "sha256": "0b58c965425f2de3cee20af2706e719a14e93c39ed73649b707d05237e22dd39",
+      "expectedNames": [
+        "Lucifron"
+      ]
+    },
+    "11982": {
+      "sha256": "818687cbae5a47da9ead358bf37259a1fb502c8d6444eace151e2947fd9077a7",
+      "expectedNames": [
+        "Magmadar"
+      ]
+    },
+    "12259": {
+      "sha256": "76c92e1f6e449676bcae193983c39e578262578260ffe5bda6bb0eca0ca8f796",
+      "expectedNames": [
+        "Gehennas"
+      ]
+    },
+    "12057": {
+      "sha256": "b298f64b5e346b3cfe9a2aaa75d0c3690dbd8a54595d1ee5485fe3658a2a268e",
+      "expectedNames": [
+        "Garr"
+      ]
+    },
+    "12056": {
+      "sha256": "f740b909efef4ab1950c9c5b9fd9f93bfbd5c222838e1476c329d99c010b80bb",
+      "expectedNames": [
+        "Baron Geddon"
+      ]
+    },
+    "12264": {
+      "sha256": "20079de6a75a527f20b7f13717ebaaad5b72471b85c49c4cbd76dcc4cb0c9834",
+      "expectedNames": [
+        "Shazzrah"
+      ]
+    },
+    "12098": {
+      "sha256": "8945c45f24aa905268f88eecfa6323eb6003fb43b8f4b248ddf0cbd092a151ce",
+      "expectedNames": [
+        "Sulfuron Harbinger"
+      ]
+    },
+    "11988": {
+      "sha256": "ae4afc9ad26952cb2f531bd52fd37dcaf3534e651304bc31313eb2d076e536ea",
+      "expectedNames": [
+        "Golemagg the Incinerator"
+      ]
+    },
+    "12435": {
+      "sha256": "fe241967a0c41ca83749e60a48558c9afabb73a94daee92aa4986f74dd80ea00",
+      "expectedNames": [
+        "Razorgore the Untamed"
+      ]
+    },
+    "13020": {
+      "sha256": "15f5759324ce75ddf1a5adc51fd24558a98b928e715b7d318b44e32494776adc",
+      "expectedNames": [
+        "Vaelastrasz the Corrupt"
+      ]
+    },
+    "12017": {
+      "sha256": "872c438d46d0564927d2bec7c5bff901af1f548c88a6bc75fcf43cd26d0401b0",
+      "expectedNames": [
+        "Broodlord Lashlayer"
+      ]
+    },
+    "11983": {
+      "sha256": "f45e5498a5a9354955564315ef4a129717956fd136b017def693f2e9cf2282ff",
+      "expectedNames": [
+        "Firemaw"
+      ]
+    },
+    "14601": {
+      "sha256": "aaa3847c7565c885330ca0ee976364b98f2b950cd90817b6b1a4a3842a4c346a",
+      "expectedNames": [
+        "Ebonroc"
+      ]
+    },
+    "11981": {
+      "sha256": "0bc159d69fd2affa9231036941f70dc43affd591d1db1f5b65eb4bb27bf9697b",
+      "expectedNames": [
+        "Flamegor"
+      ]
+    },
+    "14020": {
+      "sha256": "9e362e54c683f550a9c28dfcc2d8450e499ce1c99c67d9f92ee4c8f542c6bb93",
+      "expectedNames": [
+        "Chromaggus"
+      ]
+    },
+    "14517": {
+      "sha256": "858890621ff74029478b3147650d1fed83ed107b00f2408de19ac7f4ca016741",
+      "expectedNames": [
+        "High Priestess Jeklik"
+      ]
+    },
+    "14507": {
+      "sha256": "d49ff4a5914003c33e4a7269fbc74d3e177208e7085de6190806aa418c9cf944",
+      "expectedNames": [
+        "High Priest Venoxis"
+      ]
+    },
+    "14510": {
+      "sha256": "71f735bcc854171c03bc8c081aed9ade16cb004f46fd04e4ddcb9cfc11a525be",
+      "expectedNames": [
+        "High Priestess Mar'li"
+      ]
+    },
+    "11382": {
+      "sha256": "4ed5f1dd91143665c61983c1787185aa0781970cfde27f662e27a66c2c465f7d",
+      "expectedNames": [
+        "Bloodlord Mandokir"
+      ]
+    },
+    "14509": {
+      "sha256": "0a94ec30dd1e2615a09382ea6845b8654fa74e2bce2d0e90cf7916ee6760002e",
+      "expectedNames": [
+        "High Priest Thekal"
+      ]
+    },
+    "11380": {
+      "sha256": "a00112c5a9d47ed3c936778d7016963e94785e38198d866470fdda2af9d7482e",
+      "expectedNames": [
+        "Jin'do the Hexxer"
+      ]
+    },
+    "14834": {
+      "sha256": "5d9aa0fb96f8830327494b71c88f2c466e0946e263f1087850ffad3345156f55",
+      "expectedNames": [
+        "Hakkar"
+      ]
+    },
+    "15348": {
+      "sha256": "af2e292538ef93aabc1289b7cc3df79fa61ba88be733fa34dbf35702fc0d4bf3",
+      "expectedNames": [
+        "Kurinnaxx"
+      ]
+    },
+    "15340": {
+      "sha256": "c3671c82d47aca286d38dd788f29d8617dfe080675e7a3173d374a69d5167548",
+      "expectedNames": [
+        "Moam"
+      ]
+    },
+    "15370": {
+      "sha256": "7600999f869e7a55cbb581a65d55ea39b9585581991750546103c9e76a64d9e6",
+      "expectedNames": [
+        "Buru the Gorger"
+      ]
+    },
+    "15369": {
+      "sha256": "91df75d61d354bc986ea3ef376d94f55022185b6d0d01ac4d6b4fe5f7842f0b8",
+      "expectedNames": [
+        "Ayamiss the Hunter"
+      ]
+    },
+    "15339": {
+      "sha256": "6acab3d10a6d452c641dc2fb6ab288ee2272cc61f97a3fe31eb94e1134288caa",
+      "expectedNames": [
+        "Ossirian the Unscarred"
+      ]
+    },
+    "15263": {
+      "sha256": "60cbc696b692aea68f7787926a3072172b4328a523a4199bcaea849103067082",
+      "expectedNames": [
+        "The Prophet Skeram"
+      ]
+    },
+    "15516": {
+      "sha256": "26ab9f3e58f56c64f61688f91a3d82325ea8c655ebe443567317cfddf6249f26",
+      "expectedNames": [
+        "Battleguard Sartura"
+      ]
+    },
+    "15510": {
+      "sha256": "6b8375fecdbb605e5ff8f1cd45759338c13a77dcd31e7be28c9d9f57407602d6",
+      "expectedNames": [
+        "Fankriss the Unyielding"
+      ]
+    },
+    "15299": {
+      "sha256": "7b87f2e3bbad64dab201966610610b89d9a22d655f2d50bb788733b1952c6641",
+      "expectedNames": [
+        "Viscidus"
+      ]
+    },
+    "15509": {
+      "sha256": "ba0c3f719be3643357812c09e6e913417a04a4820b992e80e305ede9841c701a",
+      "expectedNames": [
+        "Princess Huhuran"
+      ]
+    },
+    "15727": {
+      "sha256": "9b300daf1880c303a82bb2161fd3804d50af4c603e31a47ef963c2f2db271003",
+      "expectedNames": [
+        "C'thun"
+      ]
+    },
+    "15956": {
+      "sha256": "6487abb87a88aa1a56d331da1d4b665dc618c3836cef001af524bc54299f1cc5",
+      "expectedNames": [
+        "Anub'Rekhan"
+      ]
+    },
+    "15953": {
+      "sha256": "64ec5a164468671e84c2f57f3713dcab907559e62c778fee656d594885c408ec",
+      "expectedNames": [
+        "Grand Widow Faerlina"
+      ]
+    },
+    "15952": {
+      "sha256": "728509b5229b1d83ac3439a80a87c62848e1c9966c555f87549cebc51b07aaa1",
+      "expectedNames": [
+        "Maexxna"
+      ]
+    },
+    "15954": {
+      "sha256": "a007df02746d747c948f0928d48f6403fa89378e4e7cdedbad347322f6fc5f0e",
+      "expectedNames": [
+        "Noth the Plaguebringer"
+      ]
+    },
+    "15936": {
+      "sha256": "680865ecca6848115b534d744e3c29aedcbe82260751fa82293e4f4448893ea8",
+      "expectedNames": [
+        "Heigan the Unclean"
+      ]
+    },
+    "16011": {
+      "sha256": "5282925921cbb6520996872da4ad39c8634030d7e9f7e104d077d26b2af99005",
+      "expectedNames": [
+        "Loatheb"
+      ]
+    },
+    "16061": {
+      "sha256": "d501a3d1d1c55ba936a4dbd73b00d1f15d1874682e26c6db8a93c947722217f7",
+      "expectedNames": [
+        "Instructor Razuvious"
+      ]
+    },
+    "16060": {
+      "sha256": "eb91b171603d6f23211b089f6ceaa7c43e437922da8cf3b0b6021dd2b6e08048",
+      "expectedNames": [
+        "Gothik the Harvester"
+      ]
+    },
+    "16028": {
+      "sha256": "92ab3c5b55f60b9a75f405a65a11ca47ea496b2a0277e4116c7a2c44b8515401",
+      "expectedNames": [
+        "Patchwerk"
+      ]
+    },
+    "15931": {
+      "sha256": "8485578ad6c9e26591ea0add7b69bf32b7b77ca14cebe979a8f1ea568c34ce00",
+      "expectedNames": [
+        "Grobbulus"
+      ]
+    },
+    "15932": {
+      "sha256": "00775c42d259cc4b1a4597291a97e9d0266da1fbd09370f0241da45f7ea01d5d",
+      "expectedNames": [
+        "Gluth"
+      ]
+    },
+    "15928": {
+      "sha256": "22141940055b54113b8497f58bb143b5f00ede6ef4b24cb69e6f9f0d3bb044e7",
+      "expectedNames": [
+        "Thaddius"
+      ]
+    },
+    "15990": {
+      "sha256": "bc762b0bcb94b2f153f407c37e7899c15af47b6e8dde52ca7a4d0c98f311c71d",
+      "expectedNames": [
+        "Kel'Thuzad"
+      ]
+    }
+  }
+}

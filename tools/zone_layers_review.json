@@ -1,0 +1,369 @@
+{
+  "date": "2026-12-06",
+  "version": "0.1.0-beta.45",
+  "method": "Actual addon modules and shipped data in separate Lua 5.1 VM with public-API/widget stubs; no live WoW, FPS or memory guarantee.",
+  "result": {
+    "navigationWrites": 0,
+    "questEligibilityCases": 700,
+    "entranceMaps": 50,
+    "levelMaps": 44,
+    "riverglades": "Fishing 126–225",
+    "maps": {
+      "1443": {
+        "levels": "Level 31–45",
+        "availableMax": 15,
+        "questGivers": 75,
+        "fishing": "Fishing 130–225",
+        "recipeMarkersMax": 4
+      },
+      "1447": {
+        "levels": "Level 47–60",
+        "availableMax": 7,
+        "questGivers": 70,
+        "fishing": "Fishing 205–300",
+        "recipeMarkersMax": 1
+      },
+      "1451": {
+        "levels": "Level 55–60",
+        "availableMax": 11,
+        "questGivers": 64,
+        "fishing": "Fishing 330–425",
+        "recipeMarkersMax": 1
+      },
+      "1455": {
+        "levels": false,
+        "availableMax": 24,
+        "questGivers": 96,
+        "fishing": "Fishing 1–75",
+        "recipeMarkersMax": 2
+      },
+      "1412": {
+        "levels": "Level 1–12",
+        "availableMax": 14,
+        "questGivers": 86,
+        "fishing": "Fishing 1–25",
+        "recipeMarkersMax": 2
+      },
+      "1416": {
+        "levels": "Level 34–41",
+        "availableMax": 1,
+        "questGivers": 24,
+        "fishing": "Fishing 130–225",
+        "recipeMarkersMax": 2
+      },
+      "1420": {
+        "levels": "Level 1–13, 53–60",
+        "availableMax": 12,
+        "questGivers": 115,
+        "fishing": "Fishing 1–25",
+        "recipeMarkersMax": 2
+      },
+      "1424": {
+        "levels": "Level 20–45",
+        "availableMax": 10,
+        "questGivers": 73,
+        "fishing": "Fishing 55–150",
+        "recipeMarkersMax": 2
+      },
+      "1428": {
+        "levels": "Level 50–60",
+        "availableMax": 9,
+        "questGivers": 22,
+        "fishing": "Fishing 330–425",
+        "recipeMarkersMax": 1
+      },
+      "1432": {
+        "levels": "Level 10–23",
+        "availableMax": 15,
+        "questGivers": 48,
+        "fishing": "Fishing 1–75",
+        "recipeMarkersMax": 2
+      },
+      "1436": {
+        "levels": "Level 10–20",
+        "availableMax": 16,
+        "questGivers": 40,
+        "fishing": "Fishing 1–75",
+        "recipeMarkersMax": 1
+      },
+      "1440": {
+        "levels": "Level 18–32",
+        "availableMax": 11,
+        "questGivers": 65,
+        "fishing": "Fishing 55–150",
+        "recipeMarkersMax": 2
+      },
+      "1444": {
+        "levels": "Level 42–52",
+        "availableMax": 13,
+        "questGivers": 77,
+        "fishing": "Fishing 205–300",
+        "recipeMarkersMax": 1
+      },
+      "1448": {
+        "levels": "Level 48–60",
+        "availableMax": 10,
+        "questGivers": 66,
+        "fishing": "Fishing 205–300",
+        "recipeMarkersMax": 1
+      },
+      "1452": {
+        "levels": "Level 52–60",
+        "availableMax": 7,
+        "questGivers": 60,
+        "fishing": "Fishing 330–425",
+        "recipeMarkersMax": 2
+      },
+      "1456": {
+        "levels": false,
+        "availableMax": 15,
+        "questGivers": 56,
+        "fishing": "Fishing 1–75",
+        "recipeMarkersMax": 2
+      },
+      "2652": {
+        "levels": "Level 38–45",
+        "availableMax": 0,
+        "questGivers": 24,
+        "fishing": false,
+        "recipeMarkersMax": 0
+      },
+      "1413": {
+        "levels": "Level 10–30",
+        "availableMax": 33,
+        "questGivers": 163,
+        "fishing": "Fishing 1–75",
+        "recipeMarkersMax": 4
+      },
+      "1417": {
+        "levels": "Level 30–44",
+        "availableMax": 5,
+        "questGivers": 53,
+        "fishing": "Fishing 130–225",
+        "recipeMarkersMax": 3
+      },
+      "1421": {
+        "levels": "Level 10–24",
+        "availableMax": 8,
+        "questGivers": 48,
+        "fishing": "Fishing 1–75",
+        "recipeMarkersMax": 2
+      },
+      "1425": {
+        "levels": "Level 43–51",
+        "availableMax": 12,
+        "questGivers": 38,
+        "fishing": "Fishing 205–300",
+        "recipeMarkersMax": 2
+      },
+      "1429": {
+        "levels": "Level 1–11",
+        "availableMax": 19,
+        "questGivers": 113,
+        "fishing": "Fishing 1–25",
+        "recipeMarkersMax": 2
+      },
+      "1433": {
+        "levels": "Level 14–27",
+        "availableMax": 16,
+        "questGivers": 36,
+        "fishing": "Fishing 55–150",
+        "recipeMarkersMax": 3
+      },
+      "1437": {
+        "levels": "Level 18–35",
+        "availableMax": 13,
+        "questGivers": 66,
+        "fishing": "Fishing 55–150",
+        "recipeMarkersMax": 2
+      },
+      "1441": {
+        "levels": "Level 25–38, 41–47",
+        "availableMax": 15,
+        "questGivers": 50,
+        "fishing": "Fishing 130–225",
+        "recipeMarkersMax": 1
+      },
+      "1445": {
+        "levels": "Level 35–45, 53, 60",
+        "availableMax": 6,
+        "questGivers": 55,
+        "fishing": "Fishing 130–225",
+        "recipeMarkersMax": 1
+      },
+      "1449": {
+        "levels": "Level 51–56",
+        "availableMax": 12,
+        "questGivers": 36,
+        "fishing": "Fishing 205–300",
+        "recipeMarkersMax": 1
+      },
+      "1453": {
+        "levels": false,
+        "availableMax": 29,
+        "questGivers": 163,
+        "fishing": "Fishing 1–75",
+        "recipeMarkersMax": 3
+      },
+      "1457": {
+        "levels": false,
+        "availableMax": 7,
+        "questGivers": 55,
+        "fishing": "Fishing 1–75",
+        "recipeMarkersMax": 1
+      },
+      "1418": {
+        "levels": "Level 35–45, 50–54",
+        "availableMax": 8,
+        "questGivers": 36,
+        "fishing": false,
+        "recipeMarkersMax": 1
+      },
+      "1422": {
+        "levels": "Level 52–60",
+        "availableMax": 16,
+        "questGivers": 56,
+        "fishing": "Fishing 205–300",
+        "recipeMarkersMax": 2
+      },
+      "1426": {
+        "levels": "Level 1–13",
+        "availableMax": 21,
+        "questGivers": 99,
+        "fishing": "Fishing 1–25",
+        "recipeMarkersMax": 1
+      },
+      "1430": {
+        "levels": "Level 55–60",
+        "availableMax": 0,
+        "questGivers": 0,
+        "fishing": "Fishing 330–425",
+        "recipeMarkersMax": 0
+      },
+      "1434": {
+        "levels": "Level 30–50, 60",
+        "availableMax": 22,
+        "questGivers": 135,
+        "fishing": "Fishing 130–225",
+        "recipeMarkersMax": 4
+      },
+      "1438": {
+        "levels": "Level 1–12",
+        "availableMax": 17,
+        "questGivers": 95,
+        "fishing": "Fishing 1–25",
+        "recipeMarkersMax": 2
+      },
+      "1442": {
+        "levels": "Level 18–32",
+        "availableMax": 11,
+        "questGivers": 37,
+        "fishing": "Fishing 55–150",
+        "recipeMarkersMax": 1
+      },
+      "1446": {
+        "levels": "Level 40–54, 60",
+        "availableMax": 13,
+        "questGivers": 69,
+        "fishing": "Fishing 205–300",
+        "recipeMarkersMax": 4
+      },
+      "1450": {
+        "levels": "Level 10–20, 55–60",
+        "availableMax": 1,
+        "questGivers": 22,
+        "fishing": "Fishing 205–300",
+        "recipeMarkersMax": 2
+      },
+      "1454": {
+        "levels": false,
+        "availableMax": 19,
+        "questGivers": 96,
+        "fishing": "Fishing 1–75",
+        "recipeMarkersMax": 2
+      },
+      "1458": {
+        "levels": false,
+        "availableMax": 14,
+        "questGivers": 77,
+        "fishing": "Fishing 1–75",
+        "recipeMarkersMax": 2
+      },
+      "2548": {
+        "levels": "Level 36–47",
+        "availableMax": 0,
+        "questGivers": 144,
+        "fishing": "Fishing 126–225",
+        "recipeMarkersMax": 6
+      },
+      "1411": {
+        "levels": "Level 1–12",
+        "availableMax": 15,
+        "questGivers": 99,
+        "fishing": "Fishing 1–25",
+        "recipeMarkersMax": 2
+      },
+      "2521": {
+        "levels": "Level 1–13",
+        "availableMax": 0,
+        "questGivers": 142,
+        "fishing": "Fishing 1–25",
+        "recipeMarkersMax": 2
+      },
+      "1419": {
+        "levels": "Level 47–60",
+        "availableMax": 9,
+        "questGivers": 28,
+        "fishing": false,
+        "recipeMarkersMax": 1
+      },
+      "1423": {
+        "levels": "Level 55–60",
+        "availableMax": 20,
+        "questGivers": 62,
+        "fishing": "Fishing 330–425",
+        "recipeMarkersMax": 1
+      },
+      "1427": {
+        "levels": "Level 45–52, 60",
+        "availableMax": 7,
+        "questGivers": 22,
+        "fishing": false,
+        "recipeMarkersMax": 0
+      },
+      "1431": {
+        "levels": "Level 18–35, 42–45",
+        "availableMax": 12,
+        "questGivers": 72,
+        "fishing": "Fishing 55–150",
+        "recipeMarkersMax": 3
+      },
+      "1435": {
+        "levels": "Level 34–45, 50–60",
+        "availableMax": 7,
+        "questGivers": 37,
+        "fishing": "Fishing 130–225",
+        "recipeMarkersMax": 1
+      },
+      "1439": {
+        "levels": "Level 10–22",
+        "availableMax": 18,
+        "questGivers": 57,
+        "fishing": "Fishing 1–75",
+        "recipeMarkersMax": 2
+      },
+      "2482": {
+        "levels": "Level 55–60",
+        "availableMax": 0,
+        "questGivers": 138,
+        "fishing": false,
+        "recipeMarkersMax": 3
+      }
+    },
+    "runtimeErrors": 0,
+    "completeLearnedSourceChecks": 50,
+    "fishingMaps": 45,
+    "mapCount": 50,
+    "professionZoneCases": 1200
+  }
+}

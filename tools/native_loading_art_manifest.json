@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "build": "1.60.1.71139",
+  "imageBytesRedistributed": false,
+  "listfile": {
+    "url": "https://github.com/wowdev/wow-listfile/releases/download/202611291806/community-listfile.csv",
+    "sha256": "e434bf4141c522badd49adb286770b4fa15b0d9ac56360e1457352aa4a6449db"
+  },
+  "instanceDataset": {
+    "url": "https://forever.rexas.tools/api/dungeons?b=wowf",
+    "sha256": "955716bcc8f1928afdfc9dc261b67ec5602a69cf4511946da393c5747e23f74a",
+    "fieldsUsed": [
+      "id",
+      "name",
+      "art"
+    ]
+  },
+  "cardSize": [
+    174,
+    96
+  ],
+  "contentVBounds": [
+    0.16,
+    0.84
+  ],
+  "fit": "center cover, original aspect ratio",
+  "instances": [
+    {
+      "id": "hallofthanes",
+      "instanceID": 3065,
+      "name": "The Hall of Thanes",
+      "fileDataID": 7963781,
+      "clientPath": "interface/glues/loadingscreens/camelot160/main/loadscreen_camelot_oldironforge.blp",
+      "originalWidth": 2992,
+      "originalHeight": 1684,
+      "headerSource": "https://forever.rexas.tools/api/file/7963781/raw?b=wowf",
+      "headerSHA256": "428adae6774df8fda28adb579db1e68bbae3898977f9787cba7dbee8cca4e638"
+    },
+    {
+      "id": "dalaran",
+      "instanceID": 2959,
+      "name": "City of Dalaran",
+      "fileDataID": 7963775,
+      "clientPath": "interface/glues/loadingscreens/camelot160/main/loadscreen_camelot_dalaran.blp",
+      "originalWidth": 2992,
+      "originalHeight": 1684,
+      "headerSource": "https://forever.rexas.tools/api/file/7963775/raw?b=wowf",
+      "headerSHA256": "428adae6774df8fda28adb579db1e68bbae3898977f9787cba7dbee8cca4e638"
+    },
+    {
+      "id": "excavationsite",
+      "instanceID": 2998,
+      "name": "Excavation Site: Wetlands",
+      "fileDataID": 7963777,
+      "clientPath": "interface/glues/loadingscreens/camelot160/main/loadscreen_camelot_excavation.blp",
+      "originalWidth": 2992,
+      "originalHeight": 1684,
+      "headerSource": "https://forever.rexas.tools/api/file/7963777/raw?b=wowf",
+      "headerSHA256": "428adae6774df8fda28adb579db1e68bbae3898977f9787cba7dbee8cca4e638"
+    },
+    {
+      "id": "ruinsoflordaeron",
+      "instanceID": 2999,
+      "name": "Ruins of Lordaeron",
+      "fileDataID": 7963782,
+      "clientPath": "interface/glues/loadingscreens/camelot160/main/loadscreen_camelot_ruinsoflordaeron.blp",
+      "originalWidth": 2992,
+      "originalHeight": 1684,
+      "headerSource": "https://forever.rexas.tools/api/file/7963782/raw?b=wowf",
+      "headerSHA256": "428adae6774df8fda28adb579db1e68bbae3898977f9787cba7dbee8cca4e638"
+    },
+    {
+      "id": "drownedcity",
+      "instanceID": 2970,
+      "name": "The Drowned City",
+      "fileDataID": 7963741,
+      "clientPath": "interface/glues/loadingscreens/expansion0/main/loadscreen_thedrownedcity_7963741.blp",
+      "originalWidth": 2992,
+      "originalHeight": 1684,
+      "headerSource": "https://forever.rexas.tools/api/file/7963741/raw?b=wowf",
+      "headerSHA256": "428adae6774df8fda28adb579db1e68bbae3898977f9787cba7dbee8cca4e638"
+    },
+    {
+      "id": "kroldok",
+      "instanceID": 3039,
+      "name": "Krol'dok Stronghold",
+      "fileDataID": 7963780,
+      "clientPath": "interface/glues/loadingscreens/expansion0/main/loadscreen_kroldokstronghold_7963780.blp",
+      "originalWidth": 2992,
+      "originalHeight": 1684,
+      "headerSource": "https://forever.rexas.tools/api/file/7963780/raw?b=wowf",
+      "headerSHA256": "428adae6774df8fda28adb579db1e68bbae3898977f9787cba7dbee8cca4e638"
+    },
+    {
+      "id": "alcazprison",
+      "instanceID": 2994,
+      "name": "Alcaz Prison",
+      "fileDataID": 7963734,
+      "clientPath": "interface/glues/loadingscreens/expansion0/main/loadscreen_alcazprison_7963734.blp",
+      "originalWidth": 2992,
+      "originalHeight": 1684,
+      "headerSource": "https://forever.rexas.tools/api/file/7963734/raw?b=wowf",
+      "headerSHA256": "428adae6774df8fda28adb579db1e68bbae3898977f9787cba7dbee8cca4e638"
+    },
+    {
+      "id": "blackmawhold",
+      "instanceID": 2974,
+      "name": "Blackmaw Hold",
+      "fileDataID": 7963784,
+      "clientPath": "interface/glues/loadingscreens/expansion0/main/loadscreen_blackmawhold_7963784.blp",
+      "originalWidth": 2992,
+      "originalHeight": 1684,
+      "headerSource": "https://forever.rexas.tools/api/file/7963784/raw?b=wowf",
+      "headerSHA256": "428adae6774df8fda28adb579db1e68bbae3898977f9787cba7dbee8cca4e638"
+    },
+    {
+      "id": "shapersterrace",
+      "instanceID": 3001,
+      "name": "The Shaper's Terrace",
+      "fileDataID": 7963783,
+      "clientPath": "interface/glues/loadingscreens/expansion0/main/loadscreen_theshapersterrace_7963783.blp",
+      "originalWidth": 2992,
+      "originalHeight": 1684,
+      "headerSource": "https://forever.rexas.tools/api/file/7963783/raw?b=wowf",
+      "headerSHA256": "428adae6774df8fda28adb579db1e68bbae3898977f9787cba7dbee8cca4e638"
+    }
+  ]
+}
