@@ -1,5 +1,27 @@
-# Third-party attributions
+# Third-party credits and licenses
 
-Licenses/ contains the original, unchanged license texts for imported source facts. Notices/ contains the corresponding scope, source revisions, reproduction notes and asset provenance. Both are part of the addon distribution. These are attribution documents; no third-party runtime library is installed here.
+PahnsCodex is distributed under [GPL-3.0-only](../LICENSE). This directory includes [original license texts](Licenses/) and [source notices](Notices/). Keep both with the addon when redistributing it. The [MIT notice for the original PahnMaps code](Licenses/PahnsCodex-original-MIT.txt) is also preserved here.
 
-The combined distribution license is ../LICENSE. Do not remove individual source notices or license texts when redistributing the addon.
+## Game data
+
+The notices describe which parts of each source PahnsCodex uses. None of the listed addons is required to play.
+
+| Source | Data and attribution |
+| --- | --- |
+| AllTheThings | [Boss loot](Notices/NOTICE-Journal.md), [encounters](Notices/NOTICE-GuideSupplement.md), [profession ranks](Notices/NOTICE-ProfessionRanks.md) and [zone data](Notices/NOTICE-ZoneSources.md) · [License](Licenses/AllTheThings-LICENSE.txt) |
+| CMaNGOS classic-db | [Creature displays](Notices/NOTICE-GuideArt.md) and [seasonal vendors](Notices/NOTICE-Availability.md) · [License](Licenses/ClassicDB-LICENSE.txt) |
+| DonData | [Quest starts](Notices/NOTICE-Quests-Supplement.txt) and [dungeon entrances](Notices/NOTICE-Dungeons.txt) · [License](Licenses/DonData-LICENSE.txt) |
+| ForeverDungeonRoutes | [Dungeon map data and license](../Data/Dungeons.lua) |
+| ForeverFishingUtilities and OneCast | [Fishing thresholds, observations and licenses](Notices/NOTICE-Fishing.txt) |
+| ForeverPlusPlus | [Unexplored map areas and license](Notices/NOTICE-Fog.txt) |
+| LibProfessionDB and LibQuestDB | [Recipes and NPC locations](Notices/NOTICE-Data.md), [quests and zone data](Notices/NOTICE-ZoneSources.md) · [LibProfessionDB license](Licenses/LibProfessionDB-LICENSE.txt) · [LibQuestDB license](Licenses/LibQuestDB-LICENSE.txt) |
+| MapUtils v1.8.2 | [Flight nodes](Notices/NOTICE-Navigation.md) and [zone levels](Notices/NOTICE-Zones.md) · Copyright © 2026 D4KiR · [GPL-3.0-only](Licenses/MapUtils-LICENSE.txt) |
+| Warcraft Tavern | [Riverglades fishing range](Notices/NOTICE-Fishing-Verified.md) |
+| What's Training? | [Class spells and training costs](Notices/NOTICE-Data.md) · [License](Licenses/WhatsTraining-LICENSE.txt) |
+| Wowhead | [Quests and recipes](Notices/NOTICE-Wowhead.md), [profession ranks](Notices/NOTICE-ProfessionRanks.md), [fishing ranges](Notices/NOTICE-Fishing-Verified.md), [entrances](Notices/NOTICE-Dungeons.txt), [NPCs and loot](Notices/NOTICE-ForeverNPCs.md) |
+
+In 2026, Pahn adapted two MapUtils tables from commit `de260e55a6a80ce1d78345a44355ee4317d13526` to the PahnsCodex data format. Both [NavigationAnchors.lua](../Data/NavigationAnchors.lua) and [Zones.lua](../Data/Zones.lua) retain the source and copyright details.
+
+## Artwork
+
+World of Warcraft and its in-game artwork belong to Blizzard Entertainment. The [Dungeon Guide](Notices/NOTICE-GuideArt.md) uses artwork from the installed client. The [class backgrounds](Notices/NOTICE-ClassArt.md), [window backgrounds](Notices/NOTICE-WindowArt.md) and [direction arrow](Notices/NOTICE-NavigationArt.md) were generated with AI for PahnsCodex.
