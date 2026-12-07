@@ -3,29 +3,44 @@ name: Publish to CurseForge and Wago
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag (for example v1.0.1)
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: curseforge-${{ github.ref }}
+  group: curseforge-${{ inputs.tag || github.event.release.tag_name }}
   cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
 
 jobs:
   build:
     # The first public version is distributed by hand.
-    if: ${{ !github.event.release.prerelease && github.event.release.tag_name != 'v1.0.0' }}
+    if: ${{ !github.event.release.prerelease && (inputs.tag || github.event.release.tag_name) != 'v1.0.0' }}
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+        working-directory: source
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          path: source
           persist-credentials: false
 
       - name: Check the release tag
         run: |
           version=$(sed -n 's/^## Version: *//p' PahnsCodex/PahnsCodex.toc)
-          if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || $GITHUB_REF_NAME != "v$version" ]]; then
-            echo "Release tag $GITHUB_REF_NAME must match the addon version v$version."
+          if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || $RELEASE_TAG != "v$version" ]]; then
+            echo "Release tag $RELEASE_TAG must match the addon version v$version."
             exit 1
           fi
 
@@ -45,6 +60,8 @@ jobs:
           python tools/build.py --install-only
 
       - name: Prepare release notes and game version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           interface=$(sed -n 's/^## Interface: *//p' PahnsCodex/PahnsCodex.toc)
           if [[ ! $interface =~ ^[1-9][0-9]{4,5}$ ]]; then
@@ -52,19 +69,24 @@ jobs:
             exit 1
           fi
           patch="$((interface / 10000)).$((interface / 100 % 100)).$((interface % 100))"
-          jq -ce --arg version "${GITHUB_REF_NAME#v}" --arg patch "$patch" '
-            ("PahnsCodex " + $version) as $label | .release | {
+          if [[ $GITHUB_EVENT_NAME == workflow_dispatch ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG"
+          else
+            jq -e .release "$GITHUB_EVENT_PATH"
+          fi | jq -ce --arg tag "$RELEASE_TAG" --arg patch "$patch" '
+            if .tag_name != $tag or .draft or .prerelease then
+              error("Expected a published stable release for " + $tag)
+            else . end |
+            ("PahnsCodex " + ($tag | ltrimstr("v"))) as $label | {
               label: $label, patch: $patch,
               changelog: (if (.body // "" | test("\\S")) then .body else $label end)
-            }' "$GITHUB_EVENT_PATH" > ../deliverables/release.json
+            }' > ../deliverables/release.json
 
       - name: Share the tested ZIP with both publishers
         uses: actions/upload-artifact@v4
         with:
           name: player-release
-          path: |
-            ../deliverables/PahnsCodex_*.zip
-            ../deliverables/release.json
+          path: deliverables/
           if-no-files-found: error
           compression-level: 0
           overwrite: true
@@ -104,7 +126,7 @@ jobs:
           }' release.json)
           curl --fail-with-body --silent --show-error "${auth[@]}" \
             --form-string "metadata=$metadata" \
-            --form "file=@PahnsCodex_${GITHUB_REF_NAME#v}.zip;type=application/zip" \
+            --form "file=@PahnsCodex_${RELEASE_TAG#v}.zip;type=application/zip" \
             "$api/projects/1857078/upload-file" |
             jq -er '(.id | numbers) as $id | "CurseForge accepted file \($id)."'
 
@@ -128,7 +150,7 @@ jobs:
           status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
             -H "Authorization: Bearer $WAGO_API_TOKEN" -H 'Accept: application/json' \
             --form-string "metadata=$metadata" \
-            --form "file=@PahnsCodex_${GITHUB_REF_NAME#v}.zip;type=application/zip" \
+            --form "file=@PahnsCodex_${RELEASE_TAG#v}.zip;type=application/zip" \
             "$api/projects/v63Q0LGb/version")
           if [[ $status != 201 ]]; then
             echo "Wago returned HTTP $status. Check the release in the Wago developer dashboard."

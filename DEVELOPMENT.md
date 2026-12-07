@@ -46,4 +46,6 @@ The GitHub release workflow builds one player ZIP for both platforms. In **Setti
 
 The workflow skips `v1.0.0` and prereleases. If a submission loses its connection, check the affected platform for the new version. If the file is absent, use **Re-run failed jobs** on GitHub to retry that platform.
 
+If both uploads were skipped before submission and the workflow has since been fixed, select **Actions → Publish to CurseForge and Wago → Run workflow** on `main` and enter the published release tag. The workflow builds the tagged addon and uses the notes from that release.
+
 To build a separate source ZIP locally, run `python tools/build.py` from a clean checkout. It includes untracked files. Keep the license and third-party notices with both packages.
