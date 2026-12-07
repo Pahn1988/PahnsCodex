@@ -1,39 +1,33 @@
 # PahnsCodex
 
-An in-game guide to quests, professions and dungeons for **WoW Forever 1.60.1**, by Pahn.
+[Install PahnsCodex on CurseForge](https://www.curseforge.com/wow/addons/pahnscodex)
 
-If you’re missing the pattern for an *Azure Silk Cloak*, look it up under **Recipes**. Pick a vendor, then choose **Show on map** to see where they are or **Navigate** to follow the arrow there.
+**PahnsCodex** is an in-game guide to quests, professions and dungeons for **WoW Forever.** Look up a recipe you’re missing, find a vendor and follow the arrow there. Or check whether your tailor can make Mooncloth again while you’re out questing on another character.
 
-**Every feature is optional.** Choose what to use in **Settings → General**. Use the filter at the bottom left of the world map to choose what appears. Turning a feature off preserves your settings and saved destinations.
+**Every feature is optional.** In **Settings → General**, choose which parts of PahnsCodex to use. The filter at the bottom left of the world map lets you choose exactly which markers and zone details appear. Switching a feature off keeps your settings and saved destinations.
 
-## Install
+## What you can do
 
-Upgrading from **PahnMaps**? [Move your settings over](PahnsCodex/README.md#upgrade-from-pahnmaps) before your first login.
+- **World map and minimap:** Choose which markers to show. On the world map, check player and cursor coordinates, hover over a zone for its level and fishing skill ranges, or reveal unexplored areas.
+- **Quests and navigation:** Show all active quests, only tracked quests or just your selection. Toggle available quests separately. Follow an objective or saved destination with the arrow and distance display, the in-world diamond or both.
+- **Professions and class training:** Find missing recipes and spells, check rank requirements and see where to learn them. Filter trainers and vendors by profession and skill. Preview a source on the map or navigate to it.
+- **Account-wide profession cooldowns:** Open **Recipes → Profession cooldowns** to check Mooncloth, alchemy transmutes and the Salt Shaker. See which characters are ready and how much time is left on each timer. Open the relevant profession window on each character to refresh learned recipes and recipe cooldowns.
+- **Dungeons and raids:** Browse instances by level, select a boss to check its loot and open the map for boss locations. **Back** takes you to the same boss.
 
-1. Open **Releases**, expand **Assets** and download `PahnsCodex_1.0.0.zip`.
-2. Close WoW and extract the ZIP into the Forever client’s `Interface/AddOns` folder.
-3. Start WoW and click the gold **P** on the minimap or type `/pcodex`.
+Resize the map and its markers, adjust the arrow, dim or hide the backgrounds and move or hide the minimap button. For a quick look at the map with the extra markers hidden, toggle **Browse map**. Your filters stay as you left them.
 
-Right-click the **P** for settings. To move it, hold **Alt** and drag with the left mouse button.
+## Getting started
 
-No other addon is required. The interface follows your client language, with English as a fallback.
+Click the **P** on the minimap or type `/pcodex`. Right-click the **P** for settings. Hold **Alt** and drag with the left mouse button to move it.
 
-## In the game
+No other addon is required. The interface follows your client language, with English as a fallback. If you use a LibDataBroker display, choose **Quests** or **Profession cooldowns** under **Settings → Infotext**.
 
-| Where to look | What you can do |
-| --- | --- |
-| **World map & minimap** | Choose which markers to show. On the world map, check coordinates, hover over a zone for its level and fishing skill ranges, or reveal unexplored areas. |
-| **Quests** | Show all active quests, only tracked quests or just your selection. Toggle available quests separately. Follow an objective with a direction arrow, an in-world diamond or both. |
-| **Recipes & Trainers** | Find missing recipes and class spells, check rank requirements and see where to learn them. Filter vendors and trainers by profession and skill. |
-| **Recipes → Profession cooldowns** | Check which character is ready to make Mooncloth, transmute or use a Salt Shaker. See the time remaining on each cooldown across your account. |
-| **Dungeons** | Browse dungeons and raids by level, check a boss’s loot and open the floor map. **Back** takes you straight to that boss. |
+## Good to know
 
-To refresh learned recipes and cooldowns, open the relevant profession window on each character. If you use a LibDataBroker display, **Settings → Infotext** lets you show quests or cooldowns there.
+PahnsCodex hides its own world map markers during combat. Some quest offers, recipe sources, boss locations and loot lists may be incomplete. In dungeons, WoW may only report the room or floor. Position estimates are experimental and off by default.
 
-## Help & credits
+## Credits and license
 
-The [player guide](PahnsCodex/README.md) covers updates, map filters and missing markers. PahnsCodex hides its own world map markers during combat. Dungeon position estimates are experimental and off by default.
+PahnsCodex is an independent project by Pahn, distributed under GPL-3.0-only. The addon includes third-party credits, original license texts and details about the AI-generated backgrounds and arrow in `ThirdParty`. World of Warcraft and its in-game artwork belong to Blizzard Entertainment.
 
-For bug reports, open an **Issue** with the zone or instance, what you did and what happened.
-
-[Development guide](DEVELOPMENT.md) · [License (GPL-3.0-only)](LICENSE) · [Third-party credits](PahnsCodex/ThirdParty/README.md)
+You can find the source code through the [Source](https://github.com/Pahn1988/PahnsCodex) link on this page.

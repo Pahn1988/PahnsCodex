@@ -1,0 +1,78 @@
+name: Publish to CurseForge
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curseforge-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # The first public version was uploaded by hand.
+    if: ${{ !github.event.release.prerelease && github.event.release.tag_name != 'v1.0.0' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check the release tag
+        run: |
+          version=$(sed -n 's/^## Version: *//p' PahnsCodex/PahnsCodex.toc)
+          if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || $GITHUB_REF_NAME != "v$version" ]]; then
+            echo "Release tag $GITHUB_REF_NAME must match the addon version v$version."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Test and build the addon
+        env:
+          TZ: UTC
+        run: |
+          python -m pip install lupa Pillow
+          python tools/check.py
+          # Build the same ZIP bytes if the release is retried.
+          commit_time=$(git show -s --format=%ct HEAD)
+          find PahnsCodex -type f -exec touch -d "@$commit_time" {} +
+          python tools/build.py --install-only
+
+      - name: Upload the player ZIP and release notes
+        shell: bash
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${CF_API_TOKEN:?Add the CurseForge upload token in the repository Actions secrets.}"
+          api=https://wow.curseforge.com/api
+          auth=(-H "X-Api-Token: $CF_API_TOKEN")
+          version=${GITHUB_REF_NAME#v}
+          interface=$(sed -n 's/^## Interface: *//p' PahnsCodex/PahnsCodex.toc)
+          if [[ ! $interface =~ ^[1-9][0-9]{4,5}$ ]]; then
+            echo "Expected one WoW interface number in PahnsCodex.toc."
+            exit 1
+          fi
+          patch="$((interface / 10000)).$((interface / 100 % 100)).$((interface % 100))"
+
+          # CurseForge lists releases of WoW Forever under gameVersionTypeID 88568.
+          game_id=$(curl --fail-with-body --silent --show-error --retry 2 "${auth[@]}" "$api/game/wow/versions" |
+            jq -er --arg patch "$patch" '
+              [.[] | select(.gameVersionTypeID == 88568 and .name == $patch) | .id | numbers] |
+              if length == 1 then .[0] else error("No unique WoW Forever version for " + $patch) end')
+          metadata=$(jq -ce --arg version "$version" --argjson id "$game_id" '
+            .release | {
+              displayName: ("PahnsCodex " + $version), releaseType: "release", gameVersions: [$id],
+              changelogType: "markdown", changelog: (if (.body // "" | test("\\S")) then .body else "PahnsCodex " + $version end)
+            }' "$GITHUB_EVENT_PATH")
+          curl --fail-with-body --silent --show-error "${auth[@]}" \
+            --form-string "metadata=$metadata" \
+            --form "file=@../deliverables/PahnsCodex_${version}.zip;type=application/zip" \
+            "$api/projects/1857078/upload-file" |
+            jq -er '(.id | numbers) as $id | "CurseForge accepted file \($id)."'
