@@ -15,6 +15,7 @@ local L = {
     learnable = T("Learnable at the currently open trainer"), unavailable = T("Not yet learnable at the currently open trainer"),
     more = T("%d more recipes"),
     summary = T("%d recipes for your professions · %d learned."),
+    shown = T("%d of %d recipes shown · %d learned."),
     empty = T("No own professions detected."), compare = T("Open your profession window to compare learned recipes."),
     disabled = T("Profession features are disabled."),
     auto = T("Learned with the profession"), rank = T("Profession rank"), level = T("Level %d"), cost = T("Price on the recorded visit"),
@@ -38,6 +39,21 @@ end
 local function clean(value, fallback) return U.CleanLabel(value, fallback) end
 local function isTrue(value) return U.IsPublic(value) and value == true end
 local function isFalse(value) return U.IsPublic(value) and value == false end
+local function IsOwnTradeWindow()
+    local api = C_TradeSkillUI
+    if api and type(api.IsDataSourceChanging) == "function" then
+        local ok, changing = pcall(api.IsDataSourceChanging)
+        if not ok or not U.IsPublic(changing) or changing then return false end
+    end
+    local native = _G.Professions
+    if native and type(native.InLocalCraftingMode) == "function" then
+        return isTrue(call(native.InLocalCraftingMode))
+    end
+    return api and isFalse(call(api.IsTradeSkillLinked or IsTradeSkillLinked))
+        and isFalse(call(api.IsTradeSkillGuild or IsTradeSkillGuild))
+        and isFalse(call(api.IsNPCCrafting))
+        and (type(api.IsTradeSkillGuildMember) ~= "function" or isFalse(call(api.IsTradeSkillGuildMember)))
+end
 local function blocked() return PC:IsCombat() or PC:IsInInstance() end
 local function enabled(key)
     if type(PC.IsFeatureEnabled)=="function" then return PC:IsFeatureEnabled(key) end
@@ -94,12 +110,7 @@ function Professions:RefreshProfessions()
         end
     end
     local api = C_TradeSkillUI
-    local linked = call(api and api.IsTradeSkillLinked or IsTradeSkillLinked)
-    local guild = call(api and api.IsTradeSkillGuild or IsTradeSkillGuild)
-    local npcCraft = api and call(api.IsNPCCrafting)
-    local guildMember = api and call(api.IsTradeSkillGuildMember)
-    local ownMember = not api or type(api.IsTradeSkillGuildMember)~="function" or isFalse(guildMember)
-    if self.tradeOpen and isFalse(linked) and isFalse(guild) and isFalse(npcCraft) and ownMember then
+    if self.tradeOpen and IsOwnTradeWindow() then
         local info = api and publicTable(call(api.GetBaseProfessionInfo))
         if info and integer(info.professionID) and U.IsNumber(info.skillLevel) and info.skillLevel>0 then
             local id=info.professionID
@@ -316,18 +327,13 @@ function Professions:ScanKnowledge()
     self:ReadCharacter()
     changed=self:RefreshProfessions() or changed
     local api = C_TradeSkillUI
-    local linked = call(api and api.IsTradeSkillLinked or IsTradeSkillLinked)
-    local guild = call(api and api.IsTradeSkillGuild or IsTradeSkillGuild)
-    local npcCraft = api and call(api.IsNPCCrafting)
-    local guildMember = api and call(api.IsTradeSkillGuildMember)
-    local ownMember = not api or type(api.IsTradeSkillGuildMember)~="function" or isFalse(guildMember)
     local current = self.tradeOpen and not self.craftOpen and api and publicTable(call(api.GetBaseProfessionInfo))
     local currentID = current and integer(current.professionID)
     if self.tradeOpen and not currentID then
         local currentName=text(call(self.craftOpen and GetCraftDisplaySkillLine or GetTradeSkillLine))
         for id,name in pairs(self.professionNames) do if currentName==name then currentID=id end end
     end
-    local ownWindow = currentID and self.own[currentID] and isFalse(linked) and isFalse(guild) and isFalse(npcCraft) and ownMember
+    local ownWindow = self.tradeOpen and currentID and self.own[currentID] and IsOwnTradeWindow()
     for spell,record in pairs(self.data.recipes) do
         local professionID = self:OwnProfession(record)
         if professionID then
@@ -344,7 +350,7 @@ function Professions:ScanKnowledge()
                 -- filtered list row, a nil info response, or a foreign window
                 -- never becomes "missing". No player filters are changed.
                 if info and integer(info.recipeID) == spell and U.IsPublic(info.learned) and type(info.learned) == "boolean" then
-                    changed = self:SetKnown(spell,info.learned,professionID) or changed
+                    changed = self:SetKnown(spell,isTrue(known) or info.learned,professionID) or changed
                     if PC.ProfessionCooldowns then PC.ProfessionCooldowns:ObserveRecipe(record,info,professionID) end
                 end
             end
@@ -798,16 +804,26 @@ function Professions:ListTraining(forDisplay)
     return rows
 end
 
-function Professions:GetSummary(existingRows)
+function Professions:GetSummary(existingRows, visibleCount)
     if not self:IsEnabled() then return L.disabled end
     local rows=publicTable(existingRows) or self:List(false)
     if #rows==0 then
         if next(self.own or {}) then return T("No recipes for your professions in the catalog.") end
         return L.empty
     end
-    local known,missing,unknown=0,0,0
-    for _,row in ipairs(rows) do if row.known==true then known=known+1 elseif row.known==false then missing=missing+1 else unknown=unknown+1 end end
-    return L.summary:format(#rows,known,missing,unknown) .. (unknown>0 and " "..L.compare or "")
+    local learned, hasUnknown = 0, false
+    for _,row in ipairs(rows) do
+        if row.known == true then learned = learned + 1
+        elseif row.known == nil then hasUnknown = true end
+    end
+    local summary
+    if visibleCount then
+        local mode = PC.db.recipeDisplayMode == "all" and T("All") or T("Missing")
+        summary = mode .. " · " .. L.shown:format(visibleCount, #rows, learned)
+    else
+        summary = L.summary:format(#rows, learned)
+    end
+    return summary .. (hasUnknown and " "..L.compare or "")
 end
 
 function Professions:ReadCharacter()

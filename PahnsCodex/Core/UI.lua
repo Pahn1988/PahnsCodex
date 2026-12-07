@@ -787,7 +787,7 @@ function UI:Refresh()
         if self.tab=="points"then self.summary:SetText(self.choiceTitle or S.choose)
         elseif self.tab=="recipes"then
             self.summary:SetText(cooldownView and T("Account-wide cooldowns · Open each character's profession window once.")
-                or rankView and PC.ProfessionRanks:GetSummary()or PC.Professions and PC.Professions:GetSummary(recipeRows)or"")
+                or rankView and PC.ProfessionRanks:GetSummary()or PC.Professions and PC.Professions:GetSummary(recipeRows,#entries)or"")
         elseif self.tab=="trainers"then self.summary:SetText(S.trainers)
         end
         if self.tab == "quests" then

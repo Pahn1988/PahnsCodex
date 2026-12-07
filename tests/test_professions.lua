@@ -479,6 +479,30 @@ end
 do
     local PC,state,events=setup()
     local p=PC.Professions
+    local native=_G.Professions
+    local own,changing=false,false
+    _G.Professions={InLocalCraftingMode=function()return own end}
+    C_TradeSkillUI.IsTradeSkillLinked=function()return nil end
+    C_TradeSkillUI.IsDataSourceChanging=function()return changing end
+    state.recipeInfo[1]={recipeID=1,learned=true}
+    events.TRADE_SKILL_SHOW()
+    eq(p:GetKnown(1),nil,"a linked profession cannot set personal knowledge")
+    own,changing=true,true
+    events.TRADE_SKILL_LIST_UPDATE()
+    eq(p:GetKnown(1),nil,"incomplete data during a profession switch is ignored")
+    changing=false
+    events.TRADE_SKILL_LIST_UPDATE()
+    eq(p:GetKnown(1),true,"the local profession supplies knowledge once its data is ready")
+    state.positive[1]=true
+    state.recipeInfo[1].learned=false
+    events.TRADE_SKILL_LIST_UPDATE()
+    eq(p:GetKnown(1),true,"a known player spell stays learned while the recipe window updates")
+    check(not p:MatchesRecipe(p.data.recipes[1]),"Missing excludes the confirmed player recipe")
+    _G.Professions=native
+end
+do
+    local PC,state,events=setup()
+    local p=PC.Professions
     C_SkillInfo.GetSkillLineInfoByID=function(id)
         if id==171 and state.own then return {skillID=id,rank=state.rank,name="Alchemy",maxRank=state.cap}end
         if id==171 then return {skillID=id,rank=0}end

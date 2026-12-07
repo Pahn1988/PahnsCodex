@@ -2353,6 +2353,12 @@
       "line": 19
     }
   ],
+  "%d of %d recipes shown · %d learned.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 18
+    }
+  ],
   "No own professions detected.": [
     {
       "file": "PahnsCodex/Professions/Professions.lua",
