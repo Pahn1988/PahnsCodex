@@ -282,10 +282,10 @@ do
     PC.db.enableWaypoints=false;N:Update()
     equal(N.frame.shown,false,"disabled waypoints hide navigation")
     equal(s.activeReads,reads,"disabled navigation never verifies native target")
-    PC.db.enableWaypoints=true;PC.db.enabled=false;N:Update()
-    equal(N.frame.shown,false,"master-off hides navigation")
-    equal(s.activeReads,reads,"master-off never verifies native target")
-    PC.db.enabled=true
+    PC.db.enableWaypoints=true;PC.db.showNavigation=false;N:Update()
+    equal(N.frame.shown,false,"hidden navigation hides navigation")
+    equal(s.activeReads,reads,"hidden navigation never verifies native target")
+    PC.db.showNavigation=true
     PC.IsFeatureEnabled=function(_,key) equal(key,"showNavigation","navigation display feature key");return false end
     N:Update()
     equal(N.frame.shown,false,"explicit core feature result respected")
@@ -379,7 +379,7 @@ do
     local N,PC,s=setup()
     nativeNavigation(s)
     s.active={id=7,mapID=37,x=.5,y=.4,label="Saved"};N:Initialize()
-    for _,key in ipairs({"quietView","showNavigation","enabled"})do
+    for _,key in ipairs({"quietView","showNavigation"})do
         PC.db[key]=key=="quietView"and true or false
         local reads=s.nativeReads;N:Update()
         check(not N.worldMarker.shown and not N.frame.shown,"optional display state hides both presentations: "..key)

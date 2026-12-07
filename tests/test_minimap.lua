@@ -340,11 +340,11 @@ do
     PC.db.enableProfessions=false;s.callbacks.SETTINGS_CHANGED();flush()
     equal(#visible(),0,"profession feature switch hides source pins")
     local reads=s.positionReads
-    PC.db.enabled=false;s.callbacks.SETTINGS_CHANGED();flush();PC.Minimap:Update()
-    equal(#visible(),0,"master switch hides all minimap overlays")
-    equal(s.positionReads,reads,"master-off does not read coordinates")
-    equal(PC.Minimap.driver.shown,false,"master-off stops geometry updates")
-    PC.db.enabled=true
+    PC.db.showMinimapPins=false;s.callbacks.SETTINGS_CHANGED();flush();PC.Minimap:Update()
+    equal(#visible(),0,"disabling minimap pins hides all overlays")
+    equal(s.positionReads,reads,"disabled minimap overlay does not read coordinates")
+    equal(PC.Minimap.driver.shown,false,"disabled minimap overlay stops geometry updates")
+    PC.db.showMinimapPins=true
     PC.IsFeatureEnabled=function() return false end
     s.callbacks.SETTINGS_CHANGED();flush()
     equal(#visible(),0,"core feature helper false does not fall back to enabled flags")

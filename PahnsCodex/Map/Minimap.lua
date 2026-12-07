@@ -33,7 +33,7 @@ local function text(value) return public(value) and type(value) == "string" and 
 local function id(value) return number(value) and value > 0 and value % 1 == 0 and value or nil end
 local function feature(key)
     if type(PC.IsFeatureEnabled) == "function" then return PC:IsFeatureEnabled(key) end
-    return PC.db and PC.db.enabled ~= false and PC.db[key] ~= false
+    return PC.db and PC.db[key] ~= false
 end
 local function cell(value)
     return math.max(0, math.min(GRID_CELLS - 1, math.floor(value * GRID_CELLS)))
@@ -72,7 +72,7 @@ function Mini:ApplyQuestShading()
 end
 
 function Mini:IsEnabled()
-    if not PC.db or PC.db.enabled==false or PC.db.showMinimapPins==false or PC.db.quietView then return false end
+    if not PC.db or PC.db.showMinimapPins==false or PC.db.quietView then return false end
     return feature("enableWaypoints") and PC.db.showPins~=false
         or feature("enableProfessions") and PC.db.showSources and
             (feature("showVendorSources") or feature("showTrainerSources") or feature("showDropSources")
@@ -483,12 +483,12 @@ function Mini:Initialize()
             if feature(layer) and (display=="showSources" and PC.db.showSources or display~="showSources" and PC.db[display]~=false) then self:ScheduleRefresh() end
         end)
     end
-    local settings={enabled=true,showMinimapPins=true,quietView=true,enableWaypoints=true,enableQuests=true,enableProfessions=true,
+    local settings={showMinimapPins=true,quietView=true,enableWaypoints=true,enableQuests=true,enableProfessions=true,
         showPins=true,showQuests=true,showSources=true,questDisplayMode=true,
         questCurrentZoneOnly=true,showAvailableQuests=true,recipeDisplayMode=true,showVendorSources=true,
         showTrainerSources=true,showDropSources=true,showQuestSources=true,showObjectSources=true,mapProfessionFilters=true}
     PC:RegisterCallback("SETTINGS_CHANGED",function(key)
-        if key==nil or key=="enabled" or key=="enableQuests" or key=="hideSquareQuestAreas" then self:ApplyQuestShading() end
+        if key==nil or key=="enableQuests" or key=="hideSquareQuestAreas" then self:ApplyQuestShading() end
         if key==nil or text(key) and settings[key] then self:ScheduleRefresh() end
     end)
     for _, event in ipairs({"PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA"}) do

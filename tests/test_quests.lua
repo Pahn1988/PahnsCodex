@@ -682,50 +682,48 @@ do
 end
 
 do
-    for _, settings in ipairs({ { enableQuests = false }, { enabled = false } }) do
-        local PC, state, rows, watched, events, timers = setup(100, settings)
-        local hookCalls, unitCalls = 0, 0
-        hooksecurefunc = function() hookCalls = hookCalls + 1 end
-        QuestMapLogTitleButton_OnClick = function() end
-        UnitGUID = function() unitCalls = unitCalls + 1; return "Creature-0-1-0-1-1-00000001" end
-        UnitName = function() unitCalls = unitCalls + 1; return "Visible creature" end
-        PC.GetPlayerPosition = function() error("disabled feature read player coordinates") end
-        equal(#PC.Quests:List(), 0, "disabled startup returns no accepted quest list")
-        equal(PC.Quests:Get(100), nil, "disabled lookup does not expose cached gameplay state")
-        equal(#PC.Quests:GetEntries(37), 0, "disabled startup produces no map pins")
-        equal(#PC.Quests:GetDestinations(100), 0, "disabled startup reads no destinations")
-        equal(PC.Quests:ChooseDestination(100), nil, "disabled choice never queries current position")
-        equal(PC.Quests:GetPublicWaypoint(100), nil, "disabled public waypoint read skipped")
-        check(not PC.Quests:ReadWatched(100), "disabled watched read skipped")
-        equal(#PC.Quests:ReadObjectives(100), 0, "disabled objective read skipped")
-        check(not PC.Quests:Select(101), "disabled selection rejected")
-        check(not PC.Quests:Navigate(101), "disabled navigation rejected")
-        check(not PC.Quests:Track(101), "disabled tracking rejected")
-        check(not PC.Quests:Untrack(100), "disabled untracking rejected")
-        check(not PC.Quests:ClearSelection(), "disabled clear does not change stored choice")
-        check(not PC.Quests:ShowOnMap(101), "disabled map opening rejected")
-        check(not PC.Quests:ObserveNPCName("target"), "disabled observed-name capture skipped")
-        PC.Quests:InitializeNameCache()
-        PC.Quests:InstallNativeQuestHooks()
-        PC.Quests:OnNativeQuestClick("modern", { questID = 101 }, "LeftButton")
-        PC.Quests:OnNativeQuestClick("classic", {}, "LeftButton")
-        PC.Quests:ReconcileNavigation()
-        PC.Quests:Refresh()
-        for event, callback in pairs(events) do callback(event, 100) end
-        PC:Fire("SETTINGS_CHANGED", "showQuestPins", true)
-        for _, callback in ipairs(timers) do callback() end
-        equal(state.questReads, 0, "disabled startup and events never read quest APIs")
-        equal(state.positionReads, 0, "disabled startup and events never read player map")
-        equal(state.instanceReads, 0, "disabled startup and events never read instance state")
-        equal(state.combatReads, 0, "disabled idle feature performs no combat polling")
-        equal(state.waypointCalls, 0, "disabled startup and events never read quest coordinates")
-        equal(state.trackCalls, 0, "disabled startup does not mutate watched quests")
-        equal(state.selected, 100, "disabled actions preserve existing native tracking")
-        equal(hookCalls, 0, "disabled startup does not attach native observers")
-        equal(unitCalls, 0, "disabled target events never read visible NPCs")
-        equal(PC.char.questNPCNames, nil, "disabled startup creates no persisted cache")
-        equal(#timers, 0, "disabled events schedule no refresh work")
-    end
+    local PC, state, rows, watched, events, timers = setup(100, { enableQuests = false })
+    local hookCalls, unitCalls = 0, 0
+    hooksecurefunc = function() hookCalls = hookCalls + 1 end
+    QuestMapLogTitleButton_OnClick = function() end
+    UnitGUID = function() unitCalls = unitCalls + 1; return "Creature-0-1-0-1-1-00000001" end
+    UnitName = function() unitCalls = unitCalls + 1; return "Visible creature" end
+    PC.GetPlayerPosition = function() error("disabled feature read player coordinates") end
+    equal(#PC.Quests:List(), 0, "disabled startup returns no accepted quest list")
+    equal(PC.Quests:Get(100), nil, "disabled lookup does not expose cached gameplay state")
+    equal(#PC.Quests:GetEntries(37), 0, "disabled startup produces no map pins")
+    equal(#PC.Quests:GetDestinations(100), 0, "disabled startup reads no destinations")
+    equal(PC.Quests:ChooseDestination(100), nil, "disabled choice never queries current position")
+    equal(PC.Quests:GetPublicWaypoint(100), nil, "disabled public waypoint read skipped")
+    check(not PC.Quests:ReadWatched(100), "disabled watched read skipped")
+    equal(#PC.Quests:ReadObjectives(100), 0, "disabled objective read skipped")
+    check(not PC.Quests:Select(101), "disabled selection rejected")
+    check(not PC.Quests:Navigate(101), "disabled navigation rejected")
+    check(not PC.Quests:Track(101), "disabled tracking rejected")
+    check(not PC.Quests:Untrack(100), "disabled untracking rejected")
+    check(not PC.Quests:ClearSelection(), "disabled clear does not change stored choice")
+    check(not PC.Quests:ShowOnMap(101), "disabled map opening rejected")
+    check(not PC.Quests:ObserveNPCName("target"), "disabled observed-name capture skipped")
+    PC.Quests:InitializeNameCache()
+    PC.Quests:InstallNativeQuestHooks()
+    PC.Quests:OnNativeQuestClick("modern", { questID = 101 }, "LeftButton")
+    PC.Quests:OnNativeQuestClick("classic", {}, "LeftButton")
+    PC.Quests:ReconcileNavigation()
+    PC.Quests:Refresh()
+    for event, callback in pairs(events) do callback(event, 100) end
+    PC:Fire("SETTINGS_CHANGED", "showQuestPins", true)
+    for _, callback in ipairs(timers) do callback() end
+    equal(state.questReads, 0, "disabled startup and events never read quest APIs")
+    equal(state.positionReads, 0, "disabled startup and events never read player map")
+    equal(state.instanceReads, 0, "disabled startup and events never read instance state")
+    equal(state.combatReads, 0, "disabled idle feature performs no combat polling")
+    equal(state.waypointCalls, 0, "disabled startup and events never read quest coordinates")
+    equal(state.trackCalls, 0, "disabled startup does not mutate watched quests")
+    equal(state.selected, 100, "disabled actions preserve existing native tracking")
+    equal(hookCalls, 0, "disabled startup does not attach native observers")
+    equal(unitCalls, 0, "disabled target events never read visible NPCs")
+    equal(PC.char.questNPCNames, nil, "disabled startup creates no persisted cache")
+    equal(#timers, 0, "disabled events schedule no refresh work")
     tests = tests + 1
 end
 
@@ -936,14 +934,11 @@ do
     equal(#PC.Quests:List(), 3, "bulk reset captures current accepted quests")
     check(PC.Quests.entries ~= entries, "bulk reset replaces stale accepted-quest cache")
     local reads = state.questReads
-    PC.db.enabled = false
-    PC:Fire("SETTINGS_CHANGED", "enabled", false)
-    equal(#PC.Quests:List(), 0, "keyed master disable immediately hides quest state")
-    equal(state.questReads, reads, "master disable performs no quest API reads")
-    PC.db.enabled = true
-    PC:Fire("SETTINGS_CHANGED", "enabled", true)
-    equal(#PC.Quests:List(), 3, "keyed master enable refreshes accepted quests")
-    equal(state.selected, 0, "bulk reset and master settings start no navigation")
+    PC.db.showQuestPins = false
+    PC:Fire("SETTINGS_CHANGED", "showQuestPins", false)
+    equal(#PC.Quests:List(), 3, "hiding pins keeps the accepted quest list available")
+    equal(state.questReads, reads, "pin visibility does not reread the accepted log")
+    equal(state.selected, 0, "bulk reset and pin visibility start no navigation")
     tests = tests + 1
 end
 

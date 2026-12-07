@@ -23,7 +23,7 @@ end
 
 local function Enabled()
     if type(PC.IsFeatureEnabled) == "function" then return PC:IsFeatureEnabled("enableWaypoints") end
-    return not PC.db or (PC.db.enabled ~= false and PC.db.enableWaypoints ~= false)
+    return not PC.db or PC.db.enableWaypoints ~= false
 end
 
 local function EntryFeature(entry)
@@ -42,7 +42,7 @@ end
 function W:IsEntryEnabled(entry)
     local key=EntryFeature(entry)
     if type(PC.IsFeatureEnabled)=="function"then return PC:IsFeatureEnabled(key)end
-    return not PC.db or(PC.db.enabled~=false and PC.db[key]~=false)
+    return not PC.db or PC.db[key]~=false
 end
 
 function W:ReleaseOwnership()

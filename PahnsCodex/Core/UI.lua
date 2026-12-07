@@ -40,7 +40,7 @@ local S = {
     navigationScale = T("Navigation size"), pinScale = T("Marker size"), maxPins = T("Maximum markers"),
     missingSpells = T("Missing spells"), allSpells = T("All spells"), trainerLocations = T("Trainer locations"), chooseTrainer = T("Choose trainer"),
     general = T("General"), worldMap = T("World map"), markers = T("Markers"), navigation = T("Navigation"),
-    enabled = T("Enable PahnsCodex"), enableMapTools = T("Enable map tools"), enableWaypoints = T("Enable saved destinations and routes"),
+    enableMapTools = T("Enable map tools"), enableWaypoints = T("Enable saved destinations and routes"),
     enableQuests = T("Enable quest features"), enableProfessions = T("Enable profession and trainer info"), enableDungeons = T("Enable dungeon overview"),
     questClickSelection = T("Use explicit quest-log selections"), observeSources = T("Remember visited vendor and trainer offers"),
     showDungeonBosses = T("Show boss markers"),
@@ -902,7 +902,7 @@ function UI:BuildSettings()
     end
     local positionKeys={"showDungeonPlayer","dungeonFollowPlayer","dungeonMarkerPosition"}
     self.settingsCategories={
-        {id="general",title=S.general,keys={"enabled","enableMapTools","enableWaypoints","enableQuests","enableProfessions","enableDungeons"},
+        {id="general",title=S.general,keys={"enableMapTools","enableWaypoints","enableQuests","enableProfessions","enableDungeons"},
             hint=T("Turn each feature on or off independently. Saved destinations and settings stay stored.")},
         {id="infotext",title=T("Infotext"),keys={},brokerModes=true,
             hint=T("Choose what your infotext shows here. Its placement stays the same.")},

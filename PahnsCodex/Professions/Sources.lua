@@ -57,7 +57,7 @@ local classCoords = {
 local MAX_ROWS, MAX_RECORDS = 512, 256
 local function enabled(key)
     if type(PC.IsFeatureEnabled)=="function" then return PC:IsFeatureEnabled(key) end
-    return not PC.db or PC.db.enabled~=false and PC.db[key]~=false
+    return not PC.db or PC.db[key]~=false
 end
 local function professionsEnabled() return enabled("enableProfessions") end
 local function observeEnabled() return professionsEnabled() and enabled("observeSources") end
@@ -765,7 +765,7 @@ function Sources:Initialize()
     if type(PC.RegisterCallback)=="function" then PC:RegisterCallback("SETTINGS_CHANGED",function(key)
         local sourceSetting=false
         for _,setting in pairs(sourceSettings) do if key==setting then sourceSetting=true end end
-        if key and not sourceSetting and key~="enabled" and key~="enableProfessions" and key~="observeSources" and key~="recipeDisplayMode" then return end
+        if key and not sourceSetting and key~="enableProfessions" and key~="observeSources" and key~="recipeDisplayMode" then return end
         if sourceSetting or key=="recipeDisplayMode" then PC:Fire("SOURCES_CHANGED");return end
         if not observeEnabled() then
             self.liveTrainerRecord=nil;self.currentTrainerID=nil;self.merchantPending=nil;self.trainerPending=nil

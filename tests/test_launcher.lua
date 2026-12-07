@@ -85,14 +85,14 @@ local function setup(settings)
     function GameTooltip:AddLine(line)self.lastLine=line end
     function GameTooltip:Show()self.shown=true end
     function GameTooltip:Hide()self.shown=false end
-    local PC={name="PahnsCodex",db=settings or {enabled=true,showMinimapButton=true},Util={}}
+    local PC={name="PahnsCodex",db=settings or {showMinimapButton=true},Util={}}
     PC.Util.IsPublic=function(value)return value~=SECRET end
     PC.Util.IsNumber=function(value)return value~=SECRET and type(value)=="number"and value==value and value~=math.huge and value~=-math.huge end
     function PC:RegisterModule(name,module)self[name]=module end
     function PC:RegisterEvent(name,callback)state.events[name]=callback end
     function PC:RegisterCallback(name,callback)state.callbacks[name]=callback end
     function PC:IsCombat()return state.combat end
-    function PC:IsFeatureEnabled(key)return self.db.enabled~=false and self.db[key]~=false end
+    function PC:IsFeatureEnabled(key)return self.db[key]~=false end
     local uiFrame=widget(false);uiFrame.shown=false
     PC.UI={frame=uiFrame,SetTab=function(_,tab)equal(tab,"settings","right-click opens settings");state.settingsCalls=state.settingsCalls+1;return true end}
     function PC:Open()
@@ -114,7 +114,7 @@ local function beginAltDrag(state,button)
 end
 
 do
-    local PC,s=setup({enabled=true,showMinimapButton=true,minimapButtonAngle=180})
+    local PC,s=setup({showMinimapButton=true,minimapButtonAngle=180})
     local L,button=PC.Launcher,PC.Launcher.button
     equal(#button.drags,1,"only the left button can drag")
     equal(button.drags[1],"LeftButton")
@@ -153,7 +153,7 @@ do
 end
 
 do
-    local PC,s,fire=setup({enabled=true,showMinimapButton=false})
+    local PC,s,fire=setup({showMinimapButton=false})
     equal(s.created,0,"disabled launcher creates no frame")
     PC.db.showMinimapButton=true;s.callbacks.SETTINGS_CHANGED("showMinimapButton")
     equal(s.created,1,"enabling launcher creates one own button")
@@ -198,7 +198,7 @@ do
     equal(PC.Launcher.monogram,nil,"no text over the artwork")
     equal(button.scripts.OnUpdate,nil,"idle launcher has no cursor polling")
     equal(s.cursorReads,0,"idle initialization reads no cursor")
-    fire("PLAYER_ENTERING_WORLD");s.callbacks.SETTINGS_CHANGED("enabled")
+    fire("PLAYER_ENTERING_WORLD");s.callbacks.SETTINGS_CHANGED("showMinimapButton")
     equal(s.created,1,"events reuse existing button")
     equal(s.nativeChanges,0,"launcher never changes native minimap")
     scenarios=scenarios+1
@@ -225,7 +225,7 @@ do
 end
 
 do
-    local PC,s=setup({enabled=true,showMinimapButton=true,minimapButtonAngle=720})
+    local PC,s=setup({showMinimapButton=true,minimapButtonAngle=720})
     local L=PC.Launcher
     near(L.button.point[4],76,"normalized angle uses native round minimap radius")
     near(L.button.point[5],0,"normalized angle is due right")
@@ -266,7 +266,7 @@ do
 end
 
 do
-    local PC,s,fire=setup({enabled=true,showMinimapButton=true,minimapButtonAngle=90})
+    local PC,s,fire=setup({showMinimapButton=true,minimapButtonAngle=90})
     local L,button=PC.Launcher,PC.Launcher.button
     beginAltDrag(s,button)
     s.combat=true;fire("PLAYER_REGEN_DISABLED")
@@ -299,10 +299,13 @@ do
     check(not button.shown and not L.dragging,"disabling hides button and clears drag")
     equal(button.scripts.OnUpdate,nil,"disabled module has no periodic work")
     check(not L:Click("RightButton"),"stale hidden click cannot open settings")
-    PC.db.enabled=false;s.callbacks.SETTINGS_CHANGED("enabled")
-    check(button.shown and L:Click("RightButton"),"master switch leaves a working way back into settings")
-    PC.db.enabled=true;s.callbacks.SETTINGS_CHANGED("enabled")
-    check(not button.shown,"master re-enable restores the saved hidden preference")
+    for _,key in ipairs({"enableMapTools","enableWaypoints","enableQuests","enableProfessions","enableDungeons"})do
+        PC.db[key]=false
+        s.callbacks.SETTINGS_CHANGED(key)
+    end
+    check(button.shown and L:Click("RightButton"),"turning off all features leaves a working way back into settings")
+    PC.db.enableQuests=true;s.callbacks.SETTINGS_CHANGED("enableQuests")
+    check(not button.shown,"reenabling a feature restores the saved hidden preference")
     scenarios=scenarios+1
 end
 
@@ -325,7 +328,7 @@ do
 end
 
 do
-    local PC,s,fire=setup({enabled=true,showMinimapButton=false})
+    local PC,s,fire=setup({showMinimapButton=false})
     PC.db.showMinimapButton=true;Minimap=nil;fire("PLAYER_ENTERING_WORLD")
     equal(s.created,0,"missing native minimap never creates detached launcher")
     Minimap=s.minimap;s.combat=true;fire("PLAYER_REGEN_DISABLED")

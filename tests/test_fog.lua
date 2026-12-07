@@ -11,10 +11,10 @@ local function equal(actual, expected, message)
     check(actual == expected, (message or "value mismatch") .. ": " .. tostring(actual) .. " ~= " .. tostring(expected))
 end
 
-local function setup(enabled, loaded, master)
+local function setup(enabled, loaded)
     local state = {combat = false, combatReads = 0, mapReads = 0, dataReads = 0, frames = 0, mapID = 37, layer = 1, providers = 0, masks = 0, shown = true, tintWrites = 0}
     local events, callbacks = {}, {}
-    local PC = {db = {enabled = master, revealFog = enabled}, Util = {}, Data = {Fog = {
+    local PC = {db = {revealFog = enabled}, Util = {}, Data = {Fog = {
         tileWidth = 256, tileHeight = 256,
         overlays = {
             [1] = {{300, 260, 10, 20, 101, 102, 103, 104}, {256, 256, 500, 10, 105}},
@@ -240,22 +240,22 @@ do
 end
 
 do
-    local PC,state,_,events,callbacks=setup(true,true,false)
-    equal(state.frames+state.providers+state.mapReads+state.dataReads+state.combatReads,0,"master-disabled startup makes no frames or API queries")
+    local PC,state,_,events,callbacks=setup(false,true)
+    equal(state.frames+state.providers+state.mapReads+state.dataReads+state.combatReads,0,"disabled fog startup makes no frames or API queries")
     PC.Fog:Refresh()
     PC.Fog:RefreshAlpha()
     PC.Fog:GetLayer()
     PC.Fog:TryAttach()
     PC.Fog:DrawArea(PC.Data.Fog.overlays[1][1],256,256)
-    equal(PC.Fog:AcquireTexture(),nil,"master-disabled direct texture acquisition skipped")
+    equal(PC.Fog:AcquireTexture(),nil,"disabled fog direct texture acquisition skipped")
     equal(state.mapReads+state.dataReads+state.combatReads,0,"all disabled public entry points skip native queries")
     local data=PC.Data.Fog
-    PC.db.enabled=true
+    PC.db.revealFog=true
     callbacks.SETTINGS_CHANGED()
-    equal(PC.Fog.activeCount,4,"master re-enable draws existing reference data")
+    equal(PC.Fog.activeCount,4,"reenabling fog draws existing reference data")
     local frame,textures=PC.Fog.frame,PC.Fog.textures
     local reads,frames,providers=state.mapReads+state.dataReads+state.combatReads,state.frames,state.providers
-    PC.db.enabled=false
+    PC.db.revealFog=false
     callbacks.SETTINGS_CHANGED()
     PC.Fog.provider:OnShow()
     PC.Fog.provider:OnMapChanged()
@@ -265,14 +265,12 @@ do
     events.MAP_EXPLORATION_UPDATED()
     events.PLAYER_REGEN_DISABLED()
     equal(state.mapReads+state.dataReads+state.combatReads,reads,"disabled existing provider makes no native queries")
-    equal(PC.Fog.activeCount,0,"master toggle hides all own fog art")
+    equal(PC.Fog.activeCount,0,"fog toggle hides all own fog art")
     check(not frame.shown,"disabled overlay frame hidden")
-    check(PC.Data.Fog==data and PC.Fog.frame==frame and PC.Fog.textures==textures,"master toggle retains data, frame and texture pool")
-    PC.db.revealFog=false
-    PC.db.enabled=true
-    callbacks.SETTINGS_CHANGED()
-    equal(PC.Fog.activeCount,0,"master re-enable preserves individual off setting")
-    equal(state.mapReads+state.dataReads+state.combatReads,reads,"individually disabled overlay makes no queries")
+    check(PC.Data.Fog==data and PC.Fog.frame==frame and PC.Fog.textures==textures,"fog toggle retains data, frame and texture pool")
+    callbacks.SETTINGS_CHANGED("showFishing")
+    equal(PC.Fog.activeCount,0,"unrelated settings keep fog hidden")
+    equal(state.mapReads+state.dataReads+state.combatReads,reads,"unrelated settings perform no map queries")
     PC.db.revealFog=true
     callbacks.SETTINGS_CHANGED()
     equal(PC.Fog.activeCount,4,"individual re-enable restores art")

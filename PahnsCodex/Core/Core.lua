@@ -94,7 +94,7 @@ end
 
 function PC:IsFeatureEnabled(key)
     if key=="includeReferenceSources" then return false end
-    return self.db and self.db.enabled ~= false and (not key or self.db[key] ~= false) or false
+    return self.db and (not key or self.db[key] ~= false) or false
 end
 
 function PC:IsConfirmedRecord(record)
@@ -158,7 +158,6 @@ function PC:RegisterModule(name, module)
 end
 
 local defaults = {
-    enabled = true,
     enableMapTools = true,
     enableWaypoints = true,
     enableQuests = true,
@@ -273,6 +272,7 @@ function PC:InitializeDatabase()
         saved.recipeVisibilityVersion=1
     end
     -- Retire unused preferences without touching character data.
+    saved.settings.enabled=nil
     saved.settings.dungeonDistancePosition=nil
     saved.settings.showDungeonPins=nil
     saved.settings.includeReferenceSources=nil

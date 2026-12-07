@@ -28,7 +28,7 @@ local function Enabled()
     if type(PC.IsFeatureEnabled) == "function" then
         return PC:IsFeatureEnabled("enableDungeons") and PC:IsFeatureEnabled("dungeonMapButton")
     end
-    return PC.db and PC.db.enabled ~= false and PC.db.enableDungeons ~= false and PC.db.dungeonMapButton ~= false
+    return PC.db and PC.db.enableDungeons ~= false and PC.db.dungeonMapButton ~= false
 end
 local function SafeHide(frame)
     if not Usable(frame) or type(frame.Hide) ~= "function" then return end

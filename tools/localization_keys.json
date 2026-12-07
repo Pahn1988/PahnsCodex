@@ -681,12 +681,6 @@
       "line": 44
     }
   ],
-  "Enable PahnsCodex": [
-    {
-      "file": "PahnsCodex/Core/UI.lua",
-      "line": 45
-    }
-  ],
   "Enable map tools": [
     {
       "file": "PahnsCodex/Core/UI.lua",
@@ -776,6 +770,10 @@
     }
   ],
   "This feature is disabled. You can enable it under Settings → General.": [
+    {
+      "file": "PahnsCodex/Core/Broker.lua",
+      "line": 57
+    },
     {
       "file": "PahnsCodex/Core/UI.lua",
       "line": 54
@@ -1877,16 +1875,6 @@
     {
       "file": "PahnsCodex/Map/Map.lua",
       "line": 334
-    }
-  ],
-  "PahnsCodex is disabled.": [
-    {
-      "file": "PahnsCodex/Core/Broker.lua",
-      "line": 62
-    },
-    {
-      "file": "PahnsCodex/Map/Map.lua",
-      "line": 426
     }
   ],
   "No location is available.": [

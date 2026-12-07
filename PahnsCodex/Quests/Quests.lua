@@ -12,7 +12,7 @@ PC.Quests = Quests
 local function featureEnabled(key)
     if type(PC.IsFeatureEnabled) == "function" then return PC:IsFeatureEnabled(key) end
     -- Standalone test harnesses and older hosts may not provide the Core helper.
-    return type(PC.db) == "table" and PC.db.enabled ~= false and PC.db[key] ~= false
+    return type(PC.db) == "table" and PC.db[key] ~= false
 end
 
 local function enabled()
@@ -1594,7 +1594,7 @@ function Quests:Initialize()
         -- destinations. A nil key is the existing full-settings reset contract.
         -- Display modes are read live by GetEntries; map, minimap and UI already
         -- refresh their own presentation on SETTINGS_CHANGED.
-        if key == nil or text(key) and (key == "enabled" or key == "enableQuests") then
+        if key == nil or text(key) == "enableQuests" then
             self:ApplyFeatureSettings()
         elseif text(key) == "questClickSelection" then
             -- Existing hooks check this preference on every click. Enabling it

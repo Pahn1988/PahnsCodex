@@ -100,7 +100,7 @@ local function setup()
     function PC:RegisterCallback(topic,fn)s.callbacks[topic]=fn end
     function PC:RegisterEvent(event,fn)s.events[event]=fn end
     function PC:IsCombat()return s.combat end
-    function PC:IsFeatureEnabled(key)return self.db.enabled~=false and (not key or self.db[key]~=false) end
+    function PC:IsFeatureEnabled(key)return (not key or self.db[key]~=false) end
     function PC:SetSetting(key,value)self.db[key]=value;if s.callbacks.SETTINGS_CHANGED then s.callbacks.SETTINGS_CHANGED(key) end;return true end
     function PC:GetMapName(id)return "Map "..id end
     function PC:StopOwnNavigation()s.active=nil;return true end
@@ -354,13 +354,9 @@ do
     equal(ui.remove.enabled,true,"back remains available when source parent is disabled")
     check(not ui:NavigateDestination(ui:Selected()),"direct source navigation shares button feature gate")
     equal(s.navigation,nil,"disabled source action starts no navigation")
-    PC:SetSetting("enabled",false);flush()
-    equal(ui.navigate.enabled,false,"master switch disables source navigation")
-    equal(ui.show.enabled,false,"master switch disables source map preview")
-    equal(ui.remove.enabled,true,"back stays available with master switch off")
     ui:Act("remove");flush()
     equal(ui.tab,"recipes","back leaves disabled source detail")
-    PC:SetSetting("enabled",true);PC:SetSetting("enableProfessions",true);flush()
+    PC:SetSetting("enableProfessions",true);flush()
     local source={id="transient",waypointID=0,kind="vendor",mapID=37,x=.2,y=.3}
     check(ui:IsDestinationEnabled(source),"transient source ID zero is independent of saved-route toggle")
     source.waypointID=123
@@ -413,9 +409,9 @@ do
     equal(art.texture,nil,"disabled quest feature releases its decoration")
     ui:SetTab("settings");flush()
     check(art:IsShown(),"settings remains accessible while individual features are off")
-    PC:SetSetting("enabled",false);flush()
-    equal(art.texture,nil,"master opt-out releases the visible scenery")
-    PC:SetSetting("enabled",true);flush()
+    PC:SetSetting("windowBackgrounds",false);flush()
+    equal(art.texture,nil,"disabling window backgrounds releases the visible scenery")
+    PC:SetSetting("windowBackgrounds",true);flush()
     ui.frame:Hide();loads=s.windowLoads
     s.events.PLAYER_ENTERING_WORLD();s.events.SPELLS_CHANGED();flush()
     equal(s.windowLoads,loads,"closed windows never preload neutral scenes on world or spell events")

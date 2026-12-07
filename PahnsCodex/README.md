@@ -6,7 +6,7 @@ If you’ve hidden the button, type `/pcodex` or `/pahnscodex`. To bring it back
 
 ## Choose what’s on your map
 
-- **Settings → General** turns features on or off. Your settings and saved destinations stay in place.
+- **Settings → General** turns individual features on or off. To disable PahnsCodex entirely, use WoW’s **Esc → AddOns** menu. Your settings and saved destinations stay in place.
 - **Map filter** at the bottom left of the world map controls individual markers, level and fishing ranges, and unexplored areas. **Browse map** temporarily hides the extra markers and keeps your filters.
 - **Inns** and **Flight points** are on by default for your faction, including shared stops. Toggle either in the map filter. Click a marker on a zone, city or continent map to navigate to its location.
 - **Settings → World map** and **Markers** let you resize the map and its icons. Under **Backgrounds**, you can dim or hide the artwork in the addon window.

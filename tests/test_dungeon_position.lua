@@ -19,14 +19,14 @@ local function setup(settings, realData)
         instanceReads = 0, cornerReads = 0, mapPositionReads = 0, writes = 0,
         nativeBounds = {[101] = {0, 0, 100, 200}, [102] = {40, 0, 140, 200}, [201] = {0, 0, 100, 100}, [202] = {200, 200, 300, 300}}}
     local events, callbacks = {}, {}
-    local PC = {Util = {}, db = {enabled = true, enableDungeons = true, showDungeonPlayer = true}}
+    local PC = {Util = {}, db = {enableDungeons = true, showDungeonPlayer = true}}
     for key, value in pairs(settings or {}) do PC.db[key] = value end
     PC.Util.IsPublic = function(value) return value ~= SECRET end
     PC.Util.IsNumber = function(value) return value ~= SECRET and type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge end
     function PC:RegisterModule(name, module) self[name] = module end
     function PC:RegisterEvent(event, callback) events[event] = callback end
     function PC:RegisterCallback(topic, callback) callbacks[topic] = callback end
-    function PC:IsFeatureEnabled(key) return self.db.enabled ~= false and self.db[key] ~= false end
+    function PC:IsFeatureEnabled(key) return self.db[key] ~= false end
     function PC:IsCombat() return state.combat == true end
     function PC:GetPlayerPosition() error("outdoor-only core helper is not the dungeon API") end
     PC.DungeonData = {
@@ -244,14 +244,12 @@ do
 end
 
 do
-    for _, key in ipairs({"enabled", "enableDungeons"}) do
-        local PC, state = setup({[key] = false})
-        equal(PC.DungeonPosition:Locate(), nil, "disabled controller has no location")
-        equal(PC.DungeonPosition:GetPlayer("one", 101), nil, "disabled controller has no player")
-        equal(PC.DungeonPosition:GetNativePlacement(101), nil, "disabled static geometry skipped")
-        equal(PC.DungeonPosition:ProjectMapPoint(101, 101, .5, .5), nil, "disabled static point lookup skipped")
-        equal(state.queries, 0, "master/module off causes no client reads")
-    end
+    local PC, state = setup({enableDungeons = false})
+    equal(PC.DungeonPosition:Locate(), nil, "disabled controller has no location")
+    equal(PC.DungeonPosition:GetPlayer("one", 101), nil, "disabled controller has no player")
+    equal(PC.DungeonPosition:GetNativePlacement(101), nil, "disabled static geometry skipped")
+    equal(PC.DungeonPosition:ProjectMapPoint(101, 101, .5, .5), nil, "disabled static point lookup skipped")
+    equal(state.queries, 0, "disabled dungeons cause no client reads")
     local PC, state = setup({showDungeonPlayer = false})
     equal(PC.DungeonPosition:Locate(), nil, "player display off skips current context")
     equal(PC.DungeonPosition:GetPlayer("one", 101), nil, "player display off skips current point")

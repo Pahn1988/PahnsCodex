@@ -13,7 +13,7 @@ local function setup()
     PC.Util.IsNumber=function(v)return v~=SECRET and type(v)=="number"and v==v and math.abs(v)<math.huge end
     PC.Util.IsInteger=function(v)return PC.Util.IsNumber(v)and v%1==0 end
     function PC:RegisterModule(n,m)self[n]=m end
-    function PC:IsFeatureEnabled(key)return self.db.enabled~=false and self.db[key]~=false end
+    function PC:IsFeatureEnabled(key)return self.db[key]~=false end
     function PC:IsCombat()return state.combat end
     function PC:GetMapName(id)state.mapCalls=state.mapCalls+1;return "Map "..id end
     PC.Map={ShowPoint=function(_,p)state.shown=p;return true end}

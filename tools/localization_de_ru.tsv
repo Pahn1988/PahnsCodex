@@ -101,7 +101,6 @@ Open the map to view the selected quest.|Karte öffnen, um die ausgewählte Ques
 Open the world map first.|Zuerst die Weltkarte öffnen.|Сначала откройте карту мира.
 Open the world map to view the original entrance marker.|Die Weltkarte öffnen, um die ursprüngliche Eingangsmarkierung zu sehen.|Откройте карту мира для просмотра исходной метки входа.
 Own position is displayed where the game client supports it. Missing map data stays clearly identified.|Die eigene Position wird angezeigt, sofern der Spielclient dies unterstützt. Fehlende Kartendaten bleiben klar erkennbar.|Своя позиция отображается там, где это поддерживает клиент. Отсутствующие данные карты явно обозначаются.
-PahnsCodex is disabled.|PahnsCodex ist deaktiviert.|PahnsCodex отключён.
 Player display is disabled.|Die Spieleranzeige ist deaktiviert.|Отображение игрока отключено.
 Player position: controlled by the client, where supported.|Spielerposition: vom Client gesteuert, sofern unterstützt.|Позиция игрока: управляется клиентом, если поддерживается.
 Price at the open trainer|Preis beim geöffneten Lehrer|Цена у открытого учителя

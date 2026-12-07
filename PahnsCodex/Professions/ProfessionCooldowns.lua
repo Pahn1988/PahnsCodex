@@ -185,7 +185,7 @@ function Cooldowns:Initialize()
     end
     PC:RegisterCallback("PROFESSIONS_CHANGED", function() self:ScheduleRefresh() end)
     PC:RegisterCallback("SETTINGS_CHANGED", function(key)
-        if key == "enabled" or key == "enableProfessions" then self:ScheduleRefresh() end
+        if key == "enableProfessions" then self:ScheduleRefresh() end
     end)
     PC:RegisterEvent("PLAYER_LOGOUT", function() self:Refresh() end)
     self:Refresh()

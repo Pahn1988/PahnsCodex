@@ -19,7 +19,7 @@ local function Read(fn, ...)
     return pcall(fn, ...)
 end
 local function Enabled()
-    if not PC.db or PC.db.enabled==false or PC.db.enableDungeons==false or PC.db.showDungeonPlayer==false then return end
+    if not PC.db or PC.db.enableDungeons==false or PC.db.showDungeonPlayer==false then return end
     if Public(PC.db.dungeonMarkerPosition) and PC.db.dungeonMarkerPosition==true then return "markers" end
 end
 function Locator:Method() return Enabled() end

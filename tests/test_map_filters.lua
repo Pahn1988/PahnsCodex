@@ -180,7 +180,7 @@ local function setup(settings,options)
     C_TradeSkillUI={SetRecipeItemNameFilter=forbidden,SetOnlyShowMakeableRecipes=forbidden}
     ToggleWorldMap,OpenWorldMap,SendChatMessage,SetCVar=forbidden,forbidden,forbidden,forbidden
     native.GetMapID,native.SetMapID,native.AddDataProvider,native.RemoveAllPinsByTemplate=forbidden,forbidden,forbidden,forbidden
-    local PC={db={enabled=true,mapFilterButton=true,enableMapTools=false,questDisplayMode="active",recipeDisplayMode="missing"},Util={},
+    local PC={db={mapFilterButton=true,enableMapTools=false,questDisplayMode="active",recipeDisplayMode="missing"},Util={},
         char={waypoints={{id=1,label="Keep"}},sources={offer="Keep"},selectedQuest=55}}
     for _,key in ipairs(display)do PC.db[key]=key~="quietView"and key~="showSources"end
     for _,key in ipairs(sources)do PC.db[key]=true end
@@ -193,7 +193,7 @@ local function setup(settings,options)
         end
     end
     function PC:IsCombat()return state.combat end
-    function PC:IsFeatureEnabled(key)return self.db.enabled~=false and(not key or self.db[key]~=false)end
+    function PC:IsFeatureEnabled(key)return (not key or self.db[key]~=false)end
     function PC:RegisterModule(name,module)self[name]=module end
     function PC:RegisterEvent(name,fn)
         if name=="GLOBAL_MOUSE_DOWN"and options.outsideUnsupported then return false end
@@ -487,17 +487,15 @@ end
 
 -- Disabled start is dormant; parent map comfort is not a requirement.
 do
-    for _,key in ipairs({"enabled","mapFilterButton"})do
-        local PC,state,native,_,callbacks=setup({[key]=false})
-        native:Show();equal(state.frames,0,"disabled startup creates no owned UI")
-        equal(PC.MapFilters:Open(),nil,"disabled access remains dormant")
-        PC.db[key]=true;callbacks.SETTINGS_CHANGED(key,true)
-        check(PC.MapFilters.button:IsShown(),"reenabling exposes optional icon")
-        equal(PC.MapFilters.frame,nil,"reenabling does not open menu")
-        PC.MapFilters:Open();PC.db[key]=false;callbacks.SETTINGS_CHANGED(key,false)
-        check(not PC.MapFilters:IsOpen()and not PC.MapFilters.button:IsShown(),"disable hides only own UI")
-        equal(PC.MapFilters:SetTab("sources"),false,"disabled stale submenu action rejected")
-    end
+    local PC,state,native,_,callbacks=setup({mapFilterButton=false})
+    native:Show();equal(state.frames,0,"disabled startup creates no owned UI")
+    equal(PC.MapFilters:Open(),nil,"disabled access remains dormant")
+    PC.db.mapFilterButton=true;callbacks.SETTINGS_CHANGED("mapFilterButton",true)
+    check(PC.MapFilters.button:IsShown(),"reenabling exposes optional icon")
+    equal(PC.MapFilters.frame,nil,"reenabling does not open menu")
+    PC.MapFilters:Open();PC.db.mapFilterButton=false;callbacks.SETTINGS_CHANGED("mapFilterButton",false)
+    check(not PC.MapFilters:IsOpen()and not PC.MapFilters.button:IsShown(),"disable hides only own UI")
+    equal(PC.MapFilters:SetTab("sources"),false,"disabled stale submenu action rejected")
     scenarios=scenarios+1
 end
 
@@ -578,7 +576,7 @@ do
             dungeon=F.actionButtons.dungeon.scripts.OnClick
             settings=F.actionButtons.settings.scripts.OnClick
         end
-        for _,key in ipairs({"enabled","mapFilterButton","enableDungeons","dungeonMapButton"})do
+        for _,key in ipairs({"mapFilterButton","enableDungeons","dungeonMapButton"})do
             PC.db[key]=false;dungeon()
             equal(state.dungeonToggles,nil,"stale dungeon action honors "..key)
             PC.db[key]=true
@@ -590,11 +588,9 @@ do
         equal(state.dungeonToggles,nil,"hidden-map action cannot open a view")
         equal(state.uiOpens,nil,"hidden-map stale settings action is ignored")
         native:Show()
-        for _,key in ipairs({"enabled","mapFilterButton"})do
-            PC.db[key]=false;settings()
-            equal(state.uiOpens,nil,"stale settings action honors "..key)
-            PC.db[key]=true
-        end
+        PC.db.mapFilterButton=false;settings()
+        equal(state.uiOpens,nil,"stale settings action respects the map filter button setting")
+        PC.db.mapFilterButton=true
         PC.db.enableDungeons=false;F:Open()
         if not nativeMenu then check(not F.actionButtons.dungeon.enabled,"disabled dungeon integration disables its own row")end
         check(F:RunAction("settings"),"settings stay reachable when only dungeon support is disabled")

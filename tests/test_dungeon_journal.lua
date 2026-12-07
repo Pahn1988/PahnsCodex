@@ -157,13 +157,13 @@ local function setup(locale)
     end}
     GetItemInfo,GetItemInfoInstant=nil,nil
     GetLFDChoiceOrder,GetLFGDungeonInfo,C_LFGInfo,LE_LFG_CATEGORY_LFD=nil,nil,nil,nil
-    local PC={Util={},db={enabled=true,enableDungeons=true,showDungeonBosses=true,showDungeonJournal=true},Data={}}
+    local PC={Util={},db={enableDungeons=true,showDungeonBosses=true,showDungeonJournal=true},Data={}}
     PC.Util.IsPublic=function(v)return v~=SECRET end
     PC.Util.IsNumber=function(v)return v~=SECRET and type(v)=="number"and v==v and v~=math.huge and v~=-math.huge end
     function PC:RegisterModule(name,module)self[name]=module end
     function PC:RegisterCallback(name,callback)state.callbacks[name]=callback end
     function PC:RegisterEvent(name,callback)state.events[name]=callback end
-    function PC:IsFeatureEnabled(key)return self.db.enabled~=false and self.db[key]~=false end
+    function PC:IsFeatureEnabled(key)return self.db[key]~=false end
     function PC:IsCombat()return state.combat end
     state.a={id="boss-a",floorID=10,name="Boss A",x=.2,y=.3}
     state.b={id="boss-b",floorID=11,name="Boss B",x=.7,y=.8}

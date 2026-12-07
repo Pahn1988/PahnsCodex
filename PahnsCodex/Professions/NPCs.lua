@@ -45,7 +45,7 @@ local function usableFrame(frame)
 end
 
 function NPCs:IsBlocked()
-    if PC.db and (PC.db.enabled==false or PC.db.enableProfessions==false or PC.db.showNPCIcons==false) then return true end
+    if PC.db and (PC.db.enableProfessions==false or PC.db.showNPCIcons==false) then return true end
     if PC.IsFeatureEnabled and not PC:IsFeatureEnabled("enableProfessions") then return true end
     if PC:IsCombat() then return true end
     if type(PC.IsInInstance) == "function" then return PC:IsInInstance() end
@@ -266,7 +266,7 @@ function NPCs:Initialize()
     for _, topic in ipairs({"SOURCES_CHANGED", "PROFESSIONS_CHANGED", "PROFESSION_CATALOG_CHANGED"}) do
         PC:RegisterCallback(topic, function() self:ScheduleRefresh() end)
     end
-    local settings={enabled=true,enableProfessions=true,showNPCIcons=true,observeSources=true,
+    local settings={enableProfessions=true,showNPCIcons=true,observeSources=true,
         recipeDisplayMode=true,showVendorSources=true,showTrainerSources=true}
     PC:RegisterCallback("SETTINGS_CHANGED",function(key)
         if key==nil or public(key) and type(key)=="string" and settings[key] then self:ScheduleRefresh() end

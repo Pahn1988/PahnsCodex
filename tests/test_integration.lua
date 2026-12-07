@@ -761,34 +761,36 @@ do
     assert(PC.Waypoints:Activate(waypoint.id));flush()
     local questData,professionData=PC.Data.Quests,PC.ProfessionData
     check(PC.Navigation.frame:IsShown(),"active destination shows navigation before disabling")
-    PC:SetSetting("enabled",false);flush()
-    check(not PC:IsFeatureEnabled(),"master switch disables addon features")
+    local features={"enableMapTools","enableWaypoints","enableQuests","enableProfessions","enableDungeons"}
+    for _,key in ipairs(features)do PC:SetSetting(key,false) end
+    flush()
     equal(PC.Waypoints:GetActive(),nil,"disabling releases owned active navigation")
     equal(state.nativePoint,nil,"disabling clears only owned native waypoint")
-    check(not PC.Navigation.frame:IsShown(),"master switch hides own navigation frame")
-    check(not PC.Minimap.driver:IsShown(),"master switch stops minimap overlay")
+    check(not PC.Navigation.frame:IsShown(),"disabled navigation hides own navigation frame")
+    check(not PC.Minimap.driver:IsShown(),"disabled map layers stop minimap overlay")
     equal(#PC.Quests:List(),0,"disabled quests return no active display data")
     equal(#PC.Professions:List(),0,"disabled professions return no display data")
     equal(#PC.Sources:GetEntries(),0,"disabled source overlays are empty")
-    check(PC.NPCs:IsBlocked(),"master switch blocks NPC badges")
-    check(not PC.Dungeons:Open(),"master switch blocks opening dungeon UI")
-    check(not PC.Waypoints:Add(37,.2,.3,"Disabled"),"master switch prevents saving new targets")
-    check(not PC.Quests:Navigate(FIRST),"master switch prevents quest navigation")
-    equal(#PC.Waypoints:List(),2,"master switch retains saved route")
-    equal(PC.Quests.explicitQuestID,FIRST,"master switch retains local quest selection")
-    equal(PC.char.professions.knowledge[recipe.id].known,true,"master switch retains learned recipe evidence")
-    equal(PC.Data.Quests,questData,"master switch retains quest catalogue")
-    equal(PC.ProfessionData,professionData,"master switch retains profession catalogue")
-    check(PC.UI.frame:IsShown(),"settings remain accessible with master switch off")
+    check(PC.NPCs:IsBlocked(),"disabled professions hide NPC badges")
+    check(not PC.Dungeons:Open(),"disabled dungeons cannot open their UI")
+    check(not PC.Waypoints:Add(37,.2,.3,"Disabled"),"disabled waypoints prevent saving new targets")
+    check(not PC.Quests:Navigate(FIRST),"disabled quests prevent navigation")
+    equal(#PC.Waypoints:List(),2,"disabling all features retains saved route")
+    equal(PC.Quests.explicitQuestID,FIRST,"disabling all features retains local quest selection")
+    equal(PC.char.professions.knowledge[recipe.id].known,true,"disabling all features retains learned recipe evidence")
+    equal(PC.Data.Quests,questData,"disabling all features retains quest catalogue")
+    equal(PC.ProfessionData,professionData,"disabling all features retains profession catalogue")
+    check(PC.UI.frame:IsShown(),"settings remain accessible when all features are off")
     local calls=state.calls
-    PC:SetSetting("enabled",true);flush()
+    for _,key in ipairs(features)do PC:SetSetting(key,true) end
+    flush()
     equal(state.calls,calls,"re-enabling never resumes previous navigation")
     equal(PC.Waypoints:GetActive(),nil,"re-enabled route waits for explicit navigation")
     equal(#PC.Quests:List(),3,"accepted quests restored after enabling")
     equal(PC.Professions:GetKnown(recipe.id),true,"recipe knowledge restored after enabling")
     equal(PC.Quests:GetActive().id,FIRST,"explicit quest selection restored")
     equal(PC.Waypoints:Find(second.id).label,"Next","saved route order and labels retained")
-    for _,key in ipairs({"enableMapTools","enableWaypoints","enableQuests","enableProfessions","enableDungeons"})do
+    for _,key in ipairs(features)do
         PC:SetSetting(key,false);flush()
         check(not PC:IsFeatureEnabled(key),"feature independently disabled: "..key)
         if key=="enableWaypoints"then check(not PC.Waypoints:Activate(waypoint.id),"disabled waypoints cannot start navigation")
@@ -803,14 +805,14 @@ do
     state.nativePoint={uiMapID=47,position=CreateVector2D(.8,.9)}
     state.userTracking=true
     calls=state.calls
-    PC:SetSetting("enabled",false);flush()
-    equal(state.calls,calls,"master switch preserves externally replaced native target")
+    PC:SetSetting("enableWaypoints",false);flush()
+    equal(state.calls,calls,"disabling waypoints preserves externally replaced native target")
     equal(state.nativePoint.uiMapID,47,"external target map retained")
     local x,y=state.nativePoint.position:GetXY();equal(x,.8,"external target x retained");equal(y,.9,"external target y retained")
-    PC:SetSetting("enabled",true);flush()
+    PC:SetSetting("enableWaypoints",true);flush()
     equal(state.calls,calls,"re-enabling preserves external target without adoption")
     equal(PC.Waypoints:GetActive(),nil,"external target never becomes an owned route")
-    equal(#state.errors,0,"master and module toggle callbacks stay error-free")
+    equal(#state.errors,0,"feature toggle callbacks stay error-free")
     scenarios=scenarios+1
 end
 do
@@ -888,8 +890,20 @@ end
 do
     local PC,state=setup()
     local point=assert(PC.Waypoints:Add(37,.3,.4,"Persistent"))
+    PC:SetSetting("enableProfessions",false)
+    PC:SetSetting("showMinimapButton",false)
     local saved=PahnsCodexDB
-    local PM2,state2=setup(saved)
+    saved.settings.enabled=false
+    local PM2,state2,_,flush=setup(saved)
+    equal(PM2.db.enabled,nil,"an old account-wide opt-out is retired on load")
+    check(not PM2:SetSetting("enabled",false),"the retired setting cannot be written again")
+    check(PM2:IsFeatureEnabled("enableQuests") and #PM2.Quests:List()==3,"previously enabled quests work after upgrade")
+    check(not PM2:IsFeatureEnabled("enableProfessions") and #PM2.Professions:List()==0,"the saved profession opt-out survives")
+    check(PM2.db.showMinimapButton==false and not (PM2.Launcher.button and PM2.Launcher.button:IsShown()),"the saved launcher preference survives")
+    PM2.UI:ShowMain();PM2.UI:SetTab("settings");flush()
+    local general=PM2.UI.settingsCategories[1]
+    check(general.id=="general" and #general.keys==5 and not PM2.UI.checks.enabled,"General offers only the five feature checkboxes")
+    check(PM2.UI.checks.enableQuests:GetChecked() and not PM2.UI.checks.enableProfessions:GetChecked(),"the checkboxes match the saved feature settings")
     equal(#PM2.Waypoints:List(),1,"destinations survive reload")
     equal(PM2.Waypoints:List()[1].id,point.id,"stable ID survives reload")
     equal(PM2.Waypoints:GetActive(),nil,"reload does not hijack tracking")
@@ -1352,8 +1366,8 @@ do
     check(not ui.mapChooser:IsShown(),"combat closes the compact map chooser")
     state.combat=false;event("PLAYER_REGEN_ENABLED");flush()
     ui:ChooseDestination("Disabled",points,anchor)
-    PC:SetSetting("enabled",false);flush()
-    check(not ui.mapChooser:IsShown()and ui.mapChoices==nil,"master disable closes and releases the compact map chooser")
+    PC:SetSetting("enableWaypoints",false);flush()
+    check(not ui.mapChooser:IsShown()and ui.mapChoices==nil,"disabling waypoints closes and releases the compact map chooser")
     equal(#state.errors,0,"paged map-choice lifecycle stays error-free")
     scenarios=scenarios+1
 end
@@ -1452,8 +1466,8 @@ do
     check(not launcher.button:IsShown(),"minimap launcher is independently optional")
     PC:SetSetting("showMinimapButton",true);flush()
     check(launcher.button:IsShown(),"launcher can be restored without reloading the UI")
-    PC:SetSetting("enabled",false);flush()
-    check(launcher.button:IsShown(),"the settings launcher remains available with the addon disabled")
+    PC:SetSetting("enableMapTools",false);flush()
+    check(launcher.button:IsShown(),"the settings launcher remains available with map tools disabled")
     equal(state.calls,calls,"launcher actions do not navigate or alter native tracking")
     equal(#state.errors,0,"launcher and unified settings workflow stay error-free")
     scenarios=scenarios+1

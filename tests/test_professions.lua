@@ -84,10 +84,10 @@ do
     local reads=state.nativeCalls
     callbacks.SETTINGS_CHANGED("recipeDisplayMode")
     eq(state.nativeCalls,reads,"display-mode refresh does not scan native recipe knowledge")
-    PC.db.enabled=false
-    check(not p:MatchesRecipe(a),"global switch hides recipe relevance")
-    eq(p:GetSkillReady(a),nil,"global switch suppresses readiness")
-    eq(#p:ListTrainers(),0,"global switch suppresses reference trainer roles")
+    PC.db.enableProfessions=false
+    check(not p:MatchesRecipe(a),"profession setting hides recipe relevance")
+    eq(p:GetSkillReady(a),nil,"profession setting suppresses readiness")
+    eq(#p:ListTrainers(),0,"profession setting suppresses reference trainer roles")
     eq(state.nativeCalls,reads,"disabled filter queries do not call native APIs")
 end
 do
@@ -252,8 +252,8 @@ do
     eq(#PC.Professions:GetRecipeSources(2),0,"optional historical references hidden")
     eq(#PC.Professions:GetRecipeSources(1),2,"confirmed sources retained")
     eq(#PC.Professions:ListTrainers(),0,"historical class trainer refs hidden")
-    PC.db.enabled=false;local before=state.nativeCalls;events.TRADE_SKILL_LIST_UPDATE();PC.Professions:GetNPCOffers(100)
-    eq(state.nativeCalls,before,"global switch gates native profession reads")
+    PC.db.enableProfessions=false;local before=state.nativeCalls;events.TRADE_SKILL_LIST_UPDATE();PC.Professions:GetNPCOffers(100)
+    eq(state.nativeCalls,before,"profession setting gates native profession reads")
 end
 do
     local PC,state,events,callbacks=setup()

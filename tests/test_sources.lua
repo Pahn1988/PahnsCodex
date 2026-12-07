@@ -295,8 +295,8 @@ do
     table.remove(training,1);events.TRAINER_UPDATE()
     equal(#PC.Sources:GetLiveTrainerOffers(42),1,"hidden historical offers excluded from live trainer data")
     equal(PC.Sources:GetLiveTrainerOffers(42)[1].name,"Later skill","only current visible service remains live")
-    PC.db.enabled=false
-    equal(#PC.Sources:GetEntries(),0,"global switch hides source overlays")
+    PC.db.enableProfessions=false
+    equal(#PC.Sources:GetEntries(),0,"profession setting hides source overlays")
     scenarios=scenarios+1
 end
 

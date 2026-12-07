@@ -8,7 +8,7 @@ local function Enabled()
     if type(PC.IsFeatureEnabled) == "function" then
         return PC:IsFeatureEnabled("revealFog") and PC.db and PC.db.revealFog == true
     end
-    return PC.db and PC.db.enabled ~= false and PC.db.revealFog == true
+    return PC.db and PC.db.revealFog == true
 end
 
 local function Public(value) return U.IsPublic(value) end
@@ -249,7 +249,7 @@ function Fog:Initialize()
     PC:RegisterEvent("PLAYER_ENTERING_WORLD", function() self:ApplySettings() end)
     PC:RegisterCallback("SETTINGS_CHANGED", function(key)
         if key == "fogOpacity" then self:RefreshTint(); return end
-        if key and key ~= "enabled" and key ~= "revealFog" then return end
+        if key and key ~= "revealFog" then return end
         self:ApplySettings()
     end)
     self:ApplySettings()

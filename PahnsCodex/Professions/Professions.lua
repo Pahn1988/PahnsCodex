@@ -57,7 +57,7 @@ end
 local function blocked() return PC:IsCombat() or PC:IsInInstance() end
 local function enabled(key)
     if type(PC.IsFeatureEnabled)=="function" then return PC:IsFeatureEnabled(key) end
-    return not PC.db or PC.db.enabled~=false and PC.db[key]~=false
+    return not PC.db or PC.db[key]~=false
 end
 function Professions:IsEnabled() return enabled("enableProfessions") end
 local sourceSettings={vendor="showVendorSources",trainer="showTrainerSources",drop="showDropSources",quest="showQuestSources",object="showObjectSources",container="showObjectSources"}
@@ -997,7 +997,7 @@ function Professions:Initialize()
     PC:RegisterCallback("SETTINGS_CHANGED",function(key)
         local sourceSetting=false
         for _,setting in pairs(sourceSettings) do if key==setting then sourceSetting=true end end
-        if key and not sourceSetting and key~="enabled" and key~="enableProfessions" and key~="observeSources" and key~="recipeDisplayMode" then return end
+        if key and not sourceSetting and key~="enableProfessions" and key~="observeSources" and key~="recipeDisplayMode" then return end
         if sourceSetting or key=="recipeDisplayMode" then self:Changed();return end
         if not self:IsEnabled() then
             if self.pendingLearned then self.knowledgeDirty=true end

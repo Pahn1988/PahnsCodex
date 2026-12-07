@@ -125,7 +125,7 @@ local function setup(settings)
     EJ_SelectInstance=function() error("browsing must never change native journal selection") end
     EJ_SelectEncounter=function() error("browsing must never change native journal selection") end
     local events, callbacks = {}, {}
-    local PC={Util={},db={enabled=true,enableDungeons=true,showDungeonBosses=true,showDungeonRoutes=true,showDungeonPlayer=true},char={}}
+    local PC={Util={},db={enableDungeons=true,showDungeonBosses=true,showDungeonRoutes=true,showDungeonPlayer=true},char={}}
     for key,value in pairs(settings or {}) do PC.db[key]=value end
     PC.Util.IsPublic=function(value) return value~=SECRET end
     PC.Util.IsNumber=function(value) return value~=SECRET and type(value)=="number" and value==value and value~=math.huge and value~=-math.huge end
@@ -138,7 +138,7 @@ local function setup(settings)
     end
     function PC:Fire(name,...)if callbacks[name]then callbacks[name](...)end end
     function PC:IsCombat() return state.combat end
-    function PC:IsFeatureEnabled(key) return self.db.enabled ~= false and self.db[key] ~= false end
+    function PC:IsFeatureEnabled(key) return self.db[key] ~= false end
     function PC:GetPlayerPosition() error("no addon position reads") end
     OpenWorldMap=function(mapID)state.openedMap=mapID end
     PC.Waypoints={PeekActive=function()return state.waypointActive end,NavigatePoint=function(_,mapID,x,y,label,metadata)
@@ -474,16 +474,16 @@ do
     -- The selected boss still checks its ordinary native-navigation capability;
     -- disabling the whole module must perform no further native queries.
     queries=state.queries
-    PC.db.enabled=false
+    PC.db.enableDungeons=false
     callbacks.SETTINGS_CHANGED()
-    check(not PC.Dungeons.frame:IsShown() and not PC.Dungeons.journalFrame:IsShown(),"master disable closes both own windows")
-    check(not PC.Dungeons.unitFrame:IsShown(),"master disable hides own player overlay")
-    equal(PC.Dungeons.selectedID,selectedID,"master disable preserves dungeon selection")
-    check(PC.Dungeons.selectedStop==selectedStop,"master disable preserves encounter selection")
-    equal(#PC.Dungeons:GetEntries(1454),0,"master disable suppresses map contribution")
+    check(not PC.Dungeons.frame:IsShown() and not PC.Dungeons.journalFrame:IsShown(),"disabling dungeons closes both own windows")
+    check(not PC.Dungeons.unitFrame:IsShown(),"disabling dungeons hides own player overlay")
+    equal(PC.Dungeons.selectedID,selectedID,"disabling dungeons preserves dungeon selection")
+    check(PC.Dungeons.selectedStop==selectedStop,"disabling dungeons preserves encounter selection")
+    equal(#PC.Dungeons:GetEntries(1454),0,"disabling dungeons suppresses map contribution")
     PC.Dungeons:Render()
-    equal(state.queries,queries,"master-disabled rendering makes no native queries")
-    PC.db.enabled=true
+    equal(state.queries,queries,"disabled dungeon rendering makes no native queries")
+    PC.db.enableDungeons=true
     callbacks.SETTINGS_CHANGED()
     check(not PC.Dungeons.frame:IsShown(),"re-enabling feature never automatically pops up journal")
     equal(state.queries,queries,"re-enabling a closed journal performs no native queries")
@@ -825,7 +825,7 @@ do
     check(PC.Dungeons.journalFrame==nil,"disabled journal does not fall back to old boss popup")
     check(not PC.Dungeons.journalButton.enabled,"disabled boss-journal button reflects its actual availability")
     PC.db.enableDungeons=false;callbacks.SETTINGS_CHANGED()
-    check(closed>0,"master dungeon shutdown releases the linked own book")
+    check(closed>0,"dungeon shutdown releases the linked own book")
     equal(state.navigationCalls,0,"journal/map selection is separate from navigation")
     scenarios=scenarios+1
 end

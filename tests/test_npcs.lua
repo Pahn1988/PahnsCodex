@@ -266,11 +266,11 @@ do
     equal(s.instanceReads-instances,20,"blocked nameplate event reads its context once")
     equal(s.ownHides-hides,1,"blocked events hide the own badge once, not once per plate event")
     equal(s.apiCalls,calls,"blocked nameplate events do not request native plates")
-    PC.db.enabled=false
+    PC.db.enableProfessions=false
     instances=s.instanceReads
-    s.callbacks.SETTINGS_CHANGED("enabled");fire("NAME_PLATE_UNIT_ADDED","nameplate1");s.callbacks.SOURCES_CHANGED();flush()
-    equal(s.instanceReads,instances,"master-disabled NPC module reads no instance state")
-    equal(s.apiCalls,calls,"master-disabled NPC module reads no native plates")
+    s.callbacks.SETTINGS_CHANGED("enableProfessions");fire("NAME_PLATE_UNIT_ADDED","nameplate1");s.callbacks.SOURCES_CHANGED();flush()
+    equal(s.instanceReads,instances,"disabled NPC module reads no instance state")
+    equal(s.apiCalls,calls,"disabled NPC module reads no native plates")
     scenarios=scenarios+1
 end
 

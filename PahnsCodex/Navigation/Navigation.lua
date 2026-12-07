@@ -6,7 +6,7 @@ PC:RegisterModule("Navigation",Navigation)
 
 local function feature(key)
     if type(PC.IsFeatureEnabled)=="function"then return PC:IsFeatureEnabled(key)end
-    return PC.db and PC.db.enabled~=false and PC.db[key]~=false
+    return PC.db and PC.db[key]~=false
 end
 
 local function read(fn,...)

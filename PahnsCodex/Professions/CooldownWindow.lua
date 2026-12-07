@@ -131,7 +131,7 @@ end
 
 function Window:Initialize()
     PC:RegisterCallback("SETTINGS_CHANGED", function(key)
-        if key == "showCooldownWindow" or key == "enabled" or key == "enableProfessions" then self:Refresh() end
+        if key == "showCooldownWindow" or key == "enableProfessions" then self:Refresh() end
     end)
     PC:RegisterCallback("PROFESSION_COOLDOWNS_CHANGED", function()
         if self.pending or not PC.db.showCooldownWindow then return end

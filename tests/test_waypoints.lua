@@ -251,7 +251,7 @@ end
 
 do
     local W,PC,s=setup()
-    PC.db={enabled=true,enableWaypoints=true}
+    PC.db={enableWaypoints=true}
     local a=assert(W:Add(37,.2,.3,"Saved"))
     assert(W:Activate(a.id))
     local reads=s.reads
@@ -274,9 +274,9 @@ do
     equal(W:PeekActive(),nil,"re-enabling never resumes old navigation")
     assert(W:Activate(a.id))
     local foreign={uiMapID=47,position=s.vector(.4,.5)};s.point=foreign
-    PC.db.enabled=false;s.callbacks.SETTINGS_CHANGED()
-    equal(s.point,foreign,"master-off preserves foreign native target")
-    PC.db.enabled=true;assert(W:Activate(a.id))
+    PC.db.enableWaypoints=false;s.callbacks.SETTINGS_CHANGED()
+    equal(s.point,foreign,"disabling saved destinations preserves foreign native target")
+    PC.db.enableWaypoints=true;assert(W:Activate(a.id))
     s.combat=true;PC.db.enableWaypoints=false;s.callbacks.SETTINGS_CHANGED()
     equal(W.pendingDisable,true,"combat defers native cleanup")
     s.combat=false;s.events.PLAYER_REGEN_ENABLED()
@@ -287,7 +287,7 @@ end
 
 do
     local W,PC,s=setup()
-    PC.db={enabled=true,enableWaypoints=false,enableQuests=true,enableProfessions=true,enableDungeons=true}
+    PC.db={enableWaypoints=false,enableQuests=true,enableProfessions=true,enableDungeons=true}
     local quest={kind="quest",questID=101,destinationID="quest:101:objective:1",stage="objective"}
     check(W:NavigatePoint(37,.2,.3,"Quest",quest),"accepted quest transient works with saved route module off")
     equal(W:GetActive().questID,101,"accepted quest identity retained independently")
@@ -375,7 +375,7 @@ end
 
 do
     local W,PC,s,event=setup()
-    PC.db={enabled=true,enableWaypoints=true}
+    PC.db={enableWaypoints=true}
     assert(W:NavigatePoint(37,.2,.3,"Owned"))
     s.combat=true;PC.db.enableWaypoints=false;s.callbacks.SETTINGS_CHANGED()
     local reads=s.reads

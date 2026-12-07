@@ -377,11 +377,7 @@ end
 
 do
     local PC,state,_,canvas=setup()
-    PC.db.enabled=false
-    PC.Map:RefreshPins()
-    equal(#canvas.acquisitions,0,"master switch hides every own map layer")
-    equal(state.sourceReads+state.questReads,0,"disabled map provider does not query catalogs")
-    PC.db.enabled=true;PC.db.enableQuests=false;PC.db.enableProfessions=false;PC.db.enableWaypoints=false
+    PC.db.enableQuests=false;PC.db.enableProfessions=false;PC.db.enableWaypoints=false
     PC.Map:RefreshPins()
     equal(#canvas.acquisitions,0,"individual feature switches bypass their map layers")
     equal(state.sourceReads+state.questReads,0,"disabled feature catalogs are not read")
@@ -421,9 +417,9 @@ do
     check(not frame.movable,"disabling map tools restores native movement state")
     PC.db.enableMapTools=true;PC.Map:ApplySettings()
     frame.scale=1.1;frame.point={"BOTTOM",UIParent,"BOTTOM",0,10}
-    PC.db.enabled=false;PC.Map:ApplySettings()
-    equal(frame.scale,1.1,"master cleanup preserves a subsequent external map scale")
-    equal(frame.point[1],"BOTTOM","master cleanup preserves a subsequent external map placement")
+    PC.db.enableMapTools=false;PC.Map:ApplySettings()
+    equal(frame.scale,1.1,"map tools cleanup preserves a subsequent external map scale")
+    equal(frame.point[1],"BOTTOM","map tools cleanup preserves a subsequent external map placement")
     tests=tests+1
 end
 

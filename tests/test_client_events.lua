@@ -102,6 +102,6 @@ C_Map=nil
 assert(loadfile("PahnsCodex/Core/Core.lua"))("PahnsCodex",q)
 check(q:GetMapName(888)=="Map 888")
 assert(loadfile("PahnsCodex/Core/Broker.lua"))("PahnsCodex",q)
-q.db={enabled=true,enableQuests=true};q.Broker.object={};q.Broker:UpdateText()
+q.db={enableQuests=true};q.Broker.object={};q.Broker:UpdateText()
 check(q.Broker.object.text=="0 quests · 0 tracked")
 print("Client event lifecycle: "..n.." assertions passed")

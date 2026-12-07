@@ -30,7 +30,7 @@ local function Enabled(key)
     if PC.IsFeatureEnabled then
         return PC:IsFeatureEnabled("enableDungeons") and (not key or PC:IsFeatureEnabled(key))
     end
-    return PC.db and PC.db.enabled ~= false and PC.db.enableDungeons ~= false
+    return PC.db and PC.db.enableDungeons ~= false
         and (not key or PC.db[key] ~= false)
 end
 local function BossStop(stop)

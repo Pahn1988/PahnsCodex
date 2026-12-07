@@ -33,7 +33,7 @@ local featureSwitches = {enableMapTools=true, enableWaypoints=true, enableQuests
 local function Enabled()
     local settings = PC.db
     if not settings then return false end
-    if settings.showMinimapButton ~= false or settings.enabled == false then return true end
+    if settings.showMinimapButton ~= false then return true end
     for key in pairs(featureSwitches) do
         if settings[key] ~= false then return false end
     end
@@ -217,7 +217,7 @@ end
 
 function Launcher:Initialize()
     PC:RegisterCallback("SETTINGS_CHANGED",function(key)
-        if key==nil or key=="enabled" or key=="showMinimapButton" or key=="minimapButtonAngle" or featureSwitches[key] then self:ApplySettings() end
+        if key==nil or key=="showMinimapButton" or key=="minimapButtonAngle" or featureSwitches[key] then self:ApplySettings() end
     end)
     PC:RegisterEvent("PLAYER_REGEN_DISABLED",function()self:ApplySettings()end)
     PC:RegisterEvent("PLAYER_REGEN_ENABLED",function()self:ApplySettings()end)

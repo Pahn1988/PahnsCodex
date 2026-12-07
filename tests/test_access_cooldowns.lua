@@ -82,7 +82,7 @@ reload.UI.frame:Hide()
 SlashCmdList.PAHNSCODEX(""); assert(reload.UI.frame:IsShown())
 assert(reload:SetSetting("enableProfessions",true)); settle()
 assert(reload.CooldownWindow.frame:IsShown() and not reload.Launcher.button:IsShown())
-assert(reload:SetSetting("enabled",false)); settle()
+assert(reload:SetSetting("enableProfessions",false)); settle()
 assert(reload.Launcher.button:IsShown() and not reload.CooldownWindow.frame:IsShown())
 
 local previousVersion="1.0.2-beta.2"

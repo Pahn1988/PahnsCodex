@@ -22,7 +22,7 @@ local function Usable(frame)
 end
 local function Enabled()
     if type(PC.IsFeatureEnabled)=="function" then return PC:IsFeatureEnabled("mapFilterButton") end
-    return PC.db and PC.db.enabled~=false and PC.db.mapFilterButton~=false
+    return PC.db and PC.db.mapFilterButton~=false
 end
 local function Hide(frame)
     if Usable(frame) and type(frame.Hide)=="function" then frame:Hide() end

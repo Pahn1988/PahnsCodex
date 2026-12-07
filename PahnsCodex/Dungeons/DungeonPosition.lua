@@ -21,7 +21,7 @@ local function Enabled(player)
     if PC.IsFeatureEnabled then
         return PC:IsFeatureEnabled("enableDungeons") and (not player or PC:IsFeatureEnabled("showDungeonPlayer"))
     end
-    return PC.db and PC.db.enabled ~= false and PC.db.enableDungeons ~= false
+    return PC.db and PC.db.enableDungeons ~= false
         and (not player or PC.db.showDungeonPlayer ~= false)
 end
 local function Inside(x, y) return Number(x) and Number(y) and x >= 0 and x <= 1 and y >= 0 and y <= 1 end

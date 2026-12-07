@@ -10,7 +10,7 @@ end
 local function setup()
     local state = { locale="deDE", currentMap=1429, subzone="", apiCalls=0 }
     local events, callbacks = {}, {}
-    local PC = { Util={}, db={enabled=true,showFishing=true} }
+    local PC = { Util={}, db={showFishing=true} }
     PC.Util.IsPublic = function(value) return value ~= SECRET end
     PC.Util.IsNumber = function(value)
         return value ~= SECRET and type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
@@ -300,29 +300,26 @@ end
 do
     local PC,state,events,callbacks=setup()
     local data,lookup=PC.Data.Fishing,PC.Fishing.byMap
-    PC.db.enabled=false
+    PC.db.showFishing=false
     local calls=state.apiCalls
     callbacks.SETTINGS_CHANGED()
-    equal(PC.Fishing:GetSkill(),nil,"master disabled omits native skill reads")
-    equal(PC.Fishing:GetInfo(1429),nil,"master disabled omits map details")
-    equal(PC.Fishing:GetSummary(1429),nil,"master disabled omits summary")
+    equal(PC.Fishing:GetSkill(),nil,"disabled fishing omits native skill reads")
+    equal(PC.Fishing:GetInfo(1429),nil,"disabled fishing omits map details")
+    equal(PC.Fishing:GetSummary(1429),nil,"disabled fishing omits summary")
     PC.Fishing:BuildLookup()
     events.SKILL_LINES_CHANGED()
     events.ZONE_CHANGED()
-    equal(state.apiCalls,calls,"master disabled makes no native API queries")
-    check(PC.Data.Fishing==data and PC.Fishing.byMap==lookup,"master toggle retains reference data and lookup")
-    PC.db.enabled=true
+    equal(state.apiCalls,calls,"disabled fishing makes no native API queries")
+    check(PC.Data.Fishing==data and PC.Fishing.byMap==lookup,"fishing toggle retains reference data and lookup")
+    PC.db.showFishing=true
     callbacks.SETTINGS_CHANGED()
-    equal(PC.Fishing:GetInfo(1429).min,1,"master re-enable restores existing reference")
+    equal(PC.Fishing:GetInfo(1429).min,1,"reenabling fishing restores existing reference")
     PC.db.showFishing=false
     calls=state.apiCalls
     equal(PC.Fishing:GetSkill(),nil,"individual toggle also gates skill reads")
     equal(PC.Fishing:GetInfo(1429),nil,"individual toggle hides details")
     equal(PC.Fishing:GetSummary(1429),nil,"individual toggle hides summary")
     equal(state.apiCalls,calls,"individual disabled makes no native API queries")
-    PC.db.enabled=false
-    PC.db.enabled=true
-    equal(PC.Fishing:GetInfo(1429),nil,"master re-enable preserves individual off setting")
     PC.db.showFishing=true
     equal(PC.Fishing:GetInfo(1429).full,25,"individual re-enable restores data")
     scenarios=scenarios+1
@@ -337,7 +334,7 @@ do
     end
     local calls=state.apiCalls
     callbacks.SETTINGS_CHANGED()
-    equal(PC.Fishing:GetSummary(1429),nil,"central master policy honored even with enabled local settings")
+    equal(PC.Fishing:GetSummary(1429),nil,"central fishing setting honored even with enabled local settings")
     equal(PC.Fishing:GetSkill(),nil,"central policy gates direct skill reader")
     equal(state.apiCalls,calls,"central-disabled fishing performs no native queries")
     allow=true

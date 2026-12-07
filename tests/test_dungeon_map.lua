@@ -122,7 +122,7 @@ local function setup(settings, options)
         end}
     C_SuperTrack={SetSuperTrackedUserWaypoint=forbidden,SetSuperTrackedQuestID=forbidden}
     native.AddDataProvider,native.RemoveDataProvider,native.RemoveAllPinsByTemplate = forbidden,forbidden,forbidden
-    local PC={db={enabled=true,enableDungeons=true,dungeonMapButton=true,enableMapTools=false},Util={}}
+    local PC={db={enableDungeons=true,dungeonMapButton=true,enableMapTools=false},Util={}}
     for key,value in pairs(settings or {}) do PC.db[key]=value end
     function PC.Util.IsPublic(value) return value ~= SECRET end
     function PC.Util.IsNumber(value) return value~=SECRET and type(value)=="number" and value==value and value~=math.huge and value~=-math.huge end
@@ -134,7 +134,7 @@ local function setup(settings, options)
         end
     end
     function PC:IsCombat() return state.combat end
-    function PC:IsFeatureEnabled(key) return self.db.enabled~=false and (not key or self.db[key]~=false) end
+    function PC:IsFeatureEnabled(key) return (not key or self.db[key]~=false) end
     function PC:RegisterModule(name,module) self[name]=module end
     function PC:RegisterEvent(name,callback) events[name]=callback end
     function PC:RegisterCallback(name,callback) callbacks[name]=callback end
@@ -305,7 +305,7 @@ do
 end
 
 do
-    for _,key in ipairs({"enabled","enableDungeons","dungeonMapButton"})do
+    for _,key in ipairs({"enableDungeons","dungeonMapButton"})do
         local PC,state,native,_,callbacks=setup({[key]=false})
         native:Show()
         equal(PC.DungeonMap.button,nil,"disabled startup creates no map addon button")
@@ -492,7 +492,7 @@ end
 do
     local PC,state,native=setup(nil,{outside=true})
     native:Show()
-    for _,key in ipairs({"enabled","enableDungeons","dungeonMapButton"})do
+    for _,key in ipairs({"enableDungeons","dungeonMapButton"})do
         PC.db[key]=false
         equal(PC.DungeonMap:OpenDungeon("deadmines"),nil,"explicit selected dungeon honors "..key)
         equal(PC.DungeonMap:OpenChooser(),nil,"chooser honors "..key)

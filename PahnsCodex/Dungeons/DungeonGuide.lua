@@ -763,7 +763,7 @@ end
 
 function Guide:Initialize()
     PC:RegisterCallback("SETTINGS_CHANGED",function(key)
-        if key==nil or key=="enabled" or key=="enableDungeons" or key=="showDungeonBosses" or key=="showDungeonJournal" then
+        if key==nil or key=="enableDungeons" or key=="showDungeonBosses" or key=="showDungeonJournal" then
             if not Enabled() then self:Close() end
         end
     end)

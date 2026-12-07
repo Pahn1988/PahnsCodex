@@ -8,7 +8,7 @@ local SKILL_ID = 356
 local function enabled()
     if type(PC.IsFeatureEnabled) == "function" then return PC:IsFeatureEnabled("showFishing") end
     local settings = PC.db or {}
-    return settings.enabled ~= false and settings.showFishing ~= false
+    return settings.showFishing ~= false
 end
 
 local function call(fn, ...)

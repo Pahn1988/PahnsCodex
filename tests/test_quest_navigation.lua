@@ -203,9 +203,9 @@ do
     equal(PC.Quests:StartNativeNavigation(100), nil, "native helper also gates combat")
     equal(state.sets, 0, "combat helper does not set native target")
     state.combat = false
-    PC.db.enabled = false
+    PC.db.enableQuests = false
     local reads = state.reads
-    equal(PC.Quests:StartNativeNavigation(100), nil, "native helper also gates master disable")
+    equal(PC.Quests:StartNativeNavigation(100), nil, "native helper also respects the quest setting")
     equal(state.reads, reads, "disabled native helper does not query game")
     equal(state.sets, 0, "disabled native helper does not set target")
     tests = tests + 1
@@ -237,11 +237,11 @@ for _, flag in ipairs({ "secretID", "secretKind", "readError" }) do
     tests = tests + 1
 end
 
-for _, key in ipairs({ "enabled", "enableQuests" }) do
+do
     local PC, state, events = setup()
-    check(PC.Quests:Navigate(100), "route exists before disabling " .. key)
+    check(PC.Quests:Navigate(100), "route exists before disabling quests")
     state.combat = true
-    PC.db[key] = false
+    PC.db.enableQuests = false
     PC:Fire("SETTINGS_CHANGED")
     equal(state.id, 100, "combat defers own native cleanup")
     local reads = state.reads
@@ -255,7 +255,7 @@ for _, key in ipairs({ "enabled", "enableQuests" }) do
     events.PLAYER_REGEN_ENABLED()
     equal(state.id, 0, "deferred disable clears still-owned native route")
     local sets = state.sets
-    PC.db[key] = true
+    PC.db.enableQuests = true
     PC:Fire("SETTINGS_CHANGED")
     equal(state.sets, sets, "reenabling never resumes native navigation")
     equal(PC.Quests:GetActive().id, 100, "disable keeps quest selection")

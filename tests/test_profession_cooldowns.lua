@@ -13,7 +13,7 @@ local function setup(account,guid,name,own)
     function PC.Util.IsInteger(v)return PC.Util.IsNumber(v)and v%1==0 end
     function PC:RegisterModule(k,v)self[k]=v end
     function PC:IsCombat()return state.combat end
-    function PC:IsFeatureEnabled()return self.db.enabled~=false end
+    function PC:IsFeatureEnabled(key)return self.db[key]~=false end
     function PC:RegisterEvent(k,v)state.events[k]=v end
     function PC:RegisterCallback(k,v)state.callbacks[k]=v end
     function PC:Fire()state.fires=(state.fires or 0)+1 end
@@ -103,7 +103,7 @@ do
     for i=1,30 do C:ScheduleRefresh()end
     eq(#s.timers,1,'bursts of cooldown events share one pending refresh')
     s.combat=true;s.timers[1]();eq(s.reads,before,'scheduled work does not read cooldowns in combat')
-    P.db.enabled=false;eq(#C:List(),0,'disabled profession feature hides the account list')
+    P.db.enableProfessions=false;eq(#C:List(),0,'disabled profession feature hides the account list')
 end
 
 -- Reproduce cross-profession window changes without changing spell identity.

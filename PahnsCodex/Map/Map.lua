@@ -40,7 +40,7 @@ end
 
 local function Enabled(key)
     if PC.IsFeatureEnabled then return PC:IsFeatureEnabled(key) end
-    return PC.db and PC.db.enabled ~= false and (not key or PC.db[key] ~= false)
+    return PC.db and (not key or PC.db[key] ~= false)
 end
 
 local function GamepadActive()
@@ -479,7 +479,6 @@ end
 -- A deliberate "show on map" action needs one visible destination even when
 -- automatic layers are hidden. This owns no native tracking or saved waypoint.
 function Map:ShowPoint(entry)
-    if not Enabled() then return nil,T("PahnsCodex is disabled.") end
     if not MutationsAllowed() then return nil,T("Please try again after combat.") end
     if not Public(entry) or type(entry) ~= "table" then return nil,T("No location is available.") end
     local record = PinRecord(entry,entry.mapID)
@@ -1638,7 +1637,7 @@ function Map:Initialize()
                 or key=="showVendorSources" or key=="showTrainerSources" or key=="showDropSources" or key=="showQuestSources" or key=="showObjectSources") and PC.db[key]==false
         if (dismiss or chooserFilter) and PC.UI and type(PC.UI.CloseMapChooser)=="function" then PC.UI:CloseMapChooser() end
         if key=="mapProfessionFilters" then self:RefreshPins();return end
-        if key=="showLevels" or key=="showFishing" or key=="enableMapTools" or key=="enabled" then
+        if key=="showLevels" or key=="showFishing" or key=="enableMapTools" then
             for _,state in pairs(self.captionStates or {}) do state.captionCache=nil end
             if self.captionFallbackState then self.captionFallbackState.captionCache=nil end
         end
