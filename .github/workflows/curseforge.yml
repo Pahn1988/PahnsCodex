@@ -1,4 +1,4 @@
-name: Publish to CurseForge
+name: Publish to CurseForge and Wago
 
 on:
   release:
@@ -12,8 +12,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
-    # The first public version was uploaded by hand.
+  build:
+    # The first public version is distributed by hand.
     if: ${{ !github.event.release.prerelease && github.event.release.tag_name != 'v1.0.0' }}
     runs-on: ubuntu-24.04
     steps:
@@ -44,7 +44,46 @@ jobs:
           find PahnsCodex -type f -exec touch -d "@$commit_time" {} +
           python tools/build.py --install-only
 
-      - name: Upload the player ZIP and release notes
+      - name: Prepare release notes and game version
+        run: |
+          interface=$(sed -n 's/^## Interface: *//p' PahnsCodex/PahnsCodex.toc)
+          if [[ ! $interface =~ ^[1-9][0-9]{4,5}$ ]]; then
+            echo "Expected one WoW interface number in PahnsCodex.toc."
+            exit 1
+          fi
+          patch="$((interface / 10000)).$((interface / 100 % 100)).$((interface % 100))"
+          jq -ce --arg version "${GITHUB_REF_NAME#v}" --arg patch "$patch" '
+            ("PahnsCodex " + $version) as $label | .release | {
+              label: $label, patch: $patch,
+              changelog: (if (.body // "" | test("\\S")) then .body else $label end)
+            }' "$GITHUB_EVENT_PATH" > ../deliverables/release.json
+
+      - name: Share the tested ZIP with both publishers
+        uses: actions/upload-artifact@v4
+        with:
+          name: player-release
+          path: |
+            ../deliverables/PahnsCodex_*.zip
+            ../deliverables/release.json
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+
+  publish:
+    name: Publish to ${{ matrix.platform }}
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [CurseForge, Wago]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: player-release
+
+      - name: Upload to CurseForge
+        if: matrix.platform == 'CurseForge'
         shell: bash
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
@@ -53,26 +92,46 @@ jobs:
           : "${CF_API_TOKEN:?Add the CurseForge upload token in the repository Actions secrets.}"
           api=https://wow.curseforge.com/api
           auth=(-H "X-Api-Token: $CF_API_TOKEN")
-          version=${GITHUB_REF_NAME#v}
-          interface=$(sed -n 's/^## Interface: *//p' PahnsCodex/PahnsCodex.toc)
-          if [[ ! $interface =~ ^[1-9][0-9]{4,5}$ ]]; then
-            echo "Expected one WoW interface number in PahnsCodex.toc."
-            exit 1
-          fi
-          patch="$((interface / 10000)).$((interface / 100 % 100)).$((interface % 100))"
-
+          patch=$(jq -er .patch release.json)
           # CurseForge lists releases of WoW Forever under gameVersionTypeID 88568.
           game_id=$(curl --fail-with-body --silent --show-error --retry 2 "${auth[@]}" "$api/game/wow/versions" |
             jq -er --arg patch "$patch" '
               [.[] | select(.gameVersionTypeID == 88568 and .name == $patch) | .id | numbers] |
               if length == 1 then .[0] else error("No unique WoW Forever version for " + $patch) end')
-          metadata=$(jq -ce --arg version "$version" --argjson id "$game_id" '
-            .release | {
-              displayName: ("PahnsCodex " + $version), releaseType: "release", gameVersions: [$id],
-              changelogType: "markdown", changelog: (if (.body // "" | test("\\S")) then .body else "PahnsCodex " + $version end)
-            }' "$GITHUB_EVENT_PATH")
+          metadata=$(jq -ce --argjson id "$game_id" '{
+            displayName: .label, releaseType: "release", gameVersions: [$id],
+            changelogType: "markdown", changelog: .changelog
+          }' release.json)
           curl --fail-with-body --silent --show-error "${auth[@]}" \
             --form-string "metadata=$metadata" \
-            --form "file=@../deliverables/PahnsCodex_${version}.zip;type=application/zip" \
+            --form "file=@PahnsCodex_${GITHUB_REF_NAME#v}.zip;type=application/zip" \
             "$api/projects/1857078/upload-file" |
             jq -er '(.id | numbers) as $id | "CurseForge accepted file \($id)."'
+
+      - name: Upload to Wago
+        if: matrix.platform == 'Wago'
+        shell: bash
+        env:
+          WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${WAGO_API_TOKEN:?Add the Wago developer API key in the repository Actions secrets.}"
+          api=https://addons.wago.io/api
+          patch=$(jq -er .patch release.json)
+          curl --fail-with-body --silent --show-error --retry 2 "$api/data/game" |
+            jq -e --arg patch "$patch" '
+              if (.patches.forever | index($patch)) != null then true
+              else error("Wago does not list WoW Forever patch " + $patch) end' > /dev/null
+          metadata=$(jq -ce '{
+            label: .label, stability: "stable", changelog: .changelog, supported_forever_patches: [.patch]
+          }' release.json)
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            -H "Authorization: Bearer $WAGO_API_TOKEN" -H 'Accept: application/json' \
+            --form-string "metadata=$metadata" \
+            --form "file=@PahnsCodex_${GITHUB_REF_NAME#v}.zip;type=application/zip" \
+            "$api/projects/v63Q0LGb/version")
+          if [[ $status != 201 ]]; then
+            echo "Wago returned HTTP $status. Check the release in the Wago developer dashboard."
+            exit 1
+          fi
+          echo "Wago accepted the release."

@@ -33,15 +33,15 @@ Keep `PahnMapsDB` in the migration code so older profiles still load. LibDataBro
 - **Interface text.** Use the English string as the key. Add it to [`localization_keys.json`](tools/localization_keys.json) and edit [the translation table](tools/localization_translations.tsv). [German and Russian overrides](tools/localization_de_ru.tsv) take precedence. Run `python tools/compile_locales.py` and commit the updated catalogs in [`Locales/`](PahnsCodex/Locales/).
 - **Game data.** Find the source and import instructions in the [third-party credits](PahnsCodex/ThirdParty/README.md). Update the inputs and rerun the matching importer in [`tools/`](tools/) to regenerate the affected files in [`Data/`](PahnsCodex/Data/).
 
-## Publish an update to CurseForge
+## Publish an update to CurseForge and Wago
 
-GitHub Actions uses this repository’s build script to package the addon for [PahnsCodex on CurseForge](https://www.curseforge.com/wow/addons/pahnscodex). Before the first automated update, save a [CurseForge upload token](https://authors.curseforge.com/#/account/api-tokens) in **Settings → Secrets and variables → Actions** as a repository secret named `CF_API_TOKEN`.
+The GitHub release workflow builds one player ZIP for both platforms. In **Settings → Secrets and variables → Actions**, add the [CurseForge upload token](https://authors.curseforge.com/#/account/api-tokens) as `CF_API_TOKEN` and the [Wago developer API key](https://addons.wago.io/account/apikeys) as `WAGO_API_TOKEN`.
 
 1. Set the same addon version in [`PahnsCodex.toc`](PahnsCodex/PahnsCodex.toc) and `PC.version` in [`Core.lua`](PahnsCodex/Core/Core.lua). The TOC’s **Interface** number identifies the supported WoW Forever patch.
 2. Test the changes in WoW, commit them and push with GitHub Desktop. To test a fresh install locally, run `python tools/build.py --install-only` and use the player ZIP in `../deliverables/`.
 3. On GitHub, open **Releases → Draft a new release**. Tag the tested commit with `v` followed by the addon version, for example `v1.0.1`. Enter the player-facing patch notes and select **Publish release**.
-4. Open **Actions → Publish to CurseForge**. For a published stable release, the workflow runs the tests, builds the player ZIP and submits it with those patch notes to CurseForge. On success it prints the CurseForge file ID. The file’s review status appears under **Files** in the CurseForge author dashboard.
+4. Open **Actions → Publish to CurseForge and Wago**. After tests and packaging, two jobs send the same ZIP and patch notes to [CurseForge](https://www.curseforge.com/wow/addons/pahnscodex) and [Wago](https://addons.wago.io/addons/pahnscodex). Check the file status in the respective developer dashboard.
 
-Version 1.0.0 was released on CurseForge by hand. The workflow skips `v1.0.0` and prereleases. If the connection drops during submission, check **Files** for that version before retrying the job.
+The workflow skips `v1.0.0` and prereleases. If a submission loses its connection, check the affected platform for the new version. If the file is absent, use **Re-run failed jobs** on GitHub to retry that platform.
 
 To build a separate source ZIP locally, run `python tools/build.py` from a clean checkout. It includes untracked files. Keep the license and third-party notices with both packages.
