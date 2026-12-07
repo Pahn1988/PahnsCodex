@@ -126,7 +126,8 @@ hover(U.mapChoiceRows[1])
 click(U.mapChoiceNext);ok(U.mapChoicePage==2);click(U.mapChoicePrevious);ok(U.mapChoicePage==1)
 for _,w in ipairs(frames)do if w.parent==U.mapChooser and w.text=="X" then click(w)end end
 ok(not U.mapChooser:IsShown())
-SlashCmdList.PAHNSCODEX("position");ok(s.chat==1)
+local messagesBeforePosition=s.chat
+SlashCmdList.PAHNSCODEX("position");ok(s.chat==messagesBeforePosition+1)
 SlashCmdList.PAHNSCODEX("debug");ok(U.debugFrame.edit:GetText():find(PC.version,1,true))
 act(U.debugFrame.edit,"OnEscapePressed");ok(not U.debugFrame:IsShown())
 for _,name in ipairs({"CRAFT_SHOW","CRAFT_UPDATE","TRADE_SKILL_DATA_SOURCE_CHANGED","CRAFT_CLOSE","GET_ITEM_INFO_RECEIVED","INPUT_DEVICE_INTERFACE_TRANSITION"})do event(name);flush()end

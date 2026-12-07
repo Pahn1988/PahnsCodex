@@ -11,7 +11,7 @@ end
 local function text(value)
     return U.IsPublic(value) and type(value) == "string" and value or nil
 end
-local function clock()
+function Cooldowns:Now()
     local ok, value = read(GetServerTime or time)
     return ok and U.IsNumber(value) and value > 0 and value or nil
 end
@@ -58,7 +58,7 @@ function Cooldowns:ObserveRecipe(record, info, professionID)
         return
     end
     if info.learned ~= true then return end
-    local now = clock()
+    local now = self:Now()
     local ok, remaining, _, charges = read(C_TradeSkillUI and C_TradeSkillUI.GetRecipeCooldown, spellID)
     if not now or not ok or not U.IsPublic(remaining) or not U.IsPublic(charges)
         or currentProfession() ~= professionID then return end
@@ -77,7 +77,7 @@ end
 function Cooldowns:Refresh()
     if not enabled() or PC:IsCombat() or not self.store then return end
     local own = PC.Professions.own or {}
-    local now = clock()
+    local now = self:Now()
     if not now then return end
     -- Only ObserveRecipe writes recipe timers, from a verified own profession
     -- scan. Generic spell and bag events cannot establish a recipe cooldown.
@@ -148,8 +148,8 @@ function Cooldowns:List()
     return rows
 end
 
-function Cooldowns:Status(row)
-    local now = clock()
+function Cooldowns:Status(row, now)
+    now = now or self:Now()
     if not now then return "" end
     local seconds = math.max(0, math.ceil(row.readyAt - now))
     if seconds == 0 then return T("Ready") end

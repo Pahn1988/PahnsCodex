@@ -2950,5 +2950,17 @@
       "file": "PahnsCodex/Map/Map.lua",
       "line": 8
     }
+  ],
+  "Show profession cooldown window": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 62
+    }
+  ],
+  "Type /pcodex in chat to open PahnsCodex.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 1229
+    }
   ]
 }

@@ -1,3 +1,5 @@
+[Support Pahn on Ko-fi](https://ko-fi.com/pahn1988)
+
 # PahnsCodex
 
 [Install PahnsCodex on CurseForge](https://www.curseforge.com/wow/addons/pahnscodex)
@@ -11,7 +13,7 @@
 - **World map and minimap:** Choose which markers to show. On the world map, check player and cursor coordinates, hover over a zone for its level and fishing skill ranges, or reveal unexplored areas.
 - **Quests and navigation:** Show all active quests, only tracked quests or just your selection. Toggle available quests separately. Follow an objective or saved destination with the arrow and distance display, the in-world diamond or both.
 - **Professions and class training:** Find missing recipes and spells, check rank requirements and see where to learn them. Filter trainers and vendors by profession and skill. Preview a source on the map or navigate to it.
-- **Account-wide profession cooldowns:** Open **Recipes → Profession cooldowns** to check Mooncloth, alchemy transmutes and the Salt Shaker. See which characters are ready and how much time is left on each timer. Open the relevant profession window on each character to refresh learned recipes and recipe cooldowns.
+- **Account-wide profession cooldowns:** Open **Recipes → Profession cooldowns** to check Mooncloth, alchemy transmutes and the Salt Shaker. See which characters are ready and how much time is left on each timer. Check **Show profession cooldown window** to keep a small, movable timer display on screen. Open the relevant profession window on each character to refresh learned recipes and recipe cooldowns.
 - **Dungeons and raids:** Browse instances by level, select a boss to check its loot and open the map for boss locations. **Back** takes you to the same boss.
 
 Resize the map and its markers, adjust the arrow, dim or hide the backgrounds and move or hide the minimap button. For a quick look at the map with the extra markers hidden, toggle **Browse map**. Your filters stay as you left them.

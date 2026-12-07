@@ -623,18 +623,54 @@ function Professions:ListTrainers()
     return rows
 end
 
+-- Trainer names can be shared by several ranks. Only an unambiguous entry
+-- or an exact spell tooltip identifies which service the player bought.
+function Professions:TrainingServiceSpell(index, name, rank)
+    local training = self.data.training and self.data.training[self.classToken]
+    if not training or not text(name) then return end
+    if not self.trainingNames then
+        local names = {}
+        for id in pairs(training) do
+            local info = publicTable(call(C_Spell and C_Spell.GetSpellInfo, id))
+            local title = info and text(info.name)
+            if title and title ~= "" then
+                local sub = text(call(C_Spell and C_Spell.GetSpellSubtext or GetSpellSubtext, id))
+                local key = title .. "\031" .. (sub or "")
+                if names[key] == nil then names[key] = id else names[key] = false end
+            end
+        end
+        self.trainingNames = names
+    end
+    local id = self.trainingNames[name .. "\031" .. (text(rank) or "")]
+    if id then return id end
+    if index then
+        local data = publicTable(call(C_TooltipInfo and C_TooltipInfo.GetTrainerService, index))
+        local spellType = Enum and Enum.TooltipDataType and Enum.TooltipDataType.Spell
+        if data and spellType and U.IsPublic(data.type) and data.type == spellType
+            and integer(data.id) and training[data.id] then return data.id end
+    end
+end
+
 function Professions:NativeTrainingKnown(spell)
     if not self:IsEnabled() or blocked() then return nil end
     local bank=Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player
     local api=C_SpellBook
     local function readKnown(id)
-        if api and type(api.IsSpellKnownOrInSpellBook)=="function" then return call(api.IsSpellKnownOrInSpellBook,id,bank,true) end
-        if api and type(api.IsSpellKnown)=="function" then return call(api.IsSpellKnown,id,bank) end
-        return call(IsPlayerSpell,id)
+        if self.store and self.store.trainedSpells[id] then return true end
+        local value
+        if api and type(api.IsSpellKnownOrInSpellBook)=="function" then value=call(api.IsSpellKnownOrInSpellBook,id,bank,true)
+        elseif api and type(api.IsSpellKnown)=="function" then value=call(api.IsSpellKnown,id,bank)
+        else value=call(IsPlayerSpell,id) end
+        if isTrue(value) then return true end
+        if api and bank and type(api.FindSpellBookSlotForSpell)=="function" then
+            -- Include hidden and inactive-spec spells, excluding future spells and flyouts.
+            local slot, foundBank = call(api.FindSpellBookSlotForSpell, id, true, false, false, true)
+            if integer(slot) and U.IsPublic(foundBank) and foundBank == bank then return true end
+        end
+        if isFalse(value) then return false end
     end
     local value=readKnown(spell)
-    if not U.IsPublic(value) or type(value)~="boolean" then return nil end
-    if value then return true end
+    if isTrue(value) then return true end
     -- Some ranks leave the spellbook when replaced by a higher rank. A
     -- known later entry in an upstream explicit override group covers it.
     for _,group in ipairs(self.data.trainingOverrides and self.data.trainingOverrides[self.classToken] or {}) do
@@ -647,7 +683,7 @@ function Professions:NativeTrainingKnown(spell)
             end
         end
     end
-    return false
+    if isFalse(value) then return false end
 end
 
 function Professions:GetTrainingSources(spell)
@@ -751,6 +787,22 @@ end
 
 function Professions:ListTraining(forDisplay)
     if not self:IsEnabled() or not self.store or blocked() then return {} end
+    local records = PC.Sources and PC.Sources.store and PC.Sources.store.records
+    if records and self.classID and not self.checkedTrainerHistory then
+        self.checkedTrainerHistory = true
+        local training = self.data.training and self.data.training[self.classToken] or {}
+        for _, record in pairs(records) do
+            local teacher = self.data.classTrainers and self.data.classTrainers[record.npcID]
+            if record.kind == "trainer" and not record.professionTrainer and teacher and teacher.classID == self.classID then
+                for _, offer in pairs(record.offers or {}) do
+                    if offer.serviceType == "used" and not offer.professionID then
+                        local id = offer.spellID or self:TrainingServiceSpell(nil, offer.name, offer.subText)
+                        if id and training[id] then self.store.trainedSpells[id] = true end
+                    end
+                end
+            end
+        end
+    end
     -- Reuse one class list across tab, selection and search changes. Spell
     -- and trainer events discard it, including the end of a live price quote.
     if forDisplay and self.trainingRows and self.trainingRace==self.raceID then return self.trainingRows end
@@ -771,7 +823,7 @@ function Professions:ListTraining(forDisplay)
             local cost,costKind,learnable
             for _,source in ipairs(sources) do
                 if U.IsNumber(source.price) and source.price>=0 then
-                    cost,costKind,learnable=source.price,"current",source.learnable;break
+                    cost,costKind,learnable=source.price,"current",not known and source.learnable or nil;break
                 end
             end
             if cost==nil and U.IsInteger(record.cost) and record.cost>=0 then cost,costKind=record.cost,"base" end
@@ -856,7 +908,11 @@ function Professions:Initialize()
             professions[id]={rank=row.rank,name=clean(row.name,tostring(id)),icon=integer(row.icon) or text(row.icon),maxRank=skillCap(row.maxRank,row.rank)}
         end
     end
-    self.store={version=2,knowledge=knowledge,professions=professions};PC.char.professions=self.store
+    local trainedSpells = {}
+    for id, purchased in pairs(saved and publicTable(saved.trainedSpells) or {}) do
+        if integer(id) and isTrue(purchased) then trainedSpells[id] = true end
+    end
+    self.store={version=2,knowledge=knowledge,professions=professions,trainedSpells=trainedSpells};PC.char.professions=self.store
     self:RefreshProfessions()
     PC:RegisterEvent("TRADE_SKILL_SHOW",function() self.tradeOpen=true;self.craftOpen=false;self:ScanKnowledge() end)
     if type(GetNumCrafts)=="function" then
@@ -870,7 +926,7 @@ function Professions:Initialize()
         if self.tradeOpen or self.knowledgeDirty or self.refreshPending then self:ScanKnowledge() end
     end)
     local function learningChanged(event)
-        self.trainingRows=nil
+        self.trainingRows,self.trainingNames=nil,nil
         self.knowledgeDirty=true
         if not self:IsEnabled() then return end
         if blocked() then
@@ -884,6 +940,23 @@ function Professions:Initialize()
     end
     PC:RegisterEvent("SKILL_LINES_CHANGED",learningChanged)
     PC:RegisterEvent("SPELLS_CHANGED",learningChanged)
+    local function trainingChanged()
+        self.trainingRows, self.trainingNames = nil, nil
+        if self:IsEnabled() then PC:Fire("PROFESSION_CATALOG_CHANGED") end
+    end
+    PC:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED", trainingChanged)
+    PC:RegisterEvent("LEARNED_SPELL_IN_SKILL_LINE", function(_, id)
+        local live = PC.Sources and PC.Sources.liveTrainerRecord
+        if live and not live.professionTrainer and integer(id) then
+            for _, offer in pairs(live.offers) do
+                if offer.spellID == id and not offer.professionID and offer.serviceType == "available" then
+                    self.store.trainedSpells[id] = true
+                    break
+                end
+            end
+        end
+        trainingChanged()
+    end)
     PC:RegisterEvent("PLAYER_LEVEL_UP",function() if self:IsEnabled() then self:Changed() end end)
     PC:RegisterEvent("NEW_RECIPE_LEARNED",function(_,spell)
         if not self:IsEnabled() then self.knowledgeDirty=true;return end
@@ -904,7 +977,10 @@ function Professions:Initialize()
     PC:RegisterEvent("PLAYER_ENTERING_WORLD",function() self.trainingRows=nil;self.refreshPending=true;refresh() end)
     PC:RegisterEvent("SPELL_DATA_LOAD_RESULT",function(_,spell)
         local spells=self.data.training and self.data.training[self.classToken]
-        if integer(spell) and spells and spells[spell] then self.trainingRows=nil end
+        if integer(spell) and spells and spells[spell] then
+            self.checkedTrainerHistory = nil
+            trainingChanged()
+        end
     end)
     PC:RegisterEvent("ITEM_DATA_LOAD_RESULT", function(_, itemID, success)
         if integer(itemID) and self.pendingRecipeItems and self.pendingRecipeItems[itemID] then

@@ -1,7 +1,5 @@
 local _, PC = ...
 local T = PC.Translate or function(text) return text end
--- Display addons save placement by object name. Keep the established key.
-local objectName = "PahnMaps"
 local Broker = {}
 PC:RegisterModule("Broker", Broker)
 local U = PC.Util
@@ -57,7 +55,7 @@ end
 
 function Broker:Tooltip(tooltip)
     if not tooltip then return end
-    tooltip:SetText(PC.name, 1, .82, 0)
+    tooltip:SetText(PC.title, 1, .82, 0)
     if not enabled() then
         tooltip:AddLine(T("PahnsCodex is disabled."), 1, 1, 1, true)
     elseif cooldownView() then
@@ -97,8 +95,8 @@ function Broker:TryRegister()
     local ok, library = pcall(LibStub.GetLibrary, LibStub, "LibDataBroker-1.1", true)
     if not ok or not U.IsPublic(library) or type(library) ~= "table" or type(library.NewDataObject) ~= "function" then return end
     -- Never replace a foreign object that happened to use the same name.
-    if type(library.GetDataObjectByName) == "function" and library:GetDataObjectByName(objectName) then return end
-    self.object = library:NewDataObject(objectName, {
+    if type(library.GetDataObjectByName) == "function" and library:GetDataObjectByName(PC.name) then return end
+    self.object = library:NewDataObject(PC.name, {
         type = "data source", label = PC.name, text = PC.name,
         icon = "Interface\\Icons\\INV_Misc_Map_01",
         OnClick = function(_, button) return self:Click(button) end,

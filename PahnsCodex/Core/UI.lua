@@ -59,6 +59,7 @@ S.windowBackgrounds=T("Show window backgrounds")
 S.windowBackgroundBrightness=T("Window background brightness")
 S.backgroundSaturation=T("Color strength of all backgrounds")
 S.backgroundOpacity=T("Opacity of all background images")
+S.showCooldownWindow=T("Show profession cooldown window")
 
 local MAIN_TABS={quests=true,recipes=true,trainers=true,dungeons=true,settings=true}
 local function ReturnTab(tab)
@@ -676,6 +677,11 @@ function UI:Refresh()
     self.settingsPanel:SetShown(self.tab == "settings")
     self.scroll:SetShown(self.tab ~= "settings")
     self.actions:SetShown(self.tab ~= "settings" and not cooldownView)
+    self.cooldownWindowCheck:SetShown(cooldownView == true)
+    if cooldownView then
+        self.cooldownWindowCheck:SetChecked(PC.db.showCooldownWindow)
+        self.cooldownWindowCheck:SetEnabled(not combat and PC:IsFeatureEnabled("enableProfessions"))
+    end
     self.modePanel:SetShown(self.tab == "quests")
     self.summary:SetShown(self.tab=="points" or self.tab=="recipes" or self.tab=="trainers")
     self.search:SetShown(self.tab~="settings")
@@ -1028,7 +1034,7 @@ function UI:Build()
     background:SetColorTexture(.035,.035,.035,.98)
     self.background=background
     self.windowBackground=PC.Backgrounds:Create(frame,4,-24,-4,4)
-    if frame.TitleText then frame.TitleText:SetText(PC.name) end
+    if frame.TitleText then frame.TitleText:SetText(PC.title) end
     frame:SetMovable(true)
     frame:SetClampedToScreen(true)
     frame:EnableMouse(true)
@@ -1133,6 +1139,16 @@ function UI:Build()
     self.actions = CreateFrame("Frame", nil, frame)
     self.actions:SetPoint("TOPLEFT", 20, -434)
     self.actions:SetSize(610, 30)
+    local cooldownCheck = CreateFrame("CheckButton", nil, frame, "UICheckButtonTemplate")
+    cooldownCheck:SetSize(24, 24)
+    cooldownCheck:SetPoint("TOPLEFT", 18, -434)
+    cooldownCheck:SetHitRectInsets(0, -240, 0, 0)
+    Label(cooldownCheck, S.showCooldownWindow, "GameFontHighlight"):SetPoint("LEFT", cooldownCheck, "RIGHT", 2, 0)
+    cooldownCheck:SetScript("OnClick", function(button)
+        PC:SetSetting("showCooldownWindow", button:GetChecked() and true or false)
+    end)
+    cooldownCheck:Hide()
+    self.cooldownWindowCheck = cooldownCheck
     self.navigate = Button(self.actions, S.navigate, 135, function() UI:Act("navigate") end)
     self.navigate:SetPoint("LEFT")
     self.show = Button(self.actions, S.show, 105, function() UI:Act("show") end)
@@ -1206,7 +1222,38 @@ function UI:ShowDebug(text)
     self.debugFrame.edit:SetFocus()
 end
 
+function UI:ShowCommandHint()
+    if not PC.initialized then return end
+    local saved = PahnsCodexDB
+    if saved.commandHintVersion == PC.version and saved.commandHintPrinted then return end
+    if PC:IsCombat() then self.commandHintPending = true; return end
+    self.commandHintPending = nil
+    local message = T("Type /pcodex in chat to open PahnsCodex.")
+    if not saved.commandHintPrinted and PC:Print(message) then saved.commandHintPrinted = true end
+    if saved.commandHintVersion == PC.version then return end
+    if not self.commandHint then
+        local frame = CreateFrame("Frame", "PahnsCodexCommandHint", UIParent, "BasicFrameTemplateWithInset")
+        frame:SetSize(300, 106)
+        frame:SetPoint("TOP", UIParent, "TOP", 0, -110)
+        frame:SetFrameStrata("DIALOG")
+        frame:SetClampedToScreen(true)
+        if frame.TitleText then frame.TitleText:SetText(PC.title) end
+        local text = Label(frame, message, "GameFontHighlight")
+        text:SetPoint("TOPLEFT", 14, -30)
+        text:SetPoint("TOPRIGHT", -14, -30)
+        text:SetJustifyH("CENTER")
+        text:SetWordWrap(true)
+        Button(frame, OKAY or "OK", 80, function() frame:Hide() end):SetPoint("BOTTOM", 0, 9)
+        if UISpecialFrames then table.insert(UISpecialFrames, "PahnsCodexCommandHint") end
+        self.commandHint = frame
+    end
+    self.commandHint:Show()
+    saved.commandHintVersion = PC.version
+end
+
 function UI:Initialize()
+    PC:RegisterEvent("PLAYER_ENTERING_WORLD", function() self:ShowCommandHint() end)
+    PC:RegisterEvent("PLAYER_REGEN_ENABLED", function() if self.commandHintPending then self:ShowCommandHint() end end)
     for _, topic in ipairs({"WAYPOINTS_CHANGED", "NAVIGATION_CHANGED", "QUESTS_CHANGED", "SOURCES_CHANGED", "PROFESSIONS_CHANGED", "PROFESSION_CATALOG_CHANGED", "PROFESSION_COOLDOWNS_CHANGED"}) do
         PC:RegisterCallback(topic, function() self:ScheduleRefresh() end)
     end

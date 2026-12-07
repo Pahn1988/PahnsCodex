@@ -74,7 +74,7 @@ local function setup()
     for _,name in ipairs({"SetAllPoints","SetJustifyH","SetAutoFocus","SetMaxLetters","ClearFocus","SetFocus","SetWordWrap",
         "SetFrameStrata","SetMovable","SetClampedToScreen","EnableMouse","RegisterForDrag","StartMoving","StopMovingOrSizing",
         "SetHighlightTexture","SetMinMaxValues","SetValueStep","SetObeyStepOnDrag","SetHorizTile","SetVertTile",
-        "RegisterForClicks","SetBackdropColor","SetBackdropBorderColor","SetParent","SetFrameLevel","SetIgnoreParentScale"})do
+        "RegisterForClicks","SetBackdropColor","SetBackdropBorderColor","SetParent","SetFrameLevel","SetIgnoreParentScale","SetHitRectInsets"})do
         methods[name]=function()end
     end
     CreateFrame=function(kind,name,parent,template)

@@ -448,6 +448,12 @@ function Sources:CaptureTrainer()
     local trainerType = C_Trainer and number(call(C_Trainer.GetTrainerType))
     local professionType = Enum and Enum.TrainerType and number(Enum.TrainerType.Tradeskills)
     context.professionTrainer = trainerType and professionType and trainerType == professionType or false
+    local types = Enum and Enum.TrainerType
+    local teacher = catalog and catalog.data and catalog.data.classTrainers and catalog.data.classTrainers[context.npcID]
+    local classTrainer = teacher and teacher.classID == catalog.classID
+    if trainerType ~= nil and types and types.General ~= nil then
+        classTrainer = trainerType == types.General and (not teacher or teacher.classID == catalog.classID)
+    end
     context.confirmedRelevant = false
     local offers = {}
     for index = 1, math.min(count, MAX_ROWS) do
@@ -458,8 +464,13 @@ function Sources:CaptureTrainer()
             local skillLine = publicString(call(GetTrainerServiceSkillLine, index))
             local professionID = self.professionNames[skillLine] or self.professionNames[publicString(skill)]
             local price = number(call(GetTrainerServiceCost, index))
+            local spellID
+            if classTrainer and not professionID and catalog and catalog.TrainingServiceSpell then
+                spellID = catalog:TrainingServiceSpell(index, name, subText)
+                if spellID and serviceType == "used" then catalog.store.trainedSpells[spellID] = true end
+            end
             local key = name .. "\031" .. (subText or "")
-            offers[key] = { name = name, serviceType = serviceType, subText = subText,
+            offers[key] = { name = name, serviceType = serviceType, subText = subText, spellID = spellID,
                 requiredLevel = number(requiredLevel), requiredSkill = publicString(skill),
                 requiredRank = number(rank), price = price, professionID = professionID }
             if serviceType == "available" or serviceType == "used" then context.confirmedRelevant = true end
@@ -553,7 +564,10 @@ function Sources:RelevantOffers(record,forMap)
                 and (recipe or self:IsLiveOffer(record,key,offer))) then
                 if record.professionTrainer or recipe or forMap and professionMatch then
                     if professionMatch and self:MatchesRecipeOffer(record,key,offer,professionID,forMap) then result[#result+1]=offer end
-                elseif offer.serviceType~="used" then result[#result+1]=offer end
+                elseif offer.serviceType~="used" and not (offer.spellID and not professionID and catalog
+                    and catalog.NativeTrainingKnown and catalog:NativeTrainingKnown(offer.spellID)) then
+                    result[#result+1]=offer
+                end
             end
         else
             local professionID = offer.professionID or self.professionNames[offer.professionName]
@@ -658,15 +672,19 @@ function Sources:GetLiveTrainerOffers(npcID)
     for _, record in ipairs(self.liveTrainerRecord and {self.liveTrainerRecord} or {}) do
         if record.kind == "trainer" and record.npcID == npcID then
             for _, offer in ipairs(self:RelevantOffers(record)) do
-                if offer.serviceType~="used" and not seen[offer.name] then
+                local label = offer.name
+                if not offer.professionID and publicString(offer.subText) and offer.subText ~= "" then
+                    label = label .. " (" .. offer.subText .. ")"
+                end
+                if offer.serviceType~="used" and not seen[label] then
                     local trainer=PC.Professions and PC.Professions.data and PC.Professions.data.classTrainers
                         and PC.Professions.data.classTrainers[npcID]
-                    offers[#offers+1] = { name=offer.name, kind="training", sourceKind="trainer", known=false,
+                    offers[#offers+1] = { name=label, kind="training", sourceKind="trainer", known=false,
                         classID=not offer.professionID and trainer and integer(trainer.classID,1) or nil,
                         learnable=offer.serviceType=="available", professionID=offer.professionID,
                         requiredSkill=offer.requiredRank, requiredLevel=offer.requiredLevel, price=offer.price,
                         confirmed=true, reference=false }
-                    seen[offer.name] = true
+                    seen[label] = true
                 end
             end
         end

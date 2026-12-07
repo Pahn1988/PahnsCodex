@@ -28,7 +28,7 @@ The suite includes the zone audit. Run `python tools/audit_zone_layers.py` separ
 
 Use comments to explain implementation choices and test descriptions to state the expected behavior.
 
-Keep `PahnMapsDB` in the migration code so older profiles still load. LibDataBroker also uses the key `PahnMaps` to preserve existing display placements.
+Keep `PahnMapsDB` in the migration code so older profiles still load. Use the current addon name for the LibDataBroker object.
 
 ## Change text or data
 
@@ -41,7 +41,7 @@ The GitHub release workflow builds one player ZIP for both platforms. In **Setti
 
 1. Set the same addon version in [`PahnsCodex.toc`](PahnsCodex/PahnsCodex.toc) and `PC.version` in [`Core.lua`](PahnsCodex/Core/Core.lua). The TOC’s **Interface** number identifies the supported WoW Forever patch.
 2. Test the changes in WoW, commit them and push with GitHub Desktop. To test a fresh install locally, run `python tools/build.py --install-only` and use the player ZIP in `../deliverables/`.
-3. On GitHub, open **Releases → Draft a new release**. Tag the tested commit with `v` followed by the addon version, for example `v1.0.1`. Enter the player-facing patch notes and select **Publish release**.
+3. Keep the newest release at the top of [CHANGELOG.md](CHANGELOG.md), followed by the earlier releases. Use bold version and **Fixes:** headings, with a literal hyphen before each in-game change. On GitHub, open **Releases → Draft a new release** and tag the tested commit with `v` followed by the addon version, for example `v1.0.1`. Paste the full Markdown changelog into the release notes and select **Publish release**.
 4. Open **Actions → Publish to CurseForge and Wago**. After tests and packaging, two jobs send the same ZIP and patch notes to [CurseForge](https://www.curseforge.com/wow/addons/pahnscodex) and [Wago](https://addons.wago.io/addons/pahnscodex). Check the file status in the respective developer dashboard.
 
 The workflow skips `v1.0.0` and prereleases. If a submission loses its connection, check the affected platform for the new version. If the file is absent, use **Re-run failed jobs** on GitHub to retry that platform.

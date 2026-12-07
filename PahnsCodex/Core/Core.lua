@@ -2,7 +2,8 @@ local addonName, PC = ...
 local T = PC.Translate or function(text) return text end
 
 PC.name = "PahnsCodex"
-PC.version = "1.0.1"
+PC.version = "1.0.2-beta.1"
+PC.title = PC.name .. " " .. PC.version
 PC.modules = {}
 PC.events = {}
 PC.callbacks = {}
@@ -162,6 +163,7 @@ local defaults = {
     enableWaypoints = true,
     enableQuests = true,
     enableProfessions = true,
+    showCooldownWindow = false,
     enableDungeons = true,
     questClickSelection = true,
     observeSources = true,
@@ -428,9 +430,9 @@ function PC:DebugText()
 end
 
 function PC:Print(message)
-    -- Used only in response to an explicit slash command, never a gameplay event.
     if DEFAULT_CHAT_FRAME and DEFAULT_CHAT_FRAME.AddMessage then
         DEFAULT_CHAT_FRAME:AddMessage("|cffffd100" .. self.name .. "|r " .. U.Text(message))
+        return true
     end
 end
 

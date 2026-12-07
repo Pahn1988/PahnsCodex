@@ -2,7 +2,7 @@
 
 Click the gold **P** on the minimap to open or close PahnsCodex. Right-click it for settings. Hold **Alt** and drag with the left mouse button to move it.
 
-If you’ve hidden the button, type `/pcodex` or `/pahnscodex`. To bring it back, go to **Settings → Markers → Show minimap button**.
+If you’ve hidden the button, type `/pcodex` or `/pahnscodex`. To bring it back, go to **Settings → Markers → Show minimap button**. The button also appears when all features are off. A small window shows the command on first use and after each update.
 
 ## Choose what’s on your map
 
@@ -35,7 +35,9 @@ To narrow down the map markers, open **Map filter → My professions**. You can 
 
 Open **Recipes → Profession cooldowns** to see who’s ready and how much time is left. For Mooncloth and alchemy transmutes, open the relevant profession window on each character to record or refresh their timers. The Salt Shaker appears for characters who have the item and at least 250 Leatherworking skill.
 
-Use **Settings → Infotext** to show cooldowns or quests on a LibDataBroker display. Some displays list the entry as `PahnMaps` to keep its original placement.
+In **Recipes → Profession cooldowns**, check **Show profession cooldown window** to keep your timers on screen when you close the guide. Drag the heading to move the window. Your position is saved.
+
+To show cooldowns or quests on a LibDataBroker display, choose the content under **Settings → Infotext**. Displays list this source as **PahnsCodex**. If your display previously used **PahnMaps**, select **PahnsCodex** in that display.
 
 ## Explore a dungeon or raid
 

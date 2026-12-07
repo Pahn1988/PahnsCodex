@@ -299,10 +299,10 @@ do
     check(not button.shown and not L.dragging,"disabling hides button and clears drag")
     equal(button.scripts.OnUpdate,nil,"disabled module has no periodic work")
     check(not L:Click("RightButton"),"stale hidden click cannot open settings")
-    PC.db.showMinimapButton=true;PC.db.enabled=false;s.callbacks.SETTINGS_CHANGED("enabled")
-    check(not button.shown,"master switch hides launcher independently")
+    PC.db.enabled=false;s.callbacks.SETTINGS_CHANGED("enabled")
+    check(button.shown and L:Click("RightButton"),"master switch leaves a working way back into settings")
     PC.db.enabled=true;s.callbacks.SETTINGS_CHANGED("enabled")
-    check(button.shown,"master re-enable restores saved launcher preference")
+    check(not button.shown,"master re-enable restores the saved hidden preference")
     scenarios=scenarios+1
 end
 

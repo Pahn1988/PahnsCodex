@@ -29,9 +29,15 @@ local function OwnUsable(frame)
     end
     return true
 end
+local featureSwitches = {enableMapTools=true, enableWaypoints=true, enableQuests=true, enableProfessions=true, enableDungeons=true}
 local function Enabled()
-    if type(PC.IsFeatureEnabled)=="function" then return PC:IsFeatureEnabled("showMinimapButton") end
-    return PC.db and PC.db.enabled~=false and PC.db.showMinimapButton~=false
+    local settings = PC.db
+    if not settings then return false end
+    if settings.showMinimapButton ~= false or settings.enabled == false then return true end
+    for key in pairs(featureSwitches) do
+        if settings[key] ~= false then return false end
+    end
+    return true
 end
 local function AltDown()
     local ok,down=Read(IsAltKeyDown)
@@ -211,7 +217,7 @@ end
 
 function Launcher:Initialize()
     PC:RegisterCallback("SETTINGS_CHANGED",function(key)
-        if key==nil or key=="enabled" or key=="showMinimapButton" or key=="minimapButtonAngle" then self:ApplySettings() end
+        if key==nil or key=="enabled" or key=="showMinimapButton" or key=="minimapButtonAngle" or featureSwitches[key] then self:ApplySettings() end
     end)
     PC:RegisterEvent("PLAYER_REGEN_DISABLED",function()self:ApplySettings()end)
     PC:RegisterEvent("PLAYER_REGEN_ENABLED",function()self:ApplySettings()end)

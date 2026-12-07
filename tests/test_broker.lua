@@ -33,7 +33,8 @@ check(B.object~=nil,'late-loading LUI can discover the new object')
 eq(created,1,'one registered object')
 local object=B.object
 eq(object.type,'data source','standard LDB source works with host type filtering')
-eq(registry.PahnMaps,object,'existing display placement still resolves to the original key')
+eq(registry.PahnsCodex,object,'display selectors use the current addon name')
+eq(registry.PahnMaps,nil,'only one source is offered')
 eq(object.label,'PahnsCodex','display label uses the public title')
 eq(object.text,'3 quests · 1 tracked','default uses the complete accepted quest snapshot')
 PC:SetSetting('questCurrentZoneOnly',true);PC:SetSetting('questDisplayMode','watched');flush()
@@ -66,7 +67,7 @@ function tooltip:SetText(text)self.title=text end
 function tooltip:AddLine(text)table.insert(self.lines,{text})end
 function tooltip:AddDoubleLine(left,right)table.insert(self.lines,{left,right})end
 object.OnTooltipShow(tooltip)
-eq(tooltip.title,'PahnsCodex','host tooltip receives our title without taking over host scripts')
+eq(tooltip.title,'PahnsCodex '..PC.version,'host tooltip includes the installed version')
 check(tooltip.lines[1][1]:find('Alpha%-Realm')~=nil,'tooltip identifies the actual crafter')
 eq(tooltip.lines[1][2],'Ready','tooltip time is current')
 object.OnClick({},'RightButton');flush()

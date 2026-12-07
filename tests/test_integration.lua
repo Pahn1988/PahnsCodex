@@ -719,6 +719,9 @@ do
         reached[key]=control and control:IsShown()
     end
     PC.MapFilters:Close()
+    ui:SetTab("recipes");ui:ShowProfessionCooldowns();flush()
+    reached.showCooldownWindow=ui.cooldownWindowCheck:IsShown()
+    ui:SetTab("settings");flush()
     for key,value in pairs(PC.db)do
         if type(value)=="boolean"then
             local unavailableRoute=key=="showDungeonRoutes"and PC.Dungeons:GetConfirmedRouteCount()==0
@@ -1449,7 +1452,7 @@ do
     PC:SetSetting("showMinimapButton",true);flush()
     check(launcher.button:IsShown(),"launcher can be restored without reloading the UI")
     PC:SetSetting("enabled",false);flush()
-    check(not launcher.button:IsShown(),"master switch also hides the launcher")
+    check(launcher.button:IsShown(),"the settings launcher remains available with the addon disabled")
     equal(state.calls,calls,"launcher actions do not navigate or alter native tracking")
     equal(#state.errors,0,"launcher and unified settings workflow stay error-free")
     scenarios=scenarios+1
