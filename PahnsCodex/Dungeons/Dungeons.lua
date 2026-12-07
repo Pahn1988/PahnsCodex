@@ -533,9 +533,15 @@ function Dungeons:GetEntranceEntries(mapID)
         for index,entrance in ipairs(dungeon.entrances or{})do
             if entrance.mapID==mapID and Coordinate(entrance.x) and Coordinate(entrance.y)
                 and self:IsPublishedEntrance(entrance)then
+                local levels = dungeon.levels
+                local range
+                if levels and ValidID(levels[1]) and ValidID(levels[2]) and levels[2] >= levels[1] then
+                    range = T("Level ") .. levels[1]
+                    if levels[2] > levels[1] then range = range .. "–" .. levels[2] end
+                end
                 result[#result+1]={id="entrance:"..dungeon.id..":"..index,dungeonID=dungeon.id,
                     mapID=mapID,x=entrance.x,y=entrance.y,label=Name(dungeon),kind="entrance",
-                    isRaid=dungeon.raid==true,confirmed=true,reference=false,details={}}
+                    isRaid=dungeon.raid==true,confirmed=true,reference=false,details={range}}
             end
         end
     end

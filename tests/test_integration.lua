@@ -1702,7 +1702,10 @@ do
                 local entry=ui.entries[start+i-1]
                 equal(row.entry,entry,"scrolling binds the current recipe")
                 check(row.label.text~="" and row.label.text==entry.name,"every recipe has a visible title")
-                check(row.icon:IsShown() and row.icon.texture,"every recipe has visible artwork even with a cold spell cache")
+                local icon=p.data.recipeIcons[entry.id]
+                check(type(icon)=="number" and icon>0 and icon~=136235 and icon~=134400,"every recipe has specific artwork")
+                check(row.icon:IsShown(),"recipe artwork is visible before item and spell data load")
+                equal(row.icon.texture,icon,"the bound row displays that recipe's verified texture")
                 local item=p.data.recipeItems[entry.itemID]
                 if item then
                     equal(row.label.text,item.enUS,"teaching item supplies its name")
@@ -1711,18 +1714,31 @@ do
             end
         end
     end
-    local entry={id=1252992,professionID=197,craftedItemID=101,itemID=251751,itemIcon=134940}
-    C_Spell={GetSpellTexture=function()return 134400 end}
-    C_Item={GetItemIconByID=function(id)return id==101 and 123456 or 134940 end}
+    local screenshotIcons={
+        [12081]=133131, [7934]=134437, [1263082]=3622205, [1263056]=986482, [23664]=132560, [23665]=135044,
+        [1301541]=7758826, [1301465]=7758823, [1301468]=7758825, [1301469]=7758819, [1301463]=7758822,
+    }
+    C_Spell={GetSpellTexture=function()return 136235 end}
+    for id,icon in pairs(screenshotIcons) do
+        equal(ui:GetRecipeTexture(p.data.recipes[id]),icon,"actual equipment, consumable or device icon, recipe "..id)
+    end
+    local entry=p.data.recipes[1301541]
+    C_Item={GetItemIconByID=function(id)if id==entry.craftedItemID then return 123456 end end}
+    C_Spell.GetSpellTexture=function()return 132149 end
+    equal(ui:GetRecipeTexture(entry),123456,"the current client product icon takes precedence over generic crafting art")
+    C_Item.GetItemInfoInstant=function(id)return id,"","",nil,123457 end
+    for _,placeholder in ipairs({0,"0",134400,"136235","Interface\\Icons\\Temp.blp","INTERFACE/ICONS/INV_MISC_QUESTIONMARK",SECRET}) do
+        C_Item.GetItemIconByID=function()return placeholder end
+        equal(ui:GetRecipeTexture(entry),123457,"the instant item lookup replaces a placeholder or an unavailable icon")
+    end
+    C_Item.GetItemIconByID=function()error("item not loaded")end
+    C_Item.GetItemInfoInstant=function()return 1,"","",nil,123457 end
+    equal(ui:GetRecipeTexture(entry),7758826,"only the matching item can override its verified default appearance")
+    local unknown={id=99999999,professionID=197,itemIcon=134940}
+    equal(ui:GetRecipeTexture(unknown),132149,"an uncatalogued ability can still use its live spell texture")
+    C_Spell.GetSpellTexture=function()return "Interface/Icons/Temp.blp" end
     ui.spellTextures=nil
-    equal(ui:GetRecipeTexture(entry),123456,"a product texture replaces the generic question mark")
-    C_Spell.GetSpellTexture=function()return 136123 end
-    ui.spellTextures=nil
-    equal(ui:GetRecipeTexture(entry),136123,"a valid spell texture stays first")
-    C_Spell.GetSpellTexture=function()return SECRET end
-    C_Item.GetItemIconByID=function()return SECRET end
-    ui.spellTextures=nil
-    equal(ui:GetRecipeTexture(entry),134940,"secret values leave the verified teaching item icon available")
+    equal(ui:GetRecipeTexture(unknown),134940,"a placeholder spell lets the recipe use its teaching item artwork")
     equal(#state.errors,0,"all profession rows render without errors")
     scenarios=scenarios+1
 end
@@ -1751,6 +1767,29 @@ do
     equal(ui.rows[1].label.text,localized,"a late item name refreshes the cached recipe list")
     local de=setup(nil,nil,"deDE")
     equal(de.Professions:GetName(de.ProfessionData.recipes[1252992]),"Muster: Adaptive Armschienen des Schleimhüters","German item name works from a cold cache")
+    scenarios=scenarios+1
+end
+
+do
+    for _,sample in ipairs({
+        {"enUS","The Drowned City","Dungeon entrance","Level 35–40"},
+        {"deDE","Die Versunkene Stadt","Dungeoneingang","Stufe 35–40"},
+    }) do
+        local PC,state,_,flush=setup(nil,nil,sample[1])
+        OpenWorldMap(1434);flush();PC.Map:RefreshPins()
+        local found=false
+        for _,button in ipairs(PC.Map.buttons) do
+            if button:IsShown() and button.record and button.record.dungeonID=="drownedcity" then
+                button:GetScript("OnEnter")(button)
+                equal(GameTooltip:GetText(),sample[2],"the existing entrance name is the tooltip title")
+                equal(state.tooltipLines[1],sample[3],"the second line still identifies the entrance")
+                equal(state.tooltipLines[2],sample[4],"the level range is directly below Dungeon entrance")
+                equal(#state.tooltipLines,2,"the map tooltip contains exactly three lines including the title")
+                found=true
+            end
+        end
+        check(found,"the real map provider displays the Drowned City entrance")
+    end
     scenarios=scenarios+1
 end
 

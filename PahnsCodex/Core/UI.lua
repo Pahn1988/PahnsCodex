@@ -516,19 +516,34 @@ function UI:GetSpellTexture(spellID)
     return texture
 end
 
+local function RecipeArt(value)
+    local icon = ValidTexture(value)
+    if type(icon) == "string" then
+        local file = icon:lower():gsub("%.blp$", ""):match("([^/\\]+)$")
+        if file == "temp" or file == "inv_misc_questionmark" then return end
+        icon = ValidTexture(tonumber(icon) or icon)
+    end
+    if icon ~= 134400 and icon ~= 136235 then return icon end
+end
+
 local function ItemIcon(id)
-    if U.IsInteger(id) and id > 0 then
-        local texture = ValidTexture(Read(C_Item and C_Item.GetItemIconByID or GetItemIcon, id))
-        if texture ~= 134400 then return texture end
+    if not U.IsInteger(id) or id <= 0 then return end
+    local texture = RecipeArt(Read(C_Item and C_Item.GetItemIconByID or GetItemIcon, id))
+    if texture then return texture end
+    local instant = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
+    if type(instant) == "function" then
+        local ok, itemID, _, _, _, icon = pcall(instant, id)
+        if ok and U.IsInteger(itemID) and itemID == id then return RecipeArt(icon) end
     end
 end
 
 function UI:GetRecipeTexture(entry)
-    local spell = self:GetSpellTexture(entry.id)
-    if spell and spell ~= 134400 then return spell end
-    -- Some Forever patterns have no spell texture. Use the actual product or teaching item.
-    return ItemIcon(entry.craftedItemID) or ItemIcon(entry.itemID) or entry.itemIcon
-        or PC.Sources and PC.Sources.GetProfessionIcon and PC.Sources:GetProfessionIcon(entry.professionID) or spell
+    local catalog = PC.ProfessionData and PC.ProfessionData.recipeIcons
+    -- Many craft spells use the same trade icon or the gold WoW placeholder.
+    -- The catalog covers the actual product even before its item data is cached.
+    return ItemIcon(entry.craftedItemID) or (catalog and catalog[entry.id])
+        or RecipeArt(self:GetSpellTexture(entry.id)) or ItemIcon(entry.itemID) or RecipeArt(entry.itemIcon)
+        or (PC.Sources and PC.Sources.GetProfessionIcon and RecipeArt(PC.Sources:GetProfessionIcon(entry.professionID)))
 end
 
 function UI:RenderRows(scrolling)

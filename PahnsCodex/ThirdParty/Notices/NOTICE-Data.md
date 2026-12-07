@@ -9,6 +9,8 @@ required or loaded by PahnsCodex.
 
 The 27 catalog entries with empty spell names use their original teaching items in `Data/RecipeItems.lua`. English and German item names and icon file IDs come from the WoW Forever 1.60.1.71309 client. Other languages use the item name supplied by the running client. These display values do not supply acquisition locations or change recipe knowledge. [ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71309) · [Item](https://wago.tools/db2/Item?build=1.60.1.71309)
 
+`Data/RecipeIcons.lua` records client texture IDs for the recipe list. Products use their item icon or the icon of their default appearance. Recipes without a product use their spell or teaching item icon. To regenerate the table, run `python tools/import_recipe_icons.py <csv-directory>` with the four 1.60.1.71309 exports. [Item](https://wago.tools/db2/Item?build=1.60.1.71309) · [ItemModifiedAppearance](https://wago.tools/db2/ItemModifiedAppearance?build=1.60.1.71309) · [ItemAppearance](https://wago.tools/db2/ItemAppearance?build=1.60.1.71309) · [SpellMisc](https://wago.tools/db2/SpellMisc?build=1.60.1.71309)
+
 ## LibProfessionDB 1.10.1
 
 - Author: Pimptasty. MIT, copyright 2026.

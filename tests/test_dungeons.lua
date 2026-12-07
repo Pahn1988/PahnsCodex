@@ -1070,7 +1070,14 @@ do
             local x,y=original.x,original.y
             local found=false
             for _,pin in ipairs(PC.Dungeons:GetEntranceEntries(original.mapID))do
-                if pin.dungeonID==dungeon.id and pin.x==original.x and pin.y==original.y then found=true;equal(pin.isRaid,dungeon.raid==true,"raid icon matches the existing catalog")end
+                if pin.dungeonID==dungeon.id and pin.x==original.x and pin.y==original.y then
+                    found=true
+                    equal(pin.isRaid,dungeon.raid==true,"raid icon matches the existing catalog")
+                    local low,high=unpack(dungeon.levels)
+                    local range=low==high and tostring(low) or low.."–"..high
+                    equal(#pin.details,1,"the entrance has one additional tooltip line")
+                    equal(pin.details[1],"Level "..range,"the entrance shows the guide's level range")
+                end
             end
             check(found,"every published entrance has display artwork when the client does not supply its marker")
             check(PC.Dungeons:ActivateEntrance(dungeon.id),"guide action can open every instance's original zone map")
