@@ -501,16 +501,34 @@ function UI:UpdateBackground()
     return backgrounds:Show(self.windowBackground,self.frame,path,brightness,8,28)
 end
 
+local function ValidTexture(value)
+    if U.IsPublic(value) and (U.IsInteger(value) and value > 0 or type(value) == "string" and value ~= "") then return value end
+end
+
 function UI:GetSpellTexture(spellID)
     if not U.IsInteger(spellID) or spellID<=0 then return nil end
     self.spellTextures=self.spellTextures or {}
     local texture=self.spellTextures[spellID]
     if texture~=nil then return texture or nil end
     local api=C_Spell and C_Spell.GetSpellTexture or GetSpellTexture
-    texture=Read(api,spellID)
-    if not U.IsPublic(texture) or not (U.IsInteger(texture) and texture>0 or type(texture)=="string" and texture~="") then texture=nil end
+    texture=ValidTexture(Read(api,spellID))
     self.spellTextures[spellID]=texture or false
     return texture
+end
+
+local function ItemIcon(id)
+    if U.IsInteger(id) and id > 0 then
+        local texture = ValidTexture(Read(C_Item and C_Item.GetItemIconByID or GetItemIcon, id))
+        if texture ~= 134400 then return texture end
+    end
+end
+
+function UI:GetRecipeTexture(entry)
+    local spell = self:GetSpellTexture(entry.id)
+    if spell and spell ~= 134400 then return spell end
+    -- Some Forever patterns have no spell texture. Use the actual product or teaching item.
+    return ItemIcon(entry.craftedItemID) or ItemIcon(entry.itemID) or entry.itemIcon
+        or PC.Sources and PC.Sources.GetProfessionIcon and PC.Sources:GetProfessionIcon(entry.professionID) or spell
 end
 
 function UI:RenderRows(scrolling)
@@ -537,7 +555,8 @@ function UI:RenderRows(scrolling)
                 local presentation=PC.Sources:GetMapPresentation({kind="trainer",professionID=entry.professionID,serviceType="profession-rank"})
                 icon=presentation and presentation.texture
             end
-        elseif self.tab=="trainers" and entry.kind=="training" or self.tab=="recipes" then icon=self:GetSpellTexture(entry.id) end
+        elseif self.tab=="recipes" then icon=self:GetRecipeTexture(entry)
+        elseif self.tab=="trainers" and entry.kind=="training" then icon=self:GetSpellTexture(entry.id) end
         row.icon:SetTexture(icon)
         row.icon:SetShown(icon~=nil)
         row.label:ClearAllPoints();row.label:SetPoint("TOPLEFT",icon and 44 or 6,-4);row.label:SetWidth(icon and 510 or 550)

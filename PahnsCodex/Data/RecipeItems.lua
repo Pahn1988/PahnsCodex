@@ -1,0 +1,32 @@
+-- Teaching items for recipes without a catalog spell name, WoW Forever 1.60.1.71309.
+-- The keys are teaching item IDs. Names and icon file IDs are from ItemSparse and Item.
+local _, PC = ...
+PC.ProfessionData.recipeItems = {
+    [251735] = {enUS="Pattern: Slimeslayer's Adaptive Robes", deDE="Muster: Adaptive Robe des Schleimschlächters", icon=134940},
+    [251736] = {enUS="Pattern: Slimeslayer's Adaptive Cuffs", deDE="Muster: Adaptive Manschetten des Schleimschlächters", icon=134940},
+    [251737] = {enUS="Pattern: Slimeslayer's Adaptive Cord", deDE="Muster: Adaptive Kordel des Schleimschlächters", icon=134940},
+    [251738] = {enUS="Pattern: Beastculler's Adaptive Vest", deDE="Muster: Adaptive Weste des Wildtierschlächters", icon=134940},
+    [251739] = {enUS="Pattern: Beastculler's Adaptive Bracers", deDE="Muster: Adaptive Armschienen des Wildtierschlächters", icon=134940},
+    [251740] = {enUS="Pattern: Beastculler's Adaptive Wrap", deDE="Muster: Adaptiver Wickel des Wildtierschlächters", icon=134940},
+    [251741] = {enUS="Pattern: Dinodestroyer's Adaptive Chestguard", deDE="Muster: Adaptiver Brustschutz des Dinozerstörers", icon=134940},
+    [251742] = {enUS="Pattern: Dinodestroyer's Adaptive Wrists", deDE="Muster: Adaptiver Handschutz des Dinozerstörers", icon=134940},
+    [251743] = {enUS="Pattern: Dinodestroyer's Adaptive Belt", deDE="Muster: Adaptiver Gürtel des Dinozerstörers", icon=134940},
+    [251744] = {enUS="Plans: Earthcrusher's Adaptive Chestplate", deDE="Pläne: Adaptive Brustplatte des Erdbrechers", icon=134940},
+    [251745] = {enUS="Plans: Earthcrusher's Adaptive Armguards", deDE="Pläne: Adaptive Armschützer des Erdbrechers", icon=134940},
+    [251746] = {enUS="Plans: Earthcrusher's Adaptive Girdle", deDE="Pläne: Adaptiver Gurt des Erdbrechers", icon=134940},
+    [251747] = {enUS="Schematic: Sludge Suppressor", deDE="Bauplan: Schleimunterdrücker", icon=134942},
+    [251748] = {enUS="Schematic: Enormous Tranquilizer Dart", deDE="Bauplan: Gigantischer Betäubungspfeil", icon=134942},
+    [251749] = {enUS="Schematic: G.R.R.-Nade", deDE="Bauplan: G.R.R.-Nate", icon=134942},
+    [251750] = {enUS="Pattern: Slimetender's Adaptive Tunic", deDE="Muster: Adaptive Tunika des Schleimhüters", icon=134940},
+    [251751] = {enUS="Pattern: Slimetender's Adaptive Bracers", deDE="Muster: Adaptive Armschienen des Schleimhüters", icon=134940},
+    [251752] = {enUS="Pattern: Slimetender's Adaptive Belt", deDE="Muster: Adaptiver Gürtel des Schleimhüters", icon=134940},
+    [251753] = {enUS="Pattern: Beastmender's Adaptive Robe", deDE="Muster: Adaptive Robe des Wildtierheilers", icon=134940},
+    [251754] = {enUS="Pattern: Beastmender's Adaptive Wristlinks", deDE="Muster: Adaptive Handgelenkbindungen des Wildtierheilers", icon=134940},
+    [251755] = {enUS="Pattern: Beastmender's Adaptive Girdle", deDE="Muster: Adaptiver Gurt des Wildtierheilers", icon=134940},
+    [251756] = {enUS="Pattern: Dinomender's Adaptive Tunic", deDE="Muster: Adaptive Tunika des Dinoheilers", icon=134940},
+    [251757] = {enUS="Pattern: Dinomender's Adaptive Wrists", deDE="Muster: Adaptiver Handschutz des Dinoheilers", icon=134940},
+    [251758] = {enUS="Pattern: Dinomender's Adaptive Chain", deDE="Muster: Adaptive Kette des Dinoheilers", icon=134940},
+    [251759] = {enUS="Plans: Earthweaver's Adaptive Plate", deDE="Pläne: Adaptive Platte des Erdwebers", icon=134940},
+    [251760] = {enUS="Plans: Earthweaver's Adaptive Links", deDE="Pläne: Adaptive Bindungen des Erdwebers", icon=134940},
+    [251761] = {enUS="Plans: Earthweaver's Adaptive Waistguard", deDE="Pläne: Adaptiver Taillenschutz des Erdwebers", icon=134940},
+}

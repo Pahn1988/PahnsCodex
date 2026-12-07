@@ -79,6 +79,14 @@ local function number(value)
     return U.IsNumber(value) and value or nil
 end
 
+function Sources:GetProfessionIcon(id)
+    if not number(id) or not professionIcons[id] then return end
+    local icons = PC.Professions and PC.Professions.professionIcons
+    local native = icons and icons[id]
+    if number(native) and native > 0 or publicString(native) and native ~= "" then return native end
+    return "Interface\\Icons\\" .. professionIcons[id]
+end
+
 -- Pure presentation lookup: no inventory, spellbook, coordinates or trainer
 -- scans on hover/acquisition. Service identity is separate from NPC identity
 -- and does not assert that an unvisited teacher has something learnable now.
@@ -118,12 +126,7 @@ function Sources:GetMapPresentation(record)
     local prefix=kind=="vendor" and T("Recipes") or T("Profession trainer")
     if publicString(record.serviceType)=="profession-rank"then prefix=T("Profession rank")end
     local label=#names>0 and prefix..": "..table.concat(names,", ") or kind=="vendor" and L.vendor or L.trainer
-    local texture
-    if #ids==1 then
-        local native=catalog and catalog.professionIcons and catalog.professionIcons[ids[1]]
-        texture=number(native) and native>0 and native or publicString(native)
-        texture=texture or "Interface\\Icons\\"..professionIcons[ids[1]]
-    end
+    local texture = #ids == 1 and self:GetProfessionIcon(ids[1])
     return {texture=texture or "Interface\\Icons\\INV_Misc_Gear_01",label=label}
 end
 

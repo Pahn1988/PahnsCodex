@@ -8,7 +8,7 @@ end
 local function equal(actual,expected,message)
     check(actual==expected,(message or "mismatch")..": "..tostring(actual).." ~= "..tostring(expected))
 end
-local display={"quietView","showQuests","showAvailableQuests","showPins","showPinCounts","showSources","showDungeonBosses","showMinimapPins","showLevels","showFishing","revealFog","questCurrentZoneOnly"}
+local display={"quietView","showQuests","showAvailableQuests","showPins","showInns","showFlightPoints","showPinCounts","showSources","showDungeonBosses","showMinimapPins","showLevels","showFishing","revealFog","questCurrentZoneOnly"}
 local sources={"showVendorSources","showTrainerSources","showDropSources","showQuestSources","showObjectSources"}
 
 local function setup(settings,options)
@@ -273,7 +273,7 @@ do
     equal(F.frame.template,"BackdropTemplate","fallback uses native tooltip textures")
     equal(F.title.text,"Show:","gold menu header matches the reference")
     equal(F.frame.width,280,"fallback stays narrow")
-    equal(F.frame.height,408,"eleven layers, four submenus and two deliberate actions fit")
+    equal(F.frame.height,452,"thirteen layers, four submenus and two deliberate actions fit")
     equal(F.frame.backdropColor[1],0,"dark backdrop")
     check(F.frame.backdropColor[4]<1,"background remains slightly translucent")
     equal(F.tabButtons,nil,"there are no window-page tabs")
@@ -283,7 +283,7 @@ do
     F:SetTab("recipes")
     check(F.frame:IsShown()and F.submenus.recipes:IsShown(),"submenu opens beside the still-visible main menu")
     check(not F.submenus.sources:IsShown(),"only one adjoining submenu is visible")
-    equal(F.frame.height,408,"submenu choice never turns main menu into a new page")
+    equal(F.frame.height,452,"submenu choice never turns main menu into a new page")
     F:SetTab("sources")
     check(F.submenus.sources:IsShown()and not F.submenus.recipes:IsShown(),"moving groups switches adjoining submenus")
     equal(F:SetTab("invalid"),false,"invalid group preserves state")
@@ -365,7 +365,7 @@ do
     equal(root.children[1].text,"Show:","title matches reference")
     local count=0
     for _,row in ipairs(root.children)do if row.kind=="checkbox"then count=count+1 end end
-    equal(count,11,"native main view includes available quests and no replacement entrance layer")
+    equal(count,13,"native main view includes separate inn and flight point checkboxes")
     check(find(root,"Zone level range")and find(root,"Fishing skill")and find(root,"Unexplored map areas"),"requested zone and unexplored layers are directly accessible")
     local recipes=find(root,"Recipe display")
     equal(recipes.kind,"button","recipe submenu is a native description, not a window tab")
@@ -382,9 +382,14 @@ end
 
 -- Native checkbox/radio responders keep the menu open and remain navigation-free.
 do
-    local PC,state,native=setup({enableQuests=false,enableProfessions=false},{nativeMenu=true})
+    local PC,state,native=setup({enableQuests=false,enableProfessions=false,showInns=false,showFlightPoints=false},{nativeMenu=true})
     native:Show();PC.MapFilters:Open();local F=PC.MapFilters;local menu=F.nativeMenu
     local quest=find(menu.root,"Quest objectives")
+    local inns,flights=find(menu.root,"Inns"),find(menu.root,"Flight points")
+    inns.callback()
+    check(inns.selected() and not flights.selected(),"native menu toggles inns independently")
+    flights.callback()
+    check(inns.selected() and flights.selected(),"native menu can show both travel layers")
     local old=PC.db.showQuests;quest.callback()
     equal(PC.db.showQuests,not old,"native checkbox uses shared setter")
     equal(quest.selected(),not old,"native selection getter follows value")
@@ -547,7 +552,7 @@ do
     F.actionButtons.dungeon.scripts.OnClick()
     check(not state.embedded,"same contextual action returns to the world map")
     F:Open();check(not F.actionButtons.position:IsShown(),"world-map browsing omits irrelevant dungeon focus row")
-    equal(F.frame.height,408,"irrelevant focus row leaves no empty filter gap")
+    equal(F.frame.height,452,"irrelevant focus row leaves no empty filter gap")
     F:Open();F.actionButtons.settings.scripts.OnClick()
     check(PC.UI.frame:IsShown(),"settings action shows the existing unified window")
     equal(state.uiTab,"settings","settings action selects the unified settings tab")

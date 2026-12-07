@@ -244,11 +244,34 @@ function Professions:GetRecipesForNPC(npcID)
     return self.recipeNPCIndex[npcID] or {}
 end
 
+local function TeachingItemName(itemID)
+    local name = call(C_Item and C_Item.GetItemNameByID or GetItemInfo, itemID)
+    return clean(name)
+end
+
 function Professions:GetName(record)
-    local name=record.names and text(record.names[PC.locale or "enUS"])
+    local locale = PC.locale or "enUS"
+    local name = record.names and text(record.names[locale])
     if name and name~="" then return name end
     local info = self:IsEnabled() and C_Spell and publicTable(call(C_Spell.GetSpellInfo,record.id))
-    return clean(info and info.name, record.names and text(record.names.enUS) or T("Spell ") .. record.id)
+    name = clean(info and info.name)
+    if name ~= "" then return name end
+    local item = self.data and self.data.recipeItems and self.data.recipeItems[record.itemID]
+    if item then
+        local localized = item[locale == "enGB" and "enUS" or locale]
+        if localized then return localized end
+        name = TeachingItemName(record.itemID)
+        if name ~= "" then return name end
+        if C_Item and type(C_Item.RequestLoadItemDataByID) == "function" then
+            self.pendingRecipeItems = self.pendingRecipeItems or {}
+            if not self.pendingRecipeItems[record.itemID] then
+                self.pendingRecipeItems[record.itemID] = true
+                call(C_Item.RequestLoadItemDataByID, record.itemID)
+            end
+        end
+        return item.enUS
+    end
+    return clean(record.names and record.names.enUS, T("Spell ") .. record.id)
 end
 
 function Professions:GetProfessionName(professionID)
@@ -472,10 +495,11 @@ function Professions:List(includeSources)
             -- The recipe list needs names and learned state. Expand locations
             -- only for callers that actually display or choose those sources.
             local sources=includeSources~=false and self:SourceRows(record) or nil
+            local item = self.data.recipeItems and self.data.recipeItems[record.itemID]
             rows[#rows+1]={id=spell,name=self:GetName(record),professionID=professionID,professionName=self:GetProfessionName(professionID),
                 skillRequired=not (record.borrowed and record.borrowed.requiredSkill or record.requiredSkillProvenance and record.requiredSkillProvenance.reference) and record.requiredSkill or nil,
                 requiredSkill=not (record.borrowed and record.borrowed.requiredSkill or record.requiredSkillProvenance and record.requiredSkillProvenance.reference) and record.requiredSkill or nil,
-                known=known,learnable=nil,itemID=record.itemID,
+                known=known,learnable=nil,itemID=record.itemID,craftedItemID=record.craftedItemID,itemIcon=item and item.icon,
                 requiredLevel=record.requiredLevel,skillReady=self:GetSkillReady(record),details={L.skillOnly},
                 borrowed=record.borrowed,autoTaught=record.autoTaught,sources=sources,sourceTotals=record.sourceTotals,
                 status=known == true and L.known or known == false and L.missing or nil}
@@ -865,6 +889,17 @@ function Professions:Initialize()
     PC:RegisterEvent("SPELL_DATA_LOAD_RESULT",function(_,spell)
         local spells=self.data.training and self.data.training[self.classToken]
         if integer(spell) and spells and spells[spell] then self.trainingRows=nil end
+    end)
+    PC:RegisterEvent("ITEM_DATA_LOAD_RESULT", function(_, itemID, success)
+        if integer(itemID) and self.pendingRecipeItems and self.pendingRecipeItems[itemID] then
+            if isTrue(success) and TeachingItemName(itemID) ~= "" then
+                self.pendingRecipeItems[itemID] = nil
+                self.listCache = nil
+                PC:Fire("PROFESSION_CATALOG_CHANGED")
+            elseif isFalse(success) then
+                self.pendingRecipeItems[itemID] = nil
+            end
+        end
     end)
     PC:RegisterCallback("SOURCES_CHANGED",function() self.trainingRows=nil;self:ScanObservedKnowledge() end)
     PC:RegisterCallback("SETTINGS_CHANGED",function(key)

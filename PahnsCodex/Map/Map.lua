@@ -4,6 +4,8 @@ local T = PC.Translate or function(text) return text end
 local Map = {}
 PC.Map = Map
 PC:RegisterModule("Map", Map)
+Map.travelFilters = {inn="showInns", flight="showFlightPoints"}
+Map.travelLabels = {inn=T("Inn"), flight=T("Flight point")}
 
 -- The template is private. Blizzard must never acquire, release, nudge
 -- or process mouse passthrough on these buttons.
@@ -50,6 +52,8 @@ local function IsMaximized(frame)
 end
 
 local icons = {
+    inn = "Interface\\Minimap\\Tracking\\Innkeeper",
+    flight = "Interface\\Minimap\\Tracking\\FlightMaster",
     waypoint = "Interface\\Minimap\\MinimapArrow",
     vendor = "Interface\\GossipFrame\\VendorGossipIcon",
     trainer = "Interface\\GossipFrame\\TrainerGossipIcon",
@@ -114,6 +118,7 @@ end
 function Map:SetPinIcon(icon, record) return SetPinIcon(icon, record) end
 
 local function KindLabel(kind)
+    if Map.travelLabels[kind] then return Map.travelLabels[kind] end
     if kind == "vendor" then return T("Recipe vendor") end
     if kind == "trainer" then return T("Trainer") end
     if kind == "quest" then return "Quest" end
@@ -129,7 +134,7 @@ local function PinSize(record,scale)
     if record.kind=="quest" then return (record.stage=="available" and 26 or 32)*scale end
     if record.kind=="entrance" or record.kind=="dungeon" then return 32*scale end
     -- MapPins.xml insets the texture by two units on each side.
-    if record.kind=="trainer" or record.kind=="vendor" then return (PC.professionIconSize or 14)*scale+4 end
+    if record.kind=="trainer" or record.kind=="vendor" or Map.travelFilters[record.kind] then return (PC.professionIconSize or 14)*scale+4 end
     return 22*scale
 end
 
@@ -148,6 +153,8 @@ local function PinRecord(entry, mapID, waypoint)
     if entry.x < 0 or entry.x > 1 or entry.y < 0 or entry.y > 1 then return end
     local kind = Text(entry.kind)
     if not icons[kind] then kind = "waypoint" end
+    local travelFilter = Map.travelFilters[kind]
+    if travelFilter and (PC.db[travelFilter] ~= true or PC.db.quietView or not Enabled("enableMapTools")) then return end
     local result = {
         mapID = mapID, x = entry.x, y = entry.y,
         label = Text(entry.label) or "Waypoint",
@@ -158,6 +165,10 @@ local function PinRecord(entry, mapID, waypoint)
         details = {},
     }
     if Number(entry.questID) and entry.questID > 0 then result.questID = entry.questID end
+    if travelFilter then
+        if Number(entry.nodeID) then result.nodeID = entry.nodeID end
+        if Public(entry.zoneDestination) and type(entry.zoneDestination) == "table" then result.zoneDestination = entry.zoneDestination end
+    end
     for _, key in ipairs({"destinationID", "objectiveType", "stage", "dungeonID", "targetLabel", "nativeMethod", "rankID"}) do
         local value = Text(entry[key])
         if value then result[key] = value end
@@ -202,6 +213,8 @@ function Pin:OnAcquired(record)
             or record.isTracked and "PIN_FRAME_LEVEL_SUPER_TRACKED_QUEST" or "PIN_FRAME_LEVEL_ACTIVE_QUEST"
     elseif record.kind=="entrance" or record.kind=="dungeon" then level="PIN_FRAME_LEVEL_DUNGEON_ENTRANCE"
     elseif record.kind=="boss" then level="PIN_FRAME_LEVEL_ENCOUNTER"
+    elseif record.kind=="flight" then level="PIN_FRAME_LEVEL_FLIGHT_POINT"
+    elseif record.kind=="inn" then level="PIN_FRAME_LEVEL_GOSSIP"
     elseif record.kind=="trainer" or record.kind=="vendor" or record.kind=="drop"
         or record.kind=="object" or record.kind=="container" then level="PIN_FRAME_LEVEL_GOSSIP" end
     self.levelType=level
@@ -332,6 +345,7 @@ function Pin:OnMouseClickAction(button)
         return
     end
     if button ~= "LeftButton" then return end
+    if not record.members then record = record.zoneDestination or record end
     if record.kind=="quest" or record.mixed then
         local ids,choices={},{}
         for _,point in ipairs(record.members or {record}) do
@@ -452,6 +466,7 @@ function Map:ApplyPendingPreview()
 end
 
 local function PreviewFeature(record)
+    if Map.travelFilters[record.kind] then return Map.travelFilters[record.kind] end
     if record.kind == "quest" and record.questID then return "enableQuests" end
     if record.kind == "trainer" or record.kind == "vendor" or record.kind == "drop"
         or record.kind == "object" or record.kind == "container" or record.kind == "quest" then
@@ -527,7 +542,9 @@ function Map:OccupiedPins(canvas)
             end
             if Number(id) and id>0 and id%1==0 then questID=id end
         end
-        result[#result+1] = {x=x,y=y,template=template,questID=questID,isEntrance=entranceAtlas and true or false}
+        local poi = template=="FlightPointPinTemplate" and pin.poiInfo
+        local nodeID = Public(poi) and type(poi)=="table" and Number(poi.nodeID) and poi.nodeID or nil
+        result[#result+1] = {x=x,y=y,template=template,questID=questID,nodeID=nodeID,isEntrance=entranceAtlas and true or false}
     end)
     return result
 end
@@ -609,10 +626,12 @@ function Map:IsOccupied(record, occupied, canvas)
         -- Native quest markers represent the quest, not every individual spawn
         -- sample. Their public ID is used only for display deduplication.
         if record.kind=="quest" and record.questID and pin.questID==record.questID then return true end
+        if record.kind=="flight" and record.nodeID and record.nodeID==pin.nodeID then return true end
+        local nativeFlight=record.kind=="flight" and pin.template=="FlightPointPinTemplate" and (not pin.nodeID or not record.nodeID)
         local nativeQuest=record.kind=="quest" and record.stage~="available" and not pin.questID
             and (pin.template=="QuestPinTemplate" or pin.template=="QuestPOIPinTemplate")
         local nativeEntrance=entrance and (pin.isEntrance or pin.template and pin.template:find("Entrance",1,true))
-        if nativeEntrance or nativeQuest or not entrance and pin.template == "WaypointLocationPinTemplate" then
+        if nativeEntrance or nativeQuest or nativeFlight or not entrance and pin.template == "WaypointLocationPinTemplate" then
             local dx,dy=(pin.x-record.x)*width,(pin.y-record.y)*height
             -- With no readable quest ID, keep our button off the native
             -- click target even when the two providers round differently.
@@ -728,7 +747,7 @@ function Map:Cluster(entries, canvas, occupied)
             for key,value in pairs(representative) do cluster[key] = value end
             cluster.members = {}
             for _,member in ipairs(group) do
-                for _,point in ipairs(member.members or {member}) do cluster.members[#cluster.members+1]=point end
+                for _,point in ipairs(member.members or {member}) do cluster.members[#cluster.members+1]=point.zoneDestination or point end
             end
             local questArea=representative.kind=="quest" and representative.questID~=nil
             for _,member in ipairs(group) do
@@ -748,9 +767,9 @@ local function AddMembers(group,pin)
     if not group.members then
         local first={}
         for key,value in pairs(group) do first[key]=value end
-        group.members={first}
+        group.members={first.zoneDestination or first}
     end
-    for _,member in ipairs(pin.members or {pin}) do group.members[#group.members+1]=member end
+    for _,member in ipairs(pin.members or {pin}) do group.members[#group.members+1]=member.zoneDestination or member end
     group.questArea=false
 end
 
@@ -760,6 +779,7 @@ local function LabelGroup(pin)
     if not pin.members then return end
     if pin.questArea then pin.questCount=1;return end
     local seen,quests,sources={},0,0
+    local travelBadge
     for _,p in ipairs(pin.members) do
         if p.kind=="quest" and p.questID then
             if not seen[p.questID] then seen[p.questID]=true;quests=quests+1 end
@@ -767,14 +787,16 @@ local function LabelGroup(pin)
             sources=sources+1
             if pin.kind=="quest" and not pin.secondary and p.professionID
                 and (p.kind=="vendor" or p.kind=="trainer") then pin.secondary=p end
+            if not travelBadge and Map.travelFilters[p.kind] and p.kind~=pin.kind then travelBadge=p end
         end
     end
+    pin.secondary=pin.secondary or travelBadge
     if quests>0 then
         pin.questCount=quests
         pin.mixed=sources>0
         pin.choiceCount=quests+sources
         pin.label=quests>1 and not pin.isSelected and not pin.isTracked and (T("Quests").." ("..quests..")") or pin.members[1].label
-    elseif pin.kind=="trainer" or pin.kind=="vendor" then
+    elseif pin.kind=="trainer" or pin.kind=="vendor" or Map.travelFilters[pin.kind] then
         pin.label=string.format(T("%d destinations"),sources)
     end
 end
@@ -786,7 +808,7 @@ local function LayoutPriority(p)
         if p.isTracked then return 1 end
         return (p.isSelected or p.isActive) and 2 or 3
     end
-    if p.kind=="trainer" or p.kind=="vendor" then return 5 end
+    if p.kind=="trainer" or p.kind=="vendor" or Map.travelFilters[p.kind] then return 5 end
     return 0
 end
 
@@ -844,7 +866,7 @@ function Map:LayoutPins(pins,occupied,canvas)
                 local x,y=pin.x*width,pin.y*height
                 local size=PinSize(pin,scale)
                 local r=Footprint(pin,size)*pixels
-                local choice=pin.kind=="vendor" or pin.kind=="trainer" or pin.kind=="quest" and pin.questID
+                local choice=pin.kind=="vendor" or pin.kind=="trainer" or Map.travelFilters[pin.kind] or pin.kind=="quest" and pin.questID
                 local spot={x,y,x,y,pin=pin,radius=r,movable=priority>0,choice=choice}
                 spots[#spots+1]=spot
             end
@@ -976,7 +998,7 @@ function Map:CreateProvider()
                 if activeRecord then
                     activeRecord.isActive=true
                     if SamePoint(preview,activeRecord) then preview.isActive=true
-                    elseif not Map:IsOccupied(activeRecord,occupied,canvas) then Append(activeRecord) end
+                    elseif not Map.travelFilters[activeRecord.kind] and not Map:IsOccupied(activeRecord,occupied,canvas) then Append(activeRecord) end
                 end
             end
         end
@@ -1008,6 +1030,9 @@ function Map:CreateProvider()
         end
         if not PC.db.quietView and Enabled("enableQuests") and (PC.db.showQuests~=false or PC.db.showAvailableQuests~=false) and PC.Quests and PC.Quests.GetEntries then
             AddEntries(PC.Quests:GetEntries(mapID),false,true)
+        end
+        if not PC.db.quietView and Enabled("enableMapTools") and (PC.db.showInns or PC.db.showFlightPoints) then
+            AddEntries(Map:GetTravelEntries(mapID))
         end
         if Enabled("enableDungeons") and PC.Dungeons and PC.Dungeons.GetEntranceEntries then
             AddEntries(PC.Dungeons:GetEntranceEntries(mapID))
@@ -1575,7 +1600,7 @@ function Map:Initialize()
     -- Read the completed native layout after POI changes. No shared pool
     -- methods are hooked or called. Bursts of notifications coalesce.
     local function pinsChanged() if MutationsAllowed() then self:ScheduleRefresh(.1) end end
-    for _,event in ipairs({"QUEST_POI_UPDATE","QUEST_WATCH_LIST_CHANGED","SUPER_TRACKING_CHANGED","USER_WAYPOINT_UPDATED","AREA_POIS_UPDATED","UI_SCALE_CHANGED","DISPLAY_SIZE_CHANGED"}) do
+    for _,event in ipairs({"QUEST_POI_UPDATE","QUEST_WATCH_LIST_CHANGED","SUPER_TRACKING_CHANGED","USER_WAYPOINT_UPDATED","AREA_POIS_UPDATED","TAXI_NODE_STATUS_CHANGED","UI_SCALE_CHANGED","DISPLAY_SIZE_CHANGED"}) do
         PC:RegisterEvent(event,pinsChanged)
     end
     PC:RegisterEvent("INPUT_DEVICE_INTERFACE_TRANSITION", function() self:ApplySettings() end)
@@ -1601,6 +1626,7 @@ function Map:Initialize()
             or key=="mapProfessionFilters" and (preview.kind=="trainer" or preview.kind=="vendor")
             or key==sourceKey and PC.db[key]==false)
         local hideOther=preview and (key=="showPins" and PC.db.showPins==false and (feature=="enableWaypoints" or preview.kind=="waypoint")
+            or Map.travelFilters[preview.kind] and (key==Map.travelFilters[preview.kind] or key=="enableMapTools") and PC.db[key]==false
             or key=="showDungeonBosses" and PC.db.showDungeonBosses==false and preview.kind=="boss")
         local dismiss=browse or hideQuest or hideSource or hideOther
         if dismiss then
@@ -1608,6 +1634,7 @@ function Map:Initialize()
         end
         local chooserFilter=key=="questDisplayMode" or key=="questCurrentZoneOnly" or key=="recipeDisplayMode" or key=="mapProfessionFilters"
             or (key=="showQuests" or key=="showAvailableQuests" or key=="showSources" or key=="showPins" or key=="showDungeonBosses"
+                or key=="showInns" or key=="showFlightPoints" or key=="enableMapTools"
                 or key=="showVendorSources" or key=="showTrainerSources" or key=="showDropSources" or key=="showQuestSources" or key=="showObjectSources") and PC.db[key]==false
         if (dismiss or chooserFilter) and PC.UI and type(PC.UI.CloseMapChooser)=="function" then PC.UI:CloseMapChooser() end
         if key=="mapProfessionFilters" then self:RefreshPins();return end

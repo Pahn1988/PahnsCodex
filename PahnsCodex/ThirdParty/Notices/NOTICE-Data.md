@@ -5,6 +5,10 @@ The original license texts are included beside this notice. None of the upstream
 addons, communication modules, purchase actions, version checkers or UI code is
 required or loaded by PahnsCodex.
 
+## Forever recipe item names and icons
+
+The 27 catalog entries with empty spell names use their original teaching items in `Data/RecipeItems.lua`. English and German item names and icon file IDs come from the WoW Forever 1.60.1.71309 client. Other languages use the item name supplied by the running client. These display values do not supply acquisition locations or change recipe knowledge. [ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71309) · [Item](https://wago.tools/db2/Item?build=1.60.1.71309)
+
 ## LibProfessionDB 1.10.1
 
 - Author: Pimptasty. MIT, copyright 2026.

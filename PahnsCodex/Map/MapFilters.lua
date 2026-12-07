@@ -41,6 +41,8 @@ local display={
     {"showQuests",T("Quest objectives")},
     {"showAvailableQuests",T("Available quests")},
     {"showPins",T("Saved destinations")},
+    {"showInns",T("Inns")},
+    {"showFlightPoints",T("Flight points")},
     {"showPinCounts",T("Map group counts")},
     {"showSources",T("Profession sources")},
     {"showDungeonBosses",T("Boss positions")},

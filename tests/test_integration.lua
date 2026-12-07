@@ -711,6 +711,14 @@ do
             equal(PC.db[key],previous,"checkbox restores its independent option: "..key)
         end
     end
+    WorldMapFrame=CreateFrame("Frame",nil,UIParent)
+    WorldMapFrame.ScrollContainer=CreateFrame("Frame",nil,WorldMapFrame)
+    check(PC.MapFilters:Open(),"world map display controls are accessible")
+    for _,key in ipairs({"showInns","showFlightPoints"}) do
+        local control=PC.MapFilters.checks[key]
+        reached[key]=control and control:IsShown()
+    end
+    PC.MapFilters:Close()
     for key,value in pairs(PC.db)do
         if type(value)=="boolean"then
             local unavailableRoute=key=="showDungeonRoutes"and PC.Dungeons:GetConfirmedRouteCount()==0
@@ -1667,6 +1675,82 @@ do
     equal(PC.UI.mapChoiceAction,nil,"closing the quest chooser clears its action")
     check(PC.UI:ChooseDestination("Sources",{{kind="vendor",mapID=37,x=.3,y=.4,label="Vendor"}},native),"ordinary source selection remains available")
     equal(PC.UI.mapChoiceAction,nil,"a reused source chooser does not inherit quest-selection mode")
+    scenarios=scenarios+1
+end
+
+do
+    local PC,state,_,flush=setup(nil,nil,"enUS")
+    local p,ui=PC.Professions,PC.UI
+    local professions={}
+    for _,recipe in pairs(p.data.recipes) do
+        for _,id in ipairs(recipe.professionIDs) do professions[id]=true end
+    end
+    C_SkillInfo.GetSkillLineInfoByID=function(id)
+        if professions[id] then return {skillID=id,rank=285,name="Profession "..id} end
+    end
+    p:RefreshProfessions()
+    PC:Open();ui:SetTab("recipes");flush()
+    local missing=0
+    for id in pairs(p.data.recipes) do if p:GetKnown(id)~=true then missing=missing+1 end end
+    for _,mode in ipairs({"missing","all"}) do
+        ui:SetRecipeMode(mode);flush()
+        equal(#ui.entries,mode=="all" and 2516 or missing,"recipe rows respect the known filter in every profession")
+        for start=1,#ui.entries,7 do
+            ui.scroll:SetVerticalScroll((start-1)*40)
+            for i=1,math.min(7,#ui.entries-start+1) do
+                local row=ui.rows[i]
+                local entry=ui.entries[start+i-1]
+                equal(row.entry,entry,"scrolling binds the current recipe")
+                check(row.label.text~="" and row.label.text==entry.name,"every recipe has a visible title")
+                check(row.icon:IsShown() and row.icon.texture,"every recipe has visible artwork even with a cold spell cache")
+                local item=p.data.recipeItems[entry.itemID]
+                if item then
+                    equal(row.label.text,item.enUS,"teaching item supplies its name")
+                    equal(row.icon.texture,item.icon,"teaching item supplies its actual icon")
+                end
+            end
+        end
+    end
+    local entry={id=1252992,professionID=197,craftedItemID=101,itemID=251751,itemIcon=134940}
+    C_Spell={GetSpellTexture=function()return 134400 end}
+    C_Item={GetItemIconByID=function(id)return id==101 and 123456 or 134940 end}
+    ui.spellTextures=nil
+    equal(ui:GetRecipeTexture(entry),123456,"a product texture replaces the generic question mark")
+    C_Spell.GetSpellTexture=function()return 136123 end
+    ui.spellTextures=nil
+    equal(ui:GetRecipeTexture(entry),136123,"a valid spell texture stays first")
+    C_Spell.GetSpellTexture=function()return SECRET end
+    C_Item.GetItemIconByID=function()return SECRET end
+    ui.spellTextures=nil
+    equal(ui:GetRecipeTexture(entry),134940,"secret values leave the verified teaching item icon available")
+    equal(#state.errors,0,"all profession rows render without errors")
+    scenarios=scenarios+1
+end
+
+do
+    local PC,_,event,flush=setup(nil,nil,"frFR")
+    local p,ui=PC.Professions,PC.UI
+    local recipe=p.data.recipes[1252992]
+    local itemID=recipe.itemID
+    local localized,requests=nil,0
+    C_Item={GetItemNameByID=function(id)if id==itemID then return localized end end,
+        RequestLoadItemDataByID=function(id)if id==itemID then requests=requests+1 end end}
+    C_SkillInfo.GetSkillLineInfoByID=function(id)
+        if id==197 then return {skillID=id,rank=285,name="Couture"} end
+    end
+    p:RefreshProfessions()
+    PC:Open();ui:SetTab("recipes");flush()
+    equal(p:GetName(recipe),"Pattern: Slimetender's Adaptive Bracers","readable while item data loads")
+    equal(requests,1,"only one pending request for a missing localized name")
+    event("ITEM_DATA_LOAD_RESULT",itemID,true);flush()
+    equal(requests,1,"a response without a name does not loop or rebuild the list")
+    localized="Patron localisé"
+    event("ITEM_DATA_LOAD_RESULT",itemID,true);flush()
+    ui.search:SetText(localized);ui:Refresh()
+    equal(#ui.entries,1,"new localized name is searchable through the recipe tab")
+    equal(ui.rows[1].label.text,localized,"a late item name refreshes the cached recipe list")
+    local de=setup(nil,nil,"deDE")
+    equal(de.Professions:GetName(de.ProfessionData.recipes[1252992]),"Muster: Adaptive Armschienen des Schleimhüters","German item name works from a cold cache")
     scenarios=scenarios+1
 end
 

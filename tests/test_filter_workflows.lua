@@ -196,4 +196,106 @@ do
     scenarios=scenarios+1
 end
 
+do
+    local PC,state,_,flush=setup({zoneLayersVersion=1,settings={showSources=false}},nil,"deDE")
+    local F=attach(PC,state)
+    eq(PC.db.showInns,true,"existing profiles start with inns on")
+    eq(PC.db.showFlightPoints,true,"existing profiles start with flights on")
+    eq(PC.db.showSources,false,"adding travel filters preserves existing settings")
+    eq(F.checks.showInns.labelText,"Gasthäuser","German inn filter")
+    eq(F.checks.showFlightPoints.labelText,"Flugpunkte","German flight point filter")
+    click(F,"showQuests",false)
+    click(F,"showAvailableQuests",false)
+    PC:SetSetting("enableDungeons",false)
+    local faction="Alliance"
+    UnitFactionGroup=function() return faction,"localized faction" end
+    C_Map.GetAreaInfo=function(id) if id==35 then return "Beutebucht" end end
+    local function onMap(mapID)
+        OpenWorldMap(mapID)
+        flush()
+        PC.Map:RefreshPins()
+        local inns,flights={},{}
+        for _,pin in ipairs(state.mapCanvas.acquisitions) do
+            for _,point in ipairs(pin.members or {pin}) do
+                if point.kind=="inn" then
+                    check(not inns[point.label],"one marker per inn")
+                    inns[point.label]=point
+                elseif point.kind=="flight" then
+                    check(point.nodeID and not flights[point.nodeID],"one marker per flight node")
+                    flights[point.nodeID]=point
+                end
+            end
+        end
+        return inns,flights
+    end
+    local calls=state.calls
+    check(F.checks.showInns:GetChecked() and F.checks.showFlightPoints:GetChecked(),"both filters are checked on first use")
+    click(F,"showFlightPoints",false)
+    local inns,flights=onMap(1434)
+    check(inns.Beutebucht and not inns["Grom'gol Base Camp"] and not next(flights),"Alliance sees only the shared inn in Stranglethorn")
+    click(F,"showFlightPoints",true)
+    inns,flights=onMap(1434)
+    check(inns.Beutebucht and flights[19] and not flights[18] and not flights[20],"Alliance Booty Bay flight master")
+    faction="Horde"
+    inns,flights=onMap(1434)
+    check(inns.Beutebucht and inns["Grom'gol Base Camp"] and flights[18] and flights[20] and not flights[19],"Horde Booty Bay and Grom'gol")
+    faction=nil
+    inns,flights=onMap(1434)
+    check(inns.Beutebucht and not inns["Grom'gol Base Camp"] and not next(flights),"unknown faction only sees shared locations")
+    inns,flights=onMap(1413)
+    check(inns.Ratchet and flights[80],"Ratchet shares the inn and the same flight master")
+    faction="Horde"
+    inns,flights=onMap(2548)
+    check(inns["Rog'mar"] and inns["Powderfuse Port"] and not inns["Farholde Keep"],"Forever inns include neutral and faction-specific outposts")
+    check(flights[3203] and not flights[3276] and not flights[3274],"Riverglades shows the active Horde route")
+    state.classToken="DRUID"
+    inns,flights=onMap(1450)
+    check(flights[63] and flights[69] and not flights[62],"Horde druid can take the Nighthaven flight")
+    state.classToken="MAGE"
+    inns,flights=onMap(1450)
+    check(not flights[63] and flights[69],"ordinary Horde flight remains available to other classes")
+    faction="Alliance"
+    click(F,"showInns",false)
+    inns,flights=onMap(1436)
+    local hill=flights[4]
+    check(not next(inns) and hill,"flights work independently of inns")
+    function state.mapCanvas:ExecuteOnAllPins(visit)
+        visit({pinTemplate="FlightPointPinTemplate",poiInfo={nodeID=4},IsShown=function()return true end,
+            GetPosition=function()return .6,.5 end})
+    end
+    _,flights=onMap(1436)
+    check(not flights[4],"a visible native flight point suppresses the matching addon pin")
+    state.mapCanvas.ExecuteOnAllPins=nil
+    C_Map.GetMapRectOnMap=function(zone,continent)
+        if zone==1436 and continent==1415 then return .1,.3,.2,.6 end
+    end
+    _,flights=onMap(1415)
+    local continentPin=flights[4]
+    check(continentPin and math.abs(continentPin.x-(.1+hill.x*.2))<.000001,"continent position is projected from the zone")
+    eq(state.calls,calls,"display filters and browsing never change navigation")
+    PahnsCodexMapPinMixin.OnMouseClickAction({record=continentPin},"LeftButton")
+    eq(state.nativePoint.uiMapID,1436,"continent click navigates in Westfall")
+    local x,y=state.nativePoint.position:GetXY()
+    eq(x,hill.x,"waypoint uses the original zone x")
+    eq(y,hill.y,"waypoint uses the original zone y")
+    click(F,"showFlightPoints",false)
+    inns,flights=onMap(1436)
+    check(not next(inns) and not next(flights),"switching off a selected travel layer removes its addon icon")
+    eq(PC.Waypoints:GetActive().mapID,1436,"the selected navigation stays active")
+    click(F,"showInns",true)
+    click(F,"quietView",true)
+    inns,flights=onMap(1436)
+    check(not next(inns) and not next(flights),"Browse map hides travel layers")
+    click(F,"quietView",false)
+    PC:SetSetting("enableMapTools",false)
+    inns,flights=onMap(1436)
+    check(not next(inns) and not next(flights),"disabling map tools hides travel layers")
+    eq(#state.errors,0,"travel filters generate no callback errors")
+    PC:InitializeDatabase()
+    check(PC.db.showInns and not PC.db.showFlightPoints,"an explicit filter choice survives database initialization")
+    local fresh=setup()
+    check(fresh.db.showInns and fresh.db.showFlightPoints,"new installations start with both filters on")
+    scenarios=scenarios+1
+end
+
 print("Filter workflows: "..scenarios.." scenarios, "..cases.." quest/map combinations, "..assertions.." assertions passed")

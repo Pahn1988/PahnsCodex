@@ -18,6 +18,7 @@ The notices describe which parts of each source PahnsCodex uses. None of the lis
 | MapUtils v1.8.2 | [Flight nodes](Notices/NOTICE-Navigation.md) and [zone levels](Notices/NOTICE-Zones.md) · Copyright © 2026 D4KiR · [GPL-3.0-only](Licenses/MapUtils-LICENSE.txt) |
 | Warcraft Tavern | [Riverglades fishing range](Notices/NOTICE-Fishing-Verified.md) |
 | What's Training? | [Class spells and training costs](Notices/NOTICE-Data.md) · [License](Licenses/WhatsTraining-LICENSE.txt) |
+| Blizzard client data, QuestDB and Forever service records | [Inn and flight point locations](Notices/NOTICE-TravelServices.md) |
 | Wowhead | [Quests and recipes](Notices/NOTICE-Wowhead.md), [profession ranks](Notices/NOTICE-ProfessionRanks.md), [fishing ranges](Notices/NOTICE-Fishing-Verified.md), [entrances](Notices/NOTICE-Dungeons.txt), [NPCs and loot](Notices/NOTICE-ForeverNPCs.md) |
 
 In 2026, Pahn adapted two MapUtils tables from commit `de260e55a6a80ce1d78345a44355ee4317d13526` to the PahnsCodex data format. Both [NavigationAnchors.lua](../Data/NavigationAnchors.lua) and [Zones.lua](../Data/Zones.lua) retain the source and copyright details.

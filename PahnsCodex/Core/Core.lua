@@ -2,7 +2,7 @@ local addonName, PC = ...
 local T = PC.Translate or function(text) return text end
 
 PC.name = "PahnsCodex"
-PC.version = "1.0.0"
+PC.version = "1.0.1"
 PC.modules = {}
 PC.events = {}
 PC.callbacks = {}
@@ -189,6 +189,8 @@ local defaults = {
     showCoordinates = true,
     showLevels = true,
     showPins = true,
+    showInns = true,
+    showFlightPoints = true,
     showSourceTooltips = true,
     showQuests = true,
     showPinCounts = false,

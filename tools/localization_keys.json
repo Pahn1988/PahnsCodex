@@ -2920,5 +2920,29 @@
       "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
       "line": 489
     }
+  ],
+  "Inns": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 44
+    }
+  ],
+  "Flight points": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 45
+    }
+  ],
+  "Inn": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 8
+    }
+  ],
+  "Flight point": [
+    {
+      "file": "PahnsCodex/Map/Map.lua",
+      "line": 8
+    }
   ]
 }
