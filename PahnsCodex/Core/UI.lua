@@ -1019,12 +1019,7 @@ function UI:ShowSettingsCategory()
     end
 end
 
-function UI:Build()
-    local frame = CreateFrame("Frame", "PahnsCodexWindow", UIParent, "BasicFrameTemplateWithInset")
-    self.frame = frame
-    frame:SetSize(650, 560)
-    frame:SetPoint("CENTER")
-    frame:SetFrameStrata("DIALOG")
+local function CreateWindowBackground(frame)
     if frame.Bg then frame.Bg:Hide() end
     if frame.Inset and frame.Inset.Bg then frame.Inset.Bg:Hide() end
     if frame.Inset and frame.Inset.Hide then frame.Inset:Hide() end
@@ -1032,8 +1027,16 @@ function UI:Build()
     local background=frame:CreateTexture(nil,"BACKGROUND",nil,-7)
     background:SetPoint("TOPLEFT",4,-24);background:SetPoint("BOTTOMRIGHT",-4,4)
     background:SetColorTexture(.035,.035,.035,.98)
-    self.background=background
-    self.windowBackground=PC.Backgrounds:Create(frame,4,-24,-4,4)
+    return background, PC.Backgrounds:Create(frame,4,-24,-4,4)
+end
+
+function UI:Build()
+    local frame = CreateFrame("Frame", "PahnsCodexWindow", UIParent, "BasicFrameTemplateWithInset")
+    self.frame = frame
+    frame:SetSize(650, 560)
+    frame:SetPoint("CENTER")
+    frame:SetFrameStrata("DIALOG")
+    self.background, self.windowBackground = CreateWindowBackground(frame)
     if frame.TitleText then frame.TitleText:SetText(PC.title) end
     frame:SetMovable(true)
     frame:SetClampedToScreen(true)
@@ -1222,6 +1225,11 @@ function UI:ShowDebug(text)
     self.debugFrame.edit:SetFocus()
 end
 
+local function UpdateCommandHintBackground(frame)
+    local path = PC.db.windowBackgrounds and PC.Backgrounds:WindowFile("quests")
+    PC.Backgrounds:Show(frame.scene, frame, path, PC.db.windowBackgroundBrightness, 8, 28)
+end
+
 function UI:ShowCommandHint()
     if not PC.initialized then return end
     local saved = PahnsCodexDB
@@ -1233,17 +1241,29 @@ function UI:ShowCommandHint()
     if saved.commandHintVersion == PC.version then return end
     if not self.commandHint then
         local frame = CreateFrame("Frame", "PahnsCodexCommandHint", UIParent, "BasicFrameTemplateWithInset")
-        frame:SetSize(300, 106)
+        frame:SetSize(336, 140)
         frame:SetPoint("TOP", UIParent, "TOP", 0, -110)
         frame:SetFrameStrata("DIALOG")
         frame:SetClampedToScreen(true)
         if frame.TitleText then frame.TitleText:SetText(PC.title) end
-        local text = Label(frame, message, "GameFontHighlight")
-        text:SetPoint("TOPLEFT", 14, -30)
-        text:SetPoint("TOPRIGHT", -14, -30)
-        text:SetJustifyH("CENTER")
+        local _, scene = CreateWindowBackground(frame)
+        frame.scene = scene
+        local emblem = frame:CreateTexture(nil, "ARTWORK")
+        emblem:SetSize(42, 42)
+        emblem:SetPoint("TOPLEFT", 19, -42)
+        emblem:SetTexture("Interface\\AddOns\\" .. addonName .. "\\Media\\MinimapButton", nil, nil, "LINEAR")
+
+        local command = Label(frame, "/pcodex", "GameFontNormalLarge")
+        command:SetPoint("TOPLEFT", 75, -38)
+        local text = Label(frame, T("Enter this command in chat to open PahnsCodex."), "GameFontHighlight")
+        text:SetPoint("TOPLEFT", command, "BOTTOMLEFT", 0, -4)
+        text:SetWidth(frame:GetWidth() - 75 - 18)
         text:SetWordWrap(true)
-        Button(frame, OKAY or "OK", 80, function() frame:Hide() end):SetPoint("BOTTOM", 0, 9)
+        frame:SetHeight(math.max(140, 90 + math.ceil(command:GetStringHeight() + text:GetStringHeight())))
+        Button(frame, OKAY or "OK", 96, function() frame:Hide() end):SetPoint("BOTTOM", 0, 12)
+        frame:Hide()
+        frame:SetScript("OnShow", UpdateCommandHintBackground)
+        frame:SetScript("OnHide", function() PC.Backgrounds:Clear(scene) end)
         if UISpecialFrames then table.insert(UISpecialFrames, "PahnsCodexCommandHint") end
         self.commandHint = frame
     end
@@ -1259,6 +1279,7 @@ function UI:Initialize()
     end
     PC:RegisterCallback("SETTINGS_CHANGED",function(key)
         self:CloseMapChooser()
+        if self.commandHint and self.commandHint:IsShown() then UpdateCommandHintBackground(self.commandHint) end
         if key=="recipeDisplayMode"and self.scroll and self.tab=="recipes"then self.scroll:SetVerticalScroll(0)end
         self:ScheduleRefresh()
     end)

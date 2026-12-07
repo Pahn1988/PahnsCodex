@@ -15,7 +15,17 @@ state.combat = false
 event("PLAYER_REGEN_ENABLED"); flush()
 assert(ui.commandHint:IsShown() and ui.commandHint.TitleText:GetText() == "PahnsCodex " .. pc.version)
 assert(state.chat == 1 and message:find(pc.Translate("Type /pcodex in chat to open PahnsCodex."), 1, true))
+local scene = ui.commandHint.scene
+assert(not ui.frame and scene:IsShown() and scene.pahnArtPath == pc.Backgrounds:WindowFile("quests"))
+assert(scene:GetAlpha() == pc.db.backgroundOpacity)
+pc:SetSetting("backgroundOpacity", .55); flush()
+assert(scene:GetAlpha() == .55)
+pc:SetSetting("windowBackgrounds", false); flush()
+assert(ui.commandHint:IsShown() and not scene:IsShown() and scene.texture == nil)
+pc:SetSetting("windowBackgrounds", true); flush()
+assert(scene:IsShown() and scene.pahnArtPath == pc.Backgrounds:WindowFile("quests"))
 ui.commandHint:Hide()
+assert(not scene:IsShown() and scene.texture == nil)
 event("PLAYER_ENTERING_WORLD"); event("PLAYER_REGEN_ENABLED"); flush()
 assert(not ui.commandHint:IsShown() and state.chat == 1)
 
@@ -75,7 +85,7 @@ assert(reload.CooldownWindow.frame:IsShown() and not reload.Launcher.button:IsSh
 assert(reload:SetSetting("enabled",false)); settle()
 assert(reload.Launcher.button:IsShown() and not reload.CooldownWindow.frame:IsShown())
 
-account.commandHintVersion="older"
+account.commandHintVersion="1.0.2-beta.1"
 local newer, newState, newEvent, finish=setup(account,nil,"deDE")
 newEvent("PLAYER_ENTERING_WORLD"); finish()
 assert(newer.UI.commandHint:IsShown() and newState.chat==0 and account.commandHintVersion==newer.version)

@@ -1,10 +1,10 @@
-**PahnsCodex 1.0.2-beta.1**
+**PahnsCodex 1.0.2-beta.2**
 
 **Fixes:**
 
 \- Added a small, movable profession cooldown window. Enable it from Recipes → Profession cooldowns to see timers for all your characters.
 
-\- The minimap button now stays available when all features are off. A small window shows the /pcodex command on first use and after each update. The command also appears in chat once per account.
+\- The minimap button now stays available when all features are off. On first use and after each update, a small window highlights /pcodex in gold against the quest window artwork. The command also appears in chat once per account.
 
 \- The Trainers tab now checks both specializations and remembers purchased class spell ranks when showing which skills are still available to learn.
 

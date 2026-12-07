@@ -74,6 +74,7 @@ L["Enable saved destinations and routes"] = "저장된 목적지 및 경로 활�
 L["Enchanting"] = "마법부여"
 L["Encounter"] = "우두머리 전투"
 L["Engineering"] = "기계공학"
+L["Enter this command in chat to open PahnsCodex."] = "채팅창에 이 명령어를 입력하면 PahnsCodex가 열립니다."
 L["Entrance"] = "입구"
 L["Estimate position from visible markers (test)"] = "보이는 표식으로 위치 추정 (테스트)"
 L["Estimated position"] = "추정 위치"

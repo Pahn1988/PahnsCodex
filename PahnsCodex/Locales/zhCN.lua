@@ -74,6 +74,7 @@ L["Enable saved destinations and routes"] = "启用已保存的目的地与路�
 L["Enchanting"] = "附魔"
 L["Encounter"] = "首领战"
 L["Engineering"] = "工程学"
+L["Enter this command in chat to open PahnsCodex."] = "在聊天框中输入此命令即可打开 PahnsCodex。"
 L["Entrance"] = "入口"
 L["Estimate position from visible markers (test)"] = "根据可见标记估算位置（测试）"
 L["Estimated position"] = "估算位置"

@@ -100,6 +100,7 @@ L["Enable saved destinations and routes"] = "Включить сохранённ
 L["Enchanting"] = "Наложение чар"
 L["Encounter"] = "Бой с боссом"
 L["Engineering"] = "Инженерное дело"
+L["Enter this command in chat to open PahnsCodex."] = "Введите эту команду в чате, чтобы открыть PahnsCodex."
 L["Entrance"] = "Вход"
 L["Estimate position from visible markers (test)"] = "Оценивать позицию по видимым меткам (тест)"
 L["Estimated position"] = "Примерное положение"

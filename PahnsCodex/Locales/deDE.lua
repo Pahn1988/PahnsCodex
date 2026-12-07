@@ -100,6 +100,7 @@ L["Enable saved destinations and routes"] = "Gespeicherte Ziele und Routen aktiv
 L["Enchanting"] = "Verzauberkunst"
 L["Encounter"] = "Bosskampf"
 L["Engineering"] = "Ingenieurskunst"
+L["Enter this command in chat to open PahnsCodex."] = "Gib diesen Befehl im Chat ein, um PahnsCodex zu öffnen."
 L["Entrance"] = "Eingang"
 L["Estimate position from visible markers (test)"] = "Position aus sichtbaren Markierungen schätzen (Test)"
 L["Estimated position"] = "Geschätzte Position"

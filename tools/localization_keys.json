@@ -2960,7 +2960,13 @@
   "Type /pcodex in chat to open PahnsCodex.": [
     {
       "file": "PahnsCodex/Core/UI.lua",
-      "line": 1229
+      "line": 1239
+    }
+  ],
+  "Enter this command in chat to open PahnsCodex.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 1258
     }
   ]
 }

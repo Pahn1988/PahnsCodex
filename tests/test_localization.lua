@@ -34,6 +34,17 @@ for locale,label in pairs(expected)do
     PC.DungeonGuide:Close()
     eq(state.calls,0,'localization and browsing never create navigation')
     eq(state.chat,0,'no language lookup sends chat')
+    local hint='Enter this command in chat to open PahnsCodex.'
+    local notice='Type /pcodex in chat to open PahnsCodex.'
+    if locale~='enUS' and locale~='enGB' then
+        check(PC.Translate(hint)~=hint and PC.Translate(notice)~=notice,'both command hints follow '..locale)
+    end
+    local received
+    local addMessage=DEFAULT_CHAT_FRAME.AddMessage
+    function DEFAULT_CHAT_FRAME:AddMessage(text) received=text; addMessage(self,text) end
+    event('PLAYER_ENTERING_WORLD');event('PLAYER_ENTERING_WORLD');flush()
+    check(PC.UI.commandHint:IsShown() and received:find(PC.Translate(notice),1,true),'world entry shows the hint in '..locale)
+    eq(state.chat,1,'the login hint prints once')
     eq(#state.errors,0,'real callbacks remain error-free')
 end
 -- Unsupported and restricted locale values cannot index or mutate native state.
