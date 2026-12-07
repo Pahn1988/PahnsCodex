@@ -65,7 +65,7 @@ toggle:SetChecked(false); toggle:GetScript("OnClick")(toggle); flush()
 assert(not window.frame:IsShown() and not window.frame:GetScript("OnUpdate"))
 toggle:SetChecked(true); toggle:GetScript("OnClick")(toggle); flush()
 
-local reload, again, enter, settle = setup(account,nil,"deDE")
+local reload, again, enter, settle = setup(account,nil,"deDE","Player-1-Alt")
 enter("PLAYER_ENTERING_WORLD"); settle()
 assert(not reload.UI.commandHint and again.chat==0)
 assert(reload.CooldownWindow.frame:IsShown())
@@ -85,9 +85,40 @@ assert(reload.CooldownWindow.frame:IsShown() and not reload.Launcher.button:IsSh
 assert(reload:SetSetting("enabled",false)); settle()
 assert(reload.Launcher.button:IsShown() and not reload.CooldownWindow.frame:IsShown())
 
-account.commandHintVersion="1.0.2-beta.1"
+local previousVersion="1.0.2-beta.2"
+account.commandHintVersion=previousVersion
+account.commandHintPrinted=true
 local newer, newState, newEvent, finish=setup(account,nil,"deDE")
-newEvent("PLAYER_ENTERING_WORLD"); finish()
-assert(newer.UI.commandHint:IsShown() and newState.chat==0 and account.commandHintVersion==newer.version)
+newEvent("UPDATE_CHAT_WINDOWS"); finish()
+assert(account.commandHintVersion==previousVersion and newState.chat==0)
+DEFAULT_CHAT_FRAME.IsVisible=function() return false end
+newEvent("PLAYER_ENTERING_WORLD"); newEvent("PLAYER_ENTERING_WORLD"); finish()
+assert(newer.UI.commandHint:IsShown() and account.commandHintVersion==newer.version)
+assert(newState.chat==0 and not account.commandHintPrinted[newer.version])
+local selectedLines={}
+local ready=false
+SELECTED_CHAT_FRAME={
+    IsVisible=function() return true end,
+    AddMessage=function(_,line)
+        if not ready then ready=true; return false end
+        selectedLines[#selectedLines+1]=line
+    end,
+}
+newEvent("UPDATE_CHAT_WINDOWS"); newEvent("UPDATE_CHAT_WINDOWS"); finish()
+local notice=newer.Translate("Type /pcodex in chat to open PahnsCodex.")
+assert(#selectedLines==1 and selectedLines[1]:find(notice,1,true) and newState.chat==0)
+assert(account.commandHintPrinted[newer.version]==true)
+newer.UI.commandHint:Hide(); newEvent("PLAYER_ENTERING_WORLD"); newEvent("UPDATE_CHAT_WINDOWS"); finish()
+assert(#selectedLines==1)
+
+local future, futureState, login, drain=setup(account,nil,"enUS","Player-1-Alt")
+future.version="1.0.2"
+SELECTED_CHAT_FRAME={IsVisible=function() return false end,AddMessage=function() error("hidden tab") end}
+login("PLAYER_ENTERING_WORLD"); drain()
+assert(futureState.chat==1 and account.commandHintPrinted[future.version] and account.commandHintPrinted[newer.version])
+local rollback, rollbackState, reenter, clear=setup(account,nil,"enUS","Player-1-Test")
+reenter("PLAYER_ENTERING_WORLD"); clear()
+assert(rollbackState.chat==0 and account.commandHintPrinted[rollback.version])
+assert(#futureState.errors==0 and #rollbackState.errors==0)
 assert(#state.errors==0 and #again.errors==0 and #newState.errors==0)
 print("Command reminder, minimap recovery, version and standalone profession cooldown window passed")

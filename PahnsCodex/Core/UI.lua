@@ -1230,14 +1230,45 @@ local function UpdateCommandHintBackground(frame)
     PC.Backgrounds:Show(frame.scene, frame, path, PC.db.windowBackgroundBrightness, 8, 28)
 end
 
+local function PrintCommandHintTo(frame, message)
+    if not UsableFrame(frame) or type(frame.AddMessage) ~= "function" then return end
+    local visible = Read(frame.IsVisible or frame.IsShown, frame)
+    if U.IsPublic(visible) and visible == true then return Read(PC.Print, PC, message, frame) end
+end
+
+function UI:ScheduleCommandPrint()
+    if not self.waitingForCommandChat or self.commandPrintScheduled then return end
+    self.commandPrintScheduled = true
+    local attempts = 0
+    local message = T("Type /pcodex in chat to open PahnsCodex.")
+    local function deliver()
+        local selected = SELECTED_CHAT_FRAME
+        if PrintCommandHintTo(selected, message) or
+            (selected ~= DEFAULT_CHAT_FRAME and PrintCommandHintTo(DEFAULT_CHAT_FRAME, message)) then
+            PahnsCodexDB.commandHintPrinted[PC.version] = true
+            self.waitingForCommandChat = nil
+        else
+            attempts = attempts + 1
+            -- Chat addons can restore their tabs after world entry.
+            -- Later window updates can retry if the chat is still hidden.
+            if attempts < 4 then C_Timer.After(1, deliver); return end
+        end
+        self.commandPrintScheduled = nil
+    end
+    C_Timer.After(1, deliver)
+end
+
 function UI:ShowCommandHint()
     if not PC.initialized then return end
     local saved = PahnsCodexDB
-    if saved.commandHintVersion == PC.version and saved.commandHintPrinted then return end
+    local printed = saved.commandHintPrinted[PC.version] == true
+    if saved.commandHintVersion == PC.version and printed then return end
     if PC:IsCombat() then self.commandHintPending = true; return end
     self.commandHintPending = nil
-    local message = T("Type /pcodex in chat to open PahnsCodex.")
-    if not saved.commandHintPrinted and PC:Print(message) then saved.commandHintPrinted = true end
+    if not printed then
+        self.waitingForCommandChat = true
+        self:ScheduleCommandPrint()
+    end
     if saved.commandHintVersion == PC.version then return end
     if not self.commandHint then
         local frame = CreateFrame("Frame", "PahnsCodexCommandHint", UIParent, "BasicFrameTemplateWithInset")
@@ -1248,22 +1279,22 @@ function UI:ShowCommandHint()
         if frame.TitleText then frame.TitleText:SetText(PC.title) end
         local _, scene = CreateWindowBackground(frame)
         frame.scene = scene
-        local emblem = frame:CreateTexture(nil, "ARTWORK")
-        emblem:SetSize(42, 42)
-        emblem:SetPoint("TOPLEFT", 19, -42)
-        emblem:SetTexture("Interface\\AddOns\\" .. addonName .. "\\Media\\MinimapButton", nil, nil, "LINEAR")
-
         local command = Label(frame, "/pcodex", "GameFontNormalLarge")
-        command:SetPoint("TOPLEFT", 75, -38)
+        command:SetPoint("TOP", 0, -38)
+        command:SetJustifyH("CENTER")
         local text = Label(frame, T("Enter this command in chat to open PahnsCodex."), "GameFontHighlight")
-        text:SetPoint("TOPLEFT", command, "BOTTOMLEFT", 0, -4)
-        text:SetWidth(frame:GetWidth() - 75 - 18)
+        text:SetPoint("TOP", command, "BOTTOM", 0, -4)
+        text:SetWidth(frame:GetWidth() - 36)
+        text:SetJustifyH("CENTER")
         text:SetWordWrap(true)
         frame:SetHeight(math.max(140, 90 + math.ceil(command:GetStringHeight() + text:GetStringHeight())))
         Button(frame, OKAY or "OK", 96, function() frame:Hide() end):SetPoint("BOTTOM", 0, 12)
         frame:Hide()
         frame:SetScript("OnShow", UpdateCommandHintBackground)
-        frame:SetScript("OnHide", function() PC.Backgrounds:Clear(scene) end)
+        frame:SetScript("OnHide", function()
+            PC.Backgrounds:Clear(scene)
+            self:ScheduleCommandPrint()
+        end)
         if UISpecialFrames then table.insert(UISpecialFrames, "PahnsCodexCommandHint") end
         self.commandHint = frame
     end
@@ -1274,6 +1305,7 @@ end
 function UI:Initialize()
     PC:RegisterEvent("PLAYER_ENTERING_WORLD", function() self:ShowCommandHint() end)
     PC:RegisterEvent("PLAYER_REGEN_ENABLED", function() if self.commandHintPending then self:ShowCommandHint() end end)
+    PC:RegisterEvent("UPDATE_CHAT_WINDOWS", function() self:ScheduleCommandPrint() end)
     for _, topic in ipairs({"WAYPOINTS_CHANGED", "NAVIGATION_CHANGED", "QUESTS_CHANGED", "SOURCES_CHANGED", "PROFESSIONS_CHANGED", "PROFESSION_CATALOG_CHANGED", "PROFESSION_COOLDOWNS_CHANGED"}) do
         PC:RegisterCallback(topic, function() self:ScheduleRefresh() end)
     end

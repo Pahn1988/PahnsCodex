@@ -11,8 +11,8 @@ end
 
 local FIRST, SECOND, THIRD = 2000001, 2000002, 2000003
 local SECRET = {}
-local function setup(saved,playerClass,clientLocale)
-    local state = {combat = false, inside = false, guid = "Player-1-Test", nativePoint = nil,
+local function setup(saved,playerClass,clientLocale,playerGUID)
+    local state = {combat = false, inside = false, guid = playerGUID or "Player-1-Test", nativePoint = nil,
         selectedQuest = 700, userTracking = false, calls = 0, chat = 0, timers = {}, errors = {}, mapID = 37,
         recipeInfo = {}, profession = 171, locationReads = 0, worldPositionReads=0, nativePlayerDraws = 0, frames = 0, forbiddenCalls = 0,
         spellInfo = {}, spellKnown = {}, tooltipLines = {}, playerLevel = 25}
@@ -137,7 +137,8 @@ local function setup(saved,playerClass,clientLocale)
     GetBuildInfo = function() return "1.60.1", "test", "2026-11-27", 16001 end
     issecretvalue = function(value) return value == SECRET end
     geterrorhandler = function() return function(err) state.errors[#state.errors + 1] = err end end
-    DEFAULT_CHAT_FRAME = {AddMessage=function() state.chat=state.chat+1 end}
+    DEFAULT_CHAT_FRAME = {IsVisible=function() return true end, AddMessage=function() state.chat=state.chat+1 end}
+    SELECTED_CHAT_FRAME = DEFAULT_CHAT_FRAME
     C_Timer = {After=function(_, callback) state.timers[#state.timers+1]=callback end}
     CreateVector2D = function(x,y) return {GetXY=function() return x,y end} end
     C_Map = {

@@ -2,7 +2,7 @@
 
 Click the gold **P** on the minimap to open or close PahnsCodex. Right-click it for settings. Hold **Alt** and drag with the left mouse button to move it.
 
-If you’ve hidden the button, type `/pcodex` or `/pahnscodex`. To bring it back, go to **Settings → Markers → Show minimap button**. The button also appears when all features are off. A small window shows the command on first use and after each update.
+If you’ve hidden the button, type `/pcodex` or `/pahnscodex`. To bring it back, go to **Settings → Markers → Show minimap button**. The button also appears when all features are off. A small window shows the command on first use and after each update. You’ll also see it in chat once per addon version across all your characters.
 
 ## Choose what’s on your map
 

@@ -2,7 +2,7 @@ local addonName, PC = ...
 local T = PC.Translate or function(text) return text end
 
 PC.name = "PahnsCodex"
-PC.version = "1.0.2-beta.2"
+PC.version = "1.0.2-beta.3"
 PC.title = PC.name .. " " .. PC.version
 PC.modules = {}
 PC.events = {}
@@ -244,6 +244,8 @@ function PC:InitializeDatabase()
     local saved = PahnsCodexDB
     if type(saved.settings) ~= "table" then saved.settings = {} end
     if type(saved.characters) ~= "table" then saved.characters = {} end
+    -- Older profiles used a single flag for all versions.
+    if type(saved.commandHintPrinted) ~= "table" then saved.commandHintPrinted = {} end
     MergeDefaults(saved.settings, defaults)
     if saved.backgroundPresentationVersion~=1 then
         -- Reduce the former defaults once; keep deliberately adjusted values.
@@ -429,10 +431,11 @@ function PC:DebugText()
     return table.concat(lines, "\n")
 end
 
-function PC:Print(message)
-    if DEFAULT_CHAT_FRAME and DEFAULT_CHAT_FRAME.AddMessage then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100" .. self.name .. "|r " .. U.Text(message))
-        return true
+function PC:Print(message, frame)
+    frame = frame or DEFAULT_CHAT_FRAME
+    if frame and type(frame.AddMessage) == "function" then
+        local result = frame:AddMessage("|cffffd100" .. self.name .. "|r " .. U.Text(message))
+        return U.IsPublic(result) and result ~= false
     end
 end
 
