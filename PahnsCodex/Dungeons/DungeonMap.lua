@@ -376,8 +376,7 @@ function DungeonMap:EnsureOverlay()
     self.background = background
     overlay:Hide()
     self.overlay = overlay
-    -- The launch action belongs to the map filter. Create only a lazy return
-    -- control for the hosted view, at its requested lower-right position.
+    -- The map filter opens this view. The return button belongs to the overlay.
     local button=CreateFrame("Button","PahnsCodexDungeonMapReturnButton",overlay,"UIPanelButtonTemplate")
     button:SetSize(92,20)
     button:SetPoint("BOTTOMRIGHT",overlay,"BOTTOMRIGHT",-12,12)

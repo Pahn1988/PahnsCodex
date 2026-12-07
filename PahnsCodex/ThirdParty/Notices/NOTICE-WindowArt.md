@@ -1,8 +1,7 @@
 # PahnsCodex window backgrounds
 
 The three optional backgrounds in `Media/Windows` are original fantasy
-environment images generated with OpenAI image_gen for PahnsCodex and approved
-by the project owner on 29 November 2026. They are not official Blizzard art,
+environment images generated with OpenAI image_gen for PahnsCodex. They are not official Blizzard art,
 copied addon assets, game maps or screenshots of specific instances.
 
 Quests uses a woodland adventurer camp, Recipes a craftsman's workshop,

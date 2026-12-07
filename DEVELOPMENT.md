@@ -26,6 +26,8 @@ The suite includes the zone audit. Run `python tools/audit_zone_layers.py` separ
 | Quest objectives, recipes, training and cooldowns | [Quests](PahnsCodex/Quests/) and [Professions](PahnsCodex/Professions/) |
 | Dungeon Guide, floor maps and player position | [Dungeons](PahnsCodex/Dungeons/) |
 
+Use comments to explain implementation choices and test descriptions to state the expected behavior.
+
 Keep `PahnMapsDB` in the migration code so older profiles still load. LibDataBroker also uses the key `PahnMaps` to preserve existing display placements.
 
 ## Change text or data

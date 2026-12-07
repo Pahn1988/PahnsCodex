@@ -1,18 +1,17 @@
 # PahnsCodex class backgrounds
 
 The nine optional class backgrounds in `Media/Classes` were generated with
-OpenAI image_gen for PahnsCodex, from the project owner's approved visual brief.
+OpenAI image_gen for PahnsCodex.
 They are original generated fantasy environment illustrations, not official
 Blizzard artwork, screenshots, extracts from other addons or downloaded web art.
-The green druid scene, natural hunter camp, shaman and warlock retain their
-previously approved images. Beta 11 replaces the priest, paladin, warrior and
-rogue scenes and uses the final cleaned, detail-restored mage library accepted
-by the owner on 29 November 2026. The original overview is a historical motif
-reference; the five selections in `selected-beta11.json` supersede its panels.
+The druid, hunter, shaman and warlock scenes use the original designs.
+Beta 11 introduced new priest, paladin, warrior and rogue scenes and a
+restored mage library. The five entries in `selected-beta11.json` identify
+the final artwork for those classes.
 The preceding images remain in the stored Beta 10 source archive.
 
 The production backgrounds contain no captions, borders or UI controls. Their
-full-resolution PNG sources, initial overview and generation/edit prompts
+full-resolution PNG sources, initial overview and scene descriptions
 are retained in `artwork/class-backgrounds` in the complete source archive.
 They are not installed or decoded by the addon. The runtime uses only the
 matching 1024x1024 opaque BLP2/DXT1 file, with a complete mip chain, and one

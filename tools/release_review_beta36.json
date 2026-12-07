@@ -176,8 +176,8 @@
   },
   "minimapDesign": {
     "runtimeChanged": false,
-    "approved": "Black disc, gold P, brushed gold ring from selected concept 2",
-    "pending": "P font: latest numbered glyph-only sheet 1\u201312; no selected design installed"
+    "approved": "Black disc, gold P and brushed gold ring",
+    "pending": "Minimap letterform update pending"
   },
-  "releaseStatus": "Complete Beta 36 installation requested by user after repeated download failures."
+  "releaseStatus": "Beta 36 installation package."
 }

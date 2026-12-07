@@ -336,11 +336,11 @@ do
     equal(state.chat,0,"login is silent")
     equal(PC.db.questDisplayMode,"active","active quest mode default")
     equal(PC.db.recipeDisplayMode,"missing","default hides only recipes positively known by this character")
-    equal(PC.db.showSources,true,"requested zone recipe-source layer enabled")
-    check(PC.db.revealFog,"requested default displays unexplored geography")
-    check(PC.db.showMinimapButton,"requested minimap launcher starts enabled")
+    equal(PC.db.showSources,true,"zone recipe sources are enabled by default")
+    check(PC.db.revealFog,"unexplored geography is visible by default")
+    check(PC.db.showMinimapButton,"minimap button is enabled by default")
     equal(PC.db.minimapButtonAngle,225,"minimap launcher has a finite initial position")
-    check(PC.db.trainerClassBackground,"requested class illustration is available as an optional setting")
+    check(PC.db.trainerClassBackground,"class backgrounds are enabled by default")
     check(PC.db.windowBackgrounds,"neutral window scenes are optional and start enabled")
     equal(PC.db.windowBackgroundBrightness,1,"neutral scenes keep original colors")
     equal(PC.db.backgroundSaturation,1,"image opacity controls the default prominence")
@@ -364,7 +364,7 @@ end
 do
     local saved={settings={revealFog=false},characters={}}
     local PC=setup(saved)
-    check(PC.db.revealFog,"pre-beta4 default receives the requested reveal presentation once")
+    check(PC.db.revealFog,"profiles predating Beta 4 enable the unexplored overlay once")
     equal(saved.fogPresentationVersion,1,"initial reveal migration is recorded")
     check(PC:SetSetting("revealFog",false),"revealing the map remains optional")
     PC=setup(saved)
@@ -375,7 +375,7 @@ end
 do
     local saved={settings={questDisplayMode="watched",questCurrentZoneOnly=true},characters={}}
     local PC,state=setup(saved)
-    equal(PC.db.questDisplayMode,"active","older narrow quest view receives the requested complete active view once")
+    equal(PC.db.questDisplayMode,"active","older profiles migrate to the full active-quest view")
     check(not PC.db.questCurrentZoneOnly,"initial quest migration permits other viewed zones")
     equal(state.calls,0,"restoring the display never changes native tracking")
     PC:SetSetting("questDisplayMode","selected")
@@ -1629,7 +1629,7 @@ do
     PahnsCodexMapPinMixin.OnMouseEnter({record=record})
     for _,line in ipairs(lines)do
         check(not line:find("Click to",1,true),"quest tooltip contains no navigation or pin instruction")
-        check(not line:find("recorded source",1,true),"requested source-navigation tooltip text is removed")
+        check(not line:find("recorded source",1,true),"quest tooltips omit recorded-source instructions")
     end
     PahnsCodexMapPinMixin.OnMouseClickAction({record=record},"LeftButton");flush()
     check(not PC.UI.frame or not PC.UI.frame:IsShown(),"a whole source area leaves the addon closed")
@@ -1714,12 +1714,12 @@ do
             end
         end
     end
-    local screenshotIcons={
+    local expectedProductIcons={
         [12081]=133131, [7934]=134437, [1263082]=3622205, [1263056]=986482, [23664]=132560, [23665]=135044,
         [1301541]=7758826, [1301465]=7758823, [1301468]=7758825, [1301469]=7758819, [1301463]=7758822,
     }
     C_Spell={GetSpellTexture=function()return 136235 end}
-    for id,icon in pairs(screenshotIcons) do
+    for id,icon in pairs(expectedProductIcons) do
         equal(ui:GetRecipeTexture(p.data.recipes[id]),icon,"actual equipment, consumable or device icon, recipe "..id)
     end
     local entry=p.data.recipes[1301541]

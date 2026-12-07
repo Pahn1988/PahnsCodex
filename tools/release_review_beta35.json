@@ -5,7 +5,7 @@
   "baselineSourceSHA256": "0011b26134c16eb08ff97915c74674862b79b034d0fa5d607e7d39becf402dde",
   "scope": [
     "Local offer placement",
-    "One requested account-wide learned profession cooldown subview",
+    "Account-wide view of learned profession cooldowns",
     "English addon-owned text across the addon",
     "Repeated-tab memory allocation",
     "Foreign-continent quest distance and false arrival",
@@ -86,7 +86,7 @@
         "cycles": 61
       }
     ],
-    "meaning": "A bounded minimal row cache costs about 0.93 MiB retained in this fixture; repeated reopening allocates about 98.45% less. These are isolated host figures, not the user WoW counter."
+    "meaning": "A bounded minimal row cache costs about 0.93 MiB retained in this fixture; repeated reopening allocates about 98.45% less. The measurements come from the standalone test process."
   },
   "limitations": [
     "Live taint test remains required after restart; existing runtime taint cannot be erased by merely closing the map.",

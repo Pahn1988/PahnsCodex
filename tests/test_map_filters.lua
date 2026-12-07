@@ -366,7 +366,7 @@ do
     local count=0
     for _,row in ipairs(root.children)do if row.kind=="checkbox"then count=count+1 end end
     equal(count,13,"native main view includes separate inn and flight point checkboxes")
-    check(find(root,"Zone level range")and find(root,"Fishing skill")and find(root,"Unexplored map areas"),"requested zone and unexplored layers are directly accessible")
+    check(find(root,"Zone level range")and find(root,"Fishing skill")and find(root,"Unexplored map areas"),"the root menu lists zone levels, fishing skill and unexplored areas")
     local recipes=find(root,"Recipe display")
     equal(recipes.kind,"button","recipe submenu is a native description, not a window tab")
     equal(#recipes.children,2,"native child menu has the two supported recipe modes")
@@ -628,7 +628,7 @@ do
     F.button.scripts.OnClick()
     equal(chooserCloses,1,"opening filters dismisses the previous own destination chooser")
     local menu=F.nativeMenu
-    check(menu and find(menu.root,"Quest objectives"),"clicking the visible icon opens the requested toggles directly")
+    check(menu and find(menu.root,"Quest objectives"),"clicking the filter icon opens the root menu")
     equal(state.sharedOpens,0,"direct click does not redirect into Blizzard's submenu")
     find(menu.root,"Quest objectives").callback()
     equal(PC.db.showQuests,false,"direct quest checkbox hides the own quest layer")

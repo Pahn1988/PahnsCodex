@@ -538,7 +538,7 @@ do
     check(PC.DungeonMap:Embed(native),"native high pin levels do not prevent embedding")
     check(PC.DungeonMap.overlay:GetFrameLevel()>2090,"owned opaque map overlay covers native pins without changing them")
     check(PC.Dungeons.frame:GetFrameLevel()>PC.DungeonMap.overlay:GetFrameLevel(),"owned dungeon content remains above its opaque background")
-    check(PC.DungeonMap.button:IsShown(),"full opaque map also has the requested lower-right return")
+    check(PC.DungeonMap.button:IsShown(),"the return button is visible on the opaque map")
     check(PC.DungeonMap.button:GetFrameLevel()>PC.Dungeons.frame:GetFrameLevel(),"return control stays above high-level dungeon content")
     check(PC.DungeonMap:ToggleView(),"filter action can restore the native map above a high pin stack")
     check(not PC.DungeonMap:IsEmbedded(),"explicit return clears the hosted view")

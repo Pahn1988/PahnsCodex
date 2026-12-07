@@ -137,6 +137,6 @@
   "apiReview": "tools/api_review_beta34.json",
   "raidReview": "tools/raid_loot_review_beta34.json",
   "guideReview": "tools/guide_runtime_review_beta34.json",
-  "delivery": "Corrected private source checkpoint and review report; no installation ZIP produced.",
+  "delivery": "Source snapshot and review report.",
   "sourceSnapshotIncludesReport": "docs/REVIEW_BETA33_2026-12-06.md"
 }

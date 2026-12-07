@@ -1565,7 +1565,7 @@ do
     PahnsCodexMapPinMixin.OnAcquired(pin,offer,PC.Map.provider)
     check(not pin.QuestBackground.shown and not pin.Selected.shown,"offer removes a recycled objective circle and selection ring")
     equal(pin.Icon.atlas,"QuestNormal","offer retains the plain exclamation icon")
-    equal(pin.width,26,"offer retains its requested smaller size")
+    equal(pin.width,26,"quest offer uses a 26-pixel marker")
     PahnsCodexMapPinMixin.OnMouseClickAction(pin,"LeftButton")
     equal(state.questSelected,401,"circle removal does not break the available quest action")
     active.isSelected=true

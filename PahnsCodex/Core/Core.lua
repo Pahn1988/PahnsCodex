@@ -278,16 +278,14 @@ function PC:InitializeDatabase()
         saved.zoneLayersVersion=1
     end
     if saved.questVisibilityVersion~=1 then
-        -- Restore the requested complete active-quest view once. Subsequent
-        -- deliberate watched/selected/current-zone choices remain persistent.
+        -- Migrate older profiles to the full active-quest view once.
         saved.settings.questDisplayMode="active"
         saved.settings.questCurrentZoneOnly=false
         saved.questVisibilityVersion=1
     end
     if not U.IsNumber(saved.settings.minimapButtonAngle) then saved.settings.minimapButtonAngle=225 end
     saved.settings.minimapButtonAngle=saved.settings.minimapButtonAngle%360
-    -- Beta 4's requested initial presentation reveals geography with a darker
-    -- unexplored overlay. This one-time migration never re-enables a later opt-out.
+    -- Enable the darker unexplored overlay once for profiles predating Beta 4.
     if saved.fogPresentationVersion~=1 then
         saved.settings.revealFog=true
         saved.fogPresentationVersion=1
