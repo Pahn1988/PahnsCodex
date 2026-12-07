@@ -112,7 +112,7 @@ newer.UI.commandHint:Hide(); newEvent("PLAYER_ENTERING_WORLD"); newEvent("UPDATE
 assert(#selectedLines==1)
 
 local future, futureState, login, drain=setup(account,nil,"enUS","Player-1-Alt")
-future.version="1.0.2"
+future.version=newer.version.."-next"
 SELECTED_CHAT_FRAME={IsVisible=function() return false end,AddMessage=function() error("hidden tab") end}
 login("PLAYER_ENTERING_WORLD"); drain()
 assert(futureState.chat==1 and account.commandHintPrinted[future.version] and account.commandHintPrinted[newer.version])

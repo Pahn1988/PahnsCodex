@@ -1,16 +1,23 @@
-**PahnsCodex 1.0.2-beta.3**
+**PahnsCodex 1.0.2**
 
 **Fixes:**
 
-\- Added a small, movable profession cooldown window. Enable it from Recipes → Profession cooldowns to see timers for all your characters.
+\- Added a small, movable window for profession cooldowns across your characters.
+Turn it on under Recipes → Profession cooldowns.
 
-\- The minimap button now stays available when all features are off. On first use and after each update, a small window shows /pcodex centered over the quest artwork. The command also appears in a visible chat window once per addon version across all your characters.
+\- The minimap button stays visible when all five features are turned off.
 
-\- Removed the addon-wide switch from Settings. Individual features keep their settings. Use WoW’s AddOns menu to turn PahnsCodex off.
+\- A small window shows /pcodex on first use and after each update.
+The command also appears in chat once per addon version across all your characters.
 
-\- The Trainers tab now checks both specializations and remembers purchased class spell ranks when showing which skills are still available to learn.
+\- Removed “Enable PahnsCodex” from Settings. You can still toggle each feature
+individually or turn off the whole addon under Esc → AddOns.
 
-\- Renamed the infotext source to PahnsCodex. The main window and infotext tooltip now show the installed addon version beside the name.
+\- Fixed purchased class spell ranks appearing as available in the Trainers tab.
+It now checks both specializations and remembers the ranks you have learned.
+
+\- Renamed the infotext source from PahnMaps to PahnsCodex. The main window and
+the infotext tooltip now show the installed addon version.
 
 **PahnsCodex 1.0.1**
 
