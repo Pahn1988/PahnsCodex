@@ -35,17 +35,19 @@ Keep `PahnMapsDB` in the migration code so older profiles still load. Use the cu
 - **Interface text.** Use the English string as the key. Add it to [`localization_keys.json`](tools/localization_keys.json) and edit [the translation table](tools/localization_translations.tsv). [German and Russian overrides](tools/localization_de_ru.tsv) take precedence. Run `python tools/compile_locales.py` and commit the updated catalogs in [`Locales/`](PahnsCodex/Locales/).
 - **Game data.** Find the source and import instructions in the [third-party credits](PahnsCodex/ThirdParty/README.md). Update the inputs and rerun the matching importer in [`tools/`](tools/) to regenerate the affected files in [`Data/`](PahnsCodex/Data/).
 
-## Publish an update to CurseForge and Wago
+## Build packages
 
-The GitHub release workflow builds one player ZIP for both platforms. In **Settings → Secrets and variables → Actions**, add the [CurseForge upload token](https://authors.curseforge.com/#/account/api-tokens) as `CF_API_TOKEN` and the [Wago developer API key](https://addons.wago.io/account/apikeys) as `WAGO_API_TOKEN`.
+Run `python tools/build.py --install-only` to create the player ZIP in `../deliverables/`. Omit `--install-only` to also create a source ZIP. Build from a clean checkout: the source archive includes untracked files. Both packages retain the license and third-party notices.
 
-1. Set the same addon version in [`PahnsCodex.toc`](PahnsCodex/PahnsCodex.toc) and `PC.version` in [`Core.lua`](PahnsCodex/Core/Core.lua). The TOC’s **Interface** number identifies the supported WoW Forever patch.
-2. Test the changes in WoW, commit them and push with GitHub Desktop. To test a fresh install locally, run `python tools/build.py --install-only` and use the player ZIP in `../deliverables/`.
-3. Keep the newest release at the top of [CHANGELOG.md](CHANGELOG.md), followed by the earlier releases. Use bold version and **Fixes:** headings, with a literal hyphen before each in-game change. On GitHub, open **Releases → Draft a new release** and tag the tested commit with `v` followed by the addon version, for example `v1.0.1`. Paste the full Markdown changelog into the release notes and select **Publish release**.
-4. Open **Actions → Publish to CurseForge and Wago**. After tests and packaging, two jobs send the same ZIP and patch notes to [CurseForge](https://www.curseforge.com/wow/addons/pahnscodex) and [Wago](https://addons.wago.io/addons/pahnscodex). Check the file status in the respective developer dashboard.
+## Release automation
 
-The workflow skips `v1.0.0` and prereleases. If a submission loses its connection, check the affected platform for the new version. If the file is absent, use **Re-run failed jobs** on GitHub to retry that platform.
+The [release workflow](.github/workflows/curseforge.yml) runs when a stable GitHub release is published. Its `vX.Y.Z` tag must match the addon version in [`PahnsCodex.toc`](PahnsCodex/PahnsCodex.toc) and `PC.version` in [`Core.lua`](PahnsCodex/Core/Core.lua). The TOC’s **Interface** number identifies the supported WoW Forever patch.
 
-If both uploads were skipped before submission and the workflow has since been fixed, select **Actions → Publish to CurseForge and Wago → Run workflow** on `main` and enter the published release tag. The workflow builds the tagged addon and uses the notes from that release.
+Publishing requires these repository Actions secrets:
 
-To build a separate source ZIP locally, run `python tools/build.py` from a clean checkout. It includes untracked files. Keep the license and third-party notices with both packages.
+- `CF_API_TOKEN`: [CurseForge upload token](https://authors.curseforge.com/#/account/api-tokens).
+- `WAGO_API_TOKEN`: [Wago developer API key](https://addons.wago.io/account/apikeys).
+
+The workflow tests the addon, builds one player ZIP and uploads the same archive and GitHub release notes to [CurseForge](https://www.curseforge.com/wow/addons/pahnscodex) and [Wago](https://addons.wago.io/addons/pahnscodex). Platform uploads run as separate jobs.
+
+The `workflow_dispatch` input `tag` accepts an existing published stable release tag to rerun the workflow. Check each platform for an accepted upload before retrying a submission whose outcome is uncertain.
