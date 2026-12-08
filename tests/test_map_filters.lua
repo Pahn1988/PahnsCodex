@@ -8,7 +8,7 @@ end
 local function equal(actual,expected,message)
     check(actual==expected,(message or "mismatch")..": "..tostring(actual).." ~= "..tostring(expected))
 end
-local display={"quietView","showQuests","showAvailableQuests","showPins","showInns","showFlightPoints","showPinCounts","showSources","showDungeonBosses","showMinimapPins","showLevels","showFishing","revealFog","questCurrentZoneOnly"}
+local display={"quietView","showQuests","showAvailableQuests","showPins","showInns","showFlightPoints","showPinCounts","showSources","showDungeonBosses","showMinimapPins","showLevels","showFishing","revealFog","questCurrentZoneOnly","showQuestOverview","showTurninOverview"}
 local sources={"showVendorSources","showTrainerSources","showDropSources","showQuestSources","showObjectSources"}
 
 local function setup(settings,options)

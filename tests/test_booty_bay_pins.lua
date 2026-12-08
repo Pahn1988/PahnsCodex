@@ -65,7 +65,8 @@ local function inspect(w,z,scale,ui,native)
         end
         if pin.kind=="quest" or pin.kind=="trainer" or pin.kind=="vendor" then
             if pin.kind=="quest" then
-                check(button:GetWidth()==(pin.stage=="available" and 26 or 32)*scale,"no shrinking quests")
+                check(button:GetWidth()==(pin.stage=="turnin" and 18 or pin.stage=="available" and 26 or 32)*scale,
+                    "quest objectives retain their size while turn-ins use small question marks")
             else
                 check(math.abs(button:GetWidth()-4-14*scale)<1e-8,"all source symbols have equal size")
             end

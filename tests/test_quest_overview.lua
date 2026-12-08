@@ -1,0 +1,169 @@
+-- Overview markers retain actual zone destinations and the existing eligibility rules.
+local checks=0
+local function check(value,message)checks=checks+1;assert(value,message)end
+local function equal(a,b,message)check(a==b,message..": "..tostring(a).." / "..tostring(b))end
+local function near(a,b,message)check(math.abs(a-b)<.000001,message)end
+local file=assert(io.open("tests/test_integration.lua"));local source=file:read("*a");file:close()
+local make=assert(loadstring(source:sub(1,assert(source:find("\ndo\n",1,true))-1).."\nreturn setup"))()
+local OPEN,REMOTE,CHAIN,OTHER,TURNIN,ACTIVE,PRE=900101,900102,900103,900104,900105,900106,900107
+
+local function setup()
+    local PC,s,event,flush=make()
+    s.mapID,s.playerLevel,s.done=1429,20,{}
+    s.offers,s.childrenReads,s.rectReads=0,0,0
+    PC.Data.TravelZonesByContinent={[1415]={1429,1436},[1414]={1411}}
+    local catalog={}
+    local function quest(id,map,x,y)
+        catalog[id]={name="Quest "..id,level=15,minLevel=10,coverage="reference",starts={},ends={},objectives={},
+            referenceStarts={{mapID=map,x=x,y=y,npcID=id,reference=true,source="LibQuestDB"}}}
+        return catalog[id]
+    end
+    quest(OPEN,1429,.2,.3)
+    quest(REMOTE,1436,.4,.5)
+    quest(CHAIN,1436,.6,.7).preQuestSingle={PRE}
+    quest(OTHER,1411,.5,.5)
+    quest(ACTIVE,1429,.1,.1)
+    quest(900108,1429,.2,.4).minLevel=40
+    quest(900109,1429,.2,.5).requiredFaction="Horde"
+    quest(900110,1429,.2,.6).requiredClasses=128
+    quest(900111,1429,.2,.7);s.done[900111]=true
+    catalog[TURNIN]={name="Hand in",coverage="reference",starts={},ends={},objectives={},
+        referenceEnds={{mapID=1436,x=.8,y=.25,npcID=500,reference=true,source="LibQuestDB"}}}
+    PC.Data.Quests=catalog
+    PC.Data.QuestStarterIndex,PC.Data.QuestOverviewStarterIndex=nil,nil
+    local rows={{questID=TURNIN,title="Hand in",isHeader=false,isHidden=false},
+        {questID=ACTIVE,title="Still active",isHeader=false,isHidden=false}}
+    C_QuestLog.GetNumQuestLogEntries=function()return #rows end
+    C_QuestLog.GetInfo=function(i)return rows[i]end
+    C_QuestLog.IsComplete=function(id)return id==TURNIN end
+    C_QuestLog.GetQuestObjectives=function(id)return{{text="Objective",type="item",finished=id==TURNIN}}end
+    C_QuestLog.IsQuestFlaggedCompleted=function(id)return s.done[id]==true end
+    C_QuestLog.IsQuestTrivial=function()return false end
+    C_QuestLog.GetQuestsOnMap=function()s.offers=s.offers+1;return{}end
+    C_QuestLog.GetNextWaypoint,C_QuestLog.GetNextWaypointForMap=nil,nil
+    UnitClass=function()return "Warrior","WARRIOR",1 end
+    UnitFactionGroup=function()return "Alliance"end
+    C_Map.GetMapInfo=function(id)return{mapID=id,name="Map "..id,mapType=id==947 and 1 or(id==1415 or id==1414)and 2 or 3}end
+    C_Map.GetMapChildrenInfo=function(id,kind,recursive)
+        s.childrenReads=s.childrenReads+1
+        check(kind==3 and recursive==true,"overview requests public zone children")
+        local maps=id==947 and{1429,1436,1411}or PC.Data.TravelZonesByContinent[id]or{}
+        local result={};for _,map in ipairs(maps)do result[#result+1]={mapID=map,mapType=3}end
+        return result
+    end
+    local rects={
+        [1415]={[1429]={.1,.3,.2,.6},[1436]={.4,.6,.5,.9}},
+        [1414]={[1411]={.3,.5,.1,.4}},
+        [947]={[1429]={.1,.2,.2,.3},[1436]={.3,.4,.4,.5},[1411]={.7,.8,.2,.4}},
+    }
+    C_Map.GetMapRectOnMap=function(zone,map)
+        s.rectReads=s.rectReads+1
+        local r=rects[map]and rects[map][zone];if r then return unpack(r)end
+    end
+    event("QUEST_LOG_UPDATE");flush()
+    return PC,s,event,flush,rects
+end
+
+local function byID(entries)
+    local result={}
+    for _,point in ipairs(entries)do if point.questID then result[point.questID]=point end end
+    return result
+end
+
+do
+    local PC,s,event,flush=setup()
+    local Q=PC.Quests
+    equal(#Q:GetEntries(1415),0,"overview starts optional")
+    equal(s.childrenReads+s.rectReads,0,"disabled overview does no zone geometry scan")
+    PC:SetSetting("showQuestOverview",true);flush()
+    local entries=Q:GetEntries(1415)
+    local points=byID(entries)
+    check(points[OPEN]and points[REMOTE],"offers from both zones appear without visiting either zone map")
+    equal(#entries,2,"level, faction, class, completion and prerequisites still filter offers")
+    check(not points[CHAIN]and not points[OTHER]and not points[ACTIVE],"locked, other-continent and accepted quests stay out")
+    near(points[OPEN].x,.14,"zone X projects onto the continent")
+    near(points[OPEN].y,.32,"zone Y projects onto the continent")
+    equal(points[REMOTE].zoneDestination.mapID,1436,"remote quest keeps its actual zone")
+    near(points[REMOTE].zoneDestination.x,.4,"remote quest keeps its actual coordinate")
+    check(points[OPEN].reference and not points[OPEN].confirmed,"reference positions do not claim live confirmation")
+    local reads=s.childrenReads+s.rectReads+s.offers
+    Q:GetEntries(1415)
+    equal(s.childrenReads+s.rectReads+s.offers,reads,"unchanged overview reuses geometry and eligibility results")
+    check(Q:Select(REMOTE),"a remote overview quest can be selected")
+    equal(Q.explicitQuestID,REMOTE,"overview selection keeps the clicked quest ID")
+    equal(Q:GetEntries(1415)[2].isSelected,true,"selection updates without rebuilding the overview")
+    equal(s.calls,0,"overview selection starts no navigation")
+    local other=byID(Q:GetEntries(1414))
+    check(other[OTHER]and not other[OPEN],"the other continent has its own quest positions")
+    local world=byID(Q:GetEntries(947))
+    check(world[OPEN]and world[REMOTE]and world[OTHER],"the world overview can show both continents")
+    near(world[OPEN].x,.12,"world geometry is separate from cached continent geometry")
+    near(world[OPEN].y,.23,"world projection uses its own rectangle")
+    near(PC.Data.Quests[OPEN].referenceStarts[1].x,.2,"overview never overwrites source coordinates")
+    PC:SetSetting("questCurrentZoneOnly",true);flush()
+    equal(#Q:GetEntries(1415),1,"current-zone filtering applies within the overview")
+    PC:SetSetting("questCurrentZoneOnly",false);flush()
+    s.done[PRE]=true;event("QUEST_TURNED_IN");flush()
+    check(byID(Q:GetEntries(1415))[CHAIN],"completing a prerequisite unlocks its overview marker")
+    s.done[OPEN]=true;event("QUEST_TURNED_IN");flush()
+    check(not byID(Q:GetEntries(1415))[OPEN],"completed offers disappear on quest state changes")
+end
+
+do
+    local PC,s,event,flush=setup()
+    PC:SetSetting("showTurninOverview",true);flush()
+    local points=PC.Quests:GetEntries(1415)
+    equal(#points,1,"turn-ins can be enabled separately from offers")
+    equal(points[1].questID,TURNIN,"only completed accepted quests get question marks")
+    equal(points[1].stage,"turnin","turn-in retains its distinct quest stage")
+    equal(points[1].zoneDestination.mapID,1436,"turn-in opens its own zone rather than the continent coordinate")
+    near(points[1].x,.56,"turn-in reference projects onto the continent")
+    PC:SetSetting("showQuests",false);flush()
+    equal(#PC.Quests:GetEntries(1415),0,"master quest-destination visibility also hides overview turn-ins")
+    PC:SetSetting("showQuests",true);PC:SetSetting("enableQuests",false);flush()
+    equal(#PC.Quests:GetEntries(1415),0,"the disabled quest feature produces no overview pins")
+end
+
+do
+    local PC,s,event,flush=setup()
+    PC:SetSetting("showQuestOverview",true);PC:SetSetting("showTurninOverview",true);flush()
+    OpenWorldMap(1415);PC.Map:RefreshPins();flush()
+    local points=byID(s.mapCanvas.acquisitions)
+    check(points[OPEN]and points[REMOTE]and points[TURNIN],"the actual provider renders optional reference markers")
+    local offered,turnin
+    for i,point in ipairs(s.mapCanvas.acquisitions)do
+        if point.questID==OPEN then offered=PC.Map.buttons[i]end
+        if point.questID==TURNIN then turnin=PC.Map.buttons[i]end
+    end
+    equal(offered:GetWidth(),18,"overview offer is a small exclamation mark")
+    equal(turnin:GetWidth(),18,"overview turn-in is a small question mark")
+    PahnsCodexMapPinMixin.OnMouseClickAction(offered,"LeftButton");flush()
+    equal(PC.Quests.explicitQuestID,OPEN,"rendered overview button keeps quest selection")
+    equal(s.mapOpened,1415,"a quest marker click does not force the player into its zone")
+    check(PC.Quests:ShowOnMap(OPEN),"explicit show-on-map can inspect its referenced zone destination")
+    flush()
+    equal(s.mapOpened,1429,"explicit inspection uses the source zone")
+    local preview
+    for _,point in ipairs(s.mapCanvas.acquisitions)do if point.isPreview and point.questID==OPEN then preview=point end end
+    check(preview~=nil,"the deliberate source preview remains visible on its zone map")
+    equal(s.calls,0,"rendering and inspection create no route or waypoint")
+    equal(#s.errors,0,"overview rendering stays error-free")
+end
+
+do
+    local PC,s,event,flush=setup()
+    PC:SetSetting("showQuestOverview",true);flush()
+    C_QuestLog.GetQuestsOnMap=function(zone)
+        if zone==1429 then return{{questID=OPEN,mapID=zone,x=.9,y=.1,isQuestStart=true}}end
+        return{}
+    end
+    local points=byID(PC.Quests:GetEntries(1415))
+    near(points[OPEN].x,.28,"native quest starts take priority over catalog references")
+    check(points[OPEN].confirmed and not points[OPEN].reference,"native starts retain their stronger evidence")
+    s.combat=true
+    equal(#PC.Quests:GetEntries(1415),0,"overview reads and rendering stop in combat")
+    s.combat=false;s.inside=true
+    equal(#PC.Quests:GetEntries(1415),0,"outdoor overview positions are not read inside a dungeon")
+end
+
+print("Quest overview: "..checks.." assertions passed")

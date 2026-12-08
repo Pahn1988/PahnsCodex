@@ -10,6 +10,7 @@ def expand_points(data: dict) -> dict:
     bank = data.pop("QuestPointBank", None)
     fields = data.pop("QuestPointFields", None)
     data.pop("QuestStarterIndex", None)
+    data.pop("QuestOverviewStarterIndex", None)
     data.pop("QuestPointCount", None)
     if bank is None:
         return data
@@ -37,8 +38,8 @@ def expand_points(data: dict) -> dict:
             rows[key] = points[identifier]
 
     for quest in data.get("Quests", {}).values():
-        expand_list(quest.get("starts"))
-        expand_list(quest.get("ends"))
+        for key in ("starts", "ends", "referenceStarts", "referenceEnds"):
+            expand_list(quest.get(key))
         for objective in quest.get("objectives", {}).values():
             expand_list(objective.get("points"))
     return data
@@ -53,7 +54,7 @@ def pack_points(data: dict) -> tuple[dict, str]:
     memo, fields, field_keys, packed = {}, {}, {}, []
     point_lists = set()
     for quest in data.get("Quests", {}).values():
-        for key in ("starts", "ends"):
+        for key in ("starts", "ends", "referenceStarts", "referenceEnds"):
             if isinstance(quest.get(key), (dict, list, tuple)):
                 point_lists.add(id(quest[key]))
         objectives=quest.get("objectives", {})
@@ -92,7 +93,7 @@ def pack_points(data: dict) -> tuple[dict, str]:
 
     # Generate the starter lookup from original facts, without decoding points
     # or scanning every quest after login.
-    index = {}
+    index, overview_index = {}, {}
     for identifier, quest in sorted(data.get("Quests", {}).items()):
         if quest.get("hidden"):
             continue
@@ -100,14 +101,20 @@ def pack_points(data: dict) -> tuple[dict, str]:
         starts = starts.values() if isinstance(starts, dict) else starts
         for map_id in sorted({p["mapID"] for p in starts if isinstance(p, dict) and "mapID" in p}):
             index.setdefault(map_id, []).append(identifier)
+        references=quest.get("referenceStarts", {})
+        references=references.values() if isinstance(references,dict) else references
+        for map_id in sorted({p["mapID"] for p in references if isinstance(p,dict) and "mapID" in p}):
+            overview_index.setdefault(map_id, []).append(identifier)
     result = visit(data)
     result["QuestPointFields"] = fields
     result["QuestStarterIndex"] = index
+    result["QuestOverviewStarterIndex"] = {map_id:sorted(set(index.get(map_id,[])+overview_index.get(map_id,[])))
+        for map_id in sorted(set(index)|set(overview_index))}
     return result, "".join(packed)
 
 
 def confirmed_catalog(data: dict) -> dict:
-    """Shipping catalog: keep metadata; exclude unconfirmed target placements."""
+    """Keep confirmed targets and separate opt-in questgiver/finisher references."""
     import copy
     result=copy.deepcopy(data)
     removed=0
@@ -119,8 +126,13 @@ def confirmed_catalog(data: dict) -> dict:
             kept=[p for p in values if p.get("confirmed") is True or observed and p.get("reference") is not True]
             removed+=len(values)-len(kept)
             return {i:p for i,p in enumerate(kept,1)}
-        quest["starts"]=confirmed(quest.get("starts",{}))
-        quest["ends"]=confirmed(quest.get("ends",{}))
+        for key,reference_key in (("starts","referenceStarts"),("ends","referenceEnds")):
+            rows=quest.get(key,{})
+            values=list(rows.values()) if isinstance(rows,dict) else list(rows)
+            references=[p for p in values if not (p.get("confirmed") is True or observed and p.get("reference") is not True)]
+            if references:
+                quest[reference_key]={i:p for i,p in enumerate(references,1)}
+            quest[key]=confirmed(rows)
         objectives=quest.get("objectives",{})
         for objective in (objectives.values() if isinstance(objectives,dict) else objectives):
             objective["points"]=confirmed(objective.get("points",{}))
@@ -133,4 +145,7 @@ def confirmed_catalog(data: dict) -> dict:
         counts["questsWithObjectivePoints"]+=any(o.get("points") for o in (objectives.values() if isinstance(objectives,dict) else objectives))
     result["QuestCatalog"]["sourceLocationCoverage"]=result["QuestCatalog"].get("locationCoverage",{})
     result["QuestCatalog"]["locationCoverage"]=counts
+    result["QuestCatalog"]["overviewLocationCoverage"]={
+        "questsWithReferencedStarts":sum(bool(q.get("referenceStarts")) for q in result.get("Quests",{}).values()),
+        "questsWithReferencedEnds":sum(bool(q.get("referenceEnds")) for q in result.get("Quests",{}).values())}
     return result

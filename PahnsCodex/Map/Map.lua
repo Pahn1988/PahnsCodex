@@ -112,6 +112,10 @@ local function SetPinIcon(icon, record)
         end
         if drawn then return nil,info end
     end
+    if record.kind=="quest" and (record.stage=="available" or record.stage=="turnin") then
+        icon:SetTexture(record.stage=="turnin" and "Interface\\GossipFrame\\ActiveQuestIcon" or "Interface\\GossipFrame\\AvailableQuestIcon")
+        return
+    end
     icon:SetTexture(icons[record.kind] or icons.waypoint)
 end
 
@@ -131,7 +135,10 @@ local function KindLabel(kind)
 end
 
 local function PinSize(record,scale)
-    if record.kind=="quest" then return (record.stage=="available" and 26 or 32)*scale end
+    if record.kind=="quest" then
+        if record.isOverview or record.stage=="turnin" or record.stage=="available" and PC.db.showQuestOverview==true then return 18*scale end
+        return (record.stage=="available" and 26 or 32)*scale
+    end
     if record.kind=="entrance" or record.kind=="dungeon" then return 32*scale end
     -- MapPins.xml insets the texture by two units on each side.
     if record.kind=="trainer" or record.kind=="vendor" or Map.travelFilters[record.kind] then return (PC.professionIconSize or 14)*scale+4 end
@@ -147,7 +154,11 @@ end
 local function PinRecord(entry, mapID, waypoint)
     if not Public(entry) or type(entry) ~= "table" then return end
     if not Public(entry.confirmed) or not Public(entry.reference) then return end
-    if not waypoint and entry.confirmed~=true and (entry.reference==true or entry.confirmed==false) then return end
+    local overviewSource=Text(entry.kind)=="quest" and Number(entry.questID) and entry.questID>0
+        and Public(entry.overviewSource) and entry.overviewSource==true and Enabled("enableQuests")
+        and (Text(entry.stage)=="available" and PC.db.showQuestOverview==true
+            or Text(entry.stage)=="turnin" and PC.db.showTurninOverview==true)
+    if not waypoint and not overviewSource and entry.confirmed~=true and (entry.reference==true or entry.confirmed==false) then return end
     if not Number(entry.mapID) or entry.mapID ~= mapID then return end
     if not Number(entry.x) or not Number(entry.y) then return end
     if entry.x < 0 or entry.x > 1 or entry.y < 0 or entry.y > 1 then return end
@@ -163,9 +174,11 @@ local function PinRecord(entry, mapID, waypoint)
         isActive = Public(entry.isActive) and entry.isActive == true or false,
         isSelected = kind == "quest" and Public(entry.isSelected) and entry.isSelected == true or false,
         details = {},
+        isOverview=Public(entry.isOverview) and entry.isOverview==true or false,
+        overviewSource=overviewSource and true or false,
     }
     if Number(entry.questID) and entry.questID > 0 then result.questID = entry.questID end
-    if travelFilter then
+    if travelFilter or kind=="quest" then
         if Number(entry.nodeID) then result.nodeID = entry.nodeID end
         if Public(entry.zoneDestination) and type(entry.zoneDestination) == "table" then result.zoneDestination = entry.zoneDestination end
     end
@@ -222,7 +235,7 @@ function Pin:OnAcquired(record)
     local scale=PinScale()
     local size=PinSize(record,scale)
     local _,glyph=SetPinIcon(self.Icon,record)
-    local objective=record.kind=="quest" and record.stage~="available"
+    local objective=record.kind=="quest" and record.stage~="available" and record.stage~="turnin"
     local ring
     if self.QuestBackground then
         local drawn
@@ -659,9 +672,10 @@ function Map:QuestObjectivePins(entries)
             local objective=record.objectiveIndex or record.objectiveID or ""
             if record.stage=="available" or record.stage=="turnin" then objective=record.npcID or record.sourceID or "" end
             local key=quest and not record.nativeMethod and not record.isActive and not record.isPreview
-                and table.concat({quest,record.mapID,record.stage or "",record.objectiveType or "",objective},":")
+                and table.concat({quest,record.zoneDestination and record.zoneDestination.mapID or record.mapID,
+                    record.stage or "",record.objectiveType or "",objective},":")
             if record.stage=="available" and record.npcID and not record.isPreview and not record.isActive then
-                key=table.concat({"offer",record.mapID,record.npcID},":")
+                key=table.concat({"offer",record.zoneDestination and record.zoneDestination.mapID or record.mapID,record.npcID},":")
             end
             local group=key and groups[key]
             if group then group[#group+1]=record

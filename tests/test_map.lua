@@ -1572,7 +1572,9 @@ do
     equal(pin.Icon.atlas,"Quest-In-Progress-Icon-Brown","quest goal uses brown dots, never a waypoint arrow")
     active.stage="turnin"
     PahnsCodexMapPinMixin.OnAcquired(pin,active,PC.Map.provider)
-    check(pin.QuestBackground.shown and pin.Selected.shown,"active turn-in restores its original circle and selection glow")
+    check(not pin.QuestBackground.shown and not pin.Selected.shown,"turn-in uses a plain question mark without the objective circle or glow")
+    equal(pin.width,18,"quest turn-in uses a small marker like other map services")
+    equal(pin.Icon.atlas,"UI-QuestIcon-TurnIn-Normal","quest turn-in keeps the native question-mark artwork")
     PahnsCodexMapPinMixin.OnAcquired(pin,offer,PC.Map.provider)
     check(not pin.QuestBackground.shown and not pin.Selected.shown,"turn-in decorations cannot leak back into another offer")
     for _,scale in ipairs({1,1.5})do

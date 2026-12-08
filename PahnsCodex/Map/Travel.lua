@@ -1,17 +1,61 @@
 local _, PC = ...
 local Map, U = PC.Map, PC.Util
-local zoneBounds = {}
+local zoneBounds, overviewZones = {}, {}
 
 -- A zone belongs to one continent. Retry missing geometry when the map opens again.
 local function ZoneBounds(zoneID, continentID)
-    if zoneBounds[zoneID] then return zoneBounds[zoneID] end
+    local key=zoneID..":"..continentID
+    if zoneBounds[key] then return zoneBounds[key] end
     if not C_Map or type(C_Map.GetMapRectOnMap) ~= "function" then return end
     local ok, left, right, top, bottom = pcall(C_Map.GetMapRectOnMap, zoneID, continentID)
     if ok and U.IsNumber(left) and U.IsNumber(right) and U.IsNumber(top) and U.IsNumber(bottom)
         and left < right and top < bottom then
-        zoneBounds[zoneID] = {left=left, top=top, width=right-left, height=bottom-top}
-        return zoneBounds[zoneID]
+        zoneBounds[key] = {left=left, top=top, width=right-left, height=bottom-top}
+        return zoneBounds[key]
     end
+end
+
+function Map:GetOverviewZones(mapID)
+    local continentZones=PC.Data.TravelZonesByContinent and PC.Data.TravelZonesByContinent[mapID]
+    local ok,info=false,nil
+    if C_Map and type(C_Map.GetMapInfo)=="function"then ok,info=pcall(C_Map.GetMapInfo,mapID)end
+    local mapType=ok and U.IsPublic(info) and type(info)=="table" and info.mapType
+    if not continentZones and (not U.IsNumber(mapType) or mapType~=1 and mapType~=2) then return end
+    local childAPI=C_Map and C_Map.GetMapChildrenInfo
+    local cached=overviewZones[mapID]
+    if cached and cached.api==childAPI then return cached.zones end
+    local zones,seen={},{}
+    local function add(id)
+        if U.IsNumber(id) and id>0 and id%1==0 and not seen[id] then seen[id]=true;zones[#zones+1]=id end
+    end
+    if type(childAPI)=="function" then
+        local got,children=pcall(childAPI,mapID,3,true)
+        if got and U.IsPublic(children) and type(children)=="table" then
+            for index=1,math.min(#children,1000) do
+                local child=children[index]
+                if U.IsPublic(child) and type(child)=="table" then add(child.mapID) end
+            end
+        end
+    end
+    for _,id in ipairs(continentZones or {}) do add(id) end
+    if mapType==1 and #zones==0 then
+        for _,list in pairs(PC.Data.TravelZonesByContinent or {}) do for _,id in ipairs(list)do add(id)end end
+    end
+    table.sort(zones)
+    if #zones>0 then overviewZones[mapID]={api=childAPI,zones=zones} end
+    return zones
+end
+
+function Map:ProjectZonePoint(point,mapID)
+    local bounds=ZoneBounds(point.mapID,mapID)
+    if not bounds or not U.IsNumber(point.x) or not U.IsNumber(point.y) then return end
+    local x,y=bounds.left+point.x*bounds.width,bounds.top+point.y*bounds.height
+    if x<0 or x>1 or y<0 or y>1 then return end
+    local result={}
+    for key,value in pairs(point)do result[key]=value end
+    result.mapID,result.x,result.y=mapID,x,y
+    result.zoneDestination,result.isOverview=point,true
+    return result
 end
 
 local function PlaceName(service)

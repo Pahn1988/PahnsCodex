@@ -99,6 +99,10 @@ local recipeModes={
     {"all",T("All")},
 }
 local zoneLabel=T("Only in the current zone")
+local questOverviewOptions={
+    {"showQuestOverview",T("Available quests on overview maps")},
+    {"showTurninOverview",T("Quest turn-ins on overview maps")},
+}
 local settingsLabel=T("PahnsCodex settings")
 local positionLabel=T("My position")
 
@@ -279,6 +283,7 @@ function Filters:PopulateMenu(root)
     local quest=root:CreateButton(groups[1].label)
     Checkbox(quest,"questCurrentZoneOnly",zoneLabel)
     for _,option in ipairs(questModes) do Radio(quest,"questDisplayMode",option[1],option[2]) end
+    for _,option in ipairs(questOverviewOptions)do Checkbox(quest,option[1],option[2])end
     local source=root:CreateButton(groups[2].label)
     for _,option in ipairs(sources) do Checkbox(source,option[1],option[2]) end
     local recipe=root:CreateButton(groups[3].label)
@@ -369,7 +374,7 @@ function Filters:BuildFallback()
     for index,option in ipairs(display) do Choice(frame,option[1],option[2],-30-(index-1)*ROW_HEIGHT) end
     for index,group in ipairs(groups) do
         local id=group.id
-        local panel=Panel(nil,frame,id=="quests" and 126 or(id=="sources" and 166 or 112))
+        local panel=Panel(nil,frame,id=="quests" and 170 or(id=="sources" and 166 or 112))
         self.submenus[id]=panel
         Label(panel,group.label,12,-9,WIDTH-24,"GameFontNormal")
         local button=CreateFrame("Button",nil,frame)
@@ -395,6 +400,9 @@ function Filters:BuildFallback()
     Choice(self.submenus.quests,"questCurrentZoneOnly",zoneLabel,-30)
     for index,option in ipairs(questModes) do
         self.modeButtons[option[1]]=Choice(self.submenus.quests,"questDisplayMode",option[2],-30-index*ROW_HEIGHT,option[1])
+    end
+    for index,option in ipairs(questOverviewOptions)do
+        Choice(self.submenus.quests,option[1],option[2],-30-(#questModes+index)*ROW_HEIGHT)
     end
     for index,option in ipairs(sources) do Choice(self.submenus.sources,option[1],option[2],-30-(index-1)*ROW_HEIGHT) end
     for index,option in ipairs(recipeModes) do

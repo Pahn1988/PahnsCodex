@@ -39,7 +39,10 @@ New points retain source="AllTheThings", sourceDataset="DonData", the pinned
 DonData revision, locationReference="ATTReference" and reference=true.
 They are not live confirmation that a quest is currently offered to this
 character. A starter location is never used as its objective or turn-in.
-The supplement does not add unaccepted quest markers or change map filters.
+The optional quest overview uses these starter references only after checking
+the character's level, faction, completion and known quest requirements.
+Referenced positions remain labeled as database locations. A referenced
+starter is never promoted into an objective, finisher or live availability fact.
 
 Reproduction:
 python3 tools/import_quest_data.py --archive /path/QuestDB-v0.2.0.zip --dondata /path/DonData-1.7.0

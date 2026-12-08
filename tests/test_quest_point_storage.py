@@ -64,9 +64,27 @@ class QuestPointStorage(unittest.TestCase):
         shipped=confirmed_catalog(source)
         self.assertEqual(shipped['Quests'][1]['name'],'Known metadata')
         self.assertEqual(shipped['Quests'][1]['starts'],{})
+        self.assertEqual(shipped['Quests'][1]['referenceStarts'],{1:reference})
+        self.assertTrue(shipped['Quests'][1]['referenceStarts'][1]['reference'])
         self.assertEqual(shipped['Quests'][2]['objectives'][0]['points'],{1:actual})
         self.assertEqual(source['Quests'][1]['starts'],[reference])
         self.assertEqual(shipped['QuestCatalog']['unconfirmedPointReferencesExcluded'],2)
+
+    def test_overview_references_roundtrip_without_becoming_confirmed_targets(self):
+        start={'mapID':1429,'x':.1,'y':.2,'npcID':197,'reference':True}
+        end={'mapID':1436,'x':.3,'y':.4,'npcID':234,'reference':True}
+        data=confirmed_catalog({'Quests':{1:{'coverage':'reference','starts':[start],'ends':[end],'objectives':[]}}})
+        runtime=self.load(data)
+        self.assertEqual(runtime.eval('#pc.Data.Quests[1].starts'),0)
+        self.assertEqual(runtime.eval('#pc.Data.Quests[1].ends'),0)
+        self.assertEqual(runtime.eval('pc:GetQuestPoint(pc.Data.Quests[1].referenceStarts[1]).npcID'),197)
+        self.assertTrue(runtime.eval('pc:GetQuestPoint(pc.Data.Quests[1].referenceEnds[1]).reference'))
+        self.assertIsNone(runtime.eval('pc:GetQuestPoint(pc.Data.Quests[1].referenceEnds[1]).confirmed'))
+        self.assertEqual(runtime.eval('pc.Data.QuestOverviewStarterIndex[1429][1]'),1)
+        self.assertIsNone(runtime.eval('pc.Data.QuestStarterIndex[1429]'))
+        decoded=generated_catalog(self.path)
+        self.assertEqual(decoded['Quests'][1]['referenceStarts'][1],start)
+        self.assertEqual(decoded['Quests'][1]['referenceEnds'][1],end)
 
 
 if __name__=='__main__':unittest.main()

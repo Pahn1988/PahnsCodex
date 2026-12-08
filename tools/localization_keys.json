@@ -2956,5 +2956,35 @@
       "file": "PahnsCodex/Core/UI.lua",
       "line": 1285
     }
+  ],
+  "Available quests on overview maps": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 103
+    },
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 27
+    }
+  ],
+  "Quest turn-ins on overview maps": [
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 104
+    },
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 27
+    }
+  ],
+  "Reference location.": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 1025
+    },
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 1306
+    }
   ]
 }
