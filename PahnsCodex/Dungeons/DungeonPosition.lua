@@ -269,10 +269,12 @@ function Position:GetPlayer(dungeonID, displayedFloorID, location)
     if not Text(dungeonID) or dungeonID == "" or not ID(displayedFloorID) then return nil end
     local sample
     if Table(location) and location == self.lastSample then sample = location else sample = self:Locate() end
-    if not sample or not self.byDungeon[dungeonID] or sample.dungeonID ~= dungeonID then
+    local dungeon = self.byDungeon[dungeonID]
+    if not sample or not dungeon or sample.instanceID ~= dungeon.instanceID
+        or sample.dungeonID and sample.dungeonID ~= dungeonID then
         return nil, T("You are not in the displayed dungeon.")
     end
-    if not sample.floorID then
+    if not sample.dungeonID or not sample.floorID then
         return nil, T("The current floor is not confirmed.")
     end
     if sample.floorID ~= displayedFloorID then

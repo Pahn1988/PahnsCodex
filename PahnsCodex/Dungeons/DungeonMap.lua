@@ -55,11 +55,11 @@ end
 function DungeonMap:IsEmbedding() return self.embedding == true end
 function DungeonMap:IsEmbedded() return self.active == true and not self.pendingDetach end
 function DungeonMap:IsAvailable() return Enabled() end
-function DungeonMap:CancelPendingOpen() self.pendingOpen=nil end
+function DungeonMap:CancelPendingOpen() self.pendingOpen,self.pendingInstanceView=nil,nil end
 
 function DungeonMap:HideForWindow()
     if PC:IsCombat() then return false end
-    self.pendingOpen=nil
+    self:CancelPendingOpen()
     local worldMap=self:IsEmbedded() and self.worldMap or nil
     if worldMap then self:Detach() end
     SafeHide(PC.Dungeons and PC.Dungeons.frame)
@@ -95,6 +95,29 @@ local function CatalogDungeon(id)
     if not Public(id) or type(id) ~= "string" or id == "" then return end
     local ok, dungeon = Read(PC.Dungeons and PC.Dungeons.Get, PC.Dungeons, id)
     if ok and Public(dungeon) and type(dungeon) == "table" and dungeon.id == id then return dungeon end
+end
+
+local function CurrentInstanceID()
+    local ok, _, kind, _, _, _, _, _, id = Read(GetInstanceInfo)
+    if ok and Public(kind) and (kind == "party" or kind == "raid" or kind == "scenario")
+        and Number(id) and id > 0 and id % 1 == 0 then return id end
+end
+
+function DungeonMap:RememberInstanceSelection(dungeonID)
+    local dungeon = CatalogDungeon(dungeonID)
+    local instanceID = CurrentInstanceID()
+    if dungeon and instanceID and dungeon.instanceID == instanceID then
+        -- This is a viewing preference for this visit, never position evidence.
+        self.instanceSelection = {instanceID=instanceID, dungeonID=dungeonID}
+    end
+end
+
+function DungeonMap:GetDebugState()
+    local got,playerMap=Read(C_Map and C_Map.GetBestMapForUnit,"player")
+    return {instanceID=CurrentInstanceID(), playerMapID=got and Number(playerMap) and playerMap or nil,
+        mapID=MapID(self.worldMap), enabled=Enabled(), toggleHooked=self.instanceToggleHooked==true,
+        embedded=self:IsEmbedded(), choosing=self.choosing==true,
+        selection=self.instanceSelection and self.instanceSelection.dungeonID}
 end
 
 local function CurrentContext()
@@ -143,15 +166,25 @@ function DungeonMap:ResolveContext(worldMap, requestedID)
         return nativeID or dungeon.id, nativeIndex or 1
     end
     if currentID then return currentID, currentIndex end
+    local selection = self.instanceSelection
+    if selection and selection.instanceID == CurrentInstanceID() then
+        local dungeon = CatalogDungeon(selection.dungeonID)
+        if dungeon and dungeon.instanceID == selection.instanceID then
+            local dungeons = PC.Dungeons
+            local index = dungeons.selectedID == dungeon.id and dungeons.floorIndex or 1
+            if not Number(index) or index < 1 or index > #dungeon.floorIDs or index % 1 ~= 0 then index = 1 end
+            return dungeon.id, index
+        end
+    end
     local nativeID, nativeIndex = NativeContext(worldMap)
     if nativeID then return nativeID, nativeIndex end
     return nil, T("Choose a dungeon first.")
 end
 
-function DungeonMap:OpenChooser()
+function DungeonMap:OpenChooser(instanceID)
     if not Enabled() then return nil, T("Dungeon maps are disabled in settings.") end
     if PC:IsCombat() then return nil, T("Please try again after combat.") end
-    self.pendingOpen=nil
+    self:CancelPendingOpen()
     self:TryAttach()
     if not Usable(self.worldMap) or not self.worldMap:IsShown() then return nil,T("Open the world map first.") end
     if self.saved then self:Detach() end
@@ -169,8 +202,11 @@ function DungeonMap:OpenChooser()
     local ok,list=Read(PC.Dungeons and PC.Dungeons.List,PC.Dungeons)
     if not ok or not Public(list) or type(list)~="table" then return nil,T("The dungeon selection is unavailable.") end
     self.choices={}
+    self.chooserInstanceID=instanceID
     for _,dungeon in ipairs(list) do
-        if CatalogDungeon(dungeon.id) then self.choices[#self.choices+1]=dungeon end
+        if CatalogDungeon(dungeon.id) and (not instanceID or dungeon.instanceID==instanceID) then
+            self.choices[#self.choices+1]=dungeon
+        end
     end
     SafeHide(PC.UI and PC.UI.frame)
     if PC.DungeonGuide and type(PC.DungeonGuide.Close)=="function" then PC.DungeonGuide:Close() end
@@ -192,7 +228,7 @@ function DungeonMap:FitChooser()
             button:SetScript("OnClick",function(row)
                 if PC:IsCombat() or not self.choosing or not row.dungeon then return end
                 self.chooserScroll=self.selectorScroll:GetVerticalScroll()
-                local ok,reason=self:OpenDungeon(row.dungeon.id,{chooser=true})
+                local ok,reason=self:OpenDungeon(row.dungeon.id,{chooser=true,instanceID=self.chooserInstanceID})
                 if not ok then self:ShowFailure(reason,self.worldMap) end
             end)
             self.choiceButtons[index]=button
@@ -212,7 +248,7 @@ function DungeonMap:OpenDungeon(dungeonID, backTarget)
     if PC:IsCombat() then return nil, T("Please try again after combat.") end
     local dungeon=CatalogDungeon(dungeonID)
     if not dungeon then return nil, T("Unknown dungeon.") end
-    self.pendingOpen=nil
+    self:CancelPendingOpen()
     self:TryAttach()
     if Usable(self.worldMap) and self.worldMap:IsShown() then return self:Embed(self.worldMap,dungeonID,backTarget) end
     local entrance=dungeon.entrances and dungeon.entrances[1]
@@ -263,7 +299,7 @@ end
 function DungeonMap:ToggleView(anchor)
     if not Enabled() then return nil, T("Dungeon maps are disabled in settings.") end
     if PC:IsCombat() then return nil, T("Please try again after combat.") end
-    self.pendingOpen=nil
+    self:CancelPendingOpen()
     if self:IsEmbedded() then self:Detach(); return true end
     self:TryAttach()
     if not Usable(self.worldMap) or not self.worldMap:IsShown() then
@@ -275,6 +311,38 @@ function DungeonMap:ToggleView(anchor)
     else ok, reason = self:OpenChooser() end
     if not ok then self:ShowFailure(reason, anchor) end
     return ok, reason
+end
+
+-- The native M action has finished its own show/map selection before this
+-- observer runs. Explicit quest, recipe and Guide opens keep their own target.
+function DungeonMap:ScheduleInstanceView()
+    if not Enabled() or PC:IsCombat() or self:IsEmbedded() or self.pendingOpen then return end
+    local request={}
+    self.pendingInstanceView=request
+    local function apply()
+        if self.pendingInstanceView~=request then return end
+        self.pendingInstanceView=nil
+        if not Enabled() or PC:IsCombat() or self:IsEmbedded() or self.pendingOpen then return end
+        if PC.Map and PC.Map.pendingPreview then return end
+        self:TryAttach()
+        if not Usable(self.worldMap) or not self.worldMap:IsShown() then return end
+        local instanceID=CurrentInstanceID()
+        if not instanceID then return end
+        local ok,list=Read(PC.Dungeons and PC.Dungeons.List,PC.Dungeons)
+        if not ok or not Public(list) or type(list)~="table" then return end
+        local supported=false
+        for _,dungeon in ipairs(list) do
+            if dungeon.instanceID==instanceID then supported=true;break end
+        end
+        if not supported then return end
+        local id=self:ResolveContext(self.worldMap)
+        local dungeon=CatalogDungeon(id)
+        local opened,reason
+        if dungeon and dungeon.instanceID==instanceID then opened,reason=self:Embed(self.worldMap)
+        else opened,reason=self:OpenChooser(instanceID) end
+        if not opened then self:ShowFailure(reason,self.worldMap) end
+    end
+    if C_Timer and type(C_Timer.After)=="function" then C_Timer.After(0,apply) else apply() end
 end
 
 function DungeonMap:Fit()
@@ -331,9 +399,9 @@ end
 
 function DungeonMap:Detach()
     if self.detaching then return end
-    self.pendingOpen=nil
+    self:CancelPendingOpen()
     self.backTarget=nil
-    SafeHide(self.selector);self.choosing=nil
+    SafeHide(self.selector);self.choosing,self.chooserInstanceID=nil,nil
     if not self.saved then
         local wasActive = self.active or self.pendingDetach
         self.active = nil
@@ -398,7 +466,7 @@ function DungeonMap:EnsureOverlay()
     back:SetScript("OnClick",function()
         local target=self.backTarget
         if not target or not self:IsEmbedded() or PC:IsCombat() then return end
-        if target.chooser then self:OpenChooser();return end
+        if target.chooser then self:OpenChooser(target.instanceID);return end
         local guide=PC.DungeonGuide
         local opened,reason=guide:Open(target.dungeonID,target.boss)
         if not opened then self:ShowFailure(reason,back);return end
@@ -435,7 +503,10 @@ function DungeonMap:Embed(worldMap, dungeonID, backTarget)
     end
     if not opened then return nil, reason end
     self.backTarget=backTarget
-    if embedded then self:Fit(); RefreshWorldTools(); return true end
+    if embedded then
+        self:RememberInstanceSelection(selectedID)
+        self:Fit(); RefreshWorldTools(); return true
+    end
     local frame = dungeons.frame
     if not Usable(frame) then return nil, T("The dungeon map is unavailable.") end
     local points = {}
@@ -465,6 +536,7 @@ function DungeonMap:Embed(worldMap, dungeonID, backTarget)
     self.active, self.embeddedMapID = true, MapID(self.worldMap)
     self:Fit()
     frame:Show()
+    self:RememberInstanceSelection(selectedID)
     RefreshWorldTools()
     return true
 end
@@ -492,6 +564,10 @@ function DungeonMap:TryAttach(worldMap)
     frame:HookScript("OnSizeChanged", function() self:Fit() end)
     container:HookScript("OnSizeChanged", function() self:Fit() end)
     if type(hooksecurefunc) == "function" then
+        if type(frame.HandleUserActionToggleSelf) == "function" then
+            hooksecurefunc(frame,"HandleUserActionToggleSelf",function()self:ScheduleInstanceView()end)
+            self.instanceToggleHooked=true
+        end
         if type(frame.SetMapID) == "function" then hooksecurefunc(frame, "SetMapID", function() self:OnNativeMapChanged() end) end
         for _, method in ipairs({"Minimize", "Maximize"}) do
             if type(frame[method]) == "function" then hooksecurefunc(frame, method, function() self:Fit() end) end
@@ -510,6 +586,14 @@ function DungeonMap:Initialize()
         if name == "Blizzard_WorldMap" or name == "Blizzard_MapCanvas" then self:ApplySettings() end
     end)
     PC:RegisterEvent("WORLD_MAP_OPEN",function()self:ApplyPendingOpen()end)
+    PC:RegisterEvent("PLAYER_ENTERING_WORLD",function()
+        self.instanceSelection=nil
+        self.pendingInstanceView=nil
+    end)
+    PC:RegisterEvent("ZONE_CHANGED_NEW_AREA",function()
+        local selection=self.instanceSelection
+        if selection and selection.instanceID~=CurrentInstanceID() then self.instanceSelection=nil end
+    end)
     PC:RegisterEvent("PLAYER_REGEN_ENABLED", function()
         if self.pendingDetach then self:Detach() end
         self:ApplySettings()

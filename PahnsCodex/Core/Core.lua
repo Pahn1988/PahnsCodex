@@ -2,7 +2,7 @@ local addonName, PC = ...
 local T = PC.Translate or function(text) return text end
 
 PC.name = "PahnsCodex"
-PC.version = "1.0.2"
+PC.version = "1.0.2-dungeon-test.1"
 PC.title = PC.name .. " " .. PC.version
 PC.modules = {}
 PC.events = {}
@@ -405,6 +405,16 @@ function PC:DebugText()
     end
     if self.Dungeons and self.Dungeons.GetPlayerStatus then
         lines[#lines+1]=self.Dungeons:GetPlayerStatus()
+    end
+    if self.DungeonMap and self.DungeonMap.GetDebugState then
+        local ok,state=pcall(self.DungeonMap.GetDebugState,self.DungeonMap)
+        if ok and U.IsPublic(state) and type(state)=="table" then
+            lines[#lines+1]="Dungeon map: instance="..tostring(state.instanceID or "-")
+                .."; player map="..tostring(state.playerMapID or "-").."; viewed map="..tostring(state.mapID or "-")
+            lines[#lines+1]="Dungeon view: enabled="..tostring(state.enabled).."; M-hook="..tostring(state.toggleHooked)
+                .."; embedded="..tostring(state.embedded).."; chooser="..tostring(state.choosing)
+                .."; visit selection="..U.Text(state.selection,"-")
+        end
     end
     if self.Navigation and type(self.Navigation.GetDebugState)=="function" then
         local ok,state=pcall(self.Navigation.GetDebugState,self.Navigation)

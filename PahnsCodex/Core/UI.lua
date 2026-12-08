@@ -45,7 +45,7 @@ local S = {
     questClickSelection = T("Use explicit quest-log selections"), observeSources = T("Remember visited vendor and trainer offers"),
     showDungeonBosses = T("Show boss markers"),
     showDungeonRoutes = T("Show dungeon routes"), showDungeonPlayer = T("Show own dungeon position where available"),
-    dungeonFollowPlayer = T("Follow my dungeon floor"), dungeonMapButton = T("Dungeon view available in the map filter"),
+    dungeonFollowPlayer = T("Follow my dungeon floor"), dungeonMapButton = T("Dungeon maps"),
     dungeonPosition = T("Dungeon position"),
     dungeonMarkerPosition = T("Estimate position from visible markers (test)"),
     mapFilterButton = T("Show filters directly on the world map"),
