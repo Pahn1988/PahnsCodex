@@ -1,3 +1,24 @@
+**PahnsCodex 1.0.3**
+
+**Fixes:**
+
+\- Added optional quest markers on continent and world maps. Enable
+Available quests on overview maps and Quest turn-ins on overview maps under
+Quest display. Small exclamation marks show available quests; small question
+marks show quests ready to turn in. Existing quest filters still apply.
+
+\- Added questgiver and turn-in locations from the reference database for these
+options. Available quests still require known, satisfied prerequisites.
+
+\- Quest turn-in markers now use small question marks without an objective circle.
+
+\- Pressing M inside a supported dungeon now opens its dungeon map. If the current
+wing cannot be detected, a matching wing selection opens instead. The selected
+wing is remembered for the current visit.
+
+\- Fixed the misleading wrong-dungeon message when the dungeon is known but its
+current floor cannot be confirmed.
+
 **PahnsCodex 1.0.2**
 
 **Fixes:**
