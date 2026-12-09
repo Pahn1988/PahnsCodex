@@ -284,4 +284,21 @@ do
     scenarios=scenarios+1
 end
 
+do
+    local setup=fixture("tests/test_integration.lua")
+    local PC,state,event,flush=setup()
+    PC.Professions.own[197]=300
+    PC:Open();PC.UI:SetTab("recipes");flush()
+    local recipe=PC.ProfessionData.recipes[22866]
+    check(recipe~=nil,"the cache pattern exists in the actual catalog")
+    PC.UI:ShowEntryTooltip({entry={id=recipe.id,name=PC.Professions:GetName(recipe)}})
+    local text=table.concat(state.tooltipLines,"\n")
+    check(text:find("Knot Thimblejack's Cache",1,true),"a named source remains inspectable without a map coordinate")
+    check(text:find("Dire Maul",1,true),"the recipe tooltip identifies the cache dungeon")
+    check(text:find("Free Knot!",1,true),"the recipe tooltip includes the unlock quest")
+    eq(state.calls,0,"source inspection creates no navigation")
+    eq(#state.errors,0,"unpositioned source inspection has no callback errors")
+    scenarios=scenarios+1
+end
+
 print(string.format("Full review: %d scenarios, 550 zone/filter changes, 41 instances / 88 floors, %d assertions passed",scenarios,checks))

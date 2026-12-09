@@ -20,3 +20,9 @@ dates or alleged live NPC sightings are fabricated. Inactive or unreadable
 calendar status suppresses map locations and navigation, while recipe source
 rows remain visible with their seasonal explanation. No calendar filters,
 selected month, protected functions or server event state are modified.
+
+Calendar names are matched to `HolidayNames` row 14 from the Forever client
+build 1.60.1.71346 in all supported languages. The calendar's actual interval
+still determines availability; these names supply no event dates.
+Source exports: <https://wago.tools/db2/HolidayNames?build=1.60.1.71346>
+(enUS, deDE, frFR, esES, esMX, itIT, ptBR, ruRU, koKR, zhCN and zhTW).

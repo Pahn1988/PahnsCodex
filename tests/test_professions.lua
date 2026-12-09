@@ -408,7 +408,11 @@ do
     local PC=setup()
     PC.Availability={IsAvailable=function(_,id)return id~=100 end,Reason=function(_,id) if id==100 then return "Winter Veil is inactive" end end}
     local rows=PC.Professions:SourceRows(PC.Professions.data.recipes[1])
-    eq(#rows,0,"inactive or unconfirmed seasonal source is excluded from recipe destinations")
+    eq(#rows,1,"inactive seasonal source retains its recorded name")
+    eq(rows[1].mapID,nil,"inactive seasonal source has no navigation coordinate")
+    eq(rows[1].available,false,"source status remains explicitly inactive")
+    check(table.concat(rows[1].details,"\n"):find("Winter Veil is inactive",1,true),"source explains its calendar status")
+    eq(#PC.Professions:GetNPCOffers(100),0,"inactive vendor has no missing-recipe nameplate badge")
     PC.db.recipeDisplayMode="all"
     for _,entry in ipairs(PC.Professions:GetEntries()) do check(entry.npcID~=100,"inactive source has no world or minimap marker") end
 end
@@ -550,6 +554,18 @@ do
     C_TradeSkillUI.GetBaseProfessionInfo=function()return {professionID=171,skillLevel=300,maxSkillLevel=300,professionName="Alchemy"}end
     events.TRADE_SKILL_SHOW();eq(p:GetSkillCap(171),225,"unknown window ownership cannot grant a higher rank")
     eq(p.own[171],140,"unknown external skill cannot invalidate the retained own cap")
+end
+
+do
+    local PC=setup()
+    local p=PC.Professions
+    PC.Data.Quests={};C_QuestLog={};C_Item.GetItemNameByID=function()return nil end
+    p.data.recipes[1].sources={{kind="quest",sourceID=900,confirmed=true},{kind="container",sourceID=901,confirmed=true}}
+    p.data.sources["quest:900"]={name="Recorded quest",locations={}}
+    p.data.sources["item:901"]={name="Recorded crate",locations={}}
+    local rows=p:GetRecipeSources(1)
+    eq(rows[1].name,"Recorded quest","uncached quest titles retain their recorded source name")
+    eq(rows[2].name,"Recorded crate","uncached containers retain their recorded source name")
 end
 
 print("Professions: "..assertions.." assertions passed")

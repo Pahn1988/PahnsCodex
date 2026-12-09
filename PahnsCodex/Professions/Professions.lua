@@ -434,14 +434,12 @@ function Professions:SourceRows(record,mapID,kind)
         local source = self.data.sources[sourceKey(ref.kind,ref.sourceID)]
         local allowed = true
         if source and source.faction and self.faction and source.faction ~= self.faction then allowed = false end
-        if PC.Availability and (ref.kind=="vendor" or ref.kind=="trainer" or ref.kind=="drop") and not PC.Availability:IsAvailable(ref.sourceID) then allowed=false end
         if allowed and (not kind or ref.kind==kind) and sourceEnabled(ref.kind) and ref.confirmed==true then
             local name = source and source.name
             if ref.kind == "quest" then
                 local quest=PC.Data and PC.Data.Quests and PC.Data.Quests[ref.sourceID]
-                name=C_QuestLog and text(call(C_QuestLog.GetTitleForQuestID,ref.sourceID)) or nil
-                name=name or quest and (quest.title or quest.name) or ""
-            elseif ref.kind == "container" then name=C_Item and text(call(C_Item.GetItemNameByID,ref.sourceID)) or "" end
+                name=C_QuestLog and text(call(C_QuestLog.GetTitleForQuestID,ref.sourceID)) or quest and (quest.title or quest.name) or name
+            elseif ref.kind == "container" then name=C_Item and text(call(C_Item.GetItemNameByID,ref.sourceID)) or name end
             local locations = source and source.locations or {}
             if ref.kind == "quest" then
                 local quest=PC.Data and PC.Data.Quests and PC.Data.Quests[ref.sourceID]
@@ -566,6 +564,7 @@ end
 function Professions:GetNPCOffers(npcID)
     local offers={}
     if not self:IsEnabled() or not self.store or not integer(npcID) then return offers end
+    if PC.Availability and not PC.Availability:IsAvailable(npcID) then return offers end
     for _,record in ipairs(self:GetRecipesForNPC(npcID)) do
         local spell=record.id
         local professionID=self:OwnProfession(record)

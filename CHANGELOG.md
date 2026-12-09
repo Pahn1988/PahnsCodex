@@ -3,15 +3,23 @@
 **Fixes:**
 
 \- Quest turn-in question marks now match the size and style of available quest
-exclamation marks.
+exclamation marks. Fixed navigation to turn-ins that use reference locations.
 
 \- Added separate map symbol size sliders under Settings → Symbol sizes
 (50%–200%).
 
-\- Updated recipe vendors and quest locations.
+\- Updated recipe vendors and quest locations. Added Centaur Hoofwarmers and
+the sources for eleven patterns from Knot Thimblejack's Cache in Dire Maul North.
 
-\- Added Centaur Hoofwarmers and the sources for eleven patterns from
-Knot Thimblejack's Cache in Dire Maul North.
+\- Recipe tooltips now show recorded sources, including sources without map
+coordinates. Seasonal sources remain listed while their event is inactive.
+
+\- Winter Veil vendors are recognised in every supported client language.
+Calendar checks no longer stay unavailable for a minute after combat.
+
+\- Fixed stretched edges on dungeon map tiles. The embedded map now has zoom
+buttons and uses known room names to select the floor when player display is off.
+Dungeon choices now use the client language.
 
 \- Removed Mature Black Dragon Sinew from Onyxia's loot. Added Pristine Hide of
 the Beast to The Beast, with its Skinning 315 requirement in the tooltip.

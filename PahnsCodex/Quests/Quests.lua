@@ -1115,7 +1115,7 @@ function Quests:ReconcileNavigation()
         end
     elseif relevant and type(active.destinationID) == "string" then
         relevant = false
-        for _, destination in ipairs(quest.catalogDestinations or {}) do
+        for _, destination in ipairs(self:GetDestinations(active.questID,active.mapID)) do
             if destination.id == active.destinationID then relevant = true; break end
         end
     end

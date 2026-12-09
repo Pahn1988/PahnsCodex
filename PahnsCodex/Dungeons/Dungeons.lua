@@ -10,6 +10,7 @@ local MAP_WIDTH, MAP_HEIGHT = 1002, 668
 local VIEW_WIDTH, VIEW_HEIGHT = 732, 488
 local MAP_HEADER = 36
 local PARCHMENT = "Interface\\EncounterJournal\\UI-EJ-JournalBG"
+local BOSS_PIN = {kind="boss"}
 
 local function Public(value) return U.IsPublic(value) end
 local function Number(value) return U.IsNumber(value) end
@@ -721,6 +722,18 @@ function Dungeons:GetCurrent()
             end
         end
     end
+    -- Room identity remains useful when the player-position overlay is off.
+    -- Reuse its static room lookup without requesting player coordinates.
+    local controller=PC.DungeonPosition
+    if controller and controller.FindRoomFloor then
+        controller:ReadLocale()
+        local got,room=Read(GetSubZoneText)
+        local id,floorID=controller:FindRoomFloor(candidates,got and Text(room))
+        local dungeon=id and self:Get(id)
+        for index,value in ipairs(dungeon and dungeon.floorIDs or {})do
+            if value==floorID then return id,index end
+        end
+    end
     -- Ambiguous wings remain a deliberate user choice.
     if #candidates == 1 then return candidates[1].id, 1 end
 end
@@ -1035,7 +1048,7 @@ function Dungeons:SetEmbeddedLayout(enabled)
     self.frame:SetHitRectInsets(0, 0, 0, 0)
     if self.windowChrome then self.windowChrome:Hide() end
     for _, key in ipairs({"dungeonList","details","navigateButton","journalButton","entranceButton","routeChoice",
-        "playerButton","routeButton","zoomInButton","zoomOutButton","status","mapBackground"}) do
+        "playerButton","routeButton","status","mapBackground"}) do
         if self[key] then self[key]:Hide() end
     end
     if self.frame.TitleText then self.frame.TitleText:Hide() end
@@ -1051,7 +1064,9 @@ function Dungeons:SetEmbeddedLayout(enabled)
     end
     -- Leave the same space for the map's top-left control as the chooser.
     Place(self.heading,"TOPLEFT",48,-9)
-    self.heading:SetPoint("TOPRIGHT",self.frame,"TOPRIGHT",-374,-9)
+    self.heading:SetPoint("TOPRIGHT",self.frame,"TOPRIGHT",-434,-9)
+    Place(self.zoomInButton,"TOPRIGHT",-404,-5);self.zoomInButton:Show()
+    Place(self.zoomOutButton,"TOPRIGHT",-376,-5);self.zoomOutButton:Show()
     Place(self.floorPrevious,"TOPRIGHT",-330,-5)
     Place(self.floorLabel,"TOPRIGHT",-182,-12)
     self.floorLabel:SetWidth(140)
@@ -1173,7 +1188,7 @@ function Dungeons:DrawMarker(index, record, label, icon, action)
     marker.record = record
     local boss=BossStop(record)
     local transition=marker.category=="transition"
-    local scale=boss and PC.Map and PC.Map.GetPinScale and PC.Map:GetPinScale({kind="boss"}) or 1
+    local scale=boss and PC.Map and PC.Map.GetPinScale and PC.Map:GetPinScale(BOSS_PIN) or 1
     marker:SetSize((boss and 32 or (transition and 25 or 22))*scale,(boss and 32 or (transition and 24 or 22))*scale)
     if marker.Mask and type(marker.Icon.RemoveMaskTexture)=="function" then
         if boss and not marker.maskAttached then marker.Icon:AddMaskTexture(marker.Mask);marker.maskAttached=true
@@ -1267,7 +1282,10 @@ function Dungeons:Render()
         texture:SetPoint("TOPLEFT", self.canvas, "TOPLEFT", x, -y)
         texture:SetSize(tile[4] / MAP_WIDTH * mapWidth, tile[5] / MAP_HEIGHT * mapHeight)
         texture:SetDrawLayer("ARTWORK", math.max(-8, math.min(7, tile[14])))
-        local available = texture:SetTexture(tile[1],nil,nil,"TRILINEAR") ~= false
+        -- Rotated minimap tiles extend beyond their image. Keep that area
+        -- transparent instead of stretching edge pixels across adjacent tiles.
+        local wrap=floor.artKind=="minimap" and "CLAMPTOBLACKADDITIVE" or nil
+        local available = texture:SetTexture(tile[1],wrap,wrap,"TRILINEAR") ~= false
         if not available then missing = missing + 1 end
         texture:SetTexCoord(unpack(tile, 6, 13))
         texture:SetShown(available)

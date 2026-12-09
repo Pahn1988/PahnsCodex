@@ -494,6 +494,22 @@ function UI:ShowEntryTooltip(row)
         if state then GameTooltip:AddLine(state,1,1,1,true) end
         if U.IsNumber(entry.skillRequired) then GameTooltip:AddLine(T("Skill ")..entry.skillRequired,.8,.8,.8)end
         for _,line in ipairs(entry.details or {})do if type(line)=="string"then GameTooltip:AddLine(line,1,1,1,true)end end
+        if not entry.kind then
+            local sources=PC.Professions and PC.Professions.GetRecipeSources and PC.Professions:GetRecipeSources(entry.id) or entry.sources or {}
+            local unique,seen={},{}
+            for _,source in ipairs(sources)do
+                local key=U.Text(source.kind)..":"..tostring(source.sourceID or source.id)
+                if not seen[key]then unique[#unique+1]=source;seen[key]=true end
+            end
+            if #unique>0 then GameTooltip:AddLine(S.sources.." ("..#unique..")",1,.82,0,true)end
+            for i=1,math.min(4,#unique)do
+                local source=unique[i]
+                GameTooltip:AddLine(U.Text(source.label),1,1,1,true)
+                if not source.mapID then
+                    for _,line in ipairs(source.details or {})do GameTooltip:AddLine(U.Text(line),.8,.8,.8,true)end
+                end
+            end
+        end
     elseif U.IsNumber(entry.x) and U.IsNumber(entry.y) then
         GameTooltip:AddLine(PC:GetMapName(entry.mapID), 1, 1, 1)
         GameTooltip:AddLine(string.format("%.2f, %.2f", entry.x * 100, entry.y * 100), 0.8, 0.8, 0.8)

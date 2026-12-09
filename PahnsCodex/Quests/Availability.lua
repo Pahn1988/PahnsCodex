@@ -9,8 +9,13 @@ PC:RegisterModule("Availability", Availability)
 local U = PC.Util
 local winterVendors = {[13420]=true,[13429]=true,[13432]=true,[13433]=true,[13435]=true}
 
-local eventName = "Feast of Winter Veil"
-local names = {["Feast of Winter Veil"]=true,["Winterhauchfest"]=true}
+-- HolidayNames 14, Forever client 1.60.1.71346. Italian uses the English name.
+local eventNames={enUS="Feast of Winter Veil",deDE="Winterhauchfest",frFR="Voile d'hiver",
+    esES="El festín del Festival de Invierno",ptBR="Festa do Véu de Inverno",ruRU="Зимний Покров",
+    koKR="겨울맞이 축제",zhCN="冬幕节",zhTW="冬幕節"}
+local eventName=eventNames[PC.locale=="esMX" and "esES" or PC.locale] or eventNames.enUS
+local names={}
+for _,name in pairs(eventNames)do names[name]=true end
 
 local function call(fn, ...)
     if type(fn) ~= "function" then return nil end
@@ -63,6 +68,7 @@ end
 
 function Availability:IsAvailable(npcID)
     if not U.IsInteger(npcID) or not winterVendors[npcID] then return true end
+    if PC:IsCombat() then return false end
     local now=call(GetTime)
     if not self.checked or U.IsNumber(now) and (not self.checkedAt or now-self.checkedAt>=60) then
         self.winterActive=self:ReadWinterVeil()

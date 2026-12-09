@@ -100,6 +100,12 @@ do
     ToggleWorldMap();flush()
     check(PC.DungeonMap:IsEmbedded(),"M can open a known dungeon with player position disabled")
     equal(PC.Dungeons.selectedID,"ragefire","unique actual instance chooses its own map")
+    native:Hide();state.instanceID,state.mapID=2970,1434
+    GetSubZoneText=function()return "Ataal'Byzal"end
+    UnitPosition=function()error("hidden position overlay must not request player coordinates")end
+    ToggleWorldMap();flush()
+    equal(PC.Dungeons.selectedID,"drownedcity","room identity selects the actual instance with player display off")
+    equal(PC.Dungeons.floorIndex,2,"M opens the known second floor independently of player-position display")
     native:Hide();state.instanceID=999999;ToggleWorldMap();flush()
     check(not PC.DungeonMap:IsEmbedded(),"unsupported instances retain their native map")
     native:Hide();state.inside=false;ToggleWorldMap();flush()
@@ -143,6 +149,17 @@ do
     equal(state.mapWrites,0,"preview and Guide transitions never write native map selection")
     equal(state.calls,0,"preview and Guide transitions start no navigation")
     equal(#state.errors,0,"explicit requests remain error-free")
+end
+
+do
+    local PC,state,event,flush,native=setup()
+    PC.locale="deDE"
+    native:Show();PC.DungeonMap:OpenChooser(429);flush()
+    for _,button in ipairs(PC.DungeonMap.choiceButtons)do
+        if button.dungeon then
+            equal(button:GetText(),PC.Util.LocalizedName(button.dungeon),"dungeon choices use the current client language")
+        end
+    end
 end
 
 print("Automatic dungeon maps: "..checks.." assertions passed")

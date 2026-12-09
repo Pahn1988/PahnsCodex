@@ -56,4 +56,23 @@ do
     s.combat=true
     eq(a:ReadWinterVeil(),nil,"combat does not query calendar data")
 end
+do
+    for _,name in ipairs({"Feast of Winter Veil","Winterhauchfest","Voile d'hiver",
+        "El festín del Festival de Invierno","Festa do Véu de Inverno","Зимний Покров",
+        "겨울맞이 축제","冬幕节","冬幕節"})do
+        local a,s=setup()
+        local event=holiday();event.name,event.title=name,name;s.events={event}
+        eq(a:IsAvailable(13432),true,"native localized holiday name enables the seasonal vendor: "..name)
+    end
+end
+do
+    local a,s=setup();s.events={holiday()}
+    eq(a:IsAvailable(13432),true,"active event establishes the calendar cache")
+    s.time,s.combat=61,true
+    eq(a:IsAvailable(13432),false,"combat temporarily withholds seasonal map availability")
+    eq(s.reads,1,"combat does not query or overwrite the calendar cache")
+    s.combat=false
+    eq(a:IsAvailable(13432),true,"the calendar is refreshed immediately after combat")
+    eq(s.reads,2,"combat did not postpone the next readable calendar update")
+end
 print("availability: "..assertions.." assertions passed")

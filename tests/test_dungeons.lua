@@ -38,7 +38,7 @@ local function setup(settings)
     function Methods:GetParent()return self.parent end
     function Methods:SetRotation(angle)self.rotation=angle end
     function Methods:ClearAllPoints() self.point=nil end
-    function Methods:SetTexture(fileID,hWrap,vWrap,filterMode) self.fileID=fileID;self.atlas=nil;self.filterMode=filterMode;state.textures=state.textures+1;return true end
+    function Methods:SetTexture(fileID,hWrap,vWrap,filterMode) self.fileID=fileID;self.atlas=nil;self.hWrap,self.vWrap=hWrap,vWrap;self.filterMode=filterMode;state.textures=state.textures+1;return true end
     function Methods:SetAtlas(atlas,useAtlasSize)self.atlas=atlas;self.fileID=nil end
     function Methods:AddMaskTexture(mask)self.appliedMask=mask end
     function Methods:RemoveMaskTexture(mask)if self.appliedMask==mask then self.appliedMask=nil end end
@@ -879,9 +879,12 @@ do
     equal(D.mapBackground.fileID,"Interface\\EncounterJournal\\UI-EJ-JournalBG","backdrop uses an existing original client resource")
     equal(D.mapBackground.color,nil,"addon no longer paints the dungeon canvas black")
     check(not D.mapBackground:IsShown(),"host uses one continuous outer backdrop without an independently stretched inner strip")
-    for _,key in ipairs({"routeButton","zoomInButton","zoomOutButton","playerButton","status","details","dungeonList"})do
+    for _,key in ipairs({"routeButton","playerButton","status","details","dungeonList"})do
         check(not D[key]:IsShown(),"hosted view omits standalone control/footer chrome: "..key)
     end
+    check(D.zoomInButton:IsShown()and D.zoomOutButton:IsShown(),"hosted dungeon maps expose their existing zoom controls")
+    D.zoomInButton.scripts.OnClick();close(D.zoom,1.25,"visible plus button enlarges the actual dungeon artwork")
+    D.zoomOutButton.scripts.OnClick();close(D.zoom,1,"visible minus button returns to the fitted overview")
     check(not D.floorPrevious:IsShown()and not D.floorNext:IsShown()and not D.floorLabel:IsShown(),"single-floor map has no redundant floor row")
     local floor=PC.DungeonData.floors[213]
     local source=floor.tiles[1]
@@ -1193,6 +1196,35 @@ do
     equal(PC.Dungeons:Open("deadmines"),nil,"disabled common host has no separate fallback")
     equal(requested,"deadmines","public entry forwards the selected dungeon")
     equal(state.frameCalls,0,"failed common action still creates no frames")
+    scenarios=scenarios+1
+end
+
+do
+    local PC,state=setup()
+    local D=PC.Dungeons
+    local floors,rotated=0,0
+    for _,dungeon in ipairs(D:List())do
+        for index,floorID in ipairs(dungeon.floorIDs)do
+            D:Show(dungeon.id,index)
+            floors=floors+1
+            local floor=PC.DungeonData.floors[floorID]
+            for i,tile in ipairs(floor.tiles)do
+                local outside=false
+                for j=6,13 do if tile[j]<0 or tile[j]>1 then outside=true;break end end
+                local image=D.textures[i]
+                if outside then
+                    rotated=rotated+1
+                    equal(image.hWrap,"CLAMPTOBLACKADDITIVE","rotated tile overflow stays transparent horizontally")
+                    equal(image.vWrap,"CLAMPTOBLACKADDITIVE","rotated tile overflow stays transparent vertically")
+                elseif floor.artKind=="worldmap"then
+                    equal(image.hWrap,nil,"reused parchment tiles retain native edge sampling")
+                    equal(image.vWrap,nil,"parchment rendering resets the previous minimap wrap")
+                end
+            end
+        end
+    end
+    equal(floors,88,"edge sampling is checked on every supported floor")
+    check(rotated>0,"the render check includes actual rotated and cropped client tiles")
     scenarios=scenarios+1
 end
 

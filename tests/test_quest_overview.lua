@@ -118,6 +118,16 @@ do
     equal(points[1].stage,"turnin","turn-in retains its distinct quest stage")
     equal(points[1].zoneDestination.mapID,1436,"turn-in opens its own zone rather than the continent coordinate")
     near(points[1].x,.56,"turn-in reference projects onto the continent")
+    local destination=points[1].zoneDestination
+    check(PC.Quests:Navigate(TURNIN,destination),"a referenced turn-in can be selected as the destination")
+    check(PC.Waypoints:GetActive()~=nil,"quest refresh retains the selected reference turn-in")
+    event("QUEST_LOG_UPDATE");flush()
+    equal(PC.Waypoints:GetActive().questID,TURNIN,"unchanged quest state preserves the turn-in route")
+    local ends=PC.Data.Quests[TURNIN].referenceEnds
+    PC.Data.Quests[TURNIN].referenceEnds={}
+    event("QUEST_LOG_UPDATE");flush()
+    equal(PC.Waypoints:GetActive(),nil,"withdrawing the reference source clears only its own stale route")
+    PC.Data.Quests[TURNIN].referenceEnds=ends
     PC:SetSetting("showQuests",false);flush()
     equal(#PC.Quests:GetEntries(1415),0,"master quest-destination visibility also hides overview turn-ins")
     PC:SetSetting("showQuests",true);PC:SetSetting("enableQuests",false);flush()

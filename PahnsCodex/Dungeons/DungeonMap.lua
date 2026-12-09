@@ -235,8 +235,7 @@ function DungeonMap:FitChooser()
         end
         button.dungeon=dungeon;button:SetSize(rowWidth,26);button:ClearAllPoints()
         button:SetPoint("TOPLEFT",((index-1)%2)*(rowWidth+12),-math.floor((index-1)/2)*32)
-        local name=""
-        if name=="" then name=U.Text(dungeon.name,dungeon.id) end
+        local name=type(U.LocalizedName)=="function" and U.LocalizedName(dungeon) or U.Text(dungeon.name,dungeon.id)
         button:SetText(name);button:Show()
     end
     for index=#self.choices+1,#self.choiceButtons do self.choiceButtons[index]:Hide();self.choiceButtons[index].dungeon=nil end

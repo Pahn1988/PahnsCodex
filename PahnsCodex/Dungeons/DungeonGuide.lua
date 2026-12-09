@@ -396,7 +396,8 @@ function Guide:RenderMapPreview(row,floorID)
         texture:ClearAllPoints();texture:SetPoint("TOPLEFT",row.mapPreview,"TOPLEFT",x+tile[2]*scale,-(y+tile[3]*scale))
         texture:SetSize(tile[4]*scale,tile[5]*scale)
         texture:SetDrawLayer("ARTWORK",math.max(-8,math.min(7,math.floor(tile[14]))))
-        local ok,result=Read(texture.SetTexture,texture,tile[1],nil,nil,"TRILINEAR")
+        local wrap=floor.artKind=="minimap" and "CLAMPTOBLACKADDITIVE" or nil
+        local ok,result=Read(texture.SetTexture,texture,tile[1],wrap,wrap,"TRILINEAR")
         local available=ok and U.IsPublic(result) and result~=false
         texture:SetTexCoord(unpack(tile,6,13));texture:SetShown(available)
         if available then shown=shown+1 end
