@@ -24,7 +24,7 @@ Group portraits represent a real member, without conflating the group with a sin
 
 The Butcher / The Baron (3355), Infurnus / Magmatus (3495), and Mana Elemental / Arcanic Enigma (3301) retain reviewed same-instance aliases. Theldren's four supported specific items are linked to the Ring of Law encounter. Item 7453 remains linked to Eric the Swift / Lost Dwarves.
 
-The current audit covers 343 raw name/floor/extra associations across all 41 supported instances, with a confirmed portrait for each and positive current-source loot for 281. This is not a complete current loot catalog. Missing raid tables and unrepresented current raid instances are recorded in `tools/data_review_2026_12_09.json`. Empty observations never prove that a boss drops nothing.
+The current audit covers 343 raw name/floor/extra associations across all 41 supported instances, with a confirmed portrait for each and positive current-source loot for 281. This is not a complete current loot catalog. The reviewed Barrow Deeps and Hyjal Summit files still have no boss loot tables, and neither raid is present in the base map/boss catalog. Empty observations never prove that a boss drops nothing.
 
 Regenerate with `python3 tools/import_guide_supplement.py`, or use `--check`.
 

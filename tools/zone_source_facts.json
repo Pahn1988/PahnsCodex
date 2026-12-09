@@ -58008,24 +58008,5 @@
       "sourceFile": ".contrib/.db/forever/dungeons & raids/dire maul.lua"
     }
   ],
-  "recipeAdditions": {
-    "1294289": {
-      "id": 1294289,
-      "professionID": 165,
-      "professionIDs": [
-        165
-      ],
-      "names": {
-        "enUS": "Centaur Hoofwarmers",
-        "deDE": "Zentaurenhufwärmer"
-      },
-      "requiredSkill": 165,
-      "itemID": 274491,
-      "craftedItemID": 274490,
-      "sources": [],
-      "sourceTotals": {},
-      "autoTaught": false
-    }
-  },
   "recipeAdditionsSHA256": "7e95feef7335cbaaf7e6ddf606343cbb16496d61b514c251a84d59bb2b1380c6"
 }
