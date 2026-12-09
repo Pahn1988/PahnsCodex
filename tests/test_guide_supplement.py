@@ -85,7 +85,7 @@ class ConfirmedGuide(unittest.TestCase):
     def test_explicitly_unconfirmed_drops_are_withheld_without_positive_npc_observation(self):
         cases=[('blackrockdepths',2,11768),('blackrockdepths',14,11743),
                ('lowerblackrock',4,13175),('lowerblackrock',15,13148),
-               ('upperblackrock',5,12588),('upperblackrock',6,12731),
+               ('upperblackrock',5,12588),
                ('scholomance',2,14543),('scholomance',14,13950)]
         for dungeon,index,item in cases:
             row=self.facts['bosses'][dungeon][f'{dungeon}:1:{index}']
@@ -106,6 +106,12 @@ class ConfirmedGuide(unittest.TestCase):
         self.assertIn(16059,row['memberCreatureIDs'])
         self.assertIn('ATT:blackrock depths.lua:n:16059',row['sourceEvidenceKeys'])
         self.assertTrue({22305,22317,22318,22330}<=set(row['itemIDs']))
+
+    def test_current_onyxia_and_skinning_updates_keep_their_source_conditions(self):
+        self.assertNotIn(18705,self.facts['bosses']['onyxia']['onyxia:1:1']['itemIDs'])
+        beast=self.facts['bosses']['upperblackrock']['upperblackrock:1:6']
+        self.assertIn(12731,beast['itemIDs'])
+        self.assertEqual(beast['itemRequirements']['12731'],{'professionID':393,'requiredSkill':315,'method':'skinning'})
 
     def test_individual_dragons_and_illucia_have_their_own_identity_and_loot(self):
         cases=[('sunkentemple',3,5721),('sunkentemple',4,5720),

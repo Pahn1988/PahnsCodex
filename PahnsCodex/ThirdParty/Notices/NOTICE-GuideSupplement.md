@@ -6,7 +6,7 @@ Numeric source facts, localized-name checks, per-file hashes, explicit encounter
 
 ## Active loot evidence
 
-All 40 current instance files were rechecked on 2026-12-06 at ATT revision 5de8aad520d4d6308f5ca9991743b171395df7bd. The retained MIT license is `../Licenses/AllTheThings-LICENSE.txt`. Only an exact same-instance encounter/NPC relationship contributes items. The importer validates source identity, file hash, member subset and positive item union. Shared common drops require their explicit common source. Group-specific item evidence does not establish that each separate member drops every item. Explicit unconfirmed/isBounty relationships are withheld unless independently positively observed for that NPC. Disabled/commented source and Classic Era fallback are not current raid proof.
+All 40 current instance files were rechecked on 2026-12-09 at ATT revision 9addf7127c986e446e483145724ad8b095d518c4. The retained MIT license is `../Licenses/AllTheThings-LICENSE.txt`. Only an exact same-instance encounter/NPC relationship contributes items. The importer validates source identity, file hash, member subset and positive item union. Shared common drops require their explicit common source. Group-specific item evidence does not establish that each separate member drops every item. Explicit unconfirmed/isBounty relationships are withheld unless independently positively observed for that NPC. Disabled/commented source and Classic Era fallback are not current raid proof.
 
 ## Additional current model facts
 
@@ -24,6 +24,8 @@ Group portraits represent a real member, without conflating the group with a sin
 
 The Butcher / The Baron (3355), Infurnus / Magmatus (3495), and Mana Elemental / Arcanic Enigma (3301) retain reviewed same-instance aliases. Theldren's four supported specific items are linked to the Ring of Law encounter. Item 7453 remains linked to Eric the Swift / Lost Dwarves.
 
-The current audit covers 343 raw name/floor/extra associations across all 41 supported instances, with a confirmed portrait for each and positive current-source loot for 281. This is not a complete current loot catalog. Missing raid tables, unrepresented current raid instances and live-client verification limits are documented in the private review report. Empty observations never prove that a boss drops nothing.
+The current audit covers 343 raw name/floor/extra associations across all 41 supported instances, with a confirmed portrait for each and positive current-source loot for 281. This is not a complete current loot catalog. Missing raid tables and unrepresented current raid instances are recorded in `tools/data_review_2026_12_09.json`. Empty observations never prove that a boss drops nothing.
 
 Regenerate with `python3 tools/import_guide_supplement.py`, or use `--check`.
+
+The 9 December review withdraws Mature Black Dragon Sinew (18705) from Onyxia’s current source table. Pristine Hide of the Beast (12731) now has an active skinning relationship in the current source, requiring Skinning 315. This requirement is retained and displayed separately from ordinary boss drops. Barrow Deeps and Hyjal Summit still lack supported boss-drop assignments in the reviewed source files.

@@ -1,4 +1,4 @@
--- Generated from the WoW Forever 1.60.1.71309 client tables by tools/import_recipe_icons.py.
+-- Generated from the WoW Forever 1.60.1.71346 client tables by tools/import_recipe_icons.py.
 -- Only client texture file IDs are stored here. See ThirdParty/Notices/NOTICE-Data.md.
 local _, PC = ...
 PC.ProfessionData.recipeIcons = {
@@ -2361,6 +2361,7 @@ PC.ProfessionData.recipeIcons = {
     [1293850] = 249176,
     [1294014] = 133748,
     [1294054] = 135913,
+    [1294289] = 132539,
     [1295805] = 461131,
     [1295834] = 133972,
     [1297120] = 132952,

@@ -1,40 +1,40 @@
 {
   "kind": "reviewed-forever-zone-sources",
-  "date": "2026-12-05",
+  "date": "2026-12-09",
   "questDB": {
-    "version": "QuestDB-v0.2.1",
-    "archiveSHA256": "9ccc033f44ec395c7fdb036a6211af6d30353c3f35e32cf107c034fda3c1c00b",
-    "url": "https://mediafilez.forgecdn.net/files/9949/607/QuestDB-QuestDB-v0.2.1.zip",
+    "version": "QuestDB-v0.2.3",
+    "archiveSHA256": "3d4cd6375cdac0820ac0eaad239814a141756ca9413a46db949fc0494e07510d",
+    "url": "https://mediafilez.forgecdn.net/files/10147/170/QuestDB-QuestDB-v0.2.3.zip",
     "files": {
-      "Data/Forever/_core/Approaches.lua": "6305e03b2b02884a4e7546badcf66a18e38cf8bd8fbe73c12d8df299d56f405a",
-      "Data/Forever/_core/Coverage.lua": "712adff71dd575835c0b1a2303637cb7fd830ca8f3dd084a894fbde358d0284d",
-      "Data/Forever/_core/Drops.lua": "9e726945df960204c52a6024d14a8ff7c7758e4ef3f2164393fe0595d9a39c38",
-      "Data/Forever/_core/Ground.lua": "af6d3dc3064c1e7f80ce8a8914ac1a14a00013dcabe38c74fa7d0b952fa5652d",
-      "Data/Forever/_core/Harvest.lua": "03f466357fe579eaed351e7c12657a180fb4e25261b2a5746fefda7a111a6fa8",
-      "Data/Forever/_core/HarvestNPCs.lua": "cf69a0ce00ab1e594c09065bb347985fb90d37fbd9ff754aed6ee742f3fd1f40",
-      "Data/Forever/_core/HarvestPlaces.lua": "c59d50c51cb766d3acafc172c8ae5297935e775d7a0e9c9f3a47917031d1d5dc",
-      "Data/Forever/_core/HarvestRewards.lua": "b9daa6bb23639355def2c78622df98f4f92a801e3a8b3c13dedb2903b5ef8cd5",
-      "Data/Forever/_core/Locales.lua": "034185e8228122da0851c616ea4dc7e36d415d4f05c5023f45856bc5adc2e8eb",
-      "Data/Forever/_core/NPCSpawns.lua": "f4a5a1641c9ae950704daafb1b90c252d9e619e3e1bba822e0b7d9604b9240a2",
-      "Data/Forever/_core/NPCs.lua": "d9fab5a2d4ed32749f47d7adf4b34744d3196893f7d65a9f6bfce55c846eb68a",
-      "Data/Forever/_core/ObjectSpawns.lua": "d53ecb91642d1b506a6a8da9c8d9384377e65ae125f4f0945af50c9e6051f4be",
-      "Data/Forever/_core/Objects.lua": "b7e015aca3c28949c8e889749c430707d1423fa782475997ad071bb9df1ef902",
-      "Data/Forever/_core/Paths.lua": "5432e5c56d0ae30d4506112c2c991ac433d5a2e8d7276eb55ffb2e42d36c3228",
-      "Data/Forever/_core/QuestXP.lua": "69317f6f75331ea2a4455e612232c3ba92b96de1c9e2a50c033bd41b26ce974c",
-      "Data/Forever/_core/Quests.lua": "ea489332b5b08bb776245412ff286258a0a046b77fa400f503c029217e4d1553",
-      "Data/Forever/_core/Rewards.lua": "22a949949a34d515ece6105fb89b92593ba6fd3b4a48ca8f092ca3981171c5dd",
-      "Data/Forever/_core/Zones.lua": "934ef1f27146a2e34593b5491da4215277227c675c676c335f7c5c4bf0311033",
-      "Data/Forever/enUS/HarvestNPCText.lua": "c9748cde0d9cbfd5a93a5d889fabed90137b5ad139188b32f43b3e800d0f82f7",
-      "Data/Forever/enUS/HarvestText.lua": "8d2e743ff14874770a2413a9d63eee357c29f72a3a768ca1a33b79daea90df42",
-      "Data/Forever/enUS/NPCText.lua": "8b9ce8d0a44e5528ab33d4d3cfcc54b045e755a21ce8b5924dc9e90068f5cf89",
-      "Data/Forever/enUS/ObjectText.lua": "e497934bcb0170c15bdf579f0b0c3ab703e90632471e9322cc4cc2569c1fd253",
-      "Data/Forever/enUS/SortText.lua": "ef39ff883d01611b82b9a77710ff211437f02623818c2105fe4c27c0be829fcb",
-      "Data/Forever/enUS/Text.lua": "ee94589caa3e4881fca1182dd4ca09c1964f7d732366cd80e91ef9016adb714c"
+      "Data/Forever/_core/Approaches.lua": "010b9726b316a9af84764d4b630d30e4dbddd51eff786a8089c2de34ec03179b",
+      "Data/Forever/_core/Coverage.lua": "c35784a84fb4fc7206463247d48f614752358a570eff3ffdf4d93dded2c1f79c",
+      "Data/Forever/_core/Drops.lua": "08c2986183862423678a8a3a34601b1c2098a42cb482322558869daad8532ccb",
+      "Data/Forever/_core/Ground.lua": "283d2ae369ca4abd5ff1eff645e3c573c899e887060f74cb3a8db0fa788cfc38",
+      "Data/Forever/_core/Harvest.lua": "0564883b360b976bb4884ca01a33f57961a518d63188b99affb9702fe1e74d46",
+      "Data/Forever/_core/HarvestNPCs.lua": "e1fb84ac09a41f57da1852ef4f67575f00426511d3296812ba02027dffa8d648",
+      "Data/Forever/_core/HarvestPlaces.lua": "2fbabbc6ac4d9c4425ff713772962dfad1f0f8b0cbebb39de6fd1672a360c846",
+      "Data/Forever/_core/HarvestRewards.lua": "c36e7449045796206d144d431576b3fbf9d19b7c6fa928761e80b5ac9a21e605",
+      "Data/Forever/_core/Locales.lua": "9e9026dfe6600897041e3e3cbdb259d0c0be09261719cb51712e49371b04e24a",
+      "Data/Forever/_core/NPCSpawns.lua": "b4e9acac088c61cb9740d48b301ceffc581d16859a0f80730f38135ac5f44651",
+      "Data/Forever/_core/NPCs.lua": "111535ae05392047260252ee14a4c79eb4bf99c97576e97b21ecd085a3a52e0c",
+      "Data/Forever/_core/ObjectSpawns.lua": "1515c4518ff4ed3d4df31408979622d4d0431fb4afb18bc50d2026bf53d2e7bd",
+      "Data/Forever/_core/Objects.lua": "3551e8f59e05d91f9cf9e401e677e608607e9e4e9817fa77bd71a67f0a1a39eb",
+      "Data/Forever/_core/Paths.lua": "cf0b285730a37dd60d24e2f7b66168813efa11e3727081b91ab475a3d7fb7dac",
+      "Data/Forever/_core/QuestXP.lua": "06c71b05f98039bfb7846a9ad486d807495bb29f9f22a239454b7830ec181af7",
+      "Data/Forever/_core/Quests.lua": "52825a8bea8cc20bdb50afff0e86247feb064df05a3099f679411a5acb94d6e5",
+      "Data/Forever/_core/Rewards.lua": "3c03d1780268c4b8544fab0c326c82c1d2ad2bcfe7ed755c125628c7e7289b68",
+      "Data/Forever/_core/Zones.lua": "384f0a8bc94d903f0cff49ea2a21c8b7a6f550adc2800a28dc9237cac3daa4fc",
+      "Data/Forever/enUS/HarvestNPCText.lua": "e5c8dea7f8aa58d8dc26a04fc5516d8f0b691f56b55f72f3dd5d11c499318867",
+      "Data/Forever/enUS/HarvestText.lua": "91f35e9d38d31d7e999db1dde3720b04f0dd8689cddd334dd2a03bf6600e58bd",
+      "Data/Forever/enUS/NPCText.lua": "4b0dc4b37daf605dca294fabcad039643e6922233c41f9e6aad6ceac991363fa",
+      "Data/Forever/enUS/ObjectText.lua": "cf3b8b4496a31403098f56b1d87d1e4a1bbf47b2237d70fccc67de8d55d298f4",
+      "Data/Forever/enUS/SortText.lua": "e25401e6737d5dda719dbae7f04269cde35e005e1ad5472a9302e9d71bb4a709",
+      "Data/Forever/enUS/Text.lua": "62bbb29f3b857675eacd783b28ece84a6cd07048d7f42411614888f2789d515c"
     }
   },
   "allTheThings": {
-    "revision": "0c78f3f66eb873acfe827e05a23f17b5f17eb5f2",
-    "url": "https://github.com/DFortun81/AllTheThings/tree/0c78f3f66eb873acfe827e05a23f17b5f17eb5f2",
+    "revision": "9addf7127c986e446e483145724ad8b095d518c4",
+    "url": "https://github.com/ATTWoWAddon/AllTheThings/tree/9addf7127c986e446e483145724ad8b095d518c4",
     "files": [
       {
         "path": ".contrib/.db/forever/.config/constants/maps.lua",
@@ -47,9 +47,84 @@
         "bytes": 510
       },
       {
+        "path": ".contrib/.db/forever/dungeons & raids/dire maul.lua",
+        "sha256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
+        "bytes": 42273
+      },
+      {
+        "path": ".contrib/.db/forever/professions/.metatable.lua",
+        "sha256": "b37bdb77ba1ef80c007528500fbeceaa424aa99c0be715739a78206aacdb5842",
+        "bytes": 440
+      },
+      {
+        "path": ".contrib/.db/forever/professions/alchemy.lua",
+        "sha256": "d9bd940b4f29b7d6877cc023d69dcb3e6a81fb766ab0b4e33ac5ae6310cfc648",
+        "bytes": 3609
+      },
+      {
+        "path": ".contrib/.db/forever/professions/blacksmithing.lua",
+        "sha256": "0140ac27a2b33676bb4596fbfa70e5f545563bcefe0573d52ddd6b6f65d48a48",
+        "bytes": 9099
+      },
+      {
+        "path": ".contrib/.db/forever/professions/cooking.lua",
+        "sha256": "9bfb21160866489df8596f7782155fcc68f9591fa17d5e7915c00ccf8555b0c2",
+        "bytes": 1196
+      },
+      {
+        "path": ".contrib/.db/forever/professions/enchanting.lua",
+        "sha256": "3213b3931e0794e63b9541eceaa96dc590aac556479e466e7ca7fba341353361",
+        "bytes": 4923
+      },
+      {
+        "path": ".contrib/.db/forever/professions/engineering.lua",
+        "sha256": "53029796892fd2038dfd47be0f3e5787e3bf656c320e7de89fbb4ce7d8b3b8a5",
+        "bytes": 6387
+      },
+      {
+        "path": ".contrib/.db/forever/professions/first aid.lua",
+        "sha256": "79b76a0087cbf9d191c7019feadbfa510b8d64c018f10dd89b15b3e457826208",
+        "bytes": 1352
+      },
+      {
+        "path": ".contrib/.db/forever/professions/fishing.lua",
+        "sha256": "03fea47cfe947f24dcad3731684e28abacf069d877b9a52ff2813cd5437c4c1e",
+        "bytes": 5006
+      },
+      {
+        "path": ".contrib/.db/forever/professions/herbalism.lua",
+        "sha256": "35d0e09c41f95fda78b2e8b649fc4fa2e0509804c520a35e16014d55859ef7e9",
+        "bytes": 16329
+      },
+      {
+        "path": ".contrib/.db/forever/professions/leatherworking.lua",
+        "sha256": "f20cdb1a976e8f2a1593dec726fe6d531aae6ea48737cb666e840a8c32605d23",
+        "bytes": 8622
+      },
+      {
+        "path": ".contrib/.db/forever/professions/mining.lua",
+        "sha256": "0415331061fde01d1d55c1b803f90961ae9f54c6be74b2bd56a30e1cfecc0149",
+        "bytes": 18339
+      },
+      {
+        "path": ".contrib/.db/forever/professions/poisons.lua",
+        "sha256": "2b7edebb9784ff80ca0da6fd77c346a1e609a633fc0eab307b5292771328c44a",
+        "bytes": 1055
+      },
+      {
+        "path": ".contrib/.db/forever/professions/skinning.lua",
+        "sha256": "2de9e25cdd2e8c8974bad15be94d642194c953c9e32e1fa491cc92b701055374",
+        "bytes": 1005
+      },
+      {
+        "path": ".contrib/.db/forever/professions/tailoring.lua",
+        "sha256": "e6ee452487e14e2ba7c962cf8700ff9565ae9c40dd445fa71b3cfabcaadcb3dd",
+        "bytes": 5142
+      },
+      {
         "path": ".contrib/.db/forever/zones/common vendor items.lua",
-        "sha256": "dcaed4b6878bcca8433de59c22800b9113ead3bf73ca242bdd42b2df88d57303",
-        "bytes": 22083
+        "sha256": "c9188a0c7f9439c09dccb38b33d4c310013d355371016fdddb2fa34c106bd27a",
+        "bytes": 22817
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/.metadata.lua",
@@ -58,48 +133,48 @@
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua",
-        "sha256": "edf8a11e3fecc02359c1018a45ffeff1074df64d56200924c4d46f114c8d422a",
-        "bytes": 53738
+        "sha256": "8da9ad6d426eab58ecf29fde12a223eb3371721f5ce6bae514d050154b5a752e",
+        "bytes": 53594
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
-        "sha256": "48dc4503997ed1310cc137681b675b2ecaa55d5723804819b5caa8e70de17f0f",
-        "bytes": 87685
+        "sha256": "7dae96c2f459b87704b0dafbc1c06cfb0c5b5369cfb84443178df6c58321a951",
+        "bytes": 87988
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
-        "sha256": "96234012016237ed79d79ebb4c0c0934b05180c4b8839cf5b6892c298aa7929d",
-        "bytes": 49661
+        "sha256": "e99685508024d862cb1712510786a8d5d5f69105c847ceaeea017ced0c118175",
+        "bytes": 50310
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/alterac mountains.lua",
-        "sha256": "48df32d56c672d84c18d4cfc6da6371e6986e84ae7a510f5481b290a2e4a448a",
-        "bytes": 39896
+        "sha256": "539dfc050db1aa60c4822bb939219968e70a0621eae477e01f873afa4995ffc2",
+        "bytes": 43939
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/arathi highlands.lua",
-        "sha256": "afcc3d10b778790c404ee210e82461b4d0dd2040fe9405265ebe95c66ab9c04a",
-        "bytes": 47479
+        "sha256": "aed7c000fa0244bd8df0a04703d33af9c1c96e733b2ca3405f43add6cc9245fb",
+        "bytes": 48302
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/badlands.lua",
-        "sha256": "74c699d523758a1fb80c189eda0d09e73c14ee532a2cf174741d72a631554c78",
-        "bytes": 32085
+        "sha256": "f3141175ff74b0e03c94526b50c8d9ace0b7b684c4a609fed1b1c3301d3b9228",
+        "bytes": 32995
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/blackrock mountain.lua",
-        "sha256": "90c8e08b0cfda7207e28a9c290df8c0821ac963f6369a0d6e002c8d3889ecb02",
-        "bytes": 2063
+        "sha256": "a64ac673ffce3b079d5149e356cb657ebc4ca38defd01055ca75c154cf7c9749",
+        "bytes": 2165
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/blasted lands.lua",
-        "sha256": "d362f1b768fa47394f81ace5b82d990861602775e5ac2df661e9ac28e61ce69e",
-        "bytes": 19313
+        "sha256": "8cb9a3ff0bb682df443fca1932f54a4af19376ffa533cfcb1c183e7032aad9ea",
+        "bytes": 20191
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/burning steppes.lua",
-        "sha256": "05548e5720c333caaf59bb130fbda334edaea55fb9ac27efdcd325466f50c309",
-        "bytes": 17650
+        "sha256": "4ee93871daeaa9588fce1ba493cb819fe7ed4a9cbc776b33c7f17a428244c72c",
+        "bytes": 19025
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/deadwind pass.lua",
@@ -113,88 +188,88 @@
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
-        "sha256": "ea731019134b9b898f64706f9a860b770f82d8b9cbdee9488711bbc5bf64d439",
-        "bytes": 68658
+        "sha256": "c3d6822cf930eab5945e4a35d3059ebabcfaabf5116a05b4ad32c3d021fa7ede",
+        "bytes": 68708
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/duskwood.lua",
-        "sha256": "c47219dbb99862f7bd9948b15319da4f88daba096b215c7c2e78c9e01bb13fac",
-        "bytes": 43815
+        "sha256": "602ed65ce4cbf08ed0dec0e9b21f27954a271090d68d1962ffeeee54b2de2c45",
+        "bytes": 44074
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/eastern plaguelands.lua",
-        "sha256": "72640e1e705924d381478258b7a2e35811be36bc16c0367d1025cc390eed8dab",
-        "bytes": 56016
+        "sha256": "793de2a127d8ed7a0802d45fbbd8b6c2af7cc21ff9ebe3a4422505eef35745db",
+        "bytes": 60399
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
-        "sha256": "cf90fd2b790f478488ec059756558304d342617d104b97b1c1e63fa9c33d4ac1",
-        "bytes": 68663
+        "sha256": "e97918853c9349ea1d8ec6a2d1fbaafeec8dc83cc6100dca4b78d0ebe9e68306",
+        "bytes": 68495
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/hillsbrad foothills.lua",
-        "sha256": "ad90397184de726832dea63d311e2e5ae1516a99d7c1e75afb05b99404c3c9ca",
-        "bytes": 45017
+        "sha256": "f01ec5e95b7407bf07a5408b2e53076c58ee06481aabb613557c898526c35cd7",
+        "bytes": 45072
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/loch modan.lua",
-        "sha256": "35a2a31167adde1b68d01e5cc6d50c6abf4c067c23d164877b5f60dd0c3b03a6",
-        "bytes": 38090
+        "sha256": "301da63bd33ff8353e021003aa6e0e9cd56d3da980a9bf8db582e7eed75b0315",
+        "bytes": 38095
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/redridge mountains.lua",
-        "sha256": "396e9db2e1130e190b0597bd307c01fa8a00e18398b8c51062de64279bd8789d",
-        "bytes": 37418
+        "sha256": "d919e29a4e047cd13a25fa835f7a4372e5cf4881fef77e8ba6f02714badb4f72",
+        "bytes": 37574
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/riverglades.lua",
-        "sha256": "e3774e6eb460bbd663a7c7c98afefda939004f7433298a79f509d00fa5806461",
-        "bytes": 73558
+        "sha256": "3daaf431846dc536f4bda5e501302ce0594e753685379e5f97a447e1897b5a2f",
+        "bytes": 84473
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/searing gorge.lua",
-        "sha256": "a9bc62ac014937db759b44a0f119f80170ded87591266a11b830c3d733a6b4c6",
-        "bytes": 24808
+        "sha256": "be3d7915d48b826d9bf75809668c440fe3fcc60c90154d3ec64aa2b929019937",
+        "bytes": 25770
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/silverpine forest.lua",
-        "sha256": "2a94d953e171778bd7d526544d683b32b676f56633c5bae5e6ba44b6098ccc7f",
-        "bytes": 40610
+        "sha256": "0b4f4f2a3dd3ef6eb2d2f0b7ef1af4b6c744142daf8bab651bdb768c1f15e1ec",
+        "bytes": 40631
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/stranglethorn vale.lua",
-        "sha256": "da139abe65a03dbc51f62cb90a8daf7d8a51999da2fa4f1e2a82eba567b9fd09",
-        "bytes": 92127
+        "sha256": "5a42831751aa160d7aeffe88e122230c388c8e2a236c785f0d022eb3215a5c87",
+        "bytes": 92657
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/swamp of sorrows.lua",
-        "sha256": "23f4552f083406492de8b187bbe7bbee6125a2875a1003b53988e701f1f7d2c8",
-        "bytes": 26291
+        "sha256": "1875818223a47d263aec4ec96a8951d0f9b9661f8d576a247a388c24207d9f79",
+        "bytes": 26528
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/the hinterlands.lua",
-        "sha256": "6649351422efbdd885f71aa9e98b5832e2ae1a4815f1f667018ac1780c780024",
-        "bytes": 33099
+        "sha256": "62f9e011413ed1ca01de5d5136b627b62ca16c3af6f76f454008b0ef9e137892",
+        "bytes": 33826
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
-        "sha256": "084f68d7b8aabbd0d760a8ac834fa040e5104eef541e23247a0cb58509e18770",
-        "bytes": 82164
+        "sha256": "edfa22862f6cea50a0c8d251b3f24c4ed291b8946711e251180ef6eeca81201b",
+        "bytes": 82801
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/western plaguelands.lua",
-        "sha256": "c0cd59c0aa91534ef94a283b4d4590cb263e51c1209329e6dcea3da06b90c82e",
-        "bytes": 43543
+        "sha256": "e9f4e6463e1f562f976c8dce45325b5b51eac7a01967d8d7844c44d75b683426",
+        "bytes": 44539
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/westfall.lua",
-        "sha256": "e2fe1f5a85721bb4d8e33324ab3779fd926b2c5de4917e91f221cc8c75b38031",
+        "sha256": "95589f8fd63409e1be9f7f32de1ac44d0cfecf4053f896a5036be6fa9e67b3b5",
         "bytes": 36993
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/wetlands.lua",
-        "sha256": "95ce8560e1b8c853c06e4cbcf02d4dd20f4e34368771676e39be35e264a19f0a",
-        "bytes": 50818
+        "sha256": "0a68a42678338b013659e14c4ae89787e50df8c211a3a8d0144e51dd741b87e5",
+        "bytes": 51699
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/.metadata.lua",
@@ -203,128 +278,128 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
-        "sha256": "b27085e4f604cb001063bb3db2aef32c00f023aa66230f532e098520b6af4b90",
-        "bytes": 34209
+        "sha256": "f6a519dd9eeaa42b2fba268cc90c0d97b10be9599b24ed4b98f847fea92c113d",
+        "bytes": 34078
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
-        "sha256": "3274d25661952ffb4ad11a9d60c7cc6efabfbaf71cec8e7b4d747eb69a3033ae",
-        "bytes": 53163
+        "sha256": "3ac12b383b4a1ac9538fc58609655abb29280516133c01836f04ed0475be03ed",
+        "bytes": 53646
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
-        "sha256": "f3dcc38317fdf45f6afd9a0ee280306bdc5d54afcd873832b6505647a6a323d1",
-        "bytes": 34632
+        "sha256": "f3beeb686d289326039abcd90a7e99b3c38e05ac06c8933be23927e1e71cd845",
+        "bytes": 34778
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/ashenvale.lua",
-        "sha256": "cfe54863f0a2ed38360851b96df77b1a5cb9312797647a148b2f435dd19f9d39",
-        "bytes": 46743
+        "sha256": "fa9d0868b96e333e7684d469802307784657b605d593059d0fabcba1e1097d52",
+        "bytes": 46988
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/azshara.lua",
-        "sha256": "f2c57687327fb61e13dedceb3e9fe35567b8106ee896ad6df13005c211f3e321",
-        "bytes": 43917
+        "sha256": "d19495584f57ec9e086855bbe3cad129f108479da92a2e34f6d726fa699be09f",
+        "bytes": 47017
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/darkshore.lua",
-        "sha256": "452230ca31e2991862ce94afd113c6adaf9d3da67087874f89c3413628331f69",
-        "bytes": 40710
+        "sha256": "516c924e1092a4ad63806e655241561cea870cf8e8e3890dd2dd9aa1c2e168af",
+        "bytes": 41047
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/desolace.lua",
-        "sha256": "8863028b38d684c09c74accf15c9cc6b80c83c0f1e12b72a5890f79e6ebdad24",
-        "bytes": 55964
+        "sha256": "321f6dab79ed74b3e4dec67be2489aa7210f55843666485cf9e673211ef021c0",
+        "bytes": 59697
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
-        "sha256": "88f09a41d88d7c47080a87bb29065ab48667cf69dd7963c52ea13a07b323f6f8",
-        "bytes": 59650
+        "sha256": "6ffeb19ae97132d06fbd5ce6b3c6e80936367c8e7d3f9ca703fc83dc28b207b1",
+        "bytes": 59885
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/dustwallow marsh.lua",
-        "sha256": "ea30f43150ea7aaa73806e11bfd5372ea6848a3efa3ae172510bf250fd32dd1d",
-        "bytes": 41665
+        "sha256": "4cbdd09edafc4a569a5e8936609d305633244750045bc131fd3adbf37758531b",
+        "bytes": 43227
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/felwood.lua",
-        "sha256": "b4f59ba4072835e7a564c2348faaeba7f5dc6403d4a9c00e334c0cdf197495f8",
-        "bytes": 49185
+        "sha256": "8b57431438a93c5419ec56156aa598be5fa39ca7f0a5bebbc6b1102b67fe710a",
+        "bytes": 50733
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/feralas.lua",
-        "sha256": "02e8ff47d025182c1154d093e310b2fcbd4a3b9e499a6e5308a2c70eeac4a8f1",
-        "bytes": 53677
+        "sha256": "c78224fe031b4e069a8ca693db2c50a4b38fcb45c3b869831d63f98c6dee9e35",
+        "bytes": 55330
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/moonglade.lua",
-        "sha256": "cccc3779824adaf4b032598467c98e0e643604432f09ca765f439a49321b33d1",
-        "bytes": 23972
+        "sha256": "9cac7736ac527af7ee8217e588a145826a16412359c6092b132dd9d24e450770",
+        "bytes": 24072
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua",
-        "sha256": "40e381e381ee1739abd3d2f2fcbb24394611a97bfc230137ab97d4c415282760",
-        "bytes": 64359
+        "sha256": "fef18241cbd53c8613546fc7a30d13123ee66dd88630fc8be75c874816321612",
+        "bytes": 67665
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/mulgore.lua",
-        "sha256": "10e20f47e86549a7b06bd3772aee5b1154170161312bd07699b7061a2e5167ad",
-        "bytes": 58267
+        "sha256": "5bb71f3c230c30d98eb3c28b57bdaf2c052a0d0b3b723d6a7f038c1f6947eb4e",
+        "bytes": 59213
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/shendralas.lua",
-        "sha256": "0a2ae33053f3c72aec24ff38fca60d645ba6c2d1be487a5d3c678cceb5622178",
-        "bytes": 17216
+        "sha256": "b7f4cf0280994f97f15c5213829f49bc4f1e25869aabeab8339cb2ae210eb14a",
+        "bytes": 23602
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/silithus.lua",
-        "sha256": "a5bca46c967b096f864611e7e552e58eec87fede844454fc406eccbc94a50c2a",
-        "bytes": 71463
+        "sha256": "58fceb0ef1cd0a35048eaa15856e7096f89a1c52792fe3fc7edc94d855f99518",
+        "bytes": 78054
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/stonetalon mountains.lua",
-        "sha256": "a50ce2eaae5fb4f85fe0ec64f002e1bc465bf9111421c3cf60f09bd88a6622fa",
-        "bytes": 31432
+        "sha256": "f5036ac4f9fab70b19ae33c6cb8fac35d83c77b2c1c788275e8ada86d49e0265",
+        "bytes": 31632
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/tanaris.lua",
-        "sha256": "2993edc11da86d1d160b52123b185e54ec6423909d8b41e5f239a0a0be073bb3",
-        "bytes": 49590
+        "sha256": "e60010657af81458aa77bc41bfd7513d02da4d59c4d207cecc9a72e2a76519de",
+        "bytes": 49519
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
-        "sha256": "fc6f3bacbb7a0d4bf8268de0b3ac531e4c4d085173824483a83cd5591e2132d5",
-        "bytes": 60411
+        "sha256": "da524aa837d10fcdbfb9462349b6a151bd489b0f396cb7fe1e0f3d0e938735db",
+        "bytes": 60167
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/the barrens.lua",
-        "sha256": "e6cad8175ac96a207ee98437640f89e12816d48817ff933475b08259beeb0709",
+        "sha256": "5a7be118a54fb04154a686c6488a747c04b07a96fba4ee39c964709846cd2c72",
         "bytes": 110585
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/thousand needles.lua",
-        "sha256": "7eb4eba3d435cb57e88db91bb234324f506ca015c46c70c41d904449d770185b",
-        "bytes": 34797
+        "sha256": "d41171d80b509b326e1c968b5f35d8c7378626253a2fe72990bbaa0a8f034e31",
+        "bytes": 35674
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/timbermaw hold.lua",
-        "sha256": "720be2df0d749ae347f7ade53a905c93e5569419c84164579ac84312105f3311",
-        "bytes": 12746
+        "sha256": "17f63f8d306c2a4ed61c783fbd191f5f3995223a3fe9d16fe16a76859be762c9",
+        "bytes": 12918
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/un'goro crater.lua",
-        "sha256": "753d692535e2c593e9dcd40abedfc0f950f0cff28ceba25e586c4463037186fe",
-        "bytes": 27196
+        "sha256": "1fd1edb619faad9b77de87d075ef058458d09bfbd2761453fa6431543c2680dc",
+        "bytes": 30312
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/winterspring.lua",
-        "sha256": "60c1f7a7027f0dcde579f0611795b8cc2f9a028d1baaf3540c7ddbafe2975283",
-        "bytes": 38859
+        "sha256": "fed07f21f42dbddc0f3c911e800f5648ff5d8c69ef1d1388315079c5084b20c8",
+        "bytes": 40476
       },
       {
         "path": ".contrib/.db/forever/zones/zephras isle.lua",
-        "sha256": "2173d9673c44125f2ac39ca88f3b956f41221e865ece197e0dc04a68bfd824af",
-        "bytes": 82490
+        "sha256": "48bd1a425676c87479583456ad4fb524efcb4d2f8762fae6caa371d5c27f426d",
+        "bytes": 82817
       },
       {
         "path": ".contrib/.db/shared/constants/classIDs.lua",
@@ -4989,16 +5064,6 @@
         ]
       ]
     },
-    "3596": {
-      "name": "Ayanna Everstride",
-      "points": [
-        [
-          1438,
-          0.5866,
-          0.4045
-        ]
-      ]
-    },
     "3598": {
       "name": "Kyra Windblade",
       "points": [
@@ -7791,6 +7856,16 @@
           1412,
           0.3917,
           0.8124
+        ]
+      ]
+    },
+    "6777": {
+      "name": "Zan Shivsproket",
+      "points": [
+        [
+          1416,
+          0.8595,
+          0.7996
         ]
       ]
     },
@@ -11384,86 +11459,6 @@
         ]
       ]
     },
-    "16112": {
-      "name": "Korfax, Champion of the Light",
-      "points": [
-        [
-          1423,
-          0.7195,
-          0.4851
-        ]
-      ]
-    },
-    "16116": {
-      "name": "Archmage Angela Dosantos",
-      "points": [
-        [
-          1423,
-          0.717,
-          0.4869
-        ]
-      ]
-    },
-    "16131": {
-      "name": "Rohan the Assassin",
-      "points": [
-        [
-          1423,
-          0.7162,
-          0.489
-        ]
-      ]
-    },
-    "16132": {
-      "name": "Huntsman Leopold",
-      "points": [
-        [
-          1423,
-          0.7169,
-          0.4895
-        ]
-      ]
-    },
-    "16133": {
-      "name": "Mataus the Wrathcaster",
-      "points": [
-        [
-          1423,
-          0.7158,
-          0.4865
-        ]
-      ]
-    },
-    "16135": {
-      "name": "Rayne",
-      "points": [
-        [
-          1423,
-          0.7142,
-          0.4934
-        ]
-      ]
-    },
-    "16212": {
-      "name": "Dispatch Commander Metz",
-      "points": [
-        [
-          1423,
-          0.7128,
-          0.4804
-        ]
-      ]
-    },
-    "16226": {
-      "name": "Guard Didier",
-      "points": [
-        [
-          1423,
-          0.7043,
-          0.4836
-        ]
-      ]
-    },
     "16284": {
       "name": "Argent Medic",
       "points": [
@@ -11575,22 +11570,22 @@
       ]
     },
     "29049": {
-      "name": null,
+      "name": "Arille Azuregaze",
       "points": [
         [
           1416,
-          0.184,
-          0.658
+          0.183,
+          0.657
         ]
       ]
     },
     "34365": {
-      "name": null,
+      "name": "Orphan Matron Aria",
       "points": [
         [
           1416,
-          0.215,
-          0.726
+          0.212,
+          0.714
         ]
       ]
     },
@@ -11614,6 +11609,16 @@
         ]
       ]
     },
+    "205153": {
+      "name": null,
+      "points": [
+        [
+          1431,
+          0.044,
+          0.284
+        ]
+      ]
+    },
     "205729": {
       "name": null,
       "points": [
@@ -11621,6 +11626,16 @@
           1456,
           0.396,
           0.656
+        ]
+      ]
+    },
+    "208841": {
+      "name": null,
+      "points": [
+        [
+          1428,
+          0.396,
+          0.28
         ]
       ]
     },
@@ -11635,42 +11650,52 @@
       ]
     },
     "215643": {
-      "name": null,
+      "name": "Tokal",
       "points": [
         [
           1434,
           0.27,
-          0.772
+          0.773
         ]
       ]
     },
     "216289": {
-      "name": null,
+      "name": "Orokai",
       "points": [
         [
           1450,
-          0.41,
-          0.436
+          0.375,
+          0.499
         ]
       ]
     },
     "217300": {
-      "name": null,
+      "name": "Skonk",
       "points": [
         [
           1417,
-          0.576,
-          0.746
+          0.575,
+          0.744
         ]
       ]
     },
     "217412": {
-      "name": null,
+      "name": "Amaryllis Webb",
       "points": [
         [
           1435,
-          0.25,
-          0.534
+          0.253,
+          0.543
+        ]
+      ]
+    },
+    "218160": {
+      "name": null,
+      "points": [
+        [
+          1453,
+          0.376,
+          0.316
         ]
       ]
     },
@@ -11695,22 +11720,32 @@
       ]
     },
     "220984": {
-      "name": null,
+      "name": "Fizbuz Mithril",
       "points": [
         [
           1446,
-          0.516,
-          0.275
+          0.518,
+          0.277
         ]
       ]
     },
     "221269": {
-      "name": null,
+      "name": "Maseara Autumnmoon",
       "points": [
         [
           1440,
-          0.862,
+          0.863,
           0.458
+        ]
+      ]
+    },
+    "221575": {
+      "name": "Elrick",
+      "points": [
+        [
+          1445,
+          0.663,
+          0.454
         ]
       ]
     },
@@ -11745,22 +11780,22 @@
       ]
     },
     "222478": {
-      "name": null,
+      "name": "Sentinel Keldara Sunblade",
       "points": [
         [
           1447,
-          0.205,
-          0.6
+          0.208,
+          0.62
         ]
       ]
     },
     "222856": {
-      "name": null,
+      "name": "Odd Totem",
       "points": [
         [
           1446,
-          0.43,
-          0.412
+          0.433,
+          0.417
         ]
       ]
     },
@@ -11774,13 +11809,33 @@
         ]
       ]
     },
-    "235903": {
+    "228619": {
       "name": null,
       "points": [
         [
+          1423,
+          0.34,
+          0.559
+        ]
+      ]
+    },
+    "229018": {
+      "name": null,
+      "points": [
+        [
+          1423,
+          0.23,
+          0.735
+        ]
+      ]
+    },
+    "235903": {
+      "name": "Ekkal",
+      "points": [
+        [
           1447,
-          0.42,
-          0.388
+          0.419,
+          0.389
         ]
       ]
     },
@@ -11805,22 +11860,22 @@
       ]
     },
     "236573": {
-      "name": null,
+      "name": "Gatekeeper Rageroar",
       "points": [
         [
           1447,
-          0.424,
-          0.202
+          0.427,
+          0.211
         ]
       ]
     },
     "236770": {
-      "name": null,
+      "name": "Korsa",
       "points": [
         [
           1447,
-          0.628,
-          0.216
+          0.621,
+          0.228
         ]
       ]
     },
@@ -11835,32 +11890,32 @@
       ]
     },
     "239822": {
-      "name": null,
+      "name": "Commander Truesong",
       "points": [
         [
           1447,
-          0.118,
-          0.782
+          0.12,
+          0.783
         ]
       ]
     },
     "239831": {
-      "name": null,
+      "name": "Saria Fairmoon",
       "points": [
         [
           1447,
           0.504,
-          0.426
+          0.429
         ]
       ]
     },
     "240482": {
-      "name": null,
+      "name": "Berdun Cliffbrew",
       "points": [
         [
           1447,
-          0.126,
-          0.772
+          0.125,
+          0.774
         ]
       ]
     },
@@ -12025,12 +12080,12 @@
       ]
     },
     "248248": {
-      "name": null,
+      "name": "Blixie Fitzwink",
       "points": [
         [
           1429,
-          0.632,
-          0.726
+          0.62,
+          0.729
         ]
       ]
     },
@@ -12065,12 +12120,12 @@
       ]
     },
     "248367": {
-      "name": null,
+      "name": "Hyacinth",
       "points": [
         [
           2482,
-          0.54,
-          0.842
+          0.546,
+          0.844
         ]
       ]
     },
@@ -12154,6 +12209,16 @@
         ]
       ]
     },
+    "249550": {
+      "name": null,
+      "points": [
+        [
+          1452,
+          0.276,
+          0.44
+        ]
+      ]
+    },
     "249713": {
       "name": null,
       "points": [
@@ -12175,12 +12240,12 @@
       ]
     },
     "250929": {
-      "name": null,
+      "name": "Malfunctioning Cyclone Construct",
       "points": [
         [
           2521,
-          0.486,
-          0.782
+          0.475,
+          0.781
         ]
       ]
     },
@@ -12305,12 +12370,12 @@
       ]
     },
     "251684": {
-      "name": null,
+      "name": "Strange Hermit",
       "points": [
         [
           2521,
-          0.54,
-          0.39
+          0.549,
+          0.395
         ]
       ]
     },
@@ -12395,12 +12460,12 @@
       ]
     },
     "252085": {
-      "name": null,
+      "name": "Archmage Celindra",
       "points": [
         [
           1416,
-          0.142,
-          0.6
+          0.143,
+          0.602
         ]
       ]
     },
@@ -12555,12 +12620,12 @@
       ]
     },
     "253066": {
-      "name": null,
+      "name": "Umarak",
       "points": [
         [
           1443,
-          0.434,
-          0.786
+          0.44,
+          0.774
         ]
       ]
     },
@@ -12575,62 +12640,77 @@
       ]
     },
     "253096": {
-      "name": null,
+      "name": "Halea",
       "points": [
         [
           1443,
-          0.355,
-          0.922
+          0.357,
+          0.921
         ]
       ]
     },
     "253097": {
-      "name": null,
+      "name": "Mirda",
       "points": [
         [
           1443,
-          0.705,
-          0.704
+          0.702,
+          0.673
         ]
       ]
     },
     "253136": {
-      "name": null,
+      "name": "Orgrul",
       "points": [
         [
           2652,
-          0.356,
-          0.12
+          0.36,
+          0.141
         ]
       ]
     },
     "253140": {
-      "name": null,
+      "name": "Molkar",
       "points": [
         [
           1443,
-          0.356,
+          0.357,
           0.92
         ]
       ]
     },
     "253163": {
-      "name": null,
+      "name": "Grolkar",
       "points": [
         [
           1443,
           0.696,
-          0.78
+          0.76
         ]
       ]
     },
     "253166": {
-      "name": null,
+      "name": "Talra",
       "points": [
         [
           1443,
-          0.345,
+          0.346,
           0.87
+        ]
+      ]
+    },
+    "253177": {
+      "name": "Nerlokh",
+      "points": [
+        [
+          1443,
+          0.585,
+          0.881
+        ],
+        [
+          2652,
+          0.209,
+          0.226
         ]
       ]
     },
@@ -12675,22 +12755,22 @@
       ]
     },
     "253471": {
-      "name": null,
+      "name": "Mordent Evenshade",
       "points": [
         [
           2652,
           0.35,
-          0.465
+          0.464
         ]
       ]
     },
     "253527": {
-      "name": null,
+      "name": "Kog'thug the Brave",
       "points": [
         [
           2652,
-          0.726,
-          0.314
+          0.725,
+          0.319
         ]
       ]
     },
@@ -12705,22 +12785,22 @@
       ]
     },
     "253851": {
-      "name": null,
+      "name": "Hagiak",
       "points": [
         [
           2652,
-          0.592,
-          0.54
+          0.584,
+          0.508
         ]
       ]
     },
     "254040": {
-      "name": null,
+      "name": "Rokren",
       "points": [
         [
           2652,
-          0.341,
-          0.78
+          0.346,
+          0.761
         ]
       ]
     },
@@ -12775,12 +12855,12 @@
       ]
     },
     "254578": {
-      "name": null,
+      "name": "Mithera",
       "points": [
         [
           2652,
-          0.53,
-          0.758
+          0.533,
+          0.765
         ]
       ]
     },
@@ -12795,42 +12875,42 @@
       ]
     },
     "254674": {
-      "name": null,
+      "name": "Woodwyrd",
       "points": [
         [
           2652,
-          0.694,
-          0.718
+          0.696,
+          0.723
         ]
       ]
     },
     "254717": {
-      "name": null,
+      "name": "Vindael",
       "points": [
         [
           2652,
-          0.42,
+          0.422,
           0.788
         ]
       ]
     },
     "254770": {
-      "name": null,
+      "name": "Pelluk",
       "points": [
         [
           1435,
           0.264,
-          0.305
+          0.306
         ]
       ]
     },
     "254775": {
-      "name": null,
+      "name": "Karana",
       "points": [
         [
           1435,
-          0.248,
-          0.324
+          0.263,
+          0.326
         ]
       ]
     },
@@ -12895,12 +12975,12 @@
       ]
     },
     "255597": {
-      "name": null,
+      "name": "Father Tuttle",
       "points": [
         [
           1435,
-          0.22,
-          0.506
+          0.199,
+          0.519
         ]
       ]
     },
@@ -12945,21 +13025,21 @@
       ]
     },
     "255894": {
-      "name": null,
+      "name": "Innkeeper Zizplink",
       "points": [
         [
           2548,
-          0.788,
+          0.789,
           0.54
         ]
       ]
     },
     "255897": {
-      "name": null,
+      "name": "Friz Frazzlespark",
       "points": [
         [
           2548,
-          0.77,
+          0.771,
           0.528
         ]
       ]
@@ -12975,12 +13055,12 @@
       ]
     },
     "256222": {
-      "name": null,
+      "name": "Ketharas",
       "points": [
         [
           2482,
-          0.732,
-          0.818
+          0.733,
+          0.815
         ]
       ]
     },
@@ -12995,11 +13075,11 @@
       ]
     },
     "256438": {
-      "name": null,
+      "name": "Halligan Turner",
       "points": [
         [
           2548,
-          0.41,
+          0.411,
           0.628
         ]
       ]
@@ -13105,22 +13185,22 @@
       ]
     },
     "256728": {
-      "name": null,
+      "name": "Na'zok",
       "points": [
         [
           2548,
-          0.706,
-          0.28
+          0.702,
+          0.288
         ]
       ]
     },
     "256831": {
-      "name": null,
+      "name": "Apprentice Claire",
       "points": [
         [
           2548,
           0.476,
-          0.472
+          0.484
         ]
       ]
     },
@@ -13145,12 +13225,12 @@
       ]
     },
     "257058": {
-      "name": null,
+      "name": "Gobam",
       "points": [
         [
           2548,
-          0.668,
-          0.172
+          0.674,
+          0.142
         ]
       ]
     },
@@ -13165,22 +13245,22 @@
       ]
     },
     "257065": {
-      "name": null,
+      "name": "Missionary Jasaan",
       "points": [
         [
           2521,
-          0.468,
-          0.562
+          0.471,
+          0.56
         ]
       ]
     },
     "257250": {
-      "name": null,
+      "name": "Marshal Ryan",
       "points": [
         [
           2548,
-          0.262,
-          0.408
+          0.259,
+          0.405
         ]
       ]
     },
@@ -13215,22 +13295,22 @@
       ]
     },
     "257558": {
-      "name": null,
+      "name": "Demar Brant",
       "points": [
         [
           2548,
-          0.666,
+          0.665,
           0.81
         ]
       ]
     },
     "257591": {
-      "name": null,
+      "name": "Ashe Amberhall",
       "points": [
         [
           2548,
-          0.666,
-          0.81
+          0.667,
+          0.811
         ]
       ]
     },
@@ -13305,12 +13385,12 @@
       ]
     },
     "258023": {
-      "name": null,
+      "name": "Sergeant Riftan",
       "points": [
         [
           2548,
-          0.307,
-          0.491
+          0.306,
+          0.492
         ]
       ]
     },
@@ -13334,6 +13414,16 @@
         ]
       ]
     },
+    "258048": {
+      "name": "Jom-jom",
+      "points": [
+        [
+          2548,
+          0.751,
+          0.269
+        ]
+      ]
+    },
     "258203": {
       "name": null,
       "points": [
@@ -13345,32 +13435,32 @@
       ]
     },
     "258317": {
-      "name": null,
+      "name": "Benjy Wheeler",
       "points": [
         [
           2548,
-          0.546,
-          0.728
+          0.548,
+          0.73
         ]
       ]
     },
     "258570": {
-      "name": null,
+      "name": "Da'grosh",
       "points": [
         [
           2548,
-          0.334,
-          0.38
+          0.327,
+          0.384
         ]
       ]
     },
     "258697": {
-      "name": null,
+      "name": "Farmer Elbrim",
       "points": [
         [
           2548,
-          0.528,
-          0.424
+          0.527,
+          0.425
         ]
       ]
     },
@@ -13385,7 +13475,7 @@
       ]
     },
     "258935": {
-      "name": null,
+      "name": "Curly",
       "points": [
         [
           2548,
@@ -13395,12 +13485,12 @@
       ]
     },
     "258963": {
-      "name": null,
+      "name": "Hurley",
       "points": [
         [
           2548,
-          0.414,
-          0.645
+          0.413,
+          0.65
         ]
       ]
     },
@@ -13425,7 +13515,7 @@
       ]
     },
     "259049": {
-      "name": null,
+      "name": "Robbie Holmsby",
       "points": [
         [
           2548,
@@ -13435,12 +13525,22 @@
       ]
     },
     "259050": {
-      "name": null,
+      "name": "Eleanor Holmsby",
       "points": [
         [
           2548,
           0.435,
-          0.825
+          0.824
+        ]
+      ]
+    },
+    "259057": {
+      "name": "Dunston Willis",
+      "points": [
+        [
+          2548,
+          0.685,
+          0.13
         ]
       ]
     },
@@ -13475,11 +13575,11 @@
       ]
     },
     "259158": {
-      "name": null,
+      "name": "Fuzzle",
       "points": [
         [
           2548,
-          0.474,
+          0.473,
           0.512
         ]
       ]
@@ -13495,32 +13595,32 @@
       ]
     },
     "259254": {
-      "name": null,
+      "name": "Lost Horse",
       "points": [
         [
           2548,
-          0.534,
-          0.664
+          0.538,
+          0.663
         ]
       ]
     },
     "259352": {
-      "name": null,
+      "name": "Watcher Cornelius",
       "points": [
         [
           2548,
           0.593,
-          0.638
+          0.637
         ]
       ]
     },
     "259353": {
-      "name": null,
+      "name": "Cedric Dalton",
       "points": [
         [
           2548,
           0.395,
-          0.746
+          0.745
         ]
       ]
     },
@@ -13555,62 +13655,62 @@
       ]
     },
     "259863": {
-      "name": null,
+      "name": "Cassandra Wheeler",
       "points": [
         [
           2548,
-          0.647,
+          0.646,
           0.829
         ]
       ]
     },
     "259961": {
-      "name": null,
+      "name": "Wharfmaster Whizzbuzz",
       "points": [
         [
           2548,
           0.794,
-          0.526
+          0.527
         ]
       ]
     },
     "259962": {
-      "name": null,
+      "name": "Fimbo Greasemitz",
       "points": [
         [
           2548,
-          0.788,
-          0.542
+          0.79,
+          0.54
         ]
       ]
     },
     "260026": {
-      "name": null,
+      "name": "Scout Bolain",
       "points": [
         [
           2548,
-          0.236,
-          0.679
+          0.237,
+          0.678
         ]
       ]
     },
     "260070": {
-      "name": null,
+      "name": "Bertrand Ironbrow",
       "points": [
         [
           2548,
-          0.632,
-          0.806
+          0.634,
+          0.805
         ]
       ]
     },
     "260080": {
-      "name": null,
+      "name": "Ember Bladewhisper",
       "points": [
         [
           2548,
-          0.66,
-          0.796
+          0.661,
+          0.797
         ]
       ]
     },
@@ -13625,52 +13725,42 @@
       ]
     },
     "260231": {
-      "name": null,
+      "name": "Argo Brinewhistle",
       "points": [
         [
           2548,
           0.799,
-          0.524
-        ]
-      ]
-    },
-    "260383": {
-      "name": null,
-      "points": [
-        [
-          1445,
-          0.703,
-          0.191
+          0.525
         ]
       ]
     },
     "260391": {
-      "name": null,
+      "name": "Captain Haynes",
       "points": [
         [
           2548,
           0.912,
-          0.396
+          0.397
         ]
       ]
     },
     "260405": {
-      "name": null,
+      "name": "Wharfmaster Steamfizzle",
       "points": [
         [
           1446,
           0.675,
-          0.23
+          0.232
         ]
       ]
     },
     "260540": {
-      "name": null,
+      "name": "Jasper Geartoggle",
       "points": [
         [
           2548,
-          0.758,
-          0.526
+          0.759,
+          0.52
         ]
       ]
     },
@@ -13695,32 +13785,42 @@
       ]
     },
     "260857": {
-      "name": null,
+      "name": "Tazzik",
       "points": [
         [
           1446,
-          0.673,
+          0.674,
           0.239
         ]
       ]
     },
     "260931": {
-      "name": null,
+      "name": "Clubtoe",
       "points": [
         [
           2548,
-          0.498,
-          0.47
+          0.499,
+          0.465
         ]
       ]
     },
     "260993": {
-      "name": null,
+      "name": "Crag'rog",
       "points": [
         [
           2548,
-          0.274,
-          0.37
+          0.28,
+          0.376
+        ]
+      ]
+    },
+    "261208": {
+      "name": "Twilight Brute",
+      "points": [
+        [
+          2548,
+          0.477,
+          0.474
         ]
       ]
     },
@@ -13735,27 +13835,27 @@
       ]
     },
     "262031": {
-      "name": null,
+      "name": "Sister Rowland",
       "points": [
         [
           2548,
-          0.618,
-          0.832
+          0.617,
+          0.833
         ]
       ]
     },
     "262399": {
-      "name": null,
+      "name": "Gelinda Coppergleam",
       "points": [
         [
           2548,
-          0.302,
-          0.691
+          0.304,
+          0.69
         ]
       ]
     },
     "263089": {
-      "name": null,
+      "name": "Tessa Dawnbright",
       "points": [
         [
           2548,
@@ -13775,12 +13875,12 @@
       ]
     },
     "263120": {
-      "name": null,
+      "name": "Gray Dawnbright",
       "points": [
         [
           2548,
-          0.788,
-          0.541
+          0.785,
+          0.54
         ]
       ]
     },
@@ -13795,22 +13895,22 @@
       ]
     },
     "263316": {
-      "name": null,
+      "name": "Picked Carcass",
       "points": [
         [
           2548,
           0.616,
-          0.588
+          0.587
         ]
       ]
     },
     "263367": {
-      "name": null,
+      "name": "Sleebo Fizzlespout",
       "points": [
         [
           2548,
           0.682,
-          0.487
+          0.502
         ]
       ]
     },
@@ -13845,12 +13945,12 @@
       ]
     },
     "263613": {
-      "name": null,
+      "name": "Brother Lowley",
       "points": [
         [
           2548,
           0.655,
-          0.79
+          0.792
         ]
       ]
     },
@@ -14055,12 +14155,12 @@
       ]
     },
     "266524": {
-      "name": null,
+      "name": "Lieutenant Connar",
       "points": [
         [
           1419,
-          0.66,
-          0.194
+          0.664,
+          0.223
         ]
       ]
     },
@@ -14075,21 +14175,21 @@
       ]
     },
     "266802": {
-      "name": null,
+      "name": "Thark Gorax",
       "points": [
         [
           2482,
-          0.8,
-          0.706
+          0.811,
+          0.71
         ]
       ]
     },
     "266803": {
-      "name": null,
+      "name": "Quintus Wainworth",
       "points": [
         [
           2482,
-          0.798,
+          0.8,
           0.708
         ]
       ]
@@ -14225,22 +14325,12 @@
       ]
     },
     "267310": {
-      "name": null,
+      "name": "Gur'ak",
       "points": [
         [
           1413,
           0.526,
-          0.29
-        ]
-      ]
-    },
-    "267525": {
-      "name": null,
-      "points": [
-        [
-          1446,
-          0.518,
-          0.27
+          0.283
         ]
       ]
     },
@@ -14315,12 +14405,12 @@
       ]
     },
     "268925": {
-      "name": null,
+      "name": "Night Elf Courier",
       "points": [
         [
           1442,
-          0.486,
-          0.398
+          0.487,
+          0.399
         ]
       ]
     },
@@ -14395,7 +14485,7 @@
       ]
     },
     "270054": {
-      "name": null,
+      "name": "Tove Redstone",
       "points": [
         [
           1425,
@@ -14415,22 +14505,22 @@
       ]
     },
     "270263": {
-      "name": null,
+      "name": "Farseer Maret Firetend",
       "points": [
         [
           1425,
           0.144,
-          0.426
+          0.427
         ]
       ]
     },
     "270269": {
-      "name": null,
+      "name": "Arbal",
       "points": [
         [
           1439,
-          0.4371,
-          0.7651
+          0.436,
+          0.765
         ]
       ]
     },
@@ -14455,32 +14545,32 @@
       ]
     },
     "270637": {
-      "name": null,
+      "name": "Howin Kindfeather",
       "points": [
         [
           1437,
-          0.493,
-          0.421
+          0.492,
+          0.419
         ]
       ]
     },
     "270723": {
-      "name": null,
+      "name": "Drazzit Dripvalve",
       "points": [
         [
           1445,
-          0.41,
-          0.758
+          0.409,
+          0.757
         ]
       ]
     },
     "270727": {
-      "name": null,
+      "name": "Gizzix Grimegurgle",
       "points": [
         [
           1445,
-          0.41,
-          0.756
+          0.409,
+          0.757
         ]
       ]
     },
@@ -14495,32 +14585,32 @@
       ]
     },
     "270844": {
-      "name": null,
+      "name": "Sylessa Duskwhisper",
       "points": [
         [
           1437,
-          0.08,
-          0.559
+          0.081,
+          0.56
         ]
       ]
     },
     "271167": {
-      "name": null,
+      "name": "Guard Jameson",
       "points": [
         [
           1445,
-          0.656,
-          0.454
+          0.655,
+          0.46
         ]
       ]
     },
     "271481": {
-      "name": null,
+      "name": "Renegade Fire Elemental",
       "points": [
         [
           1437,
-          0.457,
-          0.166
+          0.461,
+          0.168
         ]
       ]
     },
@@ -14645,12 +14735,12 @@
       ]
     },
     "276170": {
-      "name": null,
+      "name": "Belanaa Windveil",
       "points": [
         [
           1416,
-          0.116,
-          0.579
+          0.118,
+          0.578
         ]
       ]
     },
@@ -18156,10 +18246,7 @@
       ],
       "source": "AllTheThings-Forever",
       "requiredFaction": "Horde",
-      "clearRaceMask": true,
-      "exclusiveTo": [
-        533
-      ]
+      "clearRaceMask": true
     },
     "536": {
       "givers": [
@@ -18167,7 +18254,10 @@
       ],
       "source": "AllTheThings-Forever",
       "requiredFaction": "Alliance",
-      "clearRaceMask": true
+      "clearRaceMask": true,
+      "preQuestGroup": [
+        98219
+      ]
     },
     "537": {
       "givers": [
@@ -19369,13 +19459,17 @@
       "givers": [
         2786
       ],
-      "source": "AllTheThings-Forever"
+      "source": "AllTheThings-Forever",
+      "requiredFaction": "Alliance",
+      "clearRaceMask": true
     },
     "736": {
       "givers": [
         2934
       ],
-      "source": "AllTheThings-Forever"
+      "source": "AllTheThings-Forever",
+      "requiredFaction": "Horde",
+      "clearRaceMask": true
     },
     "738": {
       "givers": [
@@ -21749,19 +21843,13 @@
       "givers": [
         4452
       ],
-      "source": "AllTheThings-Forever",
-      "exclusiveTo": [
-        1121
-      ]
+      "source": "AllTheThings-Forever"
     },
     "1121": {
       "givers": [
         4452
       ],
-      "source": "AllTheThings-Forever",
-      "exclusiveTo": [
-        1120
-      ]
+      "source": "AllTheThings-Forever"
     },
     "1122": {
       "givers": [
@@ -22676,30 +22764,6 @@
     "1373": {
       "givers": [
         5397
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "1374": {
-      "givers": [
-        5397
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "1375": {
-      "givers": [
-        5398
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "1380": {
-      "givers": [
-        5397
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "1381": {
-      "givers": [
-        5398
       ],
       "source": "AllTheThings-Forever"
     },
@@ -24278,7 +24342,9 @@
         5413
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
+      "requiredRaceIDs": [
+        1
+      ],
       "requiredClasses": 1,
       "clearRaceMask": true
     },
@@ -31492,17 +31558,6 @@
       "requiredClasses": 4,
       "clearRaceMask": true
     },
-    "6072": {
-      "givers": [
-        3596
-      ],
-      "source": "AllTheThings-Forever",
-      "requiredRaceIDs": [
-        4
-      ],
-      "requiredClasses": 4,
-      "clearRaceMask": true
-    },
     "6073": {
       "givers": [
         4205
@@ -33019,18 +33074,6 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true
     },
-    "7736": {
-      "givers": [
-        14624
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "7737": {
-      "givers": [
-        14624
-      ],
-      "source": "AllTheThings-Forever"
-    },
     "7790": {
       "givers": [
         270191
@@ -33523,18 +33566,6 @@
       ],
       "source": "AllTheThings-Forever",
       "requiredClasses": 8
-    },
-    "8241": {
-      "givers": [
-        14624
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "8242": {
-      "givers": [
-        14624
-      ],
-      "source": "AllTheThings-Forever"
     },
     "8249": {
       "givers": [
@@ -34203,144 +34234,6 @@
       "source": "AllTheThings-Forever",
       "requiredClasses": 1024
     },
-    "9124": {
-      "givers": [
-        16132
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9125": {
-      "givers": [
-        16132
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9126": {
-      "givers": [
-        16131
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9127": {
-      "givers": [
-        16131
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9128": {
-      "givers": [
-        16116
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9129": {
-      "givers": [
-        16116
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9131": {
-      "givers": [
-        16112
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9132": {
-      "givers": [
-        16112
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9136": {
-      "givers": [
-        16135
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9137": {
-      "givers": [
-        16135
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9141": {
-      "givers": [
-        16212
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9142": {
-      "givers": [
-        16212
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9165": {
-      "givers": [
-        16226
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9211": {
-      "givers": [
-        16133
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9213": {
-      "givers": [
-        16133
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9221": {
-      "givers": [
-        11536
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9222": {
-      "givers": [
-        11536
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9223": {
-      "givers": [
-        11536
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9224": {
-      "givers": [
-        11536
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9225": {
-      "givers": [
-        11536
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9226": {
-      "givers": [
-        11536
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9227": {
-      "givers": [
-        11536
-      ],
-      "source": "AllTheThings-Forever"
-    },
-    "9228": {
-      "givers": [
-        11536
-      ],
-      "source": "AllTheThings-Forever"
-    },
     "9248": {
       "givers": [
         15282
@@ -34816,6 +34709,21 @@
         79360
       ]
     },
+    "79365": {
+      "givers": [
+        6176
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredRaceIDs": [
+        2,
+        6,
+        8,
+        96
+      ],
+      "requiredClasses": 64,
+      "clearRaceMask": true,
+      "level": 40
+    },
     "79366": {
       "givers": [
         4722
@@ -34893,13 +34801,101 @@
         79939
       ]
     },
-    "81570": {
+    "80411": {
       "givers": [
-        4792
+        6707
       ],
       "source": "AllTheThings-Forever",
-      "level": 35,
-      "minLevel": 30
+      "requiredClasses": 8,
+      "level": 50,
+      "minLevel": 45,
+      "preQuestSingle": [
+        80526
+      ]
+    },
+    "80453": {
+      "givers": [
+        6707
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredClasses": 8,
+      "level": 50,
+      "minLevel": 45,
+      "preQuestSingle": [
+        80411
+      ]
+    },
+    "80454": {
+      "givers": [
+        6777
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredClasses": 8,
+      "level": 50,
+      "minLevel": 45,
+      "preQuestSingle": [
+        80453
+      ]
+    },
+    "80526": {
+      "givers": [
+        6707
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredClasses": 8,
+      "level": 50,
+      "minLevel": 45
+    },
+    "81762": {
+      "givers": [
+        218160
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredRaceIDs": [
+        1,
+        3
+      ],
+      "requiredClasses": 2,
+      "clearRaceMask": true,
+      "level": 50,
+      "minLevel": 45,
+      "preQuestSingle": [
+        79970
+      ]
+    },
+    "81764": {
+      "givers": [
+        5492
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredRaceIDs": [
+        1,
+        3
+      ],
+      "requiredClasses": 2,
+      "clearRaceMask": true,
+      "level": 50,
+      "minLevel": 45,
+      "preQuestSingle": [
+        81762
+      ]
+    },
+    "81765": {
+      "givers": [
+        221575
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredRaceIDs": [
+        1,
+        3
+      ],
+      "requiredClasses": 2,
+      "clearRaceMask": true,
+      "level": 50,
+      "minLevel": 45,
+      "preQuestSingle": [
+        81764
+      ]
     },
     "81790": {
       "givers": [
@@ -34984,6 +34980,15 @@
         81885
       ]
     },
+    "84124": {
+      "givers": [
+        208841
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredClasses": 1,
+      "level": 60,
+      "minLevel": 55
+    },
     "84146": {
       "givers": [
         228216
@@ -35015,6 +35020,51 @@
       "minLevel": 58,
       "preQuestSingle": [
         84211
+      ]
+    },
+    "84318": {
+      "givers": [
+        228619
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredClasses": 2,
+      "level": 57,
+      "minLevel": 54
+    },
+    "84319": {
+      "givers": [
+        228619
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredClasses": 2,
+      "level": 58,
+      "minLevel": 54,
+      "preQuestSingle": [
+        84318
+      ]
+    },
+    "84330": {
+      "givers": [
+        228619
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredClasses": 2,
+      "level": 59,
+      "minLevel": 54,
+      "preQuestSingle": [
+        84319
+      ]
+    },
+    "84414": {
+      "givers": [
+        229018
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredClasses": 2,
+      "level": 59,
+      "minLevel": 54,
+      "preQuestSingle": [
+        84330
       ]
     },
     "86574": {
@@ -35296,8 +35346,6 @@
         9619
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
-      "clearRaceMask": true,
       "level": 55,
       "minLevel": 50
     },
@@ -35511,6 +35559,8 @@
         244517
       ],
       "source": "AllTheThings-Forever",
+      "requiredFaction": "Alliance",
+      "clearRaceMask": true,
       "level": 55,
       "minLevel": 54
     },
@@ -35702,6 +35752,16 @@
       "preQuestSingle": [
         91547
       ]
+    },
+    "91564": {
+      "givers": [
+        249968
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredFaction": "Alliance",
+      "clearRaceMask": true,
+      "level": 57,
+      "minLevel": 54
     },
     "91568": {
       "givers": [
@@ -36100,6 +36160,8 @@
         7826
       ],
       "source": "AllTheThings-Forever",
+      "requiredFaction": "Alliance",
+      "clearRaceMask": true,
       "level": 55,
       "minLevel": 55
     },
@@ -36246,6 +36308,16 @@
         92702
       ]
     },
+    "92094": {
+      "givers": [
+        249550
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredFaction": "Alliance",
+      "clearRaceMask": true,
+      "level": 57,
+      "minLevel": 52
+    },
     "92100": {
       "givers": [
         255009
@@ -36259,16 +36331,38 @@
         255038
       ],
       "source": "AllTheThings-Forever",
+      "requiredRaceIDs": [
+        2,
+        4,
+        6,
+        8,
+        96
+      ],
+      "clearRaceMask": true,
       "level": 58,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        96550
+      ]
     },
     "92102": {
       "givers": [
         255191
       ],
       "source": "AllTheThings-Forever",
+      "requiredRaceIDs": [
+        2,
+        4,
+        6,
+        8,
+        96
+      ],
+      "clearRaceMask": true,
       "level": 58,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        92101
+      ]
     },
     "92109": {
       "givers": [
@@ -37147,10 +37241,7 @@
       "requiredFaction": "Alliance",
       "clearRaceMask": true,
       "level": 56,
-      "minLevel": 54,
-      "preQuestSingle": [
-        92094
-      ]
+      "minLevel": 54
     },
     "92703": {
       "givers": [
@@ -37378,8 +37469,6 @@
         253163
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
-      "clearRaceMask": true,
       "level": 35,
       "minLevel": 30
     },
@@ -37425,8 +37514,6 @@
         5398
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
-      "clearRaceMask": true,
       "level": 40,
       "minLevel": 35,
       "preQuestSingle": [
@@ -37446,8 +37533,6 @@
         253136
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
-      "clearRaceMask": true,
       "level": 42,
       "minLevel": 35,
       "preQuestSingle": [
@@ -37459,8 +37544,6 @@
         253136
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
-      "clearRaceMask": true,
       "level": 40,
       "minLevel": 35,
       "preQuestSingle": [
@@ -37472,8 +37555,6 @@
         253136
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
-      "clearRaceMask": true,
       "level": 42,
       "minLevel": 35,
       "preQuestGroup": [
@@ -37553,8 +37634,6 @@
         253136
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
-      "clearRaceMask": true,
       "level": 41,
       "minLevel": 35,
       "preQuestSingle": [
@@ -37599,8 +37678,6 @@
         253136
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
-      "clearRaceMask": true,
       "level": 42,
       "minLevel": 35,
       "preQuestSingle": [
@@ -37612,8 +37689,6 @@
         253136
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
-      "clearRaceMask": true,
       "level": 40,
       "minLevel": 35,
       "preQuestSingle": [
@@ -37676,14 +37751,20 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 43,
-      "minLevel": 35
+      "minLevel": 35,
+      "preQuestSingle": [
+        96018
+      ]
     },
     "93030": {
       "givers": [
         276110
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Horde",
+      "requiredRaceIDs": [
+        5
+      ],
+      "requiredClasses": 2,
       "clearRaceMask": true,
       "level": 58,
       "minLevel": 50
@@ -37699,6 +37780,17 @@
         1373
       ]
     },
+    "93035": {
+      "givers": [
+        253177
+      ],
+      "source": "AllTheThings-Forever",
+      "level": 38,
+      "minLevel": 35,
+      "preQuestSingle": [
+        93034
+      ]
+    },
     "93036": {
       "givers": [
         251523
@@ -37708,6 +37800,29 @@
       "minLevel": 5,
       "preQuestSingle": [
         92517
+      ]
+    },
+    "93037": {
+      "givers": [
+        253177
+      ],
+      "source": "AllTheThings-Forever",
+      "level": 40,
+      "minLevel": 35,
+      "preQuestSingle": [
+        93034
+      ]
+    },
+    "93041": {
+      "givers": [
+        253177
+      ],
+      "source": "AllTheThings-Forever",
+      "level": 38,
+      "minLevel": 35,
+      "preQuestGroup": [
+        93035,
+        93037
       ]
     },
     "93044": {
@@ -37730,6 +37845,28 @@
       "minLevel": 35,
       "preQuestSingle": [
         93044
+      ]
+    },
+    "93058": {
+      "givers": [
+        253177
+      ],
+      "source": "AllTheThings-Forever",
+      "level": 42,
+      "minLevel": 35,
+      "preQuestSingle": [
+        93045
+      ]
+    },
+    "93062": {
+      "givers": [
+        253177
+      ],
+      "source": "AllTheThings-Forever",
+      "level": 42,
+      "minLevel": 35,
+      "preQuestSingle": [
+        93045
       ]
     },
     "93065": {
@@ -37792,6 +37929,18 @@
         93836
       ]
     },
+    "93122": {
+      "givers": [
+        253177
+      ],
+      "source": "AllTheThings-Forever",
+      "level": 43,
+      "minLevel": 35,
+      "preQuestGroup": [
+        93058,
+        93062
+      ]
+    },
     "93125": {
       "givers": [
         254040
@@ -37811,6 +37960,17 @@
       "source": "AllTheThings-Forever",
       "level": 60,
       "minLevel": 54
+    },
+    "93128": {
+      "givers": [
+        253177
+      ],
+      "source": "AllTheThings-Forever",
+      "level": 42,
+      "minLevel": 35,
+      "preQuestSingle": [
+        93122
+      ]
     },
     "93129": {
       "givers": [
@@ -37992,7 +38152,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 43,
-      "minLevel": 35
+      "minLevel": 35,
+      "preQuestSingle": [
+        93394
+      ]
     },
     "93362": {
       "givers": [
@@ -38024,7 +38187,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 43,
-      "minLevel": 35
+      "minLevel": 35,
+      "preQuestSingle": [
+        93016
+      ]
     },
     "93406": {
       "givers": [
@@ -38083,7 +38249,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 42,
-      "minLevel": 35
+      "minLevel": 35,
+      "preQuestSingle": [
+        93394
+      ]
     },
     "93461": {
       "givers": [
@@ -38100,8 +38269,6 @@
         1776
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Horde",
-      "clearRaceMask": true,
       "level": 38,
       "minLevel": 30
     },
@@ -38110,8 +38277,6 @@
         11863
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Horde",
-      "clearRaceMask": true,
       "level": 40,
       "minLevel": 30,
       "preQuestSingle": [
@@ -38123,8 +38288,19 @@
         255038
       ],
       "source": "AllTheThings-Forever",
+      "requiredRaceIDs": [
+        1,
+        3,
+        5,
+        7,
+        95
+      ],
+      "clearRaceMask": true,
       "level": 58,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        96550
+      ]
     },
     "93546": {
       "givers": [
@@ -38133,9 +38309,8 @@
       "source": "AllTheThings-Forever",
       "level": 42,
       "minLevel": 35,
-      "preQuestGroup": [
-        93450,
-        93451
+      "preQuestSingle": [
+        93450
       ]
     },
     "93547": {
@@ -38154,8 +38329,19 @@
         255305
       ],
       "source": "AllTheThings-Forever",
+      "requiredRaceIDs": [
+        1,
+        3,
+        5,
+        7,
+        95
+      ],
+      "clearRaceMask": true,
       "level": 58,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        93510
+      ]
     },
     "93552": {
       "givers": [
@@ -38175,8 +38361,9 @@
       "source": "AllTheThings-Forever",
       "level": 58,
       "minLevel": 56,
-      "preQuestSingle": [
-        92102
+      "preQuestGroup": [
+        92102,
+        93551
       ]
     },
     "93584": {
@@ -38219,13 +38406,27 @@
         93404
       ]
     },
+    "93604": {
+      "givers": [
+        253527
+      ],
+      "source": "AllTheThings-Forever",
+      "level": 45,
+      "minLevel": 35,
+      "preQuestSingle": [
+        93601
+      ]
+    },
     "93606": {
       "givers": [
         253527
       ],
       "source": "AllTheThings-Forever",
       "level": 45,
-      "minLevel": 35
+      "minLevel": 35,
+      "preQuestSingle": [
+        93604
+      ]
     },
     "93615": {
       "givers": [
@@ -38259,7 +38460,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 40,
-      "minLevel": 30
+      "minLevel": 30,
+      "preQuestSingle": [
+        93465
+      ]
     },
     "93679": {
       "givers": [
@@ -38432,10 +38636,7 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 36,
-      "minLevel": 36,
-      "preQuestSingle": [
-        93786
-      ]
+      "minLevel": 36
     },
     "93788": {
       "givers": [
@@ -39258,7 +39459,10 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 38,
-      "minLevel": 36
+      "minLevel": 36,
+      "preQuestSingle": [
+        96109
+      ]
     },
     "94533": {
       "givers": [
@@ -39268,7 +39472,10 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 40,
-      "minLevel": 36
+      "minLevel": 36,
+      "preQuestSingle": [
+        96109
+      ]
     },
     "94535": {
       "givers": [
@@ -39278,6 +39485,20 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 38,
+      "minLevel": 36,
+      "preQuestGroup": [
+        96105,
+        96109
+      ]
+    },
+    "94556": {
+      "givers": [
+        258048
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredFaction": "Horde",
+      "clearRaceMask": true,
+      "level": 42,
       "minLevel": 36
     },
     "94568": {
@@ -39372,7 +39593,11 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 41,
-      "minLevel": 36
+      "minLevel": 36,
+      "preQuestGroup": [
+        95424,
+        95425
+      ]
     },
     "94669": {
       "givers": [
@@ -39526,7 +39751,10 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 44,
-      "minLevel": 38
+      "minLevel": 38,
+      "preQuestSingle": [
+        94744
+      ]
     },
     "94748": {
       "givers": [
@@ -39536,7 +39764,10 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 44,
-      "minLevel": 38
+      "minLevel": 38,
+      "preQuestSingle": [
+        94744
+      ]
     },
     "94768": {
       "givers": [
@@ -39546,7 +39777,11 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 46,
-      "minLevel": 38
+      "minLevel": 38,
+      "preQuestGroup": [
+        94745,
+        94748
+      ]
     },
     "94773": {
       "givers": [
@@ -39648,7 +39883,9 @@
         251507
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
+      "requiredRaceIDs": [
+        1
+      ],
       "requiredClasses": 4,
       "clearRaceMask": true,
       "level": 10,
@@ -39659,7 +39896,9 @@
         251507
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
+      "requiredRaceIDs": [
+        1
+      ],
       "requiredClasses": 4,
       "clearRaceMask": true,
       "level": 10,
@@ -39873,7 +40112,9 @@
         251507
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
+      "requiredRaceIDs": [
+        1
+      ],
       "requiredClasses": 4,
       "clearRaceMask": true,
       "level": 10,
@@ -39887,7 +40128,9 @@
         251507
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
+      "requiredRaceIDs": [
+        1
+      ],
       "requiredClasses": 4,
       "clearRaceMask": true,
       "level": 10,
@@ -40165,6 +40408,16 @@
       "clearRaceMask": true,
       "level": 39,
       "minLevel": 36
+    },
+    "94927": {
+      "givers": [
+        259057
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredFaction": "Alliance",
+      "clearRaceMask": true,
+      "level": 44,
+      "minLevel": 38
     },
     "94928": {
       "givers": [
@@ -40554,7 +40807,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 44,
-      "minLevel": 38
+      "minLevel": 38,
+      "preQuestSingle": [
+        95119
+      ]
     },
     "95123": {
       "givers": [
@@ -40562,7 +40818,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 44,
-      "minLevel": 38
+      "minLevel": 38,
+      "preQuestSingle": [
+        95119
+      ]
     },
     "95124": {
       "givers": [
@@ -40570,7 +40829,11 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 45,
-      "minLevel": 38
+      "minLevel": 38,
+      "preQuestGroup": [
+        95122,
+        95123
+      ]
     },
     "95125": {
       "givers": [
@@ -40707,7 +40970,11 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 44,
-      "minLevel": 38
+      "minLevel": 38,
+      "preQuestGroup": [
+        95122,
+        95123
+      ]
     },
     "95183": {
       "givers": [
@@ -40717,7 +40984,11 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 41,
-      "minLevel": 38
+      "minLevel": 38,
+      "preQuestGroup": [
+        95424,
+        95425
+      ]
     },
     "95184": {
       "givers": [
@@ -40826,7 +41097,10 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 45,
-      "minLevel": 38
+      "minLevel": 38,
+      "preQuestSingle": [
+        94768
+      ]
     },
     "95283": {
       "givers": [
@@ -40837,32 +41111,6 @@
       "clearRaceMask": true,
       "level": 53,
       "minLevel": 48
-    },
-    "95284": {
-      "givers": [
-        4791
-      ],
-      "source": "AllTheThings-Forever",
-      "requiredFaction": "Horde",
-      "clearRaceMask": true,
-      "level": 53,
-      "minLevel": 48,
-      "preQuestSingle": [
-        95283
-      ]
-    },
-    "95285": {
-      "givers": [
-        260383
-      ],
-      "source": "AllTheThings-Forever",
-      "requiredFaction": "Horde",
-      "clearRaceMask": true,
-      "level": 53,
-      "minLevel": 48,
-      "preQuestSingle": [
-        95284
-      ]
     },
     "95288": {
       "givers": [
@@ -40893,7 +41141,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 42,
-      "minLevel": 38
+      "minLevel": 38,
+      "preQuestSingle": [
+        95293
+      ]
     },
     "95295": {
       "givers": [
@@ -40901,7 +41152,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 40,
-      "minLevel": 36
+      "minLevel": 36,
+      "preQuestSingle": [
+        95294
+      ]
     },
     "95296": {
       "givers": [
@@ -41122,7 +41376,7 @@
       "level": 40,
       "minLevel": 36,
       "preQuestSingle": [
-        95424
+        94727
       ]
     },
     "95418": {
@@ -41159,7 +41413,10 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 41,
-      "minLevel": 36
+      "minLevel": 36,
+      "preQuestSingle": [
+        95420
+      ]
     },
     "95425": {
       "givers": [
@@ -41169,7 +41426,10 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 42,
-      "minLevel": 36
+      "minLevel": 36,
+      "preQuestSingle": [
+        95420
+      ]
     },
     "95426": {
       "givers": [
@@ -41202,7 +41462,11 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 41,
-      "minLevel": 36
+      "minLevel": 36,
+      "preQuestGroup": [
+        95424,
+        95425
+      ]
     },
     "95431": {
       "givers": [
@@ -41212,7 +41476,10 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 41,
-      "minLevel": 38
+      "minLevel": 38,
+      "preQuestSingle": [
+        94744
+      ]
     },
     "95432": {
       "givers": [
@@ -41222,7 +41489,10 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 43,
-      "minLevel": 36
+      "minLevel": 36,
+      "preQuestSingle": [
+        95431
+      ]
     },
     "95433": {
       "givers": [
@@ -41232,7 +41502,10 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 46,
-      "minLevel": 36
+      "minLevel": 36,
+      "preQuestSingle": [
+        95432
+      ]
     },
     "95472": {
       "givers": [
@@ -41321,6 +41594,19 @@
       "level": 56,
       "minLevel": 54
     },
+    "95601": {
+      "givers": [
+        261208
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredFaction": "Horde",
+      "clearRaceMask": true,
+      "level": 40,
+      "minLevel": 36,
+      "preQuestSingle": [
+        95417
+      ]
+    },
     "95602": {
       "givers": [
         260931
@@ -41329,7 +41615,10 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 40,
-      "minLevel": 36
+      "minLevel": 36,
+      "preQuestSingle": [
+        94727
+      ]
     },
     "95603": {
       "givers": [
@@ -41469,6 +41758,16 @@
         95748
       ]
     },
+    "95771": {
+      "givers": [
+        205153
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredFaction": "Alliance",
+      "clearRaceMask": true,
+      "level": 10,
+      "minLevel": 6
+    },
     "95773": {
       "givers": [
         2464
@@ -41548,6 +41847,8 @@
         10276
       ],
       "source": "AllTheThings-Forever",
+      "requiredFaction": "Alliance",
+      "clearRaceMask": true,
       "level": 60,
       "preQuestSingle": [
         95817
@@ -41558,6 +41859,8 @@
         3365
       ],
       "source": "AllTheThings-Forever",
+      "requiredFaction": "Horde",
+      "clearRaceMask": true,
       "level": 60,
       "preQuestSingle": [
         95820
@@ -41802,7 +42105,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 43,
-      "minLevel": 35
+      "minLevel": 35,
+      "preQuestSingle": [
+        96010
+      ]
     },
     "96025": {
       "givers": [
@@ -42086,7 +42392,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 40,
-      "minLevel": 36
+      "minLevel": 36,
+      "preQuestSingle": [
+        96063
+      ]
     },
     "96077": {
       "givers": [
@@ -42269,6 +42578,16 @@
       "requiredFaction": "Alliance",
       "clearRaceMask": true,
       "level": 43,
+      "minLevel": 38
+    },
+    "96126": {
+      "givers": [
+        259057
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredFaction": "Alliance",
+      "clearRaceMask": true,
+      "level": 44,
       "minLevel": 38
     },
     "96130": {
@@ -42667,7 +42986,10 @@
       "requiredClasses": 2,
       "clearRaceMask": true,
       "level": 53,
-      "minLevel": 45
+      "minLevel": 45,
+      "preQuestSingle": [
+        81766
+      ]
     },
     "96494": {
       "givers": [
@@ -43308,6 +43630,8 @@
         266802
       ],
       "source": "AllTheThings-Forever",
+      "requiredFaction": "Horde",
+      "clearRaceMask": true,
       "level": 57,
       "minLevel": 54
     },
@@ -43364,10 +43688,7 @@
         267008
       ],
       "source": "AllTheThings-Forever",
-      "requiredRaceIDs": [
-        2,
-        5
-      ],
+      "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 13,
       "minLevel": 10,
@@ -43380,11 +43701,7 @@
         267009
       ],
       "source": "AllTheThings-Forever",
-      "requiredRaceIDs": [
-        2,
-        5,
-        8
-      ],
+      "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 13,
       "minLevel": 10
@@ -43394,11 +43711,7 @@
         267009
       ],
       "source": "AllTheThings-Forever",
-      "requiredRaceIDs": [
-        2,
-        5,
-        8
-      ],
+      "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 13,
       "minLevel": 10
@@ -43408,37 +43721,10 @@
         267009
       ],
       "source": "AllTheThings-Forever",
-      "requiredRaceIDs": [
-        2,
-        5
-      ],
+      "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 13,
       "minLevel": 10
-    },
-    "96912": {
-      "givers": [
-        267525
-      ],
-      "source": "AllTheThings-Forever",
-      "level": 60,
-      "minLevel": 60
-    },
-    "96913": {
-      "givers": [
-        267525
-      ],
-      "source": "AllTheThings-Forever",
-      "level": 60,
-      "minLevel": 60
-    },
-    "96914": {
-      "givers": [
-        267525
-      ],
-      "source": "AllTheThings-Forever",
-      "level": 60,
-      "minLevel": 60
     },
     "96930": {
       "givers": [
@@ -43812,6 +44098,22 @@
         97179
       ]
     },
+    "97182": {
+      "givers": [
+        246378
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredRaceIDs": [
+        5
+      ],
+      "requiredClasses": 2,
+      "clearRaceMask": true,
+      "level": 60,
+      "minLevel": 60,
+      "preQuestSingle": [
+        97176
+      ]
+    },
     "97184": {
       "givers": [
         246378
@@ -44143,8 +44445,6 @@
         3293
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Horde",
-      "clearRaceMask": true,
       "level": 11,
       "minLevel": 7,
       "preQuestSingle": [
@@ -44355,10 +44655,7 @@
         3549
       ],
       "source": "AllTheThings-Forever",
-      "requiredRaceIDs": [
-        2,
-        5
-      ],
+      "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 11,
       "minLevel": 6
@@ -46022,6 +46319,8 @@
         8396
       ],
       "source": "AllTheThings-Forever",
+      "requiredFaction": "Alliance",
+      "clearRaceMask": true,
       "level": 47,
       "minLevel": 45
     },
@@ -46903,10 +47202,7 @@
         267008
       ],
       "source": "AllTheThings-Forever",
-      "requiredRaceIDs": [
-        2,
-        5
-      ],
+      "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 13,
       "minLevel": 10,
@@ -47334,10 +47630,7 @@
         246389
       ],
       "source": "AllTheThings-Forever",
-      "requiredRaceIDs": [
-        2,
-        5
-      ],
+      "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 10,
       "minLevel": 10,
@@ -47350,10 +47643,7 @@
         259190
       ],
       "source": "AllTheThings-Forever",
-      "requiredRaceIDs": [
-        2,
-        5
-      ],
+      "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 10,
       "minLevel": 10,
@@ -47366,10 +47656,7 @@
         1495
       ],
       "source": "AllTheThings-Forever",
-      "requiredRaceIDs": [
-        2,
-        5
-      ],
+      "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 13,
       "minLevel": 6,
@@ -47490,6 +47777,8 @@
         276170
       ],
       "source": "AllTheThings-Forever",
+      "requiredFaction": "Alliance",
+      "clearRaceMask": true,
       "level": 60,
       "minLevel": 50
     },
@@ -47502,6 +47791,16 @@
       "clearRaceMask": true,
       "level": 60,
       "minLevel": 12
+    },
+    "99197": {
+      "givers": [
+        276171
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredFaction": "Horde",
+      "clearRaceMask": true,
+      "level": 60,
+      "minLevel": 26
     },
     "99198": {
       "givers": [
@@ -47590,6 +47889,18 @@
       "source": "AllTheThings-Forever",
       "requiredRaceIDs": [
         1
+      ],
+      "clearRaceMask": true,
+      "level": 60,
+      "minLevel": 60
+    },
+    "99207": {
+      "givers": [
+        7954
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredRaceIDs": [
+        7
       ],
       "clearRaceMask": true,
       "level": 60,
@@ -48553,20 +48864,6 @@
           1433,
           0.2155,
           0.4348
-        ]
-      ],
-      "sourceFiles": [
-        ".contrib/.db/forever/zones/eastern kingdoms/redridge mountains.lua"
-      ]
-    },
-    "3091": {
-      "name": "Franklin Hamar",
-      "faction": "Alliance",
-      "points": [
-        [
-          1433,
-          0.2209,
-          0.4554
         ]
       ],
       "sourceFiles": [
@@ -50408,6 +50705,34 @@
         ".contrib/.db/forever/zones/kalimdor/silithus.lua"
       ]
     },
+    "15293": {
+      "name": "Aendel Windspear",
+      "faction": null,
+      "points": [
+        [
+          1451,
+          0.6257,
+          0.4979
+        ]
+      ],
+      "sourceFiles": [
+        ".contrib/.db/forever/zones/kalimdor/silithus.lua"
+      ]
+    },
+    "15419": {
+      "name": "Kania",
+      "faction": null,
+      "points": [
+        [
+          1451,
+          0.5197,
+          0.397
+        ]
+      ],
+      "sourceFiles": [
+        ".contrib/.db/forever/zones/kalimdor/silithus.lua"
+      ]
+    },
     "32287": {
       "name": "Archmage Alvareaux",
       "faction": null,
@@ -50450,20 +50775,6 @@
         ".contrib/.db/forever/zones/zephras isle.lua"
       ]
     },
-    "251991": {
-      "name": "Taleen Shimmerthread",
-      "faction": null,
-      "points": [
-        [
-          2521,
-          0.448,
-          0.442
-        ]
-      ],
-      "sourceFiles": [
-        ".contrib/.db/forever/zones/zephras isle.lua"
-      ]
-    },
     "252083": {
       "name": "Derek Odds",
       "faction": "Alliance",
@@ -50484,8 +50795,8 @@
       "points": [
         [
           1443,
-          0.662,
-          0.794
+          0.655,
+          0.804
         ]
       ],
       "sourceFiles": [
@@ -50498,7 +50809,7 @@
       "points": [
         [
           1443,
-          0.356,
+          0.357,
           0.92
         ]
       ],
@@ -50526,7 +50837,7 @@
       "points": [
         [
           2548,
-          0.788,
+          0.789,
           0.54
         ]
       ],
@@ -50541,7 +50852,7 @@
         [
           2548,
           0.766,
-          0.533
+          0.532
         ]
       ],
       "sourceFiles": [
@@ -50590,20 +50901,6 @@
         ".contrib/.db/forever/zones/eastern kingdoms/1 - ironforge.lua"
       ]
     },
-    "258568": {
-      "name": "Antonio Bolero",
-      "faction": "Alliance",
-      "points": [
-        [
-          1453,
-          0.535,
-          0.818
-        ]
-      ],
-      "sourceFiles": [
-        ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua"
-      ]
-    },
     "259860": {
       "name": "Martha Wellsworth",
       "faction": "Alliance",
@@ -50624,8 +50921,8 @@
       "points": [
         [
           2548,
-          0.788,
-          0.542
+          0.79,
+          0.54
         ]
       ],
       "sourceFiles": [
@@ -50639,7 +50936,7 @@
         [
           2548,
           0.784,
-          0.551
+          0.55
         ]
       ],
       "sourceFiles": [
@@ -50652,8 +50949,8 @@
       "points": [
         [
           2548,
-          0.776,
-          0.508
+          0.777,
+          0.509
         ]
       ],
       "sourceFiles": [
@@ -50666,8 +50963,8 @@
       "points": [
         [
           2548,
-          0.786,
-          0.536
+          0.785,
+          0.54
         ]
       ],
       "sourceFiles": [
@@ -50676,7 +50973,7 @@
     },
     "264078": {
       "name": "Sutara Plainstalker",
-      "faction": null,
+      "faction": "Horde",
       "points": [
         [
           1412,
@@ -50736,8 +51033,8 @@
       "points": [
         [
           2548,
-          0.636,
-          0.826
+          0.635,
+          0.825
         ]
       ],
       "sourceFiles": [
@@ -51387,16 +51684,6 @@
       252811
     ],
     [
-      1255123,
-      3005,
-      252784
-    ],
-    [
-      1255124,
-      3005,
-      252783
-    ],
-    [
       7793,
       3012,
       6349
@@ -51450,16 +51737,6 @@
       25954,
       3085,
       21219
-    ],
-    [
-      1257013,
-      3091,
-      253665
-    ],
-    [
-      1257017,
-      3091,
-      253668
     ],
     [
       7255,
@@ -51847,16 +52124,6 @@
       252811
     ],
     [
-      1255123,
-      4225,
-      252784
-    ],
-    [
-      1255124,
-      4225,
-      252783
-    ],
-    [
       1302604,
       4225,
       277716
@@ -52087,16 +52354,6 @@
       18731
     ],
     [
-      1255123,
-      5128,
-      252784
-    ],
-    [
-      1255124,
-      5128,
-      252783
-    ],
-    [
       7793,
       5158,
       6349
@@ -52295,16 +52552,6 @@
       26085,
       6568,
       21358
-    ],
-    [
-      1257013,
-      6568,
-      253665
-    ],
-    [
-      1257017,
-      6568,
-      253668
     ],
     [
       8786,
@@ -52717,6 +52964,51 @@
       13482
     ],
     [
+      23632,
+      11536,
+      19203
+    ],
+    [
+      23633,
+      11536,
+      19205
+    ],
+    [
+      23664,
+      11536,
+      19216
+    ],
+    [
+      23665,
+      11536,
+      19217
+    ],
+    [
+      23705,
+      11536,
+      19328
+    ],
+    [
+      23706,
+      11536,
+      19329
+    ],
+    [
+      23787,
+      11536,
+      19442
+    ],
+    [
+      23801,
+      11536,
+      19446
+    ],
+    [
+      23802,
+      11536,
+      19447
+    ],
+    [
       17561,
       11557,
       13484
@@ -52837,14 +53129,14 @@
       3735
     ],
     [
+      3449,
+      12245,
+      6068
+    ],
+    [
       3772,
       12245,
       7613
-    ],
-    [
-      3778,
-      12245,
-      14635
     ],
     [
       6419,
@@ -52857,9 +53149,19 @@
       5643
     ],
     [
+      6624,
+      12245,
+      5642
+    ],
+    [
       7149,
       12245,
       5973
+    ],
+    [
+      9202,
+      12245,
+      7451
     ],
     [
       15855,
@@ -52885,6 +53187,21 @@
       3397,
       12246,
       3734
+    ],
+    [
+      3857,
+      12246,
+      14630
+    ],
+    [
+      3870,
+      12246,
+      6401
+    ],
+    [
+      3957,
+      12246,
+      13308
     ],
     [
       3979,
@@ -53077,6 +53394,91 @@
       275585
     ],
     [
+      1297126,
+      15293,
+      275586
+    ],
+    [
+      1297127,
+      15293,
+      275587
+    ],
+    [
+      1297128,
+      15293,
+      275588
+    ],
+    [
+      1297129,
+      15293,
+      275589
+    ],
+    [
+      1297130,
+      15293,
+      275590
+    ],
+    [
+      1297131,
+      15293,
+      275591
+    ],
+    [
+      1297132,
+      15293,
+      275592
+    ],
+    [
+      1297133,
+      15293,
+      275593
+    ],
+    [
+      1297134,
+      15293,
+      275594
+    ],
+    [
+      1297135,
+      15293,
+      275595
+    ],
+    [
+      1297136,
+      15293,
+      275596
+    ],
+    [
+      1297137,
+      15293,
+      275597
+    ],
+    [
+      25081,
+      15419,
+      20732
+    ],
+    [
+      25082,
+      15419,
+      20733
+    ],
+    [
+      25127,
+      15419,
+      20754
+    ],
+    [
+      25128,
+      15419,
+      20755
+    ],
+    [
+      27659,
+      15419,
+      22308
+    ],
+    [
       1301534,
       32287,
       276984
@@ -53137,16 +53539,6 @@
       21219
     ],
     [
-      1257013,
-      251991,
-      253665
-    ],
-    [
-      1257017,
-      251991,
-      253668
-    ],
-    [
       25704,
       252083,
       21099
@@ -53212,6 +53604,11 @@
       269903
     ],
     [
+      1294289,
+      253139,
+      274491
+    ],
+    [
       12063,
       253140,
       254682
@@ -53265,6 +53662,11 @@
       1286796,
       253140,
       269903
+    ],
+    [
+      1294289,
+      253140,
+      274491
     ],
     [
       1301421,
@@ -53610,16 +54012,6 @@
       1255146,
       258306,
       252761
-    ],
-    [
-      1257013,
-      258568,
-      253665
-    ],
-    [
-      1257017,
-      258568,
-      253668
     ],
     [
       1252357,
@@ -54176,6 +54568,68 @@
         ]
       }
     ],
+    "86577": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1448,
+            4070,
+            7760
+          ],
+          [
+            1448,
+            4180,
+            7600
+          ],
+          [
+            1448,
+            4360,
+            8250
+          ],
+          [
+            1448,
+            4440,
+            8400
+          ],
+          [
+            1448,
+            4490,
+            8210
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "points": [
+          [
+            1448,
+            4200,
+            8120
+          ],
+          [
+            1448,
+            4280,
+            8060
+          ],
+          [
+            1448,
+            4290,
+            8170
+          ],
+          [
+            1448,
+            4430,
+            8150
+          ],
+          [
+            1448,
+            4790,
+            8740
+          ]
+        ]
+      }
+    ],
     "86615": [
       {
         "index": 1,
@@ -54252,6 +54706,85 @@
         ]
       }
     ],
+    "86746": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            5300,
+            1830
+          ],
+          [
+            1447,
+            5700,
+            2000
+          ],
+          [
+            1447,
+            5930,
+            2120
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "points": [
+          [
+            1447,
+            5310,
+            1850
+          ],
+          [
+            1447,
+            5720,
+            2150
+          ],
+          [
+            1447,
+            5890,
+            1910
+          ],
+          [
+            1447,
+            5920,
+            2100
+          ]
+        ]
+      },
+      {
+        "index": 3,
+        "points": [
+          [
+            1447,
+            5640,
+            2000
+          ],
+          [
+            1447,
+            5800,
+            1910
+          ],
+          [
+            1447,
+            5860,
+            2150
+          ]
+        ]
+      }
+    ],
+    "87492": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1449,
+            6630,
+            7530
+          ]
+        ]
+      }
+    ],
     "88756": [
       {
         "index": 1,
@@ -54264,6 +54797,300 @@
         ]
       }
     ],
+    "88807": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            2310,
+            6030
+          ],
+          [
+            1447,
+            2390,
+            6100
+          ],
+          [
+            1447,
+            2620,
+            5690
+          ],
+          [
+            1447,
+            2940,
+            5350
+          ],
+          [
+            1447,
+            3130,
+            5180
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "points": [
+          [
+            1447,
+            2580,
+            5780
+          ],
+          [
+            1447,
+            2670,
+            5540
+          ],
+          [
+            1447,
+            2870,
+            5470
+          ],
+          [
+            1447,
+            3080,
+            5370
+          ],
+          [
+            1447,
+            3120,
+            5250
+          ]
+        ]
+      }
+    ],
+    "88809": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            3480,
+            5660
+          ],
+          [
+            1447,
+            3660,
+            5910
+          ],
+          [
+            1447,
+            3710,
+            6080
+          ],
+          [
+            1447,
+            3960,
+            6170
+          ],
+          [
+            1447,
+            3970,
+            5940
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "points": [
+          [
+            1447,
+            3500,
+            5550
+          ]
+        ]
+      }
+    ],
+    "88812": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            6660,
+            8280
+          ],
+          [
+            1447,
+            6890,
+            8220
+          ],
+          [
+            1447,
+            7010,
+            8180
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "points": [
+          [
+            1447,
+            6900,
+            8220
+          ],
+          [
+            1447,
+            6980,
+            8720
+          ],
+          [
+            1447,
+            7000,
+            8440
+          ],
+          [
+            1447,
+            7010,
+            8210
+          ]
+        ]
+      }
+    ],
+    "88813": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            4120,
+            5290
+          ]
+        ]
+      }
+    ],
+    "88884": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            4910,
+            4950
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "points": [
+          [
+            1447,
+            4890,
+            5530
+          ]
+        ]
+      },
+      {
+        "index": 3,
+        "points": [
+          [
+            1447,
+            4990,
+            6380
+          ]
+        ]
+      }
+    ],
+    "88917": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            4100,
+            5040
+          ]
+        ]
+      }
+    ],
+    "89001": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            2100,
+            5740
+          ],
+          [
+            1447,
+            2270,
+            5550
+          ]
+        ]
+      }
+    ],
+    "89013": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            1730,
+            6010
+          ],
+          [
+            1447,
+            1810,
+            5900
+          ],
+          [
+            1447,
+            2320,
+            5720
+          ]
+        ]
+      }
+    ],
+    "89037": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            8970,
+            3330
+          ]
+        ]
+      }
+    ],
+    "89038": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            7130,
+            8950
+          ]
+        ]
+      }
+    ],
+    "89053": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            5010,
+            4180
+          ]
+        ]
+      }
+    ],
+    "89228": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            5080,
+            4370
+          ]
+        ]
+      }
+    ],
     "92817": [
       {
         "index": 1,
@@ -54272,6 +55099,18 @@
             1453,
             7170,
             6280
+          ]
+        ]
+      }
+    ],
+    "92858": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1444,
+            7490,
+            2510
           ]
         ]
       }
@@ -54661,6 +55500,18 @@
         ]
       }
     ],
+    "93404": [
+      {
+        "index": 2,
+        "points": [
+          [
+            2652,
+            6910,
+            7090
+          ]
+        ]
+      }
+    ],
     "93429": [
       {
         "index": 1,
@@ -54757,6 +55608,18 @@
             2652,
             4600,
             6380
+          ]
+        ]
+      }
+    ],
+    "93606": [
+      {
+        "index": 1,
+        "points": [
+          [
+            2652,
+            6580,
+            7780
           ]
         ]
       }
@@ -55306,6 +56169,18 @@
         ]
       }
     ],
+    "94890": [
+      {
+        "index": 1,
+        "points": [
+          [
+            2548,
+            2620,
+            4330
+          ]
+        ]
+      }
+    ],
     "94907": [
       {
         "index": 1,
@@ -55825,6 +56700,42 @@
         ]
       }
     ],
+    "95194": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1445,
+            6620,
+            4510
+          ]
+        ]
+      }
+    ],
+    "95196": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1445,
+            6340,
+            4250
+          ]
+        ]
+      }
+    ],
+    "95198": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1445,
+            6640,
+            4940
+          ]
+        ]
+      }
+    ],
     "95254": [
       {
         "index": 1,
@@ -56121,6 +57032,48 @@
         ]
       }
     ],
+    "95792": [
+      {
+        "index": 1,
+        "points": [
+          [
+            2548,
+            2930,
+            7240
+          ],
+          [
+            2548,
+            2960,
+            7090
+          ],
+          [
+            2548,
+            2960,
+            7430
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "points": [
+          [
+            2548,
+            2940,
+            7330
+          ],
+          [
+            2548,
+            2960,
+            7160
+          ],
+          [
+            2548,
+            3080,
+            7310
+          ]
+        ]
+      }
+    ],
     "95912": [
       {
         "index": 1,
@@ -56151,6 +57104,18 @@
             2548,
             5540,
             8690
+          ]
+        ]
+      }
+    ],
+    "95934": [
+      {
+        "index": 1,
+        "points": [
+          [
+            2548,
+            3000,
+            7340
           ]
         ]
       }
@@ -56556,6 +57521,45 @@
         ]
       }
     ],
+    "96222": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1443,
+            2950,
+            5190
+          ]
+        ]
+      }
+    ],
+    "96609": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1447,
+            5530,
+            2760
+          ],
+          [
+            1447,
+            5530,
+            2870
+          ],
+          [
+            1447,
+            5550,
+            2970
+          ],
+          [
+            1447,
+            5640,
+            2920
+          ]
+        ]
+      }
+    ],
     "97045": [
       {
         "index": 1,
@@ -56671,6 +57675,45 @@
             1443,
             5620,
             2770
+          ]
+        ]
+      }
+    ],
+    "97530": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1446,
+            4770,
+            6540
+          ]
+        ]
+      }
+    ],
+    "97536": [
+      {
+        "index": 1,
+        "points": [
+          [
+            1446,
+            4690,
+            3730
+          ],
+          [
+            1446,
+            4830,
+            3090
+          ],
+          [
+            1446,
+            4860,
+            3750
+          ],
+          [
+            1446,
+            4960,
+            2540
           ]
         ]
       }
@@ -56909,5 +57952,80 @@
         ]
       }
     ]
-  }
+  },
+  "recipeObjects": [
+    {
+      "id": 179501,
+      "name": "Knot Thimblejack's Cache",
+      "dungeonID": "diremaul_north",
+      "requiredQuest": 5525,
+      "recipes": [
+        [
+          22866,
+          18414
+        ],
+        [
+          22867,
+          18415
+        ],
+        [
+          22868,
+          18416
+        ],
+        [
+          22869,
+          18417
+        ],
+        [
+          22870,
+          18418
+        ],
+        [
+          22921,
+          18514
+        ],
+        [
+          22922,
+          18515
+        ],
+        [
+          22923,
+          18516
+        ],
+        [
+          22926,
+          18517
+        ],
+        [
+          22927,
+          18518
+        ],
+        [
+          22928,
+          18519
+        ]
+      ],
+      "sourceFile": ".contrib/.db/forever/dungeons & raids/dire maul.lua"
+    }
+  ],
+  "recipeAdditions": {
+    "1294289": {
+      "id": 1294289,
+      "professionID": 165,
+      "professionIDs": [
+        165
+      ],
+      "names": {
+        "enUS": "Centaur Hoofwarmers",
+        "deDE": "Zentaurenhufwärmer"
+      },
+      "requiredSkill": 165,
+      "itemID": 274491,
+      "craftedItemID": 274490,
+      "sources": [],
+      "sourceTotals": {},
+      "autoTaught": false
+    }
+  },
+  "recipeAdditionsSHA256": "7e95feef7335cbaaf7e6ddf606343cbb16496d61b514c251a84d59bb2b1380c6"
 }

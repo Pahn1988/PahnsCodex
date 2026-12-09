@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-09",
+  "clientBuild": "1.60.1.71346",
+  "clientInputs": {
+    "Item": {
+      "url": "https://wago.tools/db2/Item/csv?build=1.60.1.71346",
+      "sha256": "6b1531b7bae6c08d7bc124c05d6b9fb7ddd7a9d90a3e3019e17ac2741af40bcd"
+    },
+    "ItemSparse": {
+      "url": "https://wago.tools/db2/ItemSparse/csv?build=1.60.1.71346",
+      "sha256": "ee39b661e1d932df33a8833bb4fb515ebd393e1672e6881fca7bdb6b0ac024e7"
+    },
+    "SpellEffect": {
+      "url": "https://wago.tools/db2/SpellEffect/csv?build=1.60.1.71346",
+      "sha256": "5553a57fd5025121d21fed544e1f7e23c28babe13e8759287cacb32aae147a8c"
+    },
+    "SkillLineAbility": {
+      "url": "https://wago.tools/db2/SkillLineAbility/csv?build=1.60.1.71346",
+      "sha256": "01be997e6dbf1c4d897477a734d58c186d85a917ea1976cdfcd2cb07e715205e"
+    },
+    "SpellName": {
+      "url": "https://wago.tools/db2/SpellName/csv?build=1.60.1.71346",
+      "sha256": "974e658c82e1ff04caaa9d40980f4edbaaedac0bd3bd86049b1b4645b80e2fff"
+    },
+    "SpellName-deDE": {
+      "url": "https://wago.tools/db2/SpellName/csv?build=1.60.1.71346&locale=deDE",
+      "sha256": "94f96e3a544de19941454ea1383c1e5a6db819b07eca07eac851f7c32dd44650"
+    }
+  },
+  "attRevision": "9addf7127c986e446e483145724ad8b095d518c4",
+  "attInputs": {
+    ".contrib/.db/forever/profession db/leatherworking.lua": "5ba5609157e151c0749b25c5ef47df9e6eefebbc3f0683723d48c00e2d773b03",
+    ".contrib/.db/forever/.config/exports/Skill Level Requirements.lua": "f29582fbbd1ce95402652057677d54f08b3b9661f68350b0e222d8a777705606",
+    ".contrib/.db/forever/zones/kalimdor/desolace.lua": "321f6dab79ed74b3e4dec67be2489aa7210f55843666485cf9e673211ef021c0"
+  },
+  "recipes": {
+    "1294289": {
+      "id": 1294289,
+      "professionID": 165,
+      "professionIDs": [
+        165
+      ],
+      "names": {
+        "enUS": "Centaur Hoofwarmers",
+        "deDE": "Zentaurenhufwärmer"
+      },
+      "requiredSkill": 165,
+      "itemID": 274491,
+      "craftedItemID": 274490,
+      "sources": [],
+      "sourceTotals": {},
+      "autoTaught": false
+    }
+  },
+  "verifiedIcons": {
+    "1294289": 132539
+  },
+  "meaning": "Current client skill-line membership, named create-item effect and teaching-item requirement, matched to an explicit current Forever teaching item/spell pair. Vendor relationships are read separately from the current Forever zone data."
+}

@@ -2986,5 +2986,29 @@
       "file": "PahnsCodex/Quests/Quests.lua",
       "line": 1306
     }
+  ],
+  "Available quests (!)": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 65
+    }
+  ],
+  "Quest turn-ins (?)": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 66
+    }
+  ],
+  "Symbol sizes": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 931
+    }
+  ],
+  "Adjust each symbol type independently. These sizes multiply the Marker size setting.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 932
+    }
   ]
 }

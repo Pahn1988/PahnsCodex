@@ -216,6 +216,13 @@ function Guide:GetLoot(details)
             end
         end
     end
+    local requirements=Table(reference) and Table(reference.itemRequirements)
+    for _,row in ipairs(result)do
+        local requirement=requirements and Table(requirements[tostring(row.itemID)])
+        if requirement and requirement.method=="skinning" and ID(requirement.professionID)==393 and ID(requirement.requiredSkill) then
+            row.sourceRequirement=T("Requires %s %d"):format(T("Skinning"),requirement.requiredSkill)
+        end
+    end
     self.currentItemIDs=seen
     return result
 end
@@ -738,6 +745,9 @@ function Guide:RenderContent(reuseLoot)
                     else GameTooltip:SetText(button.item.name or(T("Item ")..button.item.itemID))end
                     if button.item.reference then
                         GameTooltip:AddLine(T("Unconfirmed reference drop; current availability may differ."),1,.82,0,true)
+                    end
+                    if Text(button.item.sourceRequirement) then
+                        GameTooltip:AddLine(button.item.sourceRequirement,1,.82,0,true)
                     end
                     if Text(self.lootContext) and self.lootContext~="" then
                         GameTooltip:AddLine(self.lootContext,.75,.75,.75,true)

@@ -61,6 +61,21 @@ S.windowBackgroundBrightness=T("Window background brightness")
 S.backgroundSaturation=T("Color strength of all backgrounds")
 S.backgroundOpacity=T("Opacity of all background images")
 S.showCooldownWindow=T("Show profession cooldown window")
+local symbolSliders={
+    {"questAvailablePinScale",T("Available quests (!)")},
+    {"questTurninPinScale",T("Quest turn-ins (?)")},
+    {"questObjectivePinScale",T("Quest objectives")},
+    {"waypointPinScale",T("Saved destinations")},
+    {"innPinScale",T("Inns")},
+    {"flightPinScale",T("Flight points")},
+    {"trainerPinScale",T("Trainers")},
+    {"vendorPinScale",T("Recipe vendors")},
+    {"dropPinScale",T("Drop sources")},
+    {"objectPinScale",T("Objects and containers")},
+    {"entrancePinScale",T("Dungeon entrance")},
+    {"bossPinScale",T("Boss positions")},
+}
+for _,option in ipairs(symbolSliders)do S[option[1]]=option[2]end
 
 local MAIN_TABS={quests=true,recipes=true,trainers=true,dungeons=true,settings=true}
 local function ReturnTab(tab)
@@ -709,8 +724,9 @@ function UI:Refresh()
         end
         self.updating = true
         for key,data in pairs(self.sliders)do
-            data.slider:SetEnabled(not combat);data.slider:SetValue(PC.db[key])
-            data.label:SetText(key=="maxPins" and tostring(math.floor(PC.db[key]))or string.format("%d%%",PC.db[key]*100+.5))
+            local value=U.IsNumber(PC.db[key]) and PC.db[key] or 1
+            data.slider:SetEnabled(not combat);data.slider:SetValue(value)
+            data.label:SetText(key=="maxPins" and tostring(math.floor(value))or string.format("%d%%",value*100+.5))
         end
         self.updating = nil
     else
@@ -902,6 +918,8 @@ function UI:BuildSettings()
         table.insert(dungeonKeys,2,"showDungeonRoutes")
     end
     local positionKeys={"showDungeonPlayer","dungeonFollowPlayer","dungeonMarkerPosition"}
+    local symbolKeys={}
+    for _,option in ipairs(symbolSliders)do symbolKeys[#symbolKeys+1]=option[1]end
     self.settingsCategories={
         {id="general",title=S.general,keys={"enableMapTools","enableWaypoints","enableQuests","enableProfessions","enableDungeons"},
             hint=T("Turn each feature on or off independently. Saved destinations and settings stay stored.")},
@@ -910,6 +928,8 @@ function UI:BuildSettings()
         {id="worldMap",title=S.worldMap,keys={"mapUnlocked","showCoordinates","showLevels","showFishing","mapFilterButton"},sliders={"mapScale"},hint=S.nativeHint},
         {id="markers",title=S.markers,keys={"showPins","showQuests","showPinCounts","showSources","showMinimapPins","showMinimapButton"},sliders={"pinScale","maxPins"},
             hint=T("Nearby destinations are grouped. Click a group to choose a source. Browse map temporarily hides extra markers.")},
+        {id="symbolSizes",title=T("Symbol sizes"),keys={},sliders=symbolKeys,sliderColumns=2,
+            hint=T("Adjust each symbol type independently. These sizes multiply the Marker size setting.")},
         {id="quests",title=S.quests,keys={"questCurrentZoneOnly","questClickSelection","showAvailableQuests","showQuestOverview","showTurninOverview","hideSquareQuestAreas"},modes=true,hint=S.questHint},
         {id="appearance",title=S.appearance,keys={"windowBackgrounds","trainerClassBackground"},sliders={"backgroundOpacity","windowBackgroundBrightness","trainerBackgroundBrightness","backgroundSaturation"},
             hint=T("Opacity makes only the images transparent. Text and controls remain fully visible.")},
@@ -950,6 +970,7 @@ function UI:BuildSettings()
     end
     self.sliders={}
     local sliderInfo={{"mapScale",.65,1.5,.05},{"navigationScale",.65,1.5,.05},{"pinScale",.65,1.75,.05},{"maxPins",30,250,10},{"fogOpacity",0,.8,.05},{"trainerBackgroundBrightness",.35,1,.05},{"windowBackgroundBrightness",.35,1,.05},{"backgroundSaturation",0,1,.05},{"backgroundOpacity",0,1,.05}}
+    for _,option in ipairs(symbolSliders)do sliderInfo[#sliderInfo+1]={option[1],.5,2,.05}end
     for index,info in ipairs(sliderInfo)do
         local key,low,high,step=unpack(info)
         local label=Label(self.settingsContent,S[key],"GameFontHighlightSmall")
@@ -1001,12 +1022,19 @@ function UI:ShowSettingsCategory()
         local check=self.checks[key];check:ClearAllPoints();check:SetPoint("TOPLEFT",0,-y);check:Show();y=y+32
     end
     for _,data in pairs(self.sliders)do data.slider:Hide();data.label:Hide();data.title:Hide()end
-    for _,key in ipairs(category.sliders or{})do
+    local columns=category.sliderColumns or 1
+    for index,key in ipairs(category.sliders or{})do
         local data=self.sliders[key]
-        data.title:ClearAllPoints();data.title:SetPoint("TOPLEFT",4,-y);data.title:Show()
-        data.slider:ClearAllPoints();data.slider:SetPoint("TOPLEFT",8,-y-17);data.slider:Show();data.label:Show()
-        y=y+48
+        local x=(index-1)%columns*225
+        local top=y+math.floor((index-1)/columns)*48
+        data.title:ClearAllPoints();data.title:SetPoint("TOPLEFT",x+4,-top)
+        data.title:SetWidth(columns==2 and 205 or 410);data.title:SetWordWrap(true);data.title:Show()
+        data.slider:SetWidth(columns==2 and 150 or 315)
+        data.slider:ClearAllPoints();data.slider:SetPoint("TOPLEFT",x+8,-top-17);data.slider:Show()
+        data.label:ClearAllPoints();data.label:SetPoint("LEFT",data.slider,"RIGHT",10,0);data.label:Show()
     end
+    y=y+math.ceil(#(category.sliders or{})/columns)*48
+    self.settingsHint:ClearAllPoints();self.settingsHint:SetPoint("TOPLEFT",0,-math.max(304,y+8))
     self.settingsBrokerModes:SetShown(category.brokerModes==true)
     for mode,button in pairs(self.settingsBrokerButtons)do
         button:SetEnabled(not PC:IsCombat()and PC.db.infotextDisplay~=mode)

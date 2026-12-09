@@ -681,7 +681,7 @@ do
     local PC,state,_,flush=setup()
     PC:Open();PC.UI:SetTab("settings");flush()
     local ui=PC.UI
-    equal(#ui.settingsCategories,12,"settings retain unexplored-area controls and add background controls")
+    equal(#ui.settingsCategories,13,"settings retain existing controls and add symbol sizes")
     local reached,reachedSliders={},{}
     local calls=state.calls
     for _,category in ipairs(ui.settingsCategories)do
@@ -1724,7 +1724,7 @@ do
     for id in pairs(p.data.recipes) do if p:GetKnown(id)~=true then missing=missing+1 end end
     for _,mode in ipairs({"missing","all"}) do
         ui:SetRecipeMode(mode);flush()
-        equal(#ui.entries,mode=="all" and 2516 or missing,"recipe rows respect the known filter in every profession")
+        equal(#ui.entries,mode=="all" and 2517 or missing,"recipe rows respect the known filter in every profession")
         for start=1,#ui.entries,7 do
             ui.scroll:SetVerticalScroll((start-1)*40)
             for i=1,math.min(7,#ui.entries-start+1) do

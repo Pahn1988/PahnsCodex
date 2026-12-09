@@ -1,8 +1,8 @@
 {
-  "factsSHA256": "d8aeeff55478c1e8363fbda246e06187835099cd852ea221ab2b3743372741c0",
-  "questCount": 3436,
-  "giverNPCs": 1429,
-  "giverPoints": 1438,
+  "factsSHA256": "291f8b4be172936112c87cd3a5462c56129708a675fc20d7c4741650922526d4",
+  "questCount": 3429,
+  "giverNPCs": 1430,
+  "giverPoints": 1440,
   "giverMaps": [
     1411,
     1412,
@@ -54,9 +54,9 @@
     2548,
     2652
   ],
-  "recipeVendors": 223,
-  "recipeRelations": 674,
-  "recipesWithVendors": 395,
+  "recipeVendors": 222,
+  "recipeRelations": 693,
+  "recipesWithVendors": 422,
   "vendorMaps": [
     1411,
     1412,
@@ -106,5 +106,5 @@
     2521,
     2548
   ],
-  "observedObjectiveQuests": 103
+  "observedObjectiveQuests": 131
 }

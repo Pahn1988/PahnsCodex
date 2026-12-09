@@ -65,7 +65,7 @@ local function sourceEnabled(kind)
     if type(PC.IsSourceEnabled)=="function" then return PC:IsSourceEnabled(kind) end
     return Professions:IsEnabled() and sourceSettings[kind] and enabled(sourceSettings[kind]) or false
 end
-local function sourceKey(kind,id) return (kind == "container" and "item:" or kind == "quest" and "quest:" or "npc:") .. id end
+local function sourceKey(kind,id) return (kind == "container" and "item:" or kind == "quest" and "quest:" or kind == "object" and "object:" or "npc:") .. id end
 
 function Professions:Changed()
     self.listCache = nil
@@ -457,6 +457,12 @@ function Professions:SourceRows(record,mapID,kind)
                 if ref.kind=="quest" and PC.GetQuestPoint then point=PC:GetQuestPoint(point) end
                 if not mapID or point and point.mapID==mapID and self:CanMarkOffer(ref.kind,professionID,record) then
                     local details = {ref.sourceVerified and T("Published Forever source; not current stock.") or L.captured}
+                    if source and text(source.dungeonID) and PC.Dungeons and PC.Dungeons.GetName then
+                        local dungeon=PC.Dungeons:GetName(source.dungeonID)
+                        if text(dungeon) and dungeon~="" then details[#details+1]=dungeon end
+                    end
+                    local quest=source and integer(source.requiredQuest) and PC.Data and PC.Data.Quests and PC.Data.Quests[source.requiredQuest]
+                    if quest and text(quest.name) then details[#details+1]=T("Requires: %s"):format(quest.name) end
                     if seasonal then details[#details+1]=seasonal end
                     if ref.cost then details[#details+1]=L.cost..": "..self:FormatCost(ref.cost) end
                     if source and source.approximate then details[#details+1] = L.approximate

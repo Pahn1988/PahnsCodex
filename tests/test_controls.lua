@@ -45,6 +45,9 @@ ok(U.checks.hideSquareQuestAreas and U.checks.hideSquareQuestAreas:GetChecked())
 local sliders={mapScale={.65,1.5},navigationScale={.65,1.5},pinScale={.65,1.75},maxPins={30,250},
     fogOpacity={0,.8},trainerBackgroundBrightness={.35,1},windowBackgroundBrightness={.35,1},
     backgroundSaturation={0,1},backgroundOpacity={0,1}}
+for _,key in ipairs({"questAvailablePinScale","questTurninPinScale","questObjectivePinScale",
+    "innPinScale","flightPinScale","trainerPinScale","vendorPinScale","dropPinScale",
+    "objectPinScale","waypointPinScale","entrancePinScale","bossPinScale"})do sliders[key]={.5,2}end
 local seen={}
 for _,cat in ipairs(U.settingsCategories)do
     click(U.categoryButtons[cat.id]);ok(U.settingsCategory==cat.id)

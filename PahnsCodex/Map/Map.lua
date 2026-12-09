@@ -101,13 +101,13 @@ local function SetPinIcon(icon, record)
     elseif record.kind == "waypoint" then
         atlas = record.isActive and "Waypoint-MapPin-Tracked" or "Waypoint-MapPin-Untracked"
     elseif record.kind == "quest" then
-        atlas = record.stage == "available" and "QuestNormal" or record.stage == "turnin" and "UI-QuestIcon-TurnIn-Normal"
+        atlas = record.stage == "available" and "QuestNormal" or record.stage == "turnin" and "QuestTurnin"
             or record.questID and (record.isTracked and "Quest-In-Progress-Icon-Brown" or "Quest-In-Progress-Icon-yellow") or "QuestNormal"
     end
     if atlas then
         local drawn,info=ApplyAtlas(icon,atlas)
         if not drawn and record.kind=="quest" then
-            local fallback=record.stage=="turnin" and "UI-QuestPoi-QuestBangTurnIn" or record.isTracked and "Quest-In-Progress-Icon-yellow"
+            local fallback=record.stage=="turnin" and "UI-QuestIcon-TurnIn-Normal" or record.isTracked and "Quest-In-Progress-Icon-yellow"
             if fallback then drawn,info=ApplyAtlas(icon,fallback) end
         end
         if drawn then return nil,info end
@@ -145,9 +145,23 @@ local function PinSize(record,scale)
     return 22*scale
 end
 
-local function PinScale()
-    return Number(PC.db.pinScale) and math.max(.65,math.min(1.75,PC.db.pinScale)) or 1
+local symbolScales={inn="innPinScale",flight="flightPinScale",trainer="trainerPinScale",vendor="vendorPinScale",
+    drop="dropPinScale",object="objectPinScale",container="objectPinScale",waypoint="waypointPinScale",
+    entrance="entrancePinScale",dungeon="entrancePinScale",boss="bossPinScale"}
+local function PinScale(record)
+    local scale=Number(PC.db.pinScale) and math.max(.65,math.min(1.75,PC.db.pinScale)) or 1
+    if not record then return scale,1 end
+    local key=symbolScales[record.kind]
+    if record.kind=="quest" then
+        key=record.stage=="available" and "questAvailablePinScale"
+            or record.stage=="turnin" and "questTurninPinScale" or "questObjectivePinScale"
+    end
+    local value=key and PC.db[key]
+    local symbolScale=Number(value) and math.max(.5,math.min(2,value)) or 1
+    return scale*symbolScale,symbolScale
 end
+
+function Map:GetPinScale(record) return PinScale(record) end
 
 -- Copy only the fields this provider displays. These records never originate
 -- from native map pins or private coordinate/distance APIs.
@@ -232,8 +246,9 @@ function Pin:OnAcquired(record)
         or record.kind=="object" or record.kind=="container" then level="PIN_FRAME_LEVEL_GOSSIP" end
     self.levelType=level
     Map.pins[self] = true
-    local scale=PinScale()
+    local scale,symbolScale=PinScale(record)
     local size=PinSize(record,scale)
+    local symbolInset=(record.kind=="trainer" or record.kind=="vendor" or Map.travelFilters[record.kind]) and 2 or 2*symbolScale
     local _,glyph=SetPinIcon(self.Icon,record)
     local objective=record.kind=="quest" and record.stage~="available" and record.stage~="turnin"
     local ring
@@ -253,11 +268,12 @@ function Pin:OnAcquired(record)
         self.Icon:SetPoint("CENTER")
         self.Icon:SetSize(size*glyph.width/ring.width,size*glyph.height/ring.width)
         self.centeredGlyph=true
-    elseif self.centeredGlyph then
+    elseif self.centeredGlyph or self.symbolInset or symbolInset~=2 then
         self.Icon:ClearAllPoints()
-        self.Icon:SetPoint("TOPLEFT",2,-2)
-        self.Icon:SetPoint("BOTTOMRIGHT",-2,2)
+        self.Icon:SetPoint("TOPLEFT",symbolInset,-symbolInset)
+        self.Icon:SetPoint("BOTTOMRIGHT",-symbolInset,symbolInset)
         self.centeredGlyph=nil
+        self.symbolInset=symbolInset~=2 and symbolInset or nil
     end
     -- A shared quest button can show the profession behind the circle.
     -- Keep its full size and leave the quest glyph unobstructed.
@@ -266,7 +282,7 @@ function Pin:OnAcquired(record)
             self.ServiceBadge=self:CreateTexture(nil,"BACKGROUND",nil,-1)
             self.ServiceBadge:SetPoint("BOTTOMRIGHT",self,"BOTTOMRIGHT",1,-1)
         end
-        local badge=PinSize(record.secondary,scale)-4
+        local badge=PinSize(record.secondary,PinScale(record.secondary))-4
         self.ServiceBadge:SetSize(badge,badge)
         SetPinIcon(self.ServiceBadge,record.secondary)
         self.ServiceBadge:Show()
@@ -866,7 +882,7 @@ function Map:LayoutPins(pins,occupied,canvas)
     if #pins==0 then return pins end
     local w,h,_,pixels=DisplaySize(canvas,occupied)
     local width,height=w*pixels,h*pixels
-    local scale,spots=PinScale(),{}
+    local spots={}
     for _,pin in ipairs(occupied) do
         if pin.questID or pin.template=="QuestPinTemplate" or pin.template=="QuestPOIPinTemplate" then
             spots[#spots+1]={pin.x*width,pin.y*height,radius=12*pixels}
@@ -877,7 +893,7 @@ function Map:LayoutPins(pins,occupied,canvas)
         for _,pin in ipairs(pins) do
             if LayoutPriority(pin)==priority then
                 local x,y=pin.x*width,pin.y*height
-                local size=PinSize(pin,scale)
+                local size=PinSize(pin,PinScale(pin))
                 local r=Footprint(pin,size)*pixels
                 local choice=pin.kind=="vendor" or pin.kind=="trainer" or Map.travelFilters[pin.kind] or pin.kind=="quest" and pin.questID
                 local spot={x,y,x,y,pin=pin,radius=r,movable=priority>0,choice=choice}

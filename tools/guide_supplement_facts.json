@@ -1,42 +1,42 @@
 {
   "kind": "pahnscodex-confirmed-guide-facts",
-  "date": "2026-12-06",
+  "date": "2026-12-09",
   "baseNPCSource": "PahnsCodex/Data/ForeverNPCs.lua (retained audited Forever NPC observations)",
-  "attRevision": "5de8aad520d4d6308f5ca9991743b171395df7bd",
+  "attRevision": "9addf7127c986e446e483145724ad8b095d518c4",
   "attFiles": {
-    "0.5 - dungeon sets.lua": "f1946d48414c2be3e51fbbe2675e31b07c09aa36d31dc00539da8d88a6c079d7",
+    "0.5 - dungeon sets.lua": "2ef790a1fcdab3d2ffec4be75af189744459a9a5eca2af66972ee4071b9a5a23",
     "0.6 - world bosses.lua": "6537151ffc3f95216bcad1ccdb2812dd93e62198a1b27b03f4d5df236f3b883a",
     "1.0 - barrow deeps.lua": "b38bcc823b7459bcd7bcd1cd6388d62af47882d979d77723ad19d62506912858",
     "1.0 - hyjal summit.lua": "09feb3dc8bb14e6ed69f0c699546143df028a876016c6ff648bf437eeeb9d7e2",
     "1.0 - molten core.lua": "fcfa7ed151f5ce94d2034a58df02960c237925c9ee825e822e4e4ea4d0cfeca1",
-    "1.0 - onyxia's lair.lua": "1108aa901fa10c9b4aa68c1f908072fa38f2ed3eb8601cb706577c60570cbe0b",
+    "1.0 - onyxia's lair.lua": "97ae90059e76e8ad4b01f87f80d7f5549b8bc9e3006666d712e4ca12333ea7b7",
     "alcaz prison.lua": "26fcbd95636e82f604f3064afa561ae91ac1f629bcedfa3f2be0bc679ca75530",
     "blackfathom deeps.lua": "6a4657cabcb19486c0725370d8a37b25b48f042710aa6377e3ca14d1d398ed16",
-    "blackmaw hold.lua": "b73da5d3cfbaa395718c034420715618976840e9d6f1c5f410f93ea93cd6cfa7",
+    "blackmaw hold.lua": "142bfb06efa6d517ca0b320c3823b23e40c05caf033a297e1359d27f47b2d57c",
     "blackrock depths.lua": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
-    "blackrock spire.lua": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+    "blackrock spire.lua": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
     "blackwing lair.lua": "21e84447e5208cd845189a9b3a4608e08a40f9c73d089707b6557308d0e7872a",
     "city of dalaran.lua": "2b29300162a34b09504f6277c4944b6f136c654791473b94fb5092bc761837bc",
-    "dire maul.lua": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+    "dire maul.lua": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
     "excavation site - wetlands.lua": "a97b18dda59e8de25fce21863727b36f8beefb08dce3dfd76872ae01e9affea2",
     "gnomeregan.lua": "4d5108a69d99b1e5a892008a979f96dd124bb02d0ce6f97b7f15ed94b6885c88",
     "hall of thanes.lua": "783430b3f8a2657536ca7df5daa05c3765868df92bf80ac46bf5c3f32ad79be6",
     "krol'dok stronghold.lua": "c1cef7992ec08437b1d8b656009b4c347c775d1cd097fa54c947d3a3696698ae",
     "manor mistmantle.lua": "94c825ca43605dfb88af91d01237d79d76a39c50b9d56a69dec942b77f533e75",
     "maraudon.lua": "0769ee813424c5e8aa26581207653f310d30bd87499b106c1f5a7e5e3d9da08b",
-    "naxxramas.lua": "5e31fa4686596167a54b9e50b6bba02bbf217af2e64e2426b40d9884a6fd497e",
+    "naxxramas.lua": "fbdac1b5522a6058e7a17e588532128477bbda777985b67333938513ecebfee3",
     "ragefire chasm.lua": "e799b4a2fb7c96b28e309925b976827599f43e627f2a98283486658cc3cac328",
     "razorfen downs.lua": "2282fe98421d6f17ce117ffa3acdf370ea568af6077c0b70e86730321bfc7cda",
     "razorfen kraul.lua": "e3ce12ca43c62429c1facb56421bfb967e4691c30666c3bd0f7615d68d42ed4d",
     "ruins of ahn'qiraj.lua": "cd4edbda5ceb1c418eceb05c2b37f8fb4884756f27f16e955390c0990c85a365",
-    "ruins of lordaeron.lua": "d5660feac7dd5c9ded785c7cde09dec14625b24d222a0c5c7ed08b8aa54d22ab",
+    "ruins of lordaeron.lua": "5eb0bfc9b73cd8a98946619ad4a9e2a44027def29d139ab2cd399f2975dea65b",
     "scarlet monastery.lua": "0cf263df9a2dda425e132961da6a505663ae89430b2b6a4f18c0edd5a43e865f",
-    "scholomance.lua": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+    "scholomance.lua": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
     "shadowfang keep.lua": "b0702b761b0b97104a0f383362327d4f2f1e418dfd55ee5842f4a0d4df2e7fa3",
-    "stratholme.lua": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+    "stratholme.lua": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
     "temple of ahn'qiraj.lua": "d665c28a6c5dde2994fe092f671e12013c15f2564e6b2539f32f11778a2ed0da",
     "the deadmines.lua": "195fa69a0733694affe7eb7b9c8a001024ca96968e615029624bf2b39eafffbc",
-    "the drowned city.lua": "df556a20c610a2c102161e8c24703fb8485f74931d7497c37b40d4e49fabfe4e",
+    "the drowned city.lua": "7dfa6fd04048c6a845eca21be0aedf3622497e339278b9aaf14066ce84649fbf",
     "the shaper's terrace.lua": "edeb033d830b92eaa787cd6f6cb575f3b155f8dc594fdc613969041da55b21ac",
     "the stockade.lua": "27f4a11b1ad6f575725b139fe1c0267593de031900a3493fd3a998f553b3fc5c",
     "the temple of atal'hakkar.lua": "53058e6ac94e9a927248f8f6e9819ba325537f99ba55cfe9ab562c7057fc4551",
@@ -14158,6 +14158,7 @@
           10389,
           12027,
           12709,
+          12731,
           12963,
           12964,
           12965,
@@ -14184,7 +14185,14 @@
           "ATT:blackrock spire.lua:n:10430"
         ],
         "portraitCreatureID": 10430,
-        "creatureID": 10430
+        "creatureID": 10430,
+        "itemRequirements": {
+          "12731": {
+            "professionID": 393,
+            "requiredSkill": 315,
+            "method": "skinning"
+          }
+        }
       },
       "upperblackrock:1:7": {
         "name": "Lord Valthalak",
@@ -16649,8 +16657,7 @@
         "itemIDs": [
           17966,
           18422,
-          18423,
-          18705
+          18423
         ],
         "confirmed": true,
         "confirmedLoot": true,
@@ -20484,7 +20491,7 @@
       "boss": "The Beast",
       "kind": "boss",
       "confirmedPortrait": true,
-      "confirmedLootItems": 23,
+      "confirmedLootItems": 24,
       "memberCreatureIDs": [
         10430
       ],
@@ -21683,7 +21690,7 @@
       "boss": "Onyxia",
       "kind": "boss",
       "confirmedPortrait": true,
-      "confirmedLootItems": 4,
+      "confirmedLootItems": 3,
       "memberCreatureIDs": [
         10184
       ],
@@ -22882,7 +22889,7 @@
     },
     "ATT:scholomance.lua:n:14861": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -22895,7 +22902,7 @@
     },
     "ATT:scholomance.lua:n:10506": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -22916,7 +22923,7 @@
     },
     "ATT:scholomance.lua:n:10503": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -22941,7 +22948,7 @@
     },
     "ATT:scholomance.lua:n:11622": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -22962,7 +22969,7 @@
     },
     "ATT:scholomance.lua:n:14516": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -22980,7 +22987,7 @@
     },
     "ATT:scholomance.lua:n:10433": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -22996,7 +23003,7 @@
     },
     "ATT:scholomance.lua:n:10432": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -23014,7 +23021,7 @@
     },
     "ATT:scholomance.lua:n:10508": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -23044,7 +23051,7 @@
     },
     "ATT:scholomance.lua:n:16118": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -23061,7 +23068,7 @@
     },
     "ATT:scholomance.lua:n:COMMON_BOSS_DROPS": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -23105,7 +23112,7 @@
     },
     "ATT:scholomance.lua:shared:COMMON_BOSS_DROPS": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -23149,7 +23156,7 @@
     },
     "ATT:scholomance.lua:n:10505": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -23162,7 +23169,7 @@
     },
     "ATT:scholomance.lua:n:11261": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -23178,7 +23185,7 @@
     },
     "ATT:scholomance.lua:n:10901": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -23191,7 +23198,7 @@
     },
     "ATT:scholomance.lua:n:10507": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -23204,7 +23211,7 @@
     },
     "ATT:scholomance.lua:n:10504": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -23217,7 +23224,7 @@
     },
     "ATT:scholomance.lua:n:1853": {
       "file": "scholomance.lua",
-      "fileSHA256": "03e97698f2c99ce20e0297245b6266e3916947f87f22981e359a1d2a774e7bba",
+      "fileSHA256": "dce2d3ad240739210d1d7f77d6774a7e206fd309458d8205085aa4e81cc326d3",
       "instanceID": 289,
       "rootName": "Scholomance",
       "memberCreatureIDs": [
@@ -23254,7 +23261,7 @@
     },
     "ATT:the drowned city.lua:n:COMMON_BOSS_DROPS": {
       "file": "the drowned city.lua",
-      "fileSHA256": "df556a20c610a2c102161e8c24703fb8485f74931d7497c37b40d4e49fabfe4e",
+      "fileSHA256": "7dfa6fd04048c6a845eca21be0aedf3622497e339278b9aaf14066ce84649fbf",
       "instanceID": 2970,
       "rootName": "The Drowned City",
       "memberCreatureIDs": [
@@ -23275,7 +23282,7 @@
     },
     "ATT:the drowned city.lua:shared:COMMON_BOSS_DROPS": {
       "file": "the drowned city.lua",
-      "fileSHA256": "df556a20c610a2c102161e8c24703fb8485f74931d7497c37b40d4e49fabfe4e",
+      "fileSHA256": "7dfa6fd04048c6a845eca21be0aedf3622497e339278b9aaf14066ce84649fbf",
       "instanceID": 2970,
       "rootName": "The Drowned City",
       "memberCreatureIDs": [
@@ -23296,7 +23303,7 @@
     },
     "ATT:the drowned city.lua:e:3474": {
       "file": "the drowned city.lua",
-      "fileSHA256": "df556a20c610a2c102161e8c24703fb8485f74931d7497c37b40d4e49fabfe4e",
+      "fileSHA256": "7dfa6fd04048c6a845eca21be0aedf3622497e339278b9aaf14066ce84649fbf",
       "instanceID": 2970,
       "rootName": "The Drowned City",
       "memberCreatureIDs": [
@@ -23311,7 +23318,7 @@
     },
     "ATT:the drowned city.lua:e:3475": {
       "file": "the drowned city.lua",
-      "fileSHA256": "df556a20c610a2c102161e8c24703fb8485f74931d7497c37b40d4e49fabfe4e",
+      "fileSHA256": "7dfa6fd04048c6a845eca21be0aedf3622497e339278b9aaf14066ce84649fbf",
       "instanceID": 2970,
       "rootName": "The Drowned City",
       "memberCreatureIDs": [
@@ -23326,7 +23333,7 @@
     },
     "ATT:the drowned city.lua:e:3476": {
       "file": "the drowned city.lua",
-      "fileSHA256": "df556a20c610a2c102161e8c24703fb8485f74931d7497c37b40d4e49fabfe4e",
+      "fileSHA256": "7dfa6fd04048c6a845eca21be0aedf3622497e339278b9aaf14066ce84649fbf",
       "instanceID": 2970,
       "rootName": "The Drowned City",
       "memberCreatureIDs": [
@@ -23341,7 +23348,7 @@
     },
     "ATT:the drowned city.lua:e:3478": {
       "file": "the drowned city.lua",
-      "fileSHA256": "df556a20c610a2c102161e8c24703fb8485f74931d7497c37b40d4e49fabfe4e",
+      "fileSHA256": "7dfa6fd04048c6a845eca21be0aedf3622497e339278b9aaf14066ce84649fbf",
       "instanceID": 2970,
       "rootName": "The Drowned City",
       "memberCreatureIDs": [
@@ -23353,7 +23360,7 @@
     },
     "ATT:the drowned city.lua:e:3511": {
       "file": "the drowned city.lua",
-      "fileSHA256": "df556a20c610a2c102161e8c24703fb8485f74931d7497c37b40d4e49fabfe4e",
+      "fileSHA256": "7dfa6fd04048c6a845eca21be0aedf3622497e339278b9aaf14066ce84649fbf",
       "instanceID": 2970,
       "rootName": "The Drowned City",
       "memberCreatureIDs": [
@@ -23369,7 +23376,7 @@
     },
     "ATT:the drowned city.lua:e:3479": {
       "file": "the drowned city.lua",
-      "fileSHA256": "df556a20c610a2c102161e8c24703fb8485f74931d7497c37b40d4e49fabfe4e",
+      "fileSHA256": "7dfa6fd04048c6a845eca21be0aedf3622497e339278b9aaf14066ce84649fbf",
       "instanceID": 2970,
       "rootName": "The Drowned City",
       "memberCreatureIDs": [
@@ -23385,7 +23392,7 @@
     },
     "ATT:the drowned city.lua:n:260202": {
       "file": "the drowned city.lua",
-      "fileSHA256": "df556a20c610a2c102161e8c24703fb8485f74931d7497c37b40d4e49fabfe4e",
+      "fileSHA256": "7dfa6fd04048c6a845eca21be0aedf3622497e339278b9aaf14066ce84649fbf",
       "instanceID": 2970,
       "rootName": "The Drowned City",
       "memberCreatureIDs": [
@@ -23400,7 +23407,7 @@
     },
     "ATT:the drowned city.lua:n:264177": {
       "file": "the drowned city.lua",
-      "fileSHA256": "df556a20c610a2c102161e8c24703fb8485f74931d7497c37b40d4e49fabfe4e",
+      "fileSHA256": "7dfa6fd04048c6a845eca21be0aedf3622497e339278b9aaf14066ce84649fbf",
       "instanceID": 2970,
       "rootName": "The Drowned City",
       "memberCreatureIDs": [
@@ -23414,7 +23421,7 @@
     },
     "ATT:the drowned city.lua:n:264172": {
       "file": "the drowned city.lua",
-      "fileSHA256": "df556a20c610a2c102161e8c24703fb8485f74931d7497c37b40d4e49fabfe4e",
+      "fileSHA256": "7dfa6fd04048c6a845eca21be0aedf3622497e339278b9aaf14066ce84649fbf",
       "instanceID": 2970,
       "rootName": "The Drowned City",
       "memberCreatureIDs": [
@@ -23428,7 +23435,7 @@
     },
     "ATT:blackrock spire.lua:n:9257": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23441,7 +23448,7 @@
     },
     "ATT:blackrock spire.lua:n:10263": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23455,7 +23462,7 @@
     },
     "ATT:blackrock spire.lua:n:9218": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23469,7 +23476,7 @@
     },
     "ATT:blackrock spire.lua:n:9219": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23483,7 +23490,7 @@
     },
     "ATT:blackrock spire.lua:n:9217": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23498,7 +23505,7 @@
     },
     "ATT:blackrock spire.lua:n:9596": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23514,7 +23521,7 @@
     },
     "ATT:blackrock spire.lua:n:10376": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23529,7 +23536,7 @@
     },
     "ATT:blackrock spire.lua:n:9718": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23544,7 +23551,7 @@
     },
     "ATT:blackrock spire.lua:e:388": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23564,7 +23571,7 @@
     },
     "ATT:blackrock spire.lua:e:389": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23585,7 +23592,7 @@
     },
     "ATT:blackrock spire.lua:e:390": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23609,7 +23616,7 @@
     },
     "ATT:blackrock spire.lua:n:16080": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23626,7 +23633,7 @@
     },
     "ATT:blackrock spire.lua:e:391": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23643,7 +23650,7 @@
     },
     "ATT:blackrock spire.lua:e:392": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23661,7 +23668,7 @@
     },
     "ATT:blackrock spire.lua:e:393": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23678,7 +23685,7 @@
     },
     "ATT:blackrock spire.lua:e:394": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23694,7 +23701,7 @@
     },
     "ATT:blackrock spire.lua:e:395": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23710,7 +23717,7 @@
     },
     "ATT:blackrock spire.lua:e:396": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23735,7 +23742,7 @@
     },
     "ATT:blackrock spire.lua:n:9816": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23756,7 +23763,7 @@
     },
     "ATT:blackrock spire.lua:n:10264": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23774,7 +23781,7 @@
     },
     "ATT:blackrock spire.lua:n:10509": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23789,7 +23796,7 @@
     },
     "ATT:blackrock spire.lua:n:10899": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23810,7 +23817,7 @@
     },
     "ATT:blackrock spire.lua:n:10339": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23829,7 +23836,7 @@
     },
     "ATT:blackrock spire.lua:n:10429": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23860,7 +23867,7 @@
     },
     "ATT:blackrock spire.lua:n:10430": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23883,13 +23890,18 @@
         273109
       ],
       "activeForever": true,
-      "unconfirmedItemIDs": [
-        12731
-      ]
+      "unconfirmedItemIDs": [],
+      "itemRequirements": {
+        "12731": {
+          "professionID": 393,
+          "requiredSkill": 315,
+          "method": "skinning"
+        }
+      }
     },
     "ATT:blackrock spire.lua:n:16042": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -23909,7 +23921,7 @@
     },
     "ATT:blackrock spire.lua:n:10363": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "6acfef778211d911f6736173b0924c90dbe8b2761964983d0ab10be7f786b5f0",
+      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24050,7 +24062,7 @@
     },
     "ATT:dire maul.lua:n:COMMON_BOSS_DROPS": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24072,7 +24084,7 @@
     },
     "ATT:dire maul.lua:shared:COMMON_BOSS_DROPS": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24094,7 +24106,7 @@
     },
     "ATT:dire maul.lua:n:14354": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24114,7 +24126,7 @@
     },
     "ATT:dire maul.lua:n:14349": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24127,7 +24139,7 @@
     },
     "ATT:dire maul.lua:e:404": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24144,7 +24156,7 @@
     },
     "ATT:dire maul.lua:e:403": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24163,7 +24175,7 @@
     },
     "ATT:dire maul.lua:e:402": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24180,7 +24192,7 @@
     },
     "ATT:dire maul.lua:n:11491": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24191,7 +24203,7 @@
     },
     "ATT:dire maul.lua:n:16097": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24209,7 +24221,7 @@
     },
     "ATT:dire maul.lua:e:405": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24232,7 +24244,7 @@
     },
     "ATT:dire maul.lua:e:411": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24250,7 +24262,7 @@
     },
     "ATT:dire maul.lua:e:412": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24263,7 +24275,7 @@
     },
     "ATT:dire maul.lua:e:413": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24276,7 +24288,7 @@
     },
     "ATT:dire maul.lua:e:414": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24293,7 +24305,7 @@
     },
     "ATT:dire maul.lua:e:415": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24309,7 +24321,7 @@
     },
     "ATT:dire maul.lua:e:416": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24325,7 +24337,7 @@
     },
     "ATT:dire maul.lua:e:417": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24347,7 +24359,7 @@
     },
     "ATT:dire maul.lua:n:14371": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24358,7 +24370,7 @@
     },
     "ATT:dire maul.lua:e:408": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24375,7 +24387,7 @@
     },
     "ATT:dire maul.lua:n:11467": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24390,7 +24402,7 @@
     },
     "ATT:dire maul.lua:e:407": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24406,7 +24418,7 @@
     },
     "ATT:dire maul.lua:e:406": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24423,7 +24435,7 @@
     },
     "ATT:dire maul.lua:e:409": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24447,7 +24459,7 @@
     },
     "ATT:dire maul.lua:n:14506": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24463,7 +24475,7 @@
     },
     "ATT:dire maul.lua:n:16032": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24474,7 +24486,7 @@
     },
     "ATT:dire maul.lua:e:410": {
       "file": "dire maul.lua",
-      "fileSHA256": "699275adaa9c400b77d0b75fb7dcaa235ea1629cadf02b73b88997b7298709df",
+      "fileSHA256": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
       "instanceID": 429,
       "rootName": "Dire Maul",
       "memberCreatureIDs": [
@@ -24982,7 +24994,7 @@
     },
     "ATT:ruins of lordaeron.lua:e:3408": {
       "file": "ruins of lordaeron.lua",
-      "fileSHA256": "d5660feac7dd5c9ded785c7cde09dec14625b24d222a0c5c7ed08b8aa54d22ab",
+      "fileSHA256": "5eb0bfc9b73cd8a98946619ad4a9e2a44027def29d139ab2cd399f2975dea65b",
       "instanceID": 2999,
       "rootName": "Ruins of Lordaeron",
       "memberCreatureIDs": [
@@ -24996,7 +25008,7 @@
     },
     "ATT:ruins of lordaeron.lua:e:3353": {
       "file": "ruins of lordaeron.lua",
-      "fileSHA256": "d5660feac7dd5c9ded785c7cde09dec14625b24d222a0c5c7ed08b8aa54d22ab",
+      "fileSHA256": "5eb0bfc9b73cd8a98946619ad4a9e2a44027def29d139ab2cd399f2975dea65b",
       "instanceID": 2999,
       "rootName": "Ruins of Lordaeron",
       "memberCreatureIDs": [
@@ -25011,7 +25023,7 @@
     },
     "ATT:ruins of lordaeron.lua:e:3355": {
       "file": "ruins of lordaeron.lua",
-      "fileSHA256": "d5660feac7dd5c9ded785c7cde09dec14625b24d222a0c5c7ed08b8aa54d22ab",
+      "fileSHA256": "5eb0bfc9b73cd8a98946619ad4a9e2a44027def29d139ab2cd399f2975dea65b",
       "instanceID": 2999,
       "rootName": "Ruins of Lordaeron",
       "memberCreatureIDs": [
@@ -25027,7 +25039,7 @@
     },
     "ATT:ruins of lordaeron.lua:e:3411": {
       "file": "ruins of lordaeron.lua",
-      "fileSHA256": "d5660feac7dd5c9ded785c7cde09dec14625b24d222a0c5c7ed08b8aa54d22ab",
+      "fileSHA256": "5eb0bfc9b73cd8a98946619ad4a9e2a44027def29d139ab2cd399f2975dea65b",
       "instanceID": 2999,
       "rootName": "Ruins of Lordaeron",
       "memberCreatureIDs": [
@@ -25042,7 +25054,7 @@
     },
     "ATT:ruins of lordaeron.lua:e:3357": {
       "file": "ruins of lordaeron.lua",
-      "fileSHA256": "d5660feac7dd5c9ded785c7cde09dec14625b24d222a0c5c7ed08b8aa54d22ab",
+      "fileSHA256": "5eb0bfc9b73cd8a98946619ad4a9e2a44027def29d139ab2cd399f2975dea65b",
       "instanceID": 2999,
       "rootName": "Ruins of Lordaeron",
       "memberCreatureIDs": [
@@ -25057,7 +25069,7 @@
     },
     "ATT:ruins of lordaeron.lua:e:3412": {
       "file": "ruins of lordaeron.lua",
-      "fileSHA256": "d5660feac7dd5c9ded785c7cde09dec14625b24d222a0c5c7ed08b8aa54d22ab",
+      "fileSHA256": "5eb0bfc9b73cd8a98946619ad4a9e2a44027def29d139ab2cd399f2975dea65b",
       "instanceID": 2999,
       "rootName": "Ruins of Lordaeron",
       "memberCreatureIDs": [
@@ -25072,7 +25084,7 @@
     },
     "ATT:ruins of lordaeron.lua:e:3354": {
       "file": "ruins of lordaeron.lua",
-      "fileSHA256": "d5660feac7dd5c9ded785c7cde09dec14625b24d222a0c5c7ed08b8aa54d22ab",
+      "fileSHA256": "5eb0bfc9b73cd8a98946619ad4a9e2a44027def29d139ab2cd399f2975dea65b",
       "instanceID": 2999,
       "rootName": "Ruins of Lordaeron",
       "memberCreatureIDs": [
@@ -25981,7 +25993,7 @@
     },
     "ATT:stratholme.lua:n:10393": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -25996,7 +26008,7 @@
     },
     "ATT:stratholme.lua:n:11058": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26014,7 +26026,7 @@
     },
     "ATT:stratholme.lua:n:11082": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26032,7 +26044,7 @@
     },
     "ATT:stratholme.lua:n:11143": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26050,7 +26062,7 @@
     },
     "ATT:stratholme.lua:e:443": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26067,7 +26079,7 @@
     },
     "ATT:stratholme.lua:e:450": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26084,7 +26096,7 @@
     },
     "ATT:stratholme.lua:e:445": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26101,7 +26113,7 @@
     },
     "ATT:stratholme.lua:n:11032": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26117,7 +26129,7 @@
     },
     "ATT:stratholme.lua:n:11120": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26135,7 +26147,7 @@
     },
     "ATT:stratholme.lua:e:446": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26159,7 +26171,7 @@
     },
     "ATT:stratholme.lua:e:448": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26178,7 +26190,7 @@
     },
     "ATT:stratholme.lua:e:449": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26204,7 +26216,7 @@
     },
     "ATT:stratholme.lua:n:16102": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26221,7 +26233,7 @@
     },
     "ATT:stratholme.lua:n:16387": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26234,7 +26246,7 @@
     },
     "ATT:stratholme.lua:n:10809": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26249,7 +26261,7 @@
     },
     "ATT:stratholme.lua:e:452": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26272,7 +26284,7 @@
     },
     "ATT:stratholme.lua:n:11121": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26290,7 +26302,7 @@
     },
     "ATT:stratholme.lua:e:451": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26314,7 +26326,7 @@
     },
     "ATT:stratholme.lua:e:453": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26337,7 +26349,7 @@
     },
     "ATT:stratholme.lua:e:454": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26356,7 +26368,7 @@
     },
     "ATT:stratholme.lua:e:455": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -26376,7 +26388,7 @@
     },
     "ATT:stratholme.lua:e:456": {
       "file": "stratholme.lua",
-      "fileSHA256": "2a563cc6a82e287bbcee0742440fcfea96f46ce6cc8b67cf9303f52f0ca612eb",
+      "fileSHA256": "160a6397775bc0b095eb95058de90adb2c203e3c170b4c62639e4687f4cfe89f",
       "instanceID": 329,
       "rootName": "Stratholme",
       "memberCreatureIDs": [
@@ -27465,7 +27477,7 @@
     },
     "ATT:1.0 - onyxia's lair.lua:n:10184": {
       "file": "1.0 - onyxia's lair.lua",
-      "fileSHA256": "1108aa901fa10c9b4aa68c1f908072fa38f2ed3eb8601cb706577c60570cbe0b",
+      "fileSHA256": "97ae90059e76e8ad4b01f87f80d7f5549b8bc9e3006666d712e4ca12333ea7b7",
       "instanceID": null,
       "rootName": "Onyxia's Lair",
       "memberCreatureIDs": [
@@ -27474,8 +27486,7 @@
       "itemIDs": [
         17966,
         18422,
-        18423,
-        18705
+        18423
       ],
       "activeForever": true
     },
@@ -27541,7 +27552,7 @@
     },
     "ATT:blackmaw hold.lua:n:269104": {
       "file": "blackmaw hold.lua",
-      "fileSHA256": "b73da5d3cfbaa395718c034420715618976840e9d6f1c5f410f93ea93cd6cfa7",
+      "fileSHA256": "142bfb06efa6d517ca0b320c3823b23e40c05caf033a297e1359d27f47b2d57c",
       "instanceID": 2974,
       "rootName": "Blackmaw Hold",
       "memberCreatureIDs": [
@@ -27555,7 +27566,7 @@
     },
     "ATT:blackmaw hold.lua:e:3315": {
       "file": "blackmaw hold.lua",
-      "fileSHA256": "b73da5d3cfbaa395718c034420715618976840e9d6f1c5f410f93ea93cd6cfa7",
+      "fileSHA256": "142bfb06efa6d517ca0b320c3823b23e40c05caf033a297e1359d27f47b2d57c",
       "instanceID": 2974,
       "rootName": "Blackmaw Hold",
       "memberCreatureIDs": [
@@ -27570,7 +27581,7 @@
     },
     "ATT:blackmaw hold.lua:e:3316": {
       "file": "blackmaw hold.lua",
-      "fileSHA256": "b73da5d3cfbaa395718c034420715618976840e9d6f1c5f410f93ea93cd6cfa7",
+      "fileSHA256": "142bfb06efa6d517ca0b320c3823b23e40c05caf033a297e1359d27f47b2d57c",
       "instanceID": 2974,
       "rootName": "Blackmaw Hold",
       "memberCreatureIDs": [
@@ -27585,7 +27596,7 @@
     },
     "ATT:blackmaw hold.lua:e:3327": {
       "file": "blackmaw hold.lua",
-      "fileSHA256": "b73da5d3cfbaa395718c034420715618976840e9d6f1c5f410f93ea93cd6cfa7",
+      "fileSHA256": "142bfb06efa6d517ca0b320c3823b23e40c05caf033a297e1359d27f47b2d57c",
       "instanceID": 2974,
       "rootName": "Blackmaw Hold",
       "memberCreatureIDs": [
@@ -27600,7 +27611,7 @@
     },
     "ATT:blackmaw hold.lua:e:3322": {
       "file": "blackmaw hold.lua",
-      "fileSHA256": "b73da5d3cfbaa395718c034420715618976840e9d6f1c5f410f93ea93cd6cfa7",
+      "fileSHA256": "142bfb06efa6d517ca0b320c3823b23e40c05caf033a297e1359d27f47b2d57c",
       "instanceID": 2974,
       "rootName": "Blackmaw Hold",
       "memberCreatureIDs": [
@@ -27615,7 +27626,7 @@
     },
     "ATT:blackmaw hold.lua:e:3334": {
       "file": "blackmaw hold.lua",
-      "fileSHA256": "b73da5d3cfbaa395718c034420715618976840e9d6f1c5f410f93ea93cd6cfa7",
+      "fileSHA256": "142bfb06efa6d517ca0b320c3823b23e40c05caf033a297e1359d27f47b2d57c",
       "instanceID": 2974,
       "rootName": "Blackmaw Hold",
       "memberCreatureIDs": [
@@ -27630,7 +27641,7 @@
     },
     "ATT:blackmaw hold.lua:e:3323": {
       "file": "blackmaw hold.lua",
-      "fileSHA256": "b73da5d3cfbaa395718c034420715618976840e9d6f1c5f410f93ea93cd6cfa7",
+      "fileSHA256": "142bfb06efa6d517ca0b320c3823b23e40c05caf033a297e1359d27f47b2d57c",
       "instanceID": 2974,
       "rootName": "Blackmaw Hold",
       "memberCreatureIDs": [
@@ -27645,7 +27656,7 @@
     },
     "ATT:blackmaw hold.lua:e:3336": {
       "file": "blackmaw hold.lua",
-      "fileSHA256": "b73da5d3cfbaa395718c034420715618976840e9d6f1c5f410f93ea93cd6cfa7",
+      "fileSHA256": "142bfb06efa6d517ca0b320c3823b23e40c05caf033a297e1359d27f47b2d57c",
       "instanceID": 2974,
       "rootName": "Blackmaw Hold",
       "memberCreatureIDs": [
@@ -27959,5 +27970,29 @@
       "dataSHA256": "b1713deda2b50a5c67e8eb29b509c7d9c7036343baad11d256b1f9d9ee008225",
       "use": "Two explicit Forever NPC/display-ID pairs in TheDrownedCity. Numeric game facts only; no code or artwork copied. No Classic fallback rows used."
     }
+  },
+  "lootReview": {
+    "date": "2026-12-09",
+    "sourceFiles": 40,
+    "sourceGroups": 319,
+    "changes": [
+      {
+        "dungeon": "upperblackrock",
+        "boss": "upperblackrock:1:6",
+        "added": [
+          12731
+        ],
+        "removed": []
+      },
+      {
+        "dungeon": "onyxia",
+        "boss": "onyxia:1:1",
+        "added": [],
+        "removed": [
+          18705
+        ]
+      }
+    ],
+    "newRaidLootAvailable": false
   }
 }

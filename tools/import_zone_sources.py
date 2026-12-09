@@ -11,10 +11,14 @@ from collections import defaultdict, Counter
 from pathlib import Path
 from import_quest_data import read_packed_table, load_areas, parse_spawns, generated_catalog, SEPARATOR, lua
 ROOT=Path(__file__).resolve().parents[1]
-REV='0c78f3f66eb873acfe827e05a23f17b5f17eb5f2'
-QSHA='9ccc033f44ec395c7fdb036a6211af6d30353c3f35e32cf107c034fda3c1c00b'
+REV='9addf7127c986e446e483145724ad8b095d518c4'
+QSHA='3d4cd6375cdac0820ac0eaad239814a141756ca9413a46db949fc0494e07510d'
+QVERSION='QuestDB-v0.2.3'
+QURL='https://mediafilez.forgecdn.net/files/10147/170/QuestDB-QuestDB-v0.2.3.zip'
+REVIEW_DATE='2026-12-09'
 FACTS=ROOT/'tools/zone_source_facts.json'
 MANIFEST=ROOT/'tools/zone_source_manifest.json'
+RECIPE_ADDITIONS=ROOT/'tools/recipe_additions.json'
 
 
 def mask_lua(text, strings=True):
@@ -66,7 +70,7 @@ def int_array(value):
 
 
 def review(research):
-    archive=research/'questdb-v021.zip'
+    archive=research/'questdb.zip'
     if hashlib.sha256(archive.read_bytes()).hexdigest()!=QSHA:raise ValueError('Unreviewed QuestDB archive')
     qroot=research/'questdb/QuestDB';core=qroot/'Data/Forever/_core';loc=qroot/'Data/Forever/enUS'
     if 'Copyright (c) 2026 Pimptasty' not in (qroot/'LICENSE').read_text():raise ValueError('Missing MIT attribution')
@@ -183,6 +187,10 @@ def review(research):
                 if point and point not in row['points']:row['points'].append(point)
     base=generated_catalog(ROOT/'PahnsCodex/Data/Quests.lua')
     profession=generated_catalog(ROOT/'PahnsCodex/Data/Professions.lua',namespace='PC')['ProfessionData']
+    additions=json.loads(RECIPE_ADDITIONS.read_text())
+    for spell,record in additions['recipes'].items():
+        if int(spell) in profession['recipes']:raise ValueError('Recipe addition already exists in base catalogue')
+        profession['recipes'][int(spell)]=record
     item_spells=defaultdict(list)
     for spell,record in profession['recipes'].items():
         if record.get('itemID'):item_spells[record['itemID']].append(spell)
@@ -237,6 +245,17 @@ def review(research):
         places=positions(npc,row['points'])
         recipe_vendors[npc]={'name':row['name'] or 'NPC '+str(npc),'faction':row['faction'],'points':places,'sourceFiles':sorted(row['files'])}
         for spell in spells:relations.append([spell,npc,profession['recipes'][spell]['itemID']])
+    # The current Forever source now enables the cache's recipe rows. Its
+    # object identity and quest unlock do not supply a floor coordinate.
+    object_sources=[]
+    for path,text in source_files:
+        if not path.endswith('/dire maul.lua'):continue
+        for identifier,body,_,_ in blocks(text,'o'):
+            if identifier!=179501 or inactive(body) or integer(field(body,'sourceQuest'))!=5525:continue
+            items=set(map(int,re.findall(r'\bi\(\s*(\d+)\b',mask_lua(body))))
+            recipes=sorted([[spell,item]for item in items for spell in item_spells[item]])
+            if recipes:object_sources.append({'id':179501,'name':"Knot Thimblejack's Cache",'dungeonID':'diremaul_north',
+                'requiredQuest':5525,'recipes':recipes,'sourceFile':path})
     objectives={}
     for qid,row in read_packed_table(core/'HarvestPlaces.lua','LoadObjectivePlaces').items():
         # The source records progress with native objective indices. Retain the
@@ -249,12 +268,14 @@ def review(research):
             if pts:parts.append({'index':int(index),'points':pts})
         if parts:objectives[qid]=parts
     used={n for q in quests.values() for n in q['givers']}
-    facts={'kind':'reviewed-forever-zone-sources','date':'2026-12-05',
-        'questDB':{'version':'QuestDB-v0.2.1','archiveSHA256':QSHA,'url':'https://mediafilez.forgecdn.net/files/9949/607/QuestDB-QuestDB-v0.2.1.zip',
+    facts={'kind':'reviewed-forever-zone-sources','date':REVIEW_DATE,
+        'questDB':{'version':QVERSION,'archiveSHA256':QSHA,'url':QURL,
                    'files':{str(p.relative_to(qroot)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(qroot.rglob('*.lua'))}},
-        'allTheThings':{'revision':REV,'url':'https://github.com/DFortun81/AllTheThings/tree/'+REV,'files':sources},
+        'allTheThings':{'revision':REV,'url':'https://github.com/ATTWoWAddon/AllTheThings/tree/'+REV,'files':sources},
         'questGivers':{n:{'name':names.get(n),'points':npc_points[n]} for n in sorted(used)},
-        'quests':quests,'recipeVendors':recipe_vendors,'recipeRelations':relations,'observedObjectives':objectives}
+        'quests':quests,'recipeVendors':recipe_vendors,'recipeRelations':relations,'observedObjectives':objectives,
+        'recipeObjects':object_sources,'recipeAdditions':additions['recipes'],
+        'recipeAdditionsSHA256':hashlib.sha256(RECIPE_ADDITIONS.read_bytes()).hexdigest()}
     FACTS.write_text(json.dumps(facts,ensure_ascii=False,indent=2)+'\n')
     manifest={'factsSHA256':hashlib.sha256(FACTS.read_bytes()).hexdigest(),'questCount':len(quests),'giverNPCs':len(used),
               'giverPoints':sum(len(npc_points[n]) for n in used),'giverMaps':sorted({p[0] for n in used for p in npc_points[n]}),
@@ -268,10 +289,13 @@ def build():
     if hashlib.sha256(raw).hexdigest()!=manifest['factsSHA256']:raise ValueError('Unreviewed zone-source facts')
     facts=json.loads(raw)
     if facts['kind']!='reviewed-forever-zone-sources':raise ValueError('Wrong facts schema')
+    if hashlib.sha256(RECIPE_ADDITIONS.read_bytes()).hexdigest()!=facts['recipeAdditionsSHA256']:raise ValueError('Recipe additions changed since review')
     out=['-- Generated by tools/import_zone_sources.py; factual Forever source relations only.',
          '-- MIT: LibQuestDB / AllTheThings. See ThirdParty/Notices/NOTICE-ZoneSources.md.',
          'local _,PC=...','local Q=PC.Data.Quests','local P=PC.ProfessionData','local N={}',
          'local function copy(t)local out={};for k,v in pairs(t or {}) do out[k]=v end;return out end']
+    for spell,record in sorted(facts.get('recipeAdditions',{}).items(),key=lambda x:int(x[0])):
+        out.append('if not P.recipes['+spell+'] then P.recipes['+spell+']='+lua(record)+' end')
     for npc,row in sorted(facts['questGivers'].items(),key=lambda x:int(x[0])):
         points=[{'mapID':p[0],'x':p[1],'y':p[2],'npcID':int(npc),'label':row['name'],'confirmed':True,'sourceVerified':True,'source':'ForeverZoneSources'} for p in row['points']]
         out.append('N['+npc+']='+lua(points))
@@ -302,7 +326,7 @@ def build():
     for qid,records in sorted(facts['observedObjectives'].items(),key=lambda x:int(x[0])):
         objs=[]
         for record in records:
-            points=[{'mapID':p[0],'x':p[1]/10000,'y':p[2]/10000,'approximate':True,'confirmed':True,'source':'LibQuestDB','sourceVersion':'QuestDB-v0.2.1'} for p in record['points']]
+            points=[{'mapID':p[0],'x':p[1]/10000,'y':p[2]/10000,'approximate':True,'confirmed':True,'source':'LibQuestDB','sourceVersion':facts['questDB']['version']} for p in record['points']]
             objs.append({'type':'event','index':record['index'],'indexVerified':True,'observed':True,'points':points})
         out.append('do local original=Q['+qid+'];if original then local q=copy(original);Q['+qid+']=q;local keep={};for _,o in ipairs(q.objectives or {}) do if not (o.observed==true and o.indexVerified==true) then keep[#keep+1]=o end end;for _,o in ipairs('+lua(objs)+') do keep[#keep+1]=o end;q.objectives=keep end end')
     for npc,row in sorted(facts['recipeVendors'].items(),key=lambda x:int(x[0])):
@@ -315,9 +339,18 @@ def build():
           ' r.sources=copy(r.sources);local cost;for i=#r.sources,1,-1 do local s=r.sources[i];if s.kind=="vendor" and s.sourceID==npc then if s.confirmed==true and not s.borrowed then cost=s.cost end;table.remove(r.sources,i) end end',
           ' r.sources[#r.sources+1]={kind="vendor",sourceID=npc,confirmed=true,sourceVerified=true,source="ForeverZoneSources",cost=cost}', 'end']
     for spell,npc,item in facts['recipeRelations']:out.append(f'vendor({spell},{npc},{item})')
+    for source in facts.get('recipeObjects',[]):
+        identifier=source['id']
+        entity={'id':identifier,'name':source['name'],'dungeonID':source['dungeonID'],'requiredQuest':source['requiredQuest'],
+            'locations':[],'locationReference':'ForeverZoneSources','sourceVerified':True}
+        out.append('P.sources["object:'+str(identifier)+'"]='+lua(entity))
+        for spell,item in source['recipes']:
+            relation={'kind':'object','sourceID':identifier,'confirmed':True,'sourceVerified':True,'source':'ForeverZoneSources'}
+            out.append('do local r=P.recipes['+str(spell)+'];if r and r.itemID=='+str(item)+' then r.sources=copy(r.sources);local found=false;for _,s in ipairs(r.sources)do if s.kind=="object" and s.sourceID=='+str(identifier)+' then found=true end end;if not found then r.sources[#r.sources+1]='+lua(relation)+';r.sourceTotals=copy(r.sourceTotals);r.sourceTotals.object=(r.sourceTotals.object or 0)+1 end end end')
     out+=['-- Build only the small giver index once; no spawn expansion on movement.',
           'local index={};for id,q in pairs(Q) do if not q.hidden then local seen={};for _,p in ipairs(q.starts or {}) do if PC.GetQuestPoint then p=PC:GetQuestPoint(p) end;if p and p.mapID and not seen[p.mapID] then seen[p.mapID]=true;local z=index[p.mapID] or {};index[p.mapID]=z;z[#z+1]=id end end end end',
           'for _,z in pairs(index) do table.sort(z) end;PC.Data.QuestStarterIndex=index',
+          'local overview=PC.Data.QuestOverviewStarterIndex; if overview then for map,ids in pairs(index) do local merged=copy(overview[map]);local seen={};for _,id in ipairs(merged)do seen[id]=true end;for _,id in ipairs(ids)do if not seen[id]then merged[#merged+1]=id;seen[id]=true end end;table.sort(merged);overview[map]=merged end end',
           'PC.Data.ZoneSourceCatalog='+lua({k:v for k,v in manifest.items() if k!='factsSHA256'})]
     return '\n'.join(out)+'\n'
 

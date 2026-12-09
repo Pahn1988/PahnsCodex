@@ -1,3 +1,30 @@
+**PahnsCodex 1.0.4**
+
+**Fixes:**
+
+\- Quest turn-in question marks now use the same map icon style as available
+quest exclamation marks.
+
+\- Added Settings → Symbol sizes. Adjust each PahnsCodex map symbol type from
+50% to 200%, including separate controls for available quests, turn-ins, quest
+objectives, inns, flight points, trainers, vendors, drops, objects, saved
+destinations, dungeon entrances and bosses. The existing Marker size setting
+still scales all types together.
+
+\- Updated recipe vendors and recorded quest locations from current Forever
+sources. Added 34 recipe/vendor relationships and refreshed vendor positions.
+Outdated vendor relationships are no longer supplied by the source supplement.
+
+\- Added the missing Centaur Hoofwarmers recipe with its product icon, skill
+requirement and the Gorhak and Molkar vendor sources in Desolace.
+
+\- Added confirmed recipe sources for eleven patterns in Knot Thimblejack's
+Cache. The source shows Dire Maul North and the Free Knot! requirement.
+
+\- Updated loot references: Mature Black Dragon Sinew is no longer listed for
+Onyxia. Pristine Hide of the Beast is listed for The Beast, with its Skinning
+315 requirement in the tooltip.
+
 **PahnsCodex 1.0.3**
 
 **Fixes:**

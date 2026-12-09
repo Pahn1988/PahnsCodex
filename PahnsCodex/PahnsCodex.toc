@@ -2,7 +2,7 @@
 ## Title: PahnsCodex
 ## Notes: Quiet map tools, saved destinations and native quest navigation for WoW Forever.
 ## Author: Pahn
-## Version: 1.0.3
+## Version: 1.0.4
 ## SavedVariables: PahnsCodexDB
 ## IconTexture: Interface\Icons\INV_Misc_Map_01
 ## X-License: GPL-3.0-only

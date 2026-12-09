@@ -9,7 +9,7 @@ required or loaded by PahnsCodex.
 
 The 27 catalog entries with empty spell names use their original teaching items in `Data/RecipeItems.lua`. English and German item names and icon file IDs come from the WoW Forever 1.60.1.71309 client. Other languages use the item name supplied by the running client. These display values do not supply acquisition locations or change recipe knowledge. [ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71309) · [Item](https://wago.tools/db2/Item?build=1.60.1.71309)
 
-`Data/RecipeIcons.lua` records client texture IDs for the recipe list. Products use their item icon or the icon of their default appearance. Recipes without a product use their spell or teaching item icon. To regenerate the table, run `python tools/import_recipe_icons.py <csv-directory>` with the four 1.60.1.71309 exports. [Item](https://wago.tools/db2/Item?build=1.60.1.71309) · [ItemModifiedAppearance](https://wago.tools/db2/ItemModifiedAppearance?build=1.60.1.71309) · [ItemAppearance](https://wago.tools/db2/ItemAppearance?build=1.60.1.71309) · [SpellMisc](https://wago.tools/db2/SpellMisc?build=1.60.1.71309)
+`Data/RecipeIcons.lua` records client texture IDs for the recipe list. Products use their item icon or the icon of their default appearance. Recipes without a product use their spell or teaching item icon. To regenerate the table, run `python tools/import_recipe_icons.py <csv-directory>` with the four 1.60.1.71346 exports. [Item](https://wago.tools/db2/Item?build=1.60.1.71346) · [ItemModifiedAppearance](https://wago.tools/db2/ItemModifiedAppearance?build=1.60.1.71346) · [ItemAppearance](https://wago.tools/db2/ItemAppearance?build=1.60.1.71346) · [SpellMisc](https://wago.tools/db2/SpellMisc?build=1.60.1.71346)
 
 ## LibProfessionDB 1.10.1
 
@@ -148,3 +148,7 @@ No purchase, training, movement, combat action or chat transmission is automated
 A valid Forever recipe record remains visible before this character's learned state is known. The normal view hides only positive learned evidence. Source availability, profession requirements and personal knowledge are independent facts.
 
 Class training rows can show the documented base copper cost from the pinned Forever What's Training tables, explicitly before reputation discount. An exact native live trainer spell/rank price replaces that base while the matching trainer is open. An unknown price, another rank or a secret value is never substituted as a current price. Mere spell existence establishes no specific trainer offer.
+
+## Current-client recipe addition
+
+`tools/recipe_additions.json` records Centaur Hoofwarmers (spell 1294289), taught by item 274491 and creating item 274490. Skill-line membership, English/German names, the create-item effect, the teaching-item skill requirement (Leatherworking 165) and product icon 132539 were checked against build 1.60.1.71346. Exact CSV URLs and hashes are retained. The item/spell pair and Gorhak/Molkar vendor identities are independently matched to current MIT-licensed ATT Forever facts. This adds one recipe to the base catalogue; it does not turn every uncatalogued client ability into an obtainable recipe.

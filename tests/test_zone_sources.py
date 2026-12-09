@@ -66,6 +66,12 @@ class ZoneSources(unittest.TestCase):
             self.assertNotEqual(vendor.locationReference,'ClassicReference')
             for point in vendor.locations.values():self.assertTrue(0<=point.x<=1 and 0<=point.y<=1)
 
+    def test_confirmed_givers_are_also_indexed_for_overview_maps(self):
+        for mid,ids in self.pc.Data.QuestStarterIndex.items():
+            overview=list(self.pc.Data.QuestOverviewStarterIndex[mid].values())
+            self.assertEqual(len(overview),len(set(overview)))
+            self.assertTrue(set(ids.values())<=set(overview))
+
     def test_kelsey_yance_example_has_real_booty_bay_recipe_positions(self):
         pairs=[r for r in self.facts['recipeRelations']if r[1]==2664]
         items={r[2]for r in pairs}
@@ -75,14 +81,14 @@ class ZoneSources(unittest.TestCase):
         self.assertAlmostEqual(vendor.locations[1].x,.2823,places=3)
 
     def test_forever_captures_keep_exact_native_indices_and_approximation(self):
-        self.assertEqual(len(self.facts['observedObjectives']),103)
+        self.assertEqual(len(self.facts['observedObjectives']),131)
         for qid,rows in self.facts['observedObjectives'].items():
             objs=[r for r in self.pc.Data.Quests[int(qid)].objectives.values()if r.observed and r.indexVerified]
             self.assertEqual({o.index for o in objs},{o['index']for o in rows})
             for obj in objs:
                 for point in obj.points.values():
                     self.assertTrue(point.approximate and point.confirmed)
-                    self.assertEqual(point.sourceVersion,'QuestDB-v0.2.1')
+                    self.assertEqual(point.sourceVersion,'QuestDB-v0.2.3')
 
     def test_literal_reader_rejects_dynamic_ids_and_ignores_nested_metadata(self):
         body='qg=12, groups={ qg=99, i(5) }, coord={1,2,MAP.RIVERGLADES}, names="qg=44"'

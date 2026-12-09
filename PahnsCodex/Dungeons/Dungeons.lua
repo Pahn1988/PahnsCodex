@@ -1173,13 +1173,14 @@ function Dungeons:DrawMarker(index, record, label, icon, action)
     marker.record = record
     local boss=BossStop(record)
     local transition=marker.category=="transition"
-    marker:SetSize(boss and 32 or (transition and 25 or 22),boss and 32 or (transition and 24 or 22))
+    local scale=boss and PC.Map and PC.Map.GetPinScale and PC.Map:GetPinScale({kind="boss"}) or 1
+    marker:SetSize((boss and 32 or (transition and 25 or 22))*scale,(boss and 32 or (transition and 24 or 22))*scale)
     if marker.Mask and type(marker.Icon.RemoveMaskTexture)=="function" then
         if boss and not marker.maskAttached then marker.Icon:AddMaskTexture(marker.Mask);marker.maskAttached=true
         elseif not boss and marker.maskAttached then marker.Icon:RemoveMaskTexture(marker.Mask);marker.maskAttached=false end
     end
     marker.Icon:ClearAllPoints()
-    if boss then marker.Icon:SetSize(23,23);marker.Icon:SetPoint("CENTER")
+    if boss then marker.Icon:SetSize(23*scale,23*scale);marker.Icon:SetPoint("CENTER")
     else marker.Icon:SetAllPoints() end
     marker.Border:SetShown(boss)
     marker:ClearAllPoints()

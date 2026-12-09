@@ -2,7 +2,7 @@ local addonName, PC = ...
 local T = PC.Translate or function(text) return text end
 
 PC.name = "PahnsCodex"
-PC.version = "1.0.3"
+PC.version = "1.0.4"
 PC.title = PC.name .. " " .. PC.version
 PC.modules = {}
 PC.events = {}
@@ -219,6 +219,18 @@ local defaults = {
     revealFog = true,
     fogOpacity = .35,
     pinScale = 1,
+    questAvailablePinScale = 1,
+    questTurninPinScale = 1,
+    questObjectivePinScale = 1,
+    innPinScale = 1,
+    flightPinScale = 1,
+    trainerPinScale = 1,
+    vendorPinScale = 1,
+    dropPinScale = 1,
+    objectPinScale = 1,
+    waypointPinScale = 1,
+    entrancePinScale = 1,
+    bossPinScale = 1,
     maxPins = 100,
 }
 
@@ -227,6 +239,11 @@ local ranges = {
     maxPins={30,250}, fogOpacity={0,.8}, trainerBackgroundBrightness={.35,1},
     windowBackgroundBrightness={.35,1}, backgroundSaturation={0,1}, backgroundOpacity={0,1},
 }
+for _,key in ipairs({"questAvailablePinScale","questTurninPinScale","questObjectivePinScale",
+    "innPinScale","flightPinScale","trainerPinScale","vendorPinScale","dropPinScale",
+    "objectPinScale","waypointPinScale","entrancePinScale","bossPinScale"}) do
+    ranges[key]={.5,2}
+end
 
 local function MergeDefaults(target, source)
     for key, value in pairs(source) do
