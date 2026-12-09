@@ -8,6 +8,9 @@ exclamation marks. Fixed navigation to turn-ins that use reference locations.
 \- Added separate map symbol size sliders under Settings → Symbol sizes
 (50%–200%).
 
+\- Fixed circular quest shading returning on square minimaps after quest or zoom
+updates when Hide quest areas is enabled.
+
 \- Updated recipe vendors and quest locations. Added Centaur Hoofwarmers and
 the sources for eleven patterns from Knot Thimblejack's Cache in Dire Maul North.
 

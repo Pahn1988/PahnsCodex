@@ -514,11 +514,13 @@ do
     local PC,s,flush,fire=setup()
     PC.db.hideSquareQuestAreas=true
     PC.db.showMinimapPins=false
-    local calls={}
-    for _,part in ipairs({"Ring","Inside","Outside"}) do
-        Minimap["SetQuestBlob"..part.."Alpha"]=function(frame,value)
+    local calls,values={},{}
+    local parts={"RingAlpha","RingScalar","InsideAlpha","OutsideAlpha"}
+    for _,part in ipairs(parts) do
+        Minimap["SetQuestBlob"..part]=function(frame,value)
             equal(frame,Minimap);equal(value,0)
             calls[part]=(calls[part] or 0)+1
+            values[part]=value
         end
     end
     PC.Minimap:Initialize();fire("PLAYER_ENTERING_WORLD")
@@ -528,8 +530,34 @@ do
     s.combat=false;PC.db.hideSquareQuestAreas=false;fire("PLAYER_REGEN_ENABLED");check(not next(calls),"opt-out leaves native values intact")
     PC.db.hideSquareQuestAreas=true;Minimap.forbidden=true;fire("PLAYER_ENTERING_WORLD")
     check(not next(calls),"forbidden minimap is untouched")
-    Minimap.forbidden=false;fire("PLAYER_ENTERING_WORLD");fire("ZONE_CHANGED_NEW_AREA");flush()
-    for _,part in ipairs({"Ring","Inside","Outside"}) do equal(calls[part],1,"apply once independent of extra pins")end
+    Minimap.forbidden=false;fire("PLAYER_ENTERING_WORLD");flush()
+    for _,part in ipairs(parts) do equal(values[part],0,"all native quest layers suppressed without extra pins")end
+    local events={"QUEST_LOG_UPDATE","QUEST_POI_UPDATE","SUPER_TRACKING_CHANGED","MINIMAP_UPDATE_ZOOM",
+        "ZONE_CHANGED_NEW_AREA","ZONE_CHANGED","ZONE_CHANGED_INDOORS"}
+    for _,event in ipairs(events)do
+        for _,part in ipairs(parts)do values[part]=.8 end
+        fire(event);flush()
+        for _,part in ipairs(parts)do equal(values[part],0,event.." clears quest layers restored after the first apply")end
+    end
+    values.RingAlpha=.8;s.combat=true
+    fire("QUEST_LOG_UPDATE");fire("QUEST_POI_UPDATE");fire("MINIMAP_UPDATE_ZOOM")
+    equal(values.RingAlpha,.8,"quest changes do not write to the minimap during combat")
+    s.combat=false;fire("PLAYER_REGEN_ENABLED")
+    equal(values.RingAlpha,0,"pending shading is reapplied after combat")
+    local inside=Minimap.SetQuestBlobInsideAlpha
+    Minimap.SetQuestBlobInsideAlpha=nil;values.InsideAlpha=.8
+    fire("QUEST_POI_UPDATE")
+    equal(values.InsideAlpha,.8,"missing native setter is skipped")
+    Minimap.SetQuestBlobInsideAlpha=inside;fire("QUEST_POI_UPDATE")
+    equal(values.InsideAlpha,0,"a missing setter is retried when it becomes available")
+    for _,mode in ipairs({"round","disabled","quests-off"})do
+        s.shape=mode=="round" and "ROUND" or "SQUARE"
+        PC.db.hideSquareQuestAreas=mode~="disabled";PC.db.enableQuests=mode~="quests-off"
+        values.RingAlpha=.8;fire("QUEST_POI_UPDATE")
+        equal(values.RingAlpha,.8,mode.." keeps native quest layers intact")
+    end
+    equal(s.sourceReads+s.questReads+s.waypointReads+s.dungeonReads+s.positionReads,0,
+        "shading updates do not rebuild catalogues or read player coordinates")
     PC.Minimap:GetButton(1).scripts.OnLeave(PC.Minimap.buttons[1])
     equal(s.navCalls,0,"no navigation or world map mutation")
     scenarios=scenarios+1

@@ -60,15 +60,15 @@ end
 -- These setters have no portable getters. A UI reload restores the skin's
 -- own values when the option is turned off, without guessing its opacity.
 function Mini:ApplyQuestShading()
-    if self.blobHidden or not feature("enableQuests") or not PC.db.hideSquareQuestAreas
+    if not feature("enableQuests") or not PC.db.hideSquareQuestAreas
         or PC:IsCombat() or not usableFrame(Minimap) then return end
     local ok,shape=read(GetMinimapShape)
     if not ok or text(shape)~="SQUARE" then return end
-    local ring=Minimap.SetQuestBlobRingAlpha or Minimap.SetQuestBlobRingScalar
-    local edge=read(ring,Minimap,0)
-    local inside=read(Minimap.SetQuestBlobInsideAlpha,Minimap,0)
-    local outside=read(Minimap.SetQuestBlobOutsideAlpha,Minimap,0)
-    self.blobHidden=edge or inside or outside
+    -- Quest and skin updates can restore these values after the first apply.
+    read(Minimap.SetQuestBlobRingAlpha,Minimap,0)
+    read(Minimap.SetQuestBlobRingScalar,Minimap,0)
+    read(Minimap.SetQuestBlobInsideAlpha,Minimap,0)
+    read(Minimap.SetQuestBlobOutsideAlpha,Minimap,0)
 end
 
 function Mini:IsEnabled()
@@ -453,6 +453,7 @@ function Mini:ScheduleRefresh()
 end
 
 function Mini:OnPlayerAreaChanged()
+    self:ApplyQuestShading()
     if not self:IsEnabled() or self:IsBlocked() then self:HideAll();return end
     local got,mapID=read(C_Map and C_Map.GetBestMapForUnit,"player")
     if got and id(mapID) and mapID==self.mapID and not self.dirty then
@@ -494,11 +495,14 @@ function Mini:Initialize()
     for _, event in ipairs({"PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA"}) do
         PC:RegisterEvent(event, function() self:ApplyQuestShading(); self:ScheduleRefresh() end)
     end
+    for _,event in ipairs({"QUEST_LOG_UPDATE","QUEST_POI_UPDATE","SUPER_TRACKING_CHANGED"})do
+        PC:RegisterEvent(event,function()self:ApplyQuestShading()end)
+    end
     for _,event in ipairs({"ZONE_CHANGED","ZONE_CHANGED_INDOORS"}) do
         PC:RegisterEvent(event,function()self:OnPlayerAreaChanged()end)
     end
     PC:RegisterEvent("PLAYER_REGEN_ENABLED", function() self:ApplyQuestShading(); self:Update() end)
-    PC:RegisterEvent("MINIMAP_UPDATE_ZOOM", function() self:Update() end)
+    PC:RegisterEvent("MINIMAP_UPDATE_ZOOM", function() self:ApplyQuestShading(); self:Update() end)
     PC:RegisterEvent("PLAYER_REGEN_DISABLED", function() self:HideAll() end)
     PC:RegisterEvent("CVAR_UPDATE", function(_, key)
         if text(key) == "rotateMinimap" then self:Update() end
