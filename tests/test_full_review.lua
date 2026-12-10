@@ -301,4 +301,44 @@ do
     scenarios=scenarios+1
 end
 
-print(string.format("Full review: %d scenarios, 550 zone/filter changes, 41 instances / 88 floors, %d assertions passed",scenarios,checks))
+do
+    local setup=fixture("tests/test_integration.lua")
+    local PC,state=setup()
+    local guide=PC.DungeonGuide
+    local raids=guide:GetCatalog("raids")
+    local expected={barrowdeeps=5,hyjalsummit=13}
+    local seen={}
+    for _,raid in ipairs(raids)do
+        check(not seen[raid.id],"raid catalog contains no duplicates")
+        seen[raid.id]=true
+    end
+    for id,count in pairs(expected)do
+        check(seen[id],"new raid is available in the existing Guide")
+        check(guide:Open(id),"new raid's loot view opens")
+        eq(#guide.bosses,count,"only documented raid bosses are listed")
+        check(not guide.mapButton:IsEnabled(),"unknown raid map remains unavailable")
+        for _,boss in ipairs(guide.bosses)do
+            check(guide:SelectBoss(boss),"each documented raid boss can be selected")
+            local reference=guide:GetReference(id,boss)
+            eq(#guide.loot,#reference.itemIDs,"each boss shows its specific current loot")
+            local items={}
+            for _,item in ipairs(guide.loot)do
+                check(not items[item.itemID],"raid loot is not duplicated")
+                items[item.itemID]=true
+            end
+            check(boss.x==nil and boss.floorID==nil,"raid loot adds no guessed boss position")
+        end
+        check(not PC.DungeonMap:OpenDungeon(id),"unavailable raid map does not open a stale dungeon image")
+    end
+    check(guide:Open("onyxia"),"Onyxia's updated loot opens")
+    eq(#guide.loot,23,"Onyxia shows its current specific loot")
+    local items={}
+    for _,item in ipairs(guide.loot)do items[item.itemID]=true end
+    check(items[279031] and items[279032] and items[279033],"current corrupted helm tokens are present")
+    check(not items[16908] and not items[16900] and not items[18705],"old Tier 2 helmets and inactive sinew are withheld")
+    eq(state.calls,0,"browsing raid loot creates no waypoint")
+    eq(#state.errors,0,"raid loot workflow has no callback errors")
+    scenarios=scenarios+1
+end
+
+print(string.format("Full review: %d scenarios, 550 zone/filter changes, 41 mapped instances / 88 floors, %d assertions passed",scenarios,checks))

@@ -1510,7 +1510,7 @@ do
             seen[instance.id]=true;total=total+1
         end
     end
-    equal(total,41,"the audit covers every dungeon and raid")
+    equal(total,43,"the Guide covers mapped instances and both new raid catalogs")
     local opened=0
     for _,instance in ipairs(PC.Dungeons:List()) do
         for _,candidate in ipairs(J:GetBosses(instance.id)) do

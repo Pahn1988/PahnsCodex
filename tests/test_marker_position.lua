@@ -51,7 +51,6 @@ local record=assert(D.positionRecord,D:GetPlayerStatus())
 eq(record.source,"navigation-markers","explicitly selected test estimator")
 check(math.abs(record.x-.4)<.00001 and math.abs(record.y-.45)<.00001,"correct on actual RFD map")
 check(D.playerFrame.Dot:IsShown(),"unavailable facing at rest uses a dot")
-check(D.mapPositionNote:IsShown(),"status is visible on the embedded map")
 for i=1,100 do
     s.survey.north=s.survey.north+7/60
     step(1)

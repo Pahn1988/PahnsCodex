@@ -247,6 +247,7 @@ function DungeonMap:OpenDungeon(dungeonID, backTarget)
     if PC:IsCombat() then return nil, T("Please try again after combat.") end
     local dungeon=CatalogDungeon(dungeonID)
     if not dungeon then return nil, T("Unknown dungeon.") end
+    if #dungeon.floorIDs==0 then return nil,T("No map image is available for this floor.") end
     self:CancelPendingOpen()
     self:TryAttach()
     if Usable(self.worldMap) and self.worldMap:IsShown() then return self:Embed(self.worldMap,dungeonID,backTarget) end

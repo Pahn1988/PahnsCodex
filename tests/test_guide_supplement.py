@@ -14,6 +14,8 @@ from import_journal_data import own_table
 class ConfirmedGuide(unittest.TestCase):
     def setUp(self):
         self.facts=json.loads((ROOT/'tools/guide_supplement_facts.json').read_text())
+        self.file_hashes=dict(self.facts['attFiles'])
+        self.file_hashes.update({key:row['sha256']for key,row in self.facts.get('additionalLootFiles',{}).items()})
 
     def test_every_dungeon_and_raid_has_an_explicit_audit_result(self):
         source=own_table(ROOT/'PahnsCodex/Data/Dungeons.lua','PC.DungeonData')
@@ -40,7 +42,7 @@ class ConfirmedGuide(unittest.TestCase):
                 for key in row.get('sourceEvidenceKeys',[]):
                     source=self.facts['activeSources'][key]
                     self.assertTrue(source['activeForever'])
-                    self.assertEqual(source['fileSHA256'],self.facts['attFiles'][source['file']])
+                    self.assertEqual(source['fileSHA256'],self.file_hashes[source['file']])
                     observed.update(source['itemIDs'])
                 self.assertTrue(set(row['itemIDs'])<=observed)
                 self.assertEqual(row['itemIDs'],sorted(set(row['itemIDs'])))
@@ -108,10 +110,27 @@ class ConfirmedGuide(unittest.TestCase):
         self.assertTrue({22305,22317,22318,22330}<=set(row['itemIDs']))
 
     def test_current_onyxia_and_skinning_updates_keep_their_source_conditions(self):
-        self.assertNotIn(18705,self.facts['bosses']['onyxia']['onyxia:1:1']['itemIDs'])
+        onyxia=self.facts['bosses']['onyxia']['onyxia:1:1']['itemIDs']
+        self.assertNotIn(18705,onyxia)
+        self.assertTrue({279031,279032,279033}<=set(onyxia))
+        self.assertFalse({16900,16908,16914,16921,16929,16939,16947,16955,16963}&set(onyxia))
         beast=self.facts['bosses']['upperblackrock']['upperblackrock:1:6']
         self.assertIn(12731,beast['itemIDs'])
         self.assertEqual(beast['itemRequirements']['12731'],{'professionID':393,'requiredSkill':315,'method':'skinning'})
+
+    def test_new_raids_use_current_instance_and_specific_loot_facts_without_map_positions(self):
+        for key,game_map,count in [('barrowdeeps',3052,5),('hyjalsummit',2981,13)]:
+            instance=self.facts['instances'][key]
+            self.assertEqual(instance['instanceID'],game_map)
+            self.assertTrue(instance['raid'])
+            self.assertEqual(instance['floorIDs'],[])
+            self.assertEqual(instance['entrances'],[])
+            self.assertEqual(len(self.facts['bosses'][key]),count)
+            for row in self.facts['bosses'][key].values():
+                self.assertFalse(row['completeLootCatalog'])
+                self.assertTrue(row['itemIDs'])
+                for evidence in row['sourceEvidenceKeys']:
+                    self.assertEqual(self.facts['activeSources'][evidence]['instanceID'],game_map)
 
     def test_individual_dragons_and_illucia_have_their_own_identity_and_loot(self):
         cases=[('sunkentemple',3,5721),('sunkentemple',4,5720),

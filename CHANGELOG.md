@@ -20,12 +20,19 @@ coordinates. Seasonal sources remain listed while their event is inactive.
 \- Winter Veil vendors are recognised in every supported client language.
 Calendar checks no longer stay unavailable for a minute after combat.
 
-\- Fixed stretched edges on dungeon map tiles. The embedded map now has zoom
+\- Fixed stretched dungeon map tiles and adjusted their edges when scaled.
+The embedded map now has zoom
 buttons and uses known room names to select the floor when player display is off.
 Dungeon choices now use the client language.
+Removed the status strip at the bottom of the dungeon map.
 
-\- Removed Mature Black Dragon Sinew from Onyxia's loot. Added Pristine Hide of
-the Beast to The Beast, with its Skinning 315 requirement in the tooltip.
+\- Added the currently documented loot for five Barrow Deeps bosses and thirteen
+Hyjal Summit encounters to the Dungeon Guide. Maps remain unavailable for these
+two raids. Updated Onyxia's loot, including the three corrupted helm tokens.
+Removed Mature Black Dragon Sinew and the old Tier 2 helmets from its current list.
+
+\- Added Pristine Hide of the Beast to The Beast, with its Skinning 315
+requirement in the tooltip.
 
 **PahnsCodex 1.0.3**
 

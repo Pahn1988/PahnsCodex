@@ -163,7 +163,11 @@ function Dungeons:Initialize()
 end
 
 function Dungeons:List() return self.data.dungeons end
-function Dungeons:Get(id) return Text(id) and self.byID[id] or nil end
+function Dungeons:Get(id)
+    if not Text(id) then return end
+    local guide=PC.Data and PC.Data.GuideInstances
+    return self.byID[id] or guide and guide[id]
+end
 function Dungeons:GetName(id) return Name(self:Get(id)) end
 
 function Dungeons:GetFloors(id)
@@ -267,7 +271,6 @@ end
 function Dungeons:HidePlayerOverlay()
     if self.playerFrame then self.playerFrame:Hide() end
     if self.unitFrame then self.unitFrame:Hide() end
-    if self.mapPositionNote then self.mapPositionNote:Hide() end
     self.positionRecord,self.positionMessage = nil,nil
     self.estimateNeeded, self.positionInstanceID = nil, nil
     if PC.DungeonLocator then PC.DungeonLocator:Stop() end
@@ -293,13 +296,6 @@ end
 
 function Dungeons:PositionStatus(message)
     message = Text(message) or ""
-    local dungeon=self:Get(self.selectedID)
-    local show=self.embeddedLayout and dungeon and dungeon.instanceID==self.positionInstanceID
-        and (not self.positionRecord or self.positionRecord.source=="navigation-markers")
-    if self.mapPositionNote then
-        self.mapPositionNote:SetShown(show and true or false)
-        if show and self.positionMessage~=message then self.mapPositionNote.label:SetText(message) end
-    end
     if self.positionMessage==message then return end
     self.positionMessage = message
     local prefix = self.renderNote or ""
@@ -981,22 +977,6 @@ function Dungeons:Build()
     self.status:SetPoint("BOTTOMLEFT", 230, 14)
     self.status:SetSize(732, 30)
     self.status:SetJustifyH("LEFT")
-    -- The standalone status is hidden in the embedded view. Keep position
-    -- feedback between the return controls, above the scrolling artwork.
-    local note=CreateFrame("Frame",nil,frame)
-    note:SetPoint("BOTTOMLEFT",frame,"BOTTOMLEFT",115,8)
-    note:SetPoint("BOTTOMRIGHT",frame,"BOTTOMRIGHT",-115,8)
-    note:SetHeight(34)
-    note:SetFrameLevel(canvas:GetFrameLevel()+6)
-    local bg=note:CreateTexture(nil,"BACKGROUND")
-    bg:SetAllPoints()
-    bg:SetColorTexture(.035,.025,.015,.82)
-    note.label=note:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
-    note.label:SetPoint("TOPLEFT",6,-1)
-    note.label:SetPoint("BOTTOMRIGHT",-6,1)
-    note.label:SetJustifyH("CENTER")
-    note:Hide()
-    self.mapPositionNote=note
     frame:SetScript("OnHide",function() self.pan=nil;self:HidePlayerOverlay() end)
     frame:Hide()
 end
@@ -1272,15 +1252,24 @@ function Dungeons:Render()
     for _, texture in ipairs(self.textures) do texture:Hide() end
     for _, marker in ipairs(self.markers) do marker:Hide() end
     for _, line in ipairs(self.lines) do line:Hide() end
+    local _,scale=Read(self.canvas.GetEffectiveScale,self.canvas)
+    local overlap=floor.artKind=="minimap" and 1/(Number(scale) and scale>0 and scale or 1) or 0
     local missing = #floor.tiles == 0 and 1 or 0
     self.mapEmpty:SetShown(#floor.tiles == 0)
     for index, tile in ipairs(floor.tiles) do
         local texture = self.textures[index]
-        if not texture then texture = self.canvas:CreateTexture(nil, "ARTWORK"); self.textures[index] = texture end
+        if not texture then
+            texture = self.canvas:CreateTexture(nil, "ARTWORK")
+            -- Adjacent rotated tiles share fractional edges; snap neither edge.
+            if texture.SetSnapToPixelGrid then texture:SetSnapToPixelGrid(false) end
+            if texture.SetTexelSnappingBias then texture:SetTexelSnappingBias(0) end
+            self.textures[index] = texture
+        end
         texture:ClearAllPoints()
         local x, y = self:CanvasPoint(tile[2] / MAP_WIDTH, tile[3] / MAP_HEIGHT)
-        texture:SetPoint("TOPLEFT", self.canvas, "TOPLEFT", x, -y)
-        texture:SetSize(tile[4] / MAP_WIDTH * mapWidth, tile[5] / MAP_HEIGHT * mapHeight)
+        -- One physical pixel of overlap closes filtered tile-edge gaps.
+        texture:SetPoint("TOPLEFT", self.canvas, "TOPLEFT", x-overlap, -y+overlap)
+        texture:SetSize(tile[4] / MAP_WIDTH * mapWidth+2*overlap, tile[5] / MAP_HEIGHT * mapHeight+2*overlap)
         texture:SetDrawLayer("ARTWORK", math.max(-8, math.min(7, tile[14])))
         -- Rotated minimap tiles extend beyond their image. Keep that area
         -- transparent instead of stretching edge pixels across adjacent tiles.
@@ -1355,6 +1344,7 @@ function Dungeons:Show(id, floorIndex, manual)
     if not CanChange() then return nil, T("Please try again after combat.") end
     local dungeon = self:Get(id)
     if not dungeon then return nil, T("Unknown dungeon.") end
+    if #dungeon.floorIDs==0 then return nil,T("No map image is available for this floor.") end
     self:Build()
     if self.selectedID ~= id then self.routeIndex = 1 end
     self.selectedID = id

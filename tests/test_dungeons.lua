@@ -24,6 +24,7 @@ local function setup(settings)
     function Methods:SetHeight(height) self.height=height end
     function Methods:GetWidth() return self.width or 732 end
     function Methods:GetHeight() return self.height or 488 end
+    function Methods:GetEffectiveScale()return state.effectiveScale or 1 end
     function Methods:GetSize() return self:GetWidth(),self:GetHeight()end
     function Methods:SetText(text) self.text=text end
     function Methods:SetEnabled(value) self.enabled=value end
@@ -39,6 +40,8 @@ local function setup(settings)
     function Methods:SetRotation(angle)self.rotation=angle end
     function Methods:ClearAllPoints() self.point=nil end
     function Methods:SetTexture(fileID,hWrap,vWrap,filterMode) self.fileID=fileID;self.atlas=nil;self.hWrap,self.vWrap=hWrap,vWrap;self.filterMode=filterMode;state.textures=state.textures+1;return true end
+    function Methods:SetSnapToPixelGrid(value)self.snapToPixelGrid=value end
+    function Methods:SetTexelSnappingBias(value)self.texelSnappingBias=value end
     function Methods:SetAtlas(atlas,useAtlasSize)self.atlas=atlas;self.fileID=nil end
     function Methods:AddMaskTexture(mask)self.appliedMask=mask end
     function Methods:RemoveMaskTexture(mask)if self.appliedMask==mask then self.appliedMask=nil end end
@@ -889,8 +892,9 @@ do
     local floor=PC.DungeonData.floors[213]
     local source=floor.tiles[1]
     local first=D.textures[1]
-    local sx,sy=first:GetWidth()/source[4],first:GetHeight()/source[5]
-    local x0,y0=first.point[4]-source[2]*sx,-first.point[5]-source[3]*sy
+    local overlap=floor.artKind=="minimap" and 1/(state.effectiveScale or 1) or 0
+    local sx,sy=(first:GetWidth()-2*overlap)/source[4],(first:GetHeight()-2*overlap)/source[5]
+    local x0,y0=first.point[4]+overlap-source[2]*sx,-first.point[5]+overlap-source[3]*sy
     close(sx,sy,"original tile geometry is fitted uniformly")
     check(sx>732/1002,"factual outer padding is removed so actual dungeon artwork is larger")
     for index,tile in ipairs(floor.tiles)do
@@ -923,7 +927,7 @@ do
     check(D.windowChrome:IsShown(),"return restores complete standalone native chrome")
     equal(D.frame.hitInsets[3],0,"standalone window regains its full drag area")
     D:Render()
-    close(D.textures[1]:GetWidth(),source[4]/1002*732,"standalone uses its original un-cropped source canvas")
+    close(D.textures[1]:GetWidth()-2*overlap,source[4]/1002*732,"standalone keeps its source geometry beneath the tile overlap")
     scenarios=scenarios+1
 end
 
@@ -934,8 +938,9 @@ do
     publicWorldPoint(PC,state,213,.3,.4)
     D:Open("ragefire");D:SetEmbeddedLayout(true);D:SetEmbeddedViewport(900,600)
     local floor=PC.DungeonData.floors[213];local tile=floor.tiles[1];local image=D.textures[1]
-    local sx,sy=image:GetWidth()/tile[4],image:GetHeight()/tile[5]
-    local x0,y0=image.point[4]-tile[2]*sx,-image.point[5]-tile[3]*sy
+    local overlap=floor.artKind=="minimap" and 1/(state.effectiveScale or 1) or 0
+    local sx,sy=(image:GetWidth()-2*overlap)/tile[4],(image:GetHeight()-2*overlap)/tile[5]
+    local x0,y0=image.point[4]+overlap-tile[2]*sx,-image.point[5]+overlap-tile[3]*sy
     close(D.playerFrame.point[4],x0+.3*1002*sx,"public player shares fitted source origin")
     close(D.playerFrame.point[5],-(y0+.4*668*sy),"public player shares fitted source vertical scale")
     D:SetZoom(2)

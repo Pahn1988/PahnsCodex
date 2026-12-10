@@ -1,19 +1,19 @@
 {
   "kind": "pahnscodex-confirmed-guide-facts",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "baseNPCSource": "PahnsCodex/Data/ForeverNPCs.lua (retained audited Forever NPC observations)",
-  "attRevision": "9addf7127c986e446e483145724ad8b095d518c4",
+  "attRevision": "858e5033daf99a680d71e44c8398b6807dc75cf3",
   "attFiles": {
     "0.5 - dungeon sets.lua": "2ef790a1fcdab3d2ffec4be75af189744459a9a5eca2af66972ee4071b9a5a23",
     "0.6 - world bosses.lua": "6537151ffc3f95216bcad1ccdb2812dd93e62198a1b27b03f4d5df236f3b883a",
-    "1.0 - barrow deeps.lua": "b38bcc823b7459bcd7bcd1cd6388d62af47882d979d77723ad19d62506912858",
-    "1.0 - hyjal summit.lua": "09feb3dc8bb14e6ed69f0c699546143df028a876016c6ff648bf437eeeb9d7e2",
+    "1.0 - barrow deeps.lua": "c7e5c06c5a6caad294b5218421f8d52b1ce32dcc5f69d0419ce7892e86cdea0e",
+    "1.0 - hyjal summit.lua": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
     "1.0 - molten core.lua": "fcfa7ed151f5ce94d2034a58df02960c237925c9ee825e822e4e4ea4d0cfeca1",
-    "1.0 - onyxia's lair.lua": "97ae90059e76e8ad4b01f87f80d7f5549b8bc9e3006666d712e4ca12333ea7b7",
+    "1.0 - onyxia's lair.lua": "0a1e98b68e652e2604521ba05d1807adbffc25aae2c6bcec8b7f5dc2915c2698",
     "alcaz prison.lua": "26fcbd95636e82f604f3064afa561ae91ac1f629bcedfa3f2be0bc679ca75530",
     "blackfathom deeps.lua": "6a4657cabcb19486c0725370d8a37b25b48f042710aa6377e3ca14d1d398ed16",
     "blackmaw hold.lua": "142bfb06efa6d517ca0b320c3823b23e40c05caf033a297e1359d27f47b2d57c",
-    "blackrock depths.lua": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+    "blackrock depths.lua": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
     "blackrock spire.lua": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
     "blackwing lair.lua": "21e84447e5208cd845189a9b3a4608e08a40f9c73d089707b6557308d0e7872a",
     "city of dalaran.lua": "2b29300162a34b09504f6277c4944b6f136c654791473b94fb5092bc761837bc",
@@ -16655,9 +16655,29 @@
           10184
         ],
         "itemIDs": [
+          17064,
+          17067,
+          17068,
+          17075,
+          17078,
           17966,
+          18205,
           18422,
-          18423
+          18423,
+          18813,
+          228162,
+          228165,
+          228166,
+          278548,
+          278549,
+          278550,
+          278551,
+          278552,
+          278553,
+          279031,
+          279032,
+          279033,
+          279047
         ],
         "confirmed": true,
         "confirmedLoot": true,
@@ -16665,7 +16685,7 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:onyxia:onyxia:1:1",
         "sourceEvidenceKeys": [
-          "ATT:1.0 - onyxia's lair.lua:n:10184"
+          "ATT:1.0 - onyxia's lair.lua:e:1084"
         ],
         "portraitCreatureID": 10184,
         "creatureID": 10184
@@ -17404,6 +17424,551 @@
         "sourceEvidenceKeys": [],
         "portraitCreatureID": 15990,
         "creatureID": 15990
+      }
+    },
+    "barrowdeeps": {
+      "guide:n:259904": {
+        "name": "Elder Tangleclaw",
+        "memberCreatureIDs": [
+          259904
+        ],
+        "portraitCreatureID": 259904,
+        "itemIDs": [
+          277175,
+          278668,
+          278669,
+          278947,
+          278958,
+          278960,
+          278961,
+          278962,
+          278963,
+          279497
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:barrowdeeps:guide:n:259904",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - barrow deeps.lua:n:259904"
+        ],
+        "creatureID": 259904
+      },
+      "guide:n:259902": {
+        "name": "Khalith the Dreadspinner",
+        "memberCreatureIDs": [
+          259902
+        ],
+        "portraitCreatureID": 259902,
+        "itemIDs": [
+          277174,
+          278659,
+          278660,
+          278664,
+          278934,
+          278935,
+          278936,
+          278938,
+          278939,
+          278942,
+          279496
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:barrowdeeps:guide:n:259902",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - barrow deeps.lua:n:259902",
+          "AtlasLootClassicForever:barrowdeeps:n:259902"
+        ],
+        "creatureID": 259902
+      },
+      "guide:n:259907": {
+        "name": "Amethrax",
+        "memberCreatureIDs": [
+          259907
+        ],
+        "portraitCreatureID": 259907,
+        "itemIDs": [
+          277179,
+          278614,
+          278658,
+          278662,
+          278914,
+          278918,
+          278919,
+          278920,
+          278921
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:barrowdeeps:guide:n:259907",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - barrow deeps.lua:n:259907",
+          "AtlasLootClassicForever:barrowdeeps:n:259907"
+        ],
+        "creatureID": 259907
+      },
+      "guide:n:259866": {
+        "name": "Well of Sorrow",
+        "memberCreatureIDs": [
+          259866
+        ],
+        "portraitCreatureID": 259866,
+        "itemIDs": [
+          277178,
+          278661,
+          278931,
+          278933
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:barrowdeeps:guide:n:259866",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - barrow deeps.lua:n:259866"
+        ],
+        "creatureID": 259866
+      },
+      "guide:n:259867": {
+        "name": "Chillhowl",
+        "memberCreatureIDs": [
+          259867
+        ],
+        "portraitCreatureID": 259867,
+        "itemIDs": [
+          18204,
+          277172,
+          278555,
+          278607,
+          278611,
+          278615,
+          278616,
+          278656,
+          278657,
+          278666,
+          279493
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:barrowdeeps:guide:n:259867",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - barrow deeps.lua:n:259867"
+        ],
+        "creatureID": 259867
+      }
+    },
+    "hyjalsummit": {
+      "guide:e:3337": {
+        "name": "Bandalar, Summit Guardian",
+        "memberCreatureIDs": [
+          249790
+        ],
+        "portraitCreatureID": 249790,
+        "itemIDs": [
+          18202,
+          278202,
+          278203,
+          278204,
+          278205,
+          278206,
+          278207,
+          278208,
+          278209,
+          278210,
+          278211,
+          278212,
+          278213,
+          278214,
+          278215,
+          278496,
+          278509,
+          278513,
+          278519
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3337",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3337"
+        ],
+        "creatureID": 249790
+      },
+      "guide:e:3338": {
+        "name": "Old Gloomlurker",
+        "memberCreatureIDs": [
+          250070
+        ],
+        "portraitCreatureID": 250070,
+        "itemIDs": [
+          278226,
+          278227,
+          278413,
+          278414,
+          278416,
+          278417,
+          278418,
+          278419,
+          278420,
+          278421,
+          278422,
+          278424,
+          278425,
+          278426,
+          278503,
+          278508,
+          278510,
+          278514
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3338",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3338"
+        ],
+        "creatureID": 250070
+      },
+      "guide:e:3339": {
+        "name": "Time-Lost Battalion",
+        "memberCreatureIDs": [
+          263564
+        ],
+        "portraitCreatureID": 263564,
+        "itemIDs": [
+          278218,
+          278254,
+          278255,
+          278256,
+          278257,
+          278258,
+          278260,
+          278263,
+          278264,
+          278266,
+          278267,
+          278268,
+          278520,
+          278526,
+          279489
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3339",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3339"
+        ],
+        "creatureID": 263564
+      },
+      "guide:e:3340": {
+        "name": "Sylvestris and Stormwraith",
+        "memberCreatureIDs": [
+          257638
+        ],
+        "portraitCreatureID": 257638,
+        "itemIDs": [
+          18203,
+          278219,
+          278220,
+          278272,
+          278273,
+          278274,
+          278275,
+          278277,
+          278278,
+          278280,
+          278294,
+          278295,
+          278296,
+          278297,
+          278546
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3340",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3340"
+        ],
+        "creatureID": 257638
+      },
+      "guide:e:3341": {
+        "name": "Priestess of the Eclipse",
+        "memberCreatureIDs": [
+          249787
+        ],
+        "portraitCreatureID": 249787,
+        "itemIDs": [
+          278221,
+          278299,
+          278300,
+          278301,
+          278302,
+          278303,
+          278304,
+          278305,
+          278306,
+          278307,
+          278308,
+          278309,
+          278310,
+          278311,
+          278500,
+          278524
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3341",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3341"
+        ],
+        "creatureID": 249787
+      },
+      "guide:e:3342": {
+        "name": "The Restoration of Ala'ro",
+        "memberCreatureIDs": [
+          253861
+        ],
+        "portraitCreatureID": 253861,
+        "itemIDs": [
+          278312,
+          278313,
+          278314,
+          278315,
+          278316,
+          278317,
+          278318,
+          278319,
+          278320,
+          278480,
+          278541,
+          278542
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3342",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3342"
+        ],
+        "creatureID": 253861
+      },
+      "guide:e:3343": {
+        "name": "Tracker Stillwind",
+        "memberCreatureIDs": [
+          250074
+        ],
+        "portraitCreatureID": 250074,
+        "itemIDs": [
+          16665,
+          278224,
+          278389,
+          278390,
+          278412,
+          278451,
+          279040,
+          279041,
+          279042
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3343",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3343"
+        ],
+        "creatureID": 250074
+      },
+      "guide:e:3344": {
+        "name": "Ancient of Decay",
+        "memberCreatureIDs": [
+          250076
+        ],
+        "portraitCreatureID": 250076,
+        "itemIDs": [
+          272403,
+          278217,
+          278236,
+          278237,
+          278238,
+          278239,
+          278240,
+          278247,
+          278248,
+          278250,
+          278251,
+          278253,
+          278270,
+          278271,
+          278511,
+          279484,
+          279485,
+          279486
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3344",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3344"
+        ],
+        "creatureID": 250076
+      },
+      "guide:e:3345": {
+        "name": "Gharalis the Abyssal",
+        "memberCreatureIDs": [
+          250075
+        ],
+        "portraitCreatureID": 250075,
+        "itemIDs": [
+          278228,
+          278428,
+          278430,
+          278431,
+          278432,
+          278433,
+          278434,
+          278435,
+          278436,
+          278438,
+          278439,
+          278440,
+          278441,
+          278442,
+          278504,
+          278545,
+          279491,
+          279492,
+          280206
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3345",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3345"
+        ],
+        "creatureID": 250075
+      },
+      "guide:e:3346": {
+        "name": "Kathris the Haunted",
+        "memberCreatureIDs": [
+          250077
+        ],
+        "portraitCreatureID": 250077,
+        "itemIDs": [
+          278229,
+          278445,
+          278449,
+          278450,
+          278453,
+          278463,
+          279028,
+          279029,
+          279030
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3346",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3346"
+        ],
+        "creatureID": 250077
+      },
+      "guide:e:3347": {
+        "name": "Council of Thorns",
+        "memberCreatureIDs": [
+          250084,
+          263142,
+          263143
+        ],
+        "portraitCreatureID": 250084,
+        "itemIDs": [
+          278259,
+          278269,
+          278443,
+          278455,
+          278456
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3347",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3347"
+        ]
+      },
+      "guide:e:3348": {
+        "name": "Nythus the Dreambound",
+        "memberCreatureIDs": [
+          250078
+        ],
+        "portraitCreatureID": 250078,
+        "itemIDs": [
+          278394,
+          278395,
+          278405,
+          278429,
+          278461,
+          278464,
+          278473,
+          278474,
+          278475
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3348",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3348"
+        ],
+        "creatureID": 250078
+      },
+      "guide:e:3349": {
+        "name": "The Wild King",
+        "memberCreatureIDs": [
+          250079
+        ],
+        "portraitCreatureID": 250079,
+        "itemIDs": [
+          278477,
+          279024,
+          279025,
+          279026,
+          280213
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3349",
+        "sourceEvidenceKeys": [
+          "ATT:1.0 - hyjal summit.lua:e:3349"
+        ],
+        "creatureID": 250079
       }
     }
   },
@@ -22442,7 +23007,9 @@
     "2026-12-05: Rechecked all 40 current Forever ATT instance files and refreshed exact active source hashes. Added item 7453 to Eric the Swift / Lost Dwarves through exact NPC 6907 in Uldaman. Current AtlasLoot raid placeholders, Classic fallback rows, ambiguous identity matches and generic recipe candidates are not imported.",
     "2026-12-06: Complete Beta 33 review against 40 current ATT files. Explicit isBounty item markers do not establish a confirmed drop without a separate positive specific NPC observation. Withheld eight item relationships; linked the four already supported Theldren items to the Ring of Law encounter. No Classic raid fallback or placeholder loot added.",
     "2026-12-06: Corrected individual Dreamscythe (5721), Weaver (5720), Morphaz (5719), Hazzas (5722), and Lady Illucia Barov (10502) identities. A source containing several separately listed creatures is not proof that each creature drops every other member’s observed items. Individually observed dragon drops and Illucia’s own drops plus the explicit common source remain. Canonicalized duplicate COMMON_BOSS_DROPS evidence keys.",
-    "2026-12-06: The existing Deathless Guardians encounter/arena note already identifies Deathless Marrow. Linked the main creature 260202 to that group for the portrait and active specific drops, retaining the native encounter name, original guards and all map positions. Added rare Umbra only to the existing Guide extra-NPC catalog without guessed coordinates. Their explicit current Forever NPC/display pairs come from AtlasLootClassic v3.2.0-fix7; loot uses independently active ATT specific/common sources, not Classic fallback tables."
+    "2026-12-06: The existing Deathless Guardians encounter/arena note already identifies Deathless Marrow. Linked the main creature 260202 to that group for the portrait and active specific drops, retaining the native encounter name, original guards and all map positions. Added rare Umbra only to the existing Guide extra-NPC catalog without guessed coordinates. Their explicit current Forever NPC/display pairs come from AtlasLootClassic v3.2.0-fix7; loot uses independently active ATT specific/common sources, not Classic fallback tables.",
+    "The 10 December source supplies loot for five Barrow Deeps bosses and thirteen Hyjal Summit encounters. These are incomplete source catalogs, not live drop captures. Raid positions and map floors remain unavailable in this guide snapshot.",
+    "AtlasLoot Classic Forever 1.6.5 supplies three additional specific Barrow Deeps item relationships: 278936 for Khalith, 278914 and 278920 for Amethrax. Only these factual identifiers are transcribed; the separate raid-only source section and current ATT NPC identities agree."
   ],
   "activeSources": {
     "ATT:the deadmines.lua:n:596": {
@@ -26501,7 +27068,7 @@
     },
     "ATT:blackrock depths.lua:n:9499": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26514,7 +27081,7 @@
     },
     "ATT:blackrock depths.lua:e:369": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26531,7 +27098,7 @@
     },
     "ATT:blackrock depths.lua:e:370": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26549,7 +27116,7 @@
     },
     "ATT:blackrock depths.lua:e:371": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26565,7 +27132,7 @@
     },
     "ATT:blackrock depths.lua:e:372": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26576,7 +27143,7 @@
     },
     "ATT:blackrock depths.lua:n:9031": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26592,7 +27159,7 @@
     },
     "ATT:blackrock depths.lua:n:9029": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26608,7 +27175,7 @@
     },
     "ATT:blackrock depths.lua:n:9027": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26624,7 +27191,7 @@
     },
     "ATT:blackrock depths.lua:n:9028": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26642,7 +27209,7 @@
     },
     "ATT:blackrock depths.lua:n:9032": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26658,7 +27225,7 @@
     },
     "ATT:blackrock depths.lua:n:9030": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26674,7 +27241,7 @@
     },
     "ATT:blackrock depths.lua:n:16059": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26691,7 +27258,7 @@
     },
     "ATT:blackrock depths.lua:e:377": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26707,7 +27274,7 @@
     },
     "ATT:blackrock depths.lua:e:374": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26729,7 +27296,7 @@
     },
     "ATT:blackrock depths.lua:e:376": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26746,7 +27313,7 @@
     },
     "ATT:blackrock depths.lua:e:373": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26763,7 +27330,7 @@
     },
     "ATT:blackrock depths.lua:e:375": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26779,7 +27346,7 @@
     },
     "ATT:blackrock depths.lua:n:9042": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26794,7 +27361,7 @@
     },
     "ATT:blackrock depths.lua:n:9476": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26805,7 +27372,7 @@
     },
     "ATT:blackrock depths.lua:e:378": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26823,7 +27390,7 @@
     },
     "ATT:blackrock depths.lua:e:379": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26843,7 +27410,7 @@
     },
     "ATT:blackrock depths.lua:e:380": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26860,7 +27427,7 @@
     },
     "ATT:blackrock depths.lua:e:9543": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26877,7 +27444,7 @@
     },
     "ATT:blackrock depths.lua:e:383": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26893,7 +27460,7 @@
     },
     "ATT:blackrock depths.lua:e:381": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26913,7 +27480,7 @@
     },
     "ATT:blackrock depths.lua:e:384": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26931,7 +27498,7 @@
     },
     "ATT:blackrock depths.lua:n:8923": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26947,7 +27514,7 @@
     },
     "ATT:blackrock depths.lua:e:385": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26967,7 +27534,7 @@
     },
     "ATT:blackrock depths.lua:e:386": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -26984,7 +27551,7 @@
     },
     "ATT:blackrock depths.lua:n:8929": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -27000,7 +27567,7 @@
     },
     "ATT:blackrock depths.lua:e:387": {
       "file": "blackrock depths.lua",
-      "fileSHA256": "7666a91be739f85019a8d7e89d8e0d8a3a8d8c3c2e70f07fe824953b934e8930",
+      "fileSHA256": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
       "instanceID": null,
       "rootName": "Blackrock Depths",
       "memberCreatureIDs": [
@@ -27475,21 +28042,6 @@
       ],
       "activeForever": true
     },
-    "ATT:1.0 - onyxia's lair.lua:n:10184": {
-      "file": "1.0 - onyxia's lair.lua",
-      "fileSHA256": "97ae90059e76e8ad4b01f87f80d7f5549b8bc9e3006666d712e4ca12333ea7b7",
-      "instanceID": null,
-      "rootName": "Onyxia's Lair",
-      "memberCreatureIDs": [
-        10184
-      ],
-      "itemIDs": [
-        17966,
-        18422,
-        18423
-      ],
-      "activeForever": true
-    },
     "ATT:hall of thanes.lua:e:3493": {
       "file": "hall of thanes.lua",
       "fileSHA256": "783430b3f8a2657536ca7df5daa05c3765868df92bf80ac46bf5c3f32ad79be6",
@@ -27787,6 +28339,497 @@
         274381
       ],
       "activeForever": true
+    },
+    "ATT:1.0 - onyxia's lair.lua:e:1084": {
+      "file": "1.0 - onyxia's lair.lua",
+      "fileSHA256": "0a1e98b68e652e2604521ba05d1807adbffc25aae2c6bcec8b7f5dc2915c2698",
+      "instanceID": 249,
+      "rootName": "Onyxia's Lair",
+      "memberCreatureIDs": [
+        10184
+      ],
+      "itemIDs": [
+        17064,
+        17067,
+        17068,
+        17075,
+        17078,
+        17966,
+        18205,
+        18422,
+        18423,
+        18813,
+        228162,
+        228165,
+        228166,
+        278548,
+        278549,
+        278550,
+        278551,
+        278552,
+        278553,
+        279031,
+        279032,
+        279033,
+        279047
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - barrow deeps.lua:n:259904": {
+      "file": "1.0 - barrow deeps.lua",
+      "fileSHA256": "c7e5c06c5a6caad294b5218421f8d52b1ce32dcc5f69d0419ce7892e86cdea0e",
+      "instanceID": 3052,
+      "rootName": "Barrow Deeps",
+      "memberCreatureIDs": [
+        259904
+      ],
+      "itemIDs": [
+        277175,
+        278668,
+        278669,
+        278947,
+        278958,
+        278960,
+        278961,
+        278962,
+        278963,
+        279497
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - barrow deeps.lua:n:259902": {
+      "file": "1.0 - barrow deeps.lua",
+      "fileSHA256": "c7e5c06c5a6caad294b5218421f8d52b1ce32dcc5f69d0419ce7892e86cdea0e",
+      "instanceID": 3052,
+      "rootName": "Barrow Deeps",
+      "memberCreatureIDs": [
+        259902
+      ],
+      "itemIDs": [
+        277174,
+        278659,
+        278660,
+        278664,
+        278934,
+        278935,
+        278938,
+        278939,
+        278942,
+        279496
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - barrow deeps.lua:n:259907": {
+      "file": "1.0 - barrow deeps.lua",
+      "fileSHA256": "c7e5c06c5a6caad294b5218421f8d52b1ce32dcc5f69d0419ce7892e86cdea0e",
+      "instanceID": 3052,
+      "rootName": "Barrow Deeps",
+      "memberCreatureIDs": [
+        259907
+      ],
+      "itemIDs": [
+        277179,
+        278614,
+        278658,
+        278662,
+        278918,
+        278919,
+        278921
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - barrow deeps.lua:n:259866": {
+      "file": "1.0 - barrow deeps.lua",
+      "fileSHA256": "c7e5c06c5a6caad294b5218421f8d52b1ce32dcc5f69d0419ce7892e86cdea0e",
+      "instanceID": 3052,
+      "rootName": "Barrow Deeps",
+      "memberCreatureIDs": [
+        259866
+      ],
+      "itemIDs": [
+        277178,
+        278661,
+        278931,
+        278933
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - barrow deeps.lua:n:259867": {
+      "file": "1.0 - barrow deeps.lua",
+      "fileSHA256": "c7e5c06c5a6caad294b5218421f8d52b1ce32dcc5f69d0419ce7892e86cdea0e",
+      "instanceID": 3052,
+      "rootName": "Barrow Deeps",
+      "memberCreatureIDs": [
+        259867
+      ],
+      "itemIDs": [
+        18204,
+        277172,
+        278555,
+        278607,
+        278611,
+        278615,
+        278616,
+        278656,
+        278657,
+        278666,
+        279493
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3337": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        249790
+      ],
+      "itemIDs": [
+        18202,
+        278202,
+        278203,
+        278204,
+        278205,
+        278206,
+        278207,
+        278208,
+        278209,
+        278210,
+        278211,
+        278212,
+        278213,
+        278214,
+        278215,
+        278496,
+        278509,
+        278513,
+        278519
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3338": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250070
+      ],
+      "itemIDs": [
+        278226,
+        278227,
+        278413,
+        278414,
+        278416,
+        278417,
+        278418,
+        278419,
+        278420,
+        278421,
+        278422,
+        278424,
+        278425,
+        278426,
+        278503,
+        278508,
+        278510,
+        278514
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3339": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        263564
+      ],
+      "itemIDs": [
+        278218,
+        278254,
+        278255,
+        278256,
+        278257,
+        278258,
+        278260,
+        278263,
+        278264,
+        278266,
+        278267,
+        278268,
+        278520,
+        278526,
+        279489
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3340": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        257638
+      ],
+      "itemIDs": [
+        18203,
+        278219,
+        278220,
+        278272,
+        278273,
+        278274,
+        278275,
+        278277,
+        278278,
+        278280,
+        278294,
+        278295,
+        278296,
+        278297,
+        278546
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3341": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        249787
+      ],
+      "itemIDs": [
+        278221,
+        278299,
+        278300,
+        278301,
+        278302,
+        278303,
+        278304,
+        278305,
+        278306,
+        278307,
+        278308,
+        278309,
+        278310,
+        278311,
+        278500,
+        278524
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3342": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        253861
+      ],
+      "itemIDs": [
+        278312,
+        278313,
+        278314,
+        278315,
+        278316,
+        278317,
+        278318,
+        278319,
+        278320,
+        278480,
+        278541,
+        278542
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3343": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250074
+      ],
+      "itemIDs": [
+        16665,
+        278224,
+        278389,
+        278390,
+        278412,
+        278451,
+        279040,
+        279041,
+        279042
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3344": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250076
+      ],
+      "itemIDs": [
+        272403,
+        278217,
+        278236,
+        278237,
+        278238,
+        278239,
+        278240,
+        278247,
+        278248,
+        278250,
+        278251,
+        278253,
+        278270,
+        278271,
+        278511,
+        279484,
+        279485,
+        279486
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3345": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250075
+      ],
+      "itemIDs": [
+        278228,
+        278428,
+        278430,
+        278431,
+        278432,
+        278433,
+        278434,
+        278435,
+        278436,
+        278438,
+        278439,
+        278440,
+        278441,
+        278442,
+        278504,
+        278545,
+        279491,
+        279492,
+        280206
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3346": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250077
+      ],
+      "itemIDs": [
+        278229,
+        278445,
+        278449,
+        278450,
+        278453,
+        278463,
+        279028,
+        279029,
+        279030
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3347": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250084,
+        263142,
+        263143
+      ],
+      "itemIDs": [
+        278259,
+        278269,
+        278443,
+        278455,
+        278456
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3348": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250078
+      ],
+      "itemIDs": [
+        278394,
+        278395,
+        278405,
+        278429,
+        278461,
+        278464,
+        278473,
+        278474,
+        278475
+      ],
+      "activeForever": true
+    },
+    "ATT:1.0 - hyjal summit.lua:e:3349": {
+      "file": "1.0 - hyjal summit.lua",
+      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250079
+      ],
+      "itemIDs": [
+        278477,
+        279024,
+        279025,
+        279026,
+        280213
+      ],
+      "activeForever": true
+    },
+    "AtlasLootClassicForever:barrowdeeps:n:259902": {
+      "file": "AtlasLootClassic_DungeonsAndRaids/data.lua",
+      "fileSHA256": "d30fdb2a5c35c23745e8230037d694de09aea041b4bf16584d340b876fe8b25e",
+      "instanceID": 3052,
+      "rootName": "Barrow Deeps",
+      "memberCreatureIDs": [
+        259902
+      ],
+      "itemIDs": [
+        278936
+      ],
+      "activeForever": true
+    },
+    "AtlasLootClassicForever:barrowdeeps:n:259907": {
+      "file": "AtlasLootClassic_DungeonsAndRaids/data.lua",
+      "fileSHA256": "d30fdb2a5c35c23745e8230037d694de09aea041b4bf16584d340b876fe8b25e",
+      "instanceID": 3052,
+      "rootName": "Barrow Deeps",
+      "memberCreatureIDs": [
+        259907
+      ],
+      "itemIDs": [
+        278914,
+        278920
+      ],
+      "activeForever": true
     }
   },
   "extraBosses": {
@@ -27846,6 +28889,157 @@
         "kind": "rare",
         "creatureID": 264172,
         "identityConfirmed": true
+      }
+    ],
+    "barrowdeeps": [
+      {
+        "id": "guide:n:259904",
+        "name": "Elder Tangleclaw",
+        "kind": "boss",
+        "creatureID": 259904
+      },
+      {
+        "id": "guide:n:259902",
+        "name": "Khalith the Dreadspinner",
+        "kind": "boss",
+        "creatureID": 259902
+      },
+      {
+        "id": "guide:n:259907",
+        "name": "Amethrax",
+        "kind": "boss",
+        "creatureID": 259907
+      },
+      {
+        "id": "guide:n:259866",
+        "name": "Well of Sorrow",
+        "kind": "boss",
+        "creatureID": 259866
+      },
+      {
+        "id": "guide:n:259867",
+        "name": "Chillhowl",
+        "kind": "boss",
+        "creatureID": 259867
+      }
+    ],
+    "hyjalsummit": [
+      {
+        "id": "guide:e:3337",
+        "name": "Bandalar, Summit Guardian",
+        "kind": "boss",
+        "creatureID": 249790,
+        "encounterIDs": [
+          3337
+        ]
+      },
+      {
+        "id": "guide:e:3338",
+        "name": "Old Gloomlurker",
+        "kind": "boss",
+        "creatureID": 250070,
+        "encounterIDs": [
+          3338
+        ]
+      },
+      {
+        "id": "guide:e:3339",
+        "name": "Time-Lost Battalion",
+        "kind": "boss",
+        "creatureID": 263564,
+        "encounterIDs": [
+          3339
+        ]
+      },
+      {
+        "id": "guide:e:3340",
+        "name": "Sylvestris and Stormwraith",
+        "kind": "boss",
+        "creatureID": 257638,
+        "encounterIDs": [
+          3340
+        ]
+      },
+      {
+        "id": "guide:e:3341",
+        "name": "Priestess of the Eclipse",
+        "kind": "boss",
+        "creatureID": 249787,
+        "encounterIDs": [
+          3341
+        ]
+      },
+      {
+        "id": "guide:e:3342",
+        "name": "The Restoration of Ala'ro",
+        "kind": "boss",
+        "creatureID": 253861,
+        "encounterIDs": [
+          3342
+        ]
+      },
+      {
+        "id": "guide:e:3343",
+        "name": "Tracker Stillwind",
+        "kind": "boss",
+        "creatureID": 250074,
+        "encounterIDs": [
+          3343
+        ]
+      },
+      {
+        "id": "guide:e:3344",
+        "name": "Ancient of Decay",
+        "kind": "boss",
+        "creatureID": 250076,
+        "encounterIDs": [
+          3344
+        ]
+      },
+      {
+        "id": "guide:e:3345",
+        "name": "Gharalis the Abyssal",
+        "kind": "boss",
+        "creatureID": 250075,
+        "encounterIDs": [
+          3345
+        ]
+      },
+      {
+        "id": "guide:e:3346",
+        "name": "Kathris the Haunted",
+        "kind": "boss",
+        "creatureID": 250077,
+        "encounterIDs": [
+          3346
+        ]
+      },
+      {
+        "id": "guide:e:3347",
+        "name": "Council of Thorns",
+        "kind": "boss",
+        "creatureID": 250084,
+        "encounterIDs": [
+          3347
+        ]
+      },
+      {
+        "id": "guide:e:3348",
+        "name": "Nythus the Dreambound",
+        "kind": "boss",
+        "creatureID": 250078,
+        "encounterIDs": [
+          3348
+        ]
+      },
+      {
+        "id": "guide:e:3349",
+        "name": "The Wild King",
+        "kind": "boss",
+        "creatureID": 250079,
+        "encounterIDs": [
+          3349
+        ]
       }
     ]
   },
@@ -27972,9 +29166,9 @@
     }
   },
   "lootReview": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "sourceFiles": 40,
-    "sourceGroups": 319,
+    "sourceGroups": 339,
     "changes": [
       {
         "dungeon": "upperblackrock",
@@ -27987,12 +29181,97 @@
       {
         "dungeon": "onyxia",
         "boss": "onyxia:1:1",
-        "added": [],
+        "added": [
+          17064,
+          17067,
+          17068,
+          17075,
+          17078,
+          18205,
+          18813,
+          228162,
+          228165,
+          228166,
+          278548,
+          278549,
+          278550,
+          278551,
+          278552,
+          278553,
+          279031,
+          279032,
+          279033,
+          279047
+        ],
         "removed": [
           18705
         ]
       }
     ],
-    "newRaidLootAvailable": false
+    "newRaidLootAvailable": true,
+    "raids": {
+      "barrowdeeps": {
+        "bossesWithLoot": 5,
+        "distinctItems": 45
+      },
+      "hyjalsummit": {
+        "bossesWithLoot": 13,
+        "distinctItems": 169
+      }
+    }
+  },
+  "instances": {
+    "barrowdeeps": {
+      "id": "barrowdeeps",
+      "instanceID": 3052,
+      "name": "The Barrow Deeps",
+      "nameDE": "Die Tiefengrabhügel",
+      "levels": [
+        60,
+        60
+      ],
+      "raid": true,
+      "floorIDs": [],
+      "entrances": [],
+      "routes": [],
+      "rooms": []
+    },
+    "hyjalsummit": {
+      "id": "hyjalsummit",
+      "instanceID": 2981,
+      "name": "Hyjal Summit",
+      "nameDE": "Hyjalgipfel",
+      "levels": [
+        60,
+        60
+      ],
+      "raid": true,
+      "floorIDs": [],
+      "entrances": [],
+      "routes": [],
+      "rooms": []
+    }
+  },
+  "raidInstanceSource": {
+    "name": "Blizzard Map DB2",
+    "url": "https://wago.tools/db2/Map?build=1.60.1.71346",
+    "build": "1.60.1.71346",
+    "enUSSHA256": "0f5440c01cdf570db47fe63852c689bf1096c89735b3777cb22eedf4057c72ce",
+    "deDESHA256": "da9f1a7f025825323aab406ae87675c1d3c401217b7e3fa484417125545ce316",
+    "gameMapIDs": [
+      2981,
+      3052
+    ],
+    "meaning": "Client game-map identities and names only; no map-floor geometry or boss positions."
+  },
+  "additionalLootFiles": {
+    "AtlasLootClassic_DungeonsAndRaids/data.lua": {
+      "name": "AtlasLoot Classic Forever",
+      "version": "1.6.5-101226-16001",
+      "url": "https://www.curseforge.com/wow/addons/atlasloot-forever/files/10181090",
+      "sha256": "d30fdb2a5c35c23745e8230037d694de09aea041b4bf16584d340b876fe8b25e",
+      "archiveSHA256": "f79b563a0547d2a762044e5d17e8e87b67e69201b33c354decc9142949f1835b",
+      "meaning": "Three factual item-to-boss identifiers from explicit Forever Normal raid sections, matched to current ATT NPC and game-instance identities. No code, table layout, guide text or artwork copied."
+    }
   }
 }

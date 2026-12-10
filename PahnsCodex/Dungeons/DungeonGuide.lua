@@ -253,7 +253,7 @@ function Guide:GetCatalog(kind)
     local ok,list=Read(PC.Dungeons and PC.Dungeons.List,PC.Dungeons)
     if not ok or not Table(list) then return end
     local rows,seen,hasRaids={},{},false
-    for _,dungeon in ipairs(list) do
+    local function append(dungeon)
         if Table(dungeon) and Text(dungeon.id) and dungeon.id~="" and not seen[dungeon.id] and Name(dungeon)~="" then
             seen[dungeon.id]=true
             local raid=U.IsPublic(dungeon.raid) and dungeon.raid==true
@@ -261,6 +261,8 @@ function Guide:GetCatalog(kind)
             if raid==(kind=="raids") then rows[#rows+1]=dungeon end
         end
     end
+    for _,dungeon in ipairs(list)do append(dungeon)end
+    for _,dungeon in pairs(PC.Data and PC.Data.GuideInstances or {})do append(dungeon)end
     return rows,hasRaids
 end
 
@@ -389,12 +391,19 @@ function Guide:RenderMapPreview(row,floorID)
         preview:SetClipsChildren(true);preview:EnableMouse(false)
         row.mapPreview,row.mapTextures=preview,{}
     end
+    local _,effectiveScale=Read(row.mapPreview.GetEffectiveScale,row.mapPreview)
+    local overlap=floor.artKind=="minimap" and 1/(U.IsNumber(effectiveScale) and effectiveScale>0 and effectiveScale or 1) or 0
     local shown=0
     for index,tile in ipairs(tiles) do
         local texture=row.mapTextures[index]
-        if not texture then texture=row.mapPreview:CreateTexture(nil,"ARTWORK");row.mapTextures[index]=texture end
-        texture:ClearAllPoints();texture:SetPoint("TOPLEFT",row.mapPreview,"TOPLEFT",x+tile[2]*scale,-(y+tile[3]*scale))
-        texture:SetSize(tile[4]*scale,tile[5]*scale)
+        if not texture then
+            texture=row.mapPreview:CreateTexture(nil,"ARTWORK")
+            if texture.SetSnapToPixelGrid then texture:SetSnapToPixelGrid(false) end
+            if texture.SetTexelSnappingBias then texture:SetTexelSnappingBias(0) end
+            row.mapTextures[index]=texture
+        end
+        texture:ClearAllPoints();texture:SetPoint("TOPLEFT",row.mapPreview,"TOPLEFT",x+tile[2]*scale-overlap,-(y+tile[3]*scale)+overlap)
+        texture:SetSize(tile[4]*scale+2*overlap,tile[5]*scale+2*overlap)
         texture:SetDrawLayer("ARTWORK",math.max(-8,math.min(7,math.floor(tile[14]))))
         local wrap=floor.artKind=="minimap" and "CLAMPTOBLACKADDITIVE" or nil
         local ok,result=Read(texture.SetTexture,texture,tile[1],wrap,wrap,"TRILINEAR")
@@ -721,6 +730,8 @@ function Guide:RenderContent(reuseLoot)
     local hasNative=ID(self.details.journalEncounterID)~=nil
     self.nativeButton:SetEnabled(hasNative);self.nativeButton:SetShown(hasNative)
     self.mapButton:ClearAllPoints();self.mapButton:SetPoint("BOTTOMLEFT",120,18)
+    local dungeon=PC.Dungeons:Get(self.dungeonID)
+    self.mapButton:SetEnabled(dungeon and #dungeon.floorIDs>0)
     self.status:SetText("")
     for _,row in ipairs(self.lootRows) do row:Hide() end
     self.body:SetText("");self.body:Show()

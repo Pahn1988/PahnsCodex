@@ -6,7 +6,7 @@ Numeric source facts, localized-name checks, per-file hashes, explicit encounter
 
 ## Active loot evidence
 
-All 40 current instance files were rechecked on 2026-12-09 at ATT revision 9addf7127c986e446e483145724ad8b095d518c4. The retained MIT license is `../Licenses/AllTheThings-LICENSE.txt`. Only an exact same-instance encounter/NPC relationship contributes items. The importer validates source identity, file hash, member subset and positive item union. Shared common drops require their explicit common source. Group-specific item evidence does not establish that each separate member drops every item. Explicit unconfirmed/isBounty relationships are withheld unless independently positively observed for that NPC. Disabled/commented source and Classic Era fallback are not current raid proof.
+All 40 current instance files were rechecked on 2026-12-10 at ATT revision 858e5033daf99a680d71e44c8398b6807dc75cf3. The retained MIT license is `../Licenses/AllTheThings-LICENSE.txt`. Only an exact same-instance encounter/NPC relationship contributes items. The importer validates source identity, file hash, member subset and positive item union. Shared common drops require their explicit common source. Group-specific item evidence does not establish that each separate member drops every item. Explicit unconfirmed/isBounty relationships are withheld unless independently positively observed for that NPC. Disabled/commented source and Classic Era fallback are not current raid proof.
 
 ## Additional current model facts
 
@@ -24,8 +24,21 @@ Group portraits represent a real member, without conflating the group with a sin
 
 The Butcher / The Baron (3355), Infurnus / Magmatus (3495), and Mana Elemental / Arcanic Enigma (3301) retain reviewed same-instance aliases. Theldren's four supported specific items are linked to the Ring of Law encounter. Item 7453 remains linked to Eric the Swift / Lost Dwarves.
 
-The current audit covers 343 raw name/floor/extra associations across all 41 supported instances, with a confirmed portrait for each and positive current-source loot for 281. This is not a complete current loot catalog. The reviewed Barrow Deeps and Hyjal Summit files still have no boss loot tables, and neither raid is present in the base map/boss catalog. Empty observations never prove that a boss drops nothing.
+The current audit covers 343 raw name/floor/extra associations across all 41 supported instances, with a confirmed portrait for each and positive current-source loot for 281. This is not a complete current loot catalog. The additional raid catalog now contains specific current-source loot for five Barrow Deeps bosses and thirteen Hyjal Summit encounters. These rows have no invented map floors, entrances or boss positions. Empty observations never prove that a boss drops nothing.
 
 Regenerate with `python3 tools/import_guide_supplement.py`, or use `--check`.
 
-The 9 December review withdraws Mature Black Dragon Sinew (18705) from Onyxia’s current source table. Pristine Hide of the Beast (12731) now has an active skinning relationship in the current source, requiring Skinning 315. This requirement is retained and displayed separately from ordinary boss drops. Barrow Deeps and Hyjal Summit still lack supported boss-drop assignments in the reviewed source files.
+The 9 December review withdraws Mature Black Dragon Sinew (18705) from Onyxia’s current source table. Pristine Hide of the Beast (12731) now has an active skinning relationship in the current source, requiring Skinning 315. This requirement is retained and displayed separately from ordinary boss drops.
+
+
+## Raid launch source update
+
+The 10 December source supplies 23 direct Onyxia item relationships, including three corrupted helm tokens. The old Tier 2 helmets remain commented out upstream and are not promoted to current drops. Barrow Deeps contributes 45 distinct item relationships across five NPCs; Hyjal Summit contributes 169 across thirteen encounters. These are source catalogs, not claims that every drop or boss is documented.
+
+The two raid identities (game maps 3052 and 2981) and their English/German names were checked against Blizzard's `Map` DB2 exports for Forever build 1.60.1.71346. Source URL and export hashes are recorded in the existing guide facts file. ATT's instance-root identifier is not assumed to be a game-map identifier. Guide-only instances do not register an unsupported dungeon map or automatic map replacement.
+
+Client source: <https://wago.tools/db2/Map?build=1.60.1.71346>
+Current ATT source: <https://github.com/ATTWoWAddon/AllTheThings/tree/858e5033daf99a680d71e44c8398b6807dc75cf3/.contrib/.db/forever/dungeons%20%26%20raids>
+
+Three of those Barrow Deeps relationships are selected numeric facts from AtlasLoot Classic Forever 1.6.5, published 2026-12-10: item 278936 for Khalith the Dreadspinner, and 278914/278920 for Amethrax. Its explicit Forever Normal raid sections were matched to the same-instance NPC identities above. The archive and member-file hashes are recorded in the existing guide facts. No AtlasLoot code, full table layout, guide text or artwork is redistributed; its GPLv2 implementation is not incorporated.
+Source release: <https://www.curseforge.com/wow/addons/atlasloot-forever/files/10181090>
