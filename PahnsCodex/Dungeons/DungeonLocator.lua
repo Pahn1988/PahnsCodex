@@ -9,6 +9,7 @@ local Locator = {}
 PC:RegisterModule("DungeonLocator", Locator)
 local U = PC.Util
 local FIX_LIFETIME = .6
+local MAX_SWEEP = .8
 local MAX_ANCHORS = 168
 
 local function Public(value) return U.IsPublic(value) end
@@ -140,8 +141,9 @@ end
 function Locator:Stop(reason, preserveForeign)
     self.active, self.fix, self.current, self.instanceID = nil, nil, nil, nil
     self.checkingStart=nil
+    self.anchorCount=self.anchors and #self.anchors or self.anchorCount
     self.view,self.anchors,self.discovery,self.nextPin=nil,nil,nil,nil
-    self.visibleCount,self.authorized=nil,nil
+    self.switchedFrames,self.authorized=nil,nil
     if Text(reason) then self.status = reason
     elseif not self.pendingCleanup then self.status=nil end
     if preserveForeign then
@@ -161,6 +163,7 @@ function Locator:Resume()
     if InCombat() then return nil,T("Please try again after combat.") end
     if self.pendingCleanup and not self:Cleanup(true) then return nil,self.status end
     self.authorized,self.status = true,nil
+    self.visibleCount,self.anchorCount=nil,nil
     return true
 end
 
@@ -263,6 +266,7 @@ function Locator:Switch(index, now)
     local oldID,oldType=self.ownedPin,self.pinType
     self.ownedPin,self.pinType=anchor.nodeID,anchor.kind or Enum.SuperTrackingMapPinType.TaxiNode
     self.current,self.switchedAt,self.nextPin=index,now,nil
+    self.switchedFrames=0
     self.settingPin=true
     self.mutatingMethod="SetSuperTrackedMapPin"
     local ok=Read(C_SuperTrack.SetSuperTrackedMapPin,self.pinType,anchor.nodeID)
@@ -398,7 +402,7 @@ local function Synchronized(v)
     local samples={}
     for i,s in ipairs(v.latest) do
         local prev=v.previous[i]
-        if not prev or s.time<=prev.time or s.time-prev.time>.38
+        if not prev or s.time<=prev.time or s.time-prev.time>MAX_SWEEP+.00001
             or first.time<prev.time or first.time>s.time or s.aspect~=prev.aspect
             or s.aspect~=first.aspect or math.abs(prev.zoom-s.zoom)>.2 then return end
         local t=(first.time-prev.time)/(s.time-prev.time)
@@ -428,7 +432,7 @@ function Locator:FitMarkers(v)
     if not prior then return true end
     local dt=fix.time-prior.time
     local n,w=fix.north-prior.north,fix.west-prior.west
-    if dt<=0 or dt>.38 or n*n+w*w>(3+24*dt)^2 then self.fix=nil;return false end
+    if dt<=0 or dt>MAX_SWEEP+.00001 or n*n+w*w>(3+24*dt)^2 then self.fix=nil;return false end
     -- When native facing is missing, only a measured direction of travel is
     -- meaningful. Never orient the player along the camera's view direction.
     local trail=v.trail or prior
@@ -439,6 +443,7 @@ function Locator:FitMarkers(v)
     elseif fix.time-trail.time>.35 then v.trail=fix
     else v.trail=trail end
     self.fix=fix
+    v.seed.north,v.seed.west=fix.north,fix.west
     self.status=T("Estimated position")
     v.deadline=s.time+8
     return true
@@ -528,7 +533,12 @@ function Locator:Update(elapsed, instanceID)
     end
     local now=self:Now()
     if self.active and now<self.switchedAt then self:Stop(T("The measurement clock changed."));return end
-    if self.active and now-self.switchedAt<1/30-.00001 then return end
+    if self.active then
+        -- Native screen coordinates may still belong to the previous target
+        -- until the client has drawn the newly selected marker.
+        self.switchedFrames=self.switchedFrames+1
+        if self.switchedFrames<2 or now-self.switchedAt<.05-.00001 then return end
+    end
     local ok,_,instanceType,_,_,_,_,_,actualInstance=Read(GetInstanceInfo)
     if not ok or (Text(instanceType)~="party" and Text(instanceType)~="raid" and Text(instanceType)~="scenario")
         or not ID(actualInstance) or actualInstance~=instanceID then

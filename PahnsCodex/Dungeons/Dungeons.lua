@@ -280,7 +280,8 @@ function Dungeons:GetPlayerStatus()
     local loc=PC.DungeonLocator
     local method=self.positionRecord and self.positionRecord.source or (loc and loc:Method()) or "auto"
     local count=method:find("marker",1,true) and loc and loc.visibleCount
-    if count and loc.anchors then count=count.."/"..#loc.anchors end
+    local total=loc and (loc.anchors and #loc.anchors or loc.anchorCount)
+    if count and total then count=count.."/"..total end
     return table.concat({T("Dungeon position"),tostring(self.positionInstanceID or "-"),self.selectedID or "-",
         tostring(self.floorIndex or "-"),method..(count and (" ("..count..")") or ""),
         self.positionMessage or T("No position in this instance is available.")}," · ")

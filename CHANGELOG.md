@@ -26,6 +26,9 @@ buttons and uses known room names to select the floor when player display is off
 Dungeon choices now use the client language.
 Removed the status strip at the bottom of the dungeon map.
 
+\- Improved experimental dungeon position tracking after camera turns and at
+lower frame rates.
+
 \- Added the currently documented loot for five Barrow Deeps bosses and thirteen
 Hyjal Summit encounters to the Dungeon Guide. Maps remain unavailable for these
 two raids. Updated Onyxia's loot, including the three corrupted helm tokens.

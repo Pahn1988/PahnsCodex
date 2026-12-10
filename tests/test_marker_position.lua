@@ -14,8 +14,8 @@ local L,D=PC.DungeonLocator,PC.Dungeons
 GetCameraZoom=function()return 11 end
 GetPlayerFacing=function()return nil end
 local yaw,pitch=3.3,-.23
-local function project()
-    local a=(s.gpsType==0 and s.landmarks or anchors)[s.gpsNode]
+local function project(node,kind)
+    local a=((kind or s.gpsType)==0 and s.landmarks or anchors)[node or s.gpsNode]
     local cy,sy,cp,sp=math.cos(yaw),math.sin(yaw),math.cos(pitch),math.sin(pitch)
     local n,w,z=a.north-s.survey.north,a.west-s.survey.west,a.z-s.survey.z
     -- Relative to the player. Moving the camera backwards along its view
@@ -25,18 +25,35 @@ local function project()
     local y=540+920*(z*cp-sp*(n*cy+w*sy))/depth
     return x,y,depth<0 or x<0 or x>1920 or y<0 or y>1080
 end
+local function drawnProjection()
+    if s.renderDelay and s.drawnMarker then
+        if s.pendingMarker and s.gpsTime>=s.pendingMarker.ready then
+            s.drawnMarker,s.pendingMarker=s.pendingMarker,nil
+        end
+        return project(s.drawnMarker.node,s.drawnMarker.kind)
+    end
+    return project()
+end
+local selectPin=C_SuperTrack.SetSuperTrackedMapPin
+C_SuperTrack.SetSuperTrackedMapPin=function(kind,node)
+    selectPin(kind,node)
+    if s.renderDelay and s.gpsMode=="taxi" and s.gpsNode==node then
+        s.pendingMarker={kind=kind,node=node,ready=s.gpsTime+s.renderDelay}
+        s.drawnMarker=s.drawnMarker or s.pendingMarker
+    end
+end
 WorldFrame={IsForbidden=function()return false end,GetCenter=function()return 960,540 end,GetWidth=function()return 1920 end,
     GetHeight=function()return 1080 end,GetEffectiveScale=function()return 1 end}
 local marker={IsForbidden=function()return false end,IsProtected=function()return s.protected==true end,
     GetEffectiveScale=function()return .8 end,
     GetCenter=function()
         if s.secret then return secret,secret end
-        local x,y=project();return x/.8,y/.8
+        local x,y=drawnProjection();return x/.8,y/.8
     end,
     SetAlpha=function()s.wroteFrame=true;error("must not modify any Blizzard frame")end}
 C_Navigation.GetFrame=function()return marker end
 C_Navigation.WasClampedToScreen=function()
-    return s.blind or (s.no3D and s.gpsType~=0 and s.gpsNode~=800) or select(3,project())
+    return s.blind or (s.no3D and s.gpsType~=0 and s.gpsNode~=800) or select(3,drawnProjection())
 end
 PC:SetSetting("dungeonDistancePosition",true)
 D:FocusPlayer();step(60)
@@ -46,10 +63,31 @@ eq(PC.db.dungeonMarkerPosition,false,"separate opt-in is off by default")
 -- The fixture counts and rejects any accidental distance reads.
 PC:SetSetting("dungeonMarkerPosition",true);step(60)
 eq(s.gpsWrites,0,"opt-in checkbox alone never touches supertracking")
+s.renderDelay=.041
+D:FocusPlayer();step(600)
+check(D.positionRecord and not D.positionRecord.stale,"marker rendering delay must not be assigned to the next flight point: "..D:GetPlayerStatus())
+check(math.abs(D.positionRecord.x-.4)<.00001 and math.abs(D.positionRecord.y-.45)<.00001,"delayed drawing preserves the measured location")
+check(s.gpsWrites<=201,"settled markers require at most twenty target changes per second")
+D:HidePlayerOverlay()
+D:FocusPlayer();step(110,1/20)
+check(D.positionRecord and L.active,"measurement rounds remain usable at twenty frames per second: "..D:GetPlayerStatus())
+local measuredAt=D.positionRecord.time
+local fresh=false
+for _=1,40 do
+    step(1,1/20)
+    check(D.positionRecord,"slow frames retain the last estimate between measurements")
+    fresh=fresh or not D.positionRecord.stale
+end
+check(fresh and D.positionRecord.time>measuredAt,"slow frames continue producing fresh measurements")
+check(math.abs(D.positionRecord.x-.4)<.00001 and math.abs(D.positionRecord.y-.45)<.00001,"slow frames do not move a stationary player")
+D:HidePlayerOverlay()
+s.renderDelay,s.drawnMarker,s.pendingMarker=nil,nil,nil
 D:FocusPlayer();step(180)
 local record=assert(D.positionRecord,D:GetPlayerStatus())
 eq(record.source,"navigation-markers","explicitly selected test estimator")
 check(math.abs(record.x-.4)<.00001 and math.abs(record.y-.45)<.00001,"correct on actual RFD map")
+eq(L.view.seed.north,L.fix.north,"reacquisition starts at the last confirmed position")
+eq(L.view.seed.west,L.fix.west)
 check(D.playerFrame.Dot:IsShown(),"unavailable facing at rest uses a dot")
 for i=1,100 do
     s.survey.north=s.survey.north+7/60
@@ -91,11 +129,37 @@ for _,flag in ipairs({"secret","protected","blind"}) do
     s[flag]=true
     D:FocusPlayer();step(600)
     check(not L.active and not L.fix and not D.positionRecord,"stop on "..flag)
+    if flag=="blind" then
+        check(L.visibleCount==0 and L.anchorCount>0,"retain marker counts after the measurement timeout")
+        check(D:GetPlayerStatus():find("markers %(0/%d+%)"),"failed scan reports its retained counts")
+    end
     eq(s.gpsMode,"idle","own marker released")
     s[flag]=false
 end
 D:FocusPlayer();step(120)
 check(D.positionRecord,"resume after test restrictions")
+local survey,oldYaw=s.survey,yaw
+local city=D:Get("drownedcity")
+D:HidePlayerOverlay()
+s.instanceID=2970
+yaw=0
+for i,room in ipairs({"Sunken Hollow","Ataal'Byzal"}) do
+    s.subZone=room
+    local bounds=PC.DungeonData.floors[city.floorIDs[i]].world
+    s.survey={north=bounds[3]-.45*(bounds[3]-bounds[1]),west=bounds[4]-.4*(bounds[4]-bounds[2]),z=75}
+    event("PLAYER_ENTERING_WORLD")
+    check(D:Open("drownedcity"),"Drowned City map opens")
+    D:FocusPlayer();step(300)
+    check(D.positionRecord and not D.positionRecord.stale,"Drowned City marker capture: "..D:GetPlayerStatus())
+    eq(D.positionRecord.floorID,city.floorIDs[i],"room selects the measured floor")
+    check(math.abs(L.fix.north-s.survey.north)<.05 and math.abs(L.fix.west-s.survey.west)<.05,"Drowned City estimate agrees with the independent camera")
+    D:HidePlayerOverlay()
+end
+s.instanceID,s.subZone,s.survey,yaw=129,nil,survey,oldYaw
+event("PLAYER_ENTERING_WORLD")
+check(D:Open("razorfendowns"))
+D:FocusPlayer();step(180)
+check(D.positionRecord,"resume in the previous dungeon")
 s.worldPosition={north=s.survey.north,west=s.survey.west,z=0,instanceID=129}
 step(40)
 check(D.positionRecord and D.positionRecord.source=="UnitPosition","public coordinate preempts estimation")

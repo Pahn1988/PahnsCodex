@@ -1088,10 +1088,11 @@ do
         local original=target[method]
         target[method]=function(...)local result={original(...)};callback(...);return unpack(result)end
     end
-    local function step(frames)
+    local function step(frames,seconds)
+        seconds=seconds or 1/60
         for _=1,frames do
-            state.gpsTime=state.gpsTime+1/60
-            PC.Dungeons.viewport.scripts.OnUpdate(PC.Dungeons.viewport,1/60)
+            state.gpsTime=state.gpsTime+seconds
+            PC.Dungeons.viewport.scripts.OnUpdate(PC.Dungeons.viewport,seconds)
         end
         flush()
     end
