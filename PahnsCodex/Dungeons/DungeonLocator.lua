@@ -24,8 +24,8 @@ local function Enabled()
     if Public(PC.db.dungeonMarkerPosition) and PC.db.dungeonMarkerPosition==true then return "markers" end
 end
 function Locator:Method() return Enabled() end
-local function Bool(fn)
-    local ok, value = Read(fn)
+local function Bool(fn, ...)
+    local ok, value = Read(fn, ...)
     if ok and Public(value) and type(value) == "boolean" then return value end
 end
 local function Text(value)
@@ -163,8 +163,23 @@ function Locator:Resume()
     if InCombat() then return nil,T("Please try again after combat.") end
     if self.pendingCleanup and not self:Cleanup(true) then return nil,self.status end
     self.authorized,self.status = true,nil
-    self.visibleCount,self.anchorCount=nil,nil
+    if not self.active then self.visibleCount,self.anchorCount=nil,nil end
     return true
+end
+
+function Locator:TryAutoResume()
+    local d=PC.Dungeons
+    if not Enabled() or self.active or self.authorized or self.blocked or self.pendingCleanup or InCombat()
+        or not d or not d.frame or not d.frame:IsShown() or not d.estimateNeeded or not ID(d.positionInstanceID) then return end
+    if type(UnitIsDeadOrGhost)=="function" and Bool(UnitIsDeadOrGhost,"player")~=false then return end
+    -- Check once on lifecycle events. Never compete with a quest or waypoint
+    -- and never restart a failed measurement from the per-frame update.
+    self.checkingStart=true
+    local state=self:ReadTracking()
+    local idle=self:IsIdle(state)
+    if not self.checkingStart then return end
+    self.checkingStart=nil
+    if idle then self:Resume() end
 end
 
 function Locator:GetSummary()
@@ -303,7 +318,7 @@ end
 function Locator:CheckForeign()
     if self.settingPin then return end
     if self.checkingStart then self:Yield();return end
-    if not self.active and not self.pendingCleanup then return end
+    if not self.active and not self.pendingCleanup then self:TryAutoResume();return end
     local state=self:ReadTracking()
     if not state then self:Stop(T("Navigation state is unavailable."));return end
     if self.nextPin and not self.ownedPin and self:IsIdle(state) then return end
@@ -348,7 +363,7 @@ local function ReadProjection(anchor, now)
     end
     local clamped=Bool(C_Navigation.WasClampedToScreen)
     if clamped==nil then return nil,true end
-    if clamped then return end
+    if clamped and not Number(anchor.z) then return end
     local root=WorldFrame or UIParent
     if not root or (root.IsForbidden and Bool(function()return root:IsForbidden()end)~=false) then return nil,true end
     local got,x,y=Read(frame.GetCenter,frame)
@@ -366,17 +381,43 @@ local function ReadProjection(anchor, now)
     x,y=2*(x*scale/unit-cx)/height,2*(y*scale/unit-cy)/height
     local aspect=width/height
     if not Number(x) or not Number(y) or not Number(aspect) or aspect<.4 or aspect>6
-        or math.abs(x)>=aspect*.98 or math.abs(y)>=.98 then return end
-    return {x=x,y=y,anchor=anchor,time=now,zoom=zoom,aspect=aspect}
+        or math.abs(x)>aspect+.001 or math.abs(y)>1.001 then return end
+    local geometry
+    if clamped then
+        local api=C_CVar and C_CVar.GetCVar or GetCVar
+        local got,value=Read(api,"cameraFov")
+        local sized,size=Read(frame.GetWidth,frame)
+        if not got or not sized then return end
+        if not Public(value) or not Public(size) then return nil,true end
+        local fov=type(value)=="string" and tonumber(value) or Number(value) and value
+        if not Number(fov) or fov<40 or fov>140 or not Number(size) or size<=0 or size>height*.1 then return end
+        local vertical=math.rad(fov)*.3
+        geometry={focal=1/math.tan(vertical),margin=size/height,aspect=aspect,
+            front=vertical*aspect-math.rad(10),back=math.rad(160)-vertical*aspect}
+        if geometry.back<=math.rad(5) then return end
+    elseif math.abs(x)>=aspect*.98 or math.abs(y)>=.98 then return end
+    return {x=x,y=y,anchor=anchor,time=now,zoom=zoom,aspect=aspect,clamped=clamped,geometry=geometry}
 end
 
 -- Prefer a nearby marker and spread the other samples across the screen.
 local function VisibleSet(pool,seed)
-    local chosen,indices={},{}
+    local free,known={},{}
     local heights=0
-    for _,point in ipairs(pool) do if point.anchor.z then heights=heights+1 end end
-    if #pool+heights<(heights>0 and 8 or 7) then return end
-    for slot=1,math.min(heights>=2 and 6 or 7,#pool) do
+    for _,point in ipairs(pool) do
+        if not point.clamped then
+            free[#free+1]=point
+            if point.anchor.z then heights=heights+1 end
+        end
+        if point.anchor.z then known[#known+1]=point end
+    end
+    local limit
+    if #free+heights>=(heights>0 and 8 or 7) then
+        pool,limit=free,heights>=2 and 6 or 7
+    elseif #known>=7 then
+        pool,heights,limit=known,#known,7
+    else return end
+    local chosen,indices={},{}
+    for slot=1,math.min(limit,#pool) do
         local best,score
         for i,s in ipairs(pool) do
             if not chosen[s.index] and (slot>heights or s.anchor.z) then
@@ -404,9 +445,11 @@ local function Synchronized(v)
         local prev=v.previous[i]
         if not prev or s.time<=prev.time or s.time-prev.time>MAX_SWEEP+.00001
             or first.time<prev.time or first.time>s.time or s.aspect~=prev.aspect
-            or s.aspect~=first.aspect or math.abs(prev.zoom-s.zoom)>.2 then return end
+            or s.aspect~=first.aspect or math.abs(prev.zoom-s.zoom)>.2 or s.clamped~=prev.clamped then return end
+        local g,old=s.geometry,prev.geometry
+        if g and (not old or g.focal~=old.focal or g.margin~=old.margin) then return end
         local t=(first.time-prev.time)/(s.time-prev.time)
-        samples[i]={anchor=s.anchor,x=prev.x+t*(s.x-prev.x),y=prev.y+t*(s.y-prev.y)}
+        samples[i]={anchor=s.anchor,x=prev.x+t*(s.x-prev.x),y=prev.y+t*(s.y-prev.y),clamped=s.clamped,geometry=g}
     end
     return samples,first
 end
@@ -562,6 +605,7 @@ function Locator:Update(elapsed, instanceID)
         self.anchors=self:SelectAnchors()
         if not self.authorized then self.checkingStart=nil;return end
         if not self.anchors then self:Stop(T("No suitable measurement anchors are available."));return end
+        self.visibleCount=0
         local fresh=self:ReadTracking()
         local idle=self:IsIdle(fresh)
         self.checkingStart=nil
@@ -588,6 +632,7 @@ function Locator:Initialize()
     end)
     PC:RegisterEvent("PLAYER_REGEN_ENABLED",function()
         if self.pendingCleanup then self:Cleanup(true)end
+        self:TryAutoResume()
     end)
     PC:RegisterEvent("PLAYER_REGEN_DISABLED",function()
         if self.authorized then self:Stop(T("Please try again after combat.")) end

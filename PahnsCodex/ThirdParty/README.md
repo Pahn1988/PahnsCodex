@@ -11,7 +11,7 @@ The notices describe which parts of each source PahnsCodex uses. None of the lis
 | AllTheThings | [Boss loot](Notices/NOTICE-Journal.md), [encounters](Notices/NOTICE-GuideSupplement.md), [profession ranks](Notices/NOTICE-ProfessionRanks.md) and [zone data](Notices/NOTICE-ZoneSources.md) · [License](Licenses/AllTheThings-LICENSE.txt) |
 | CMaNGOS classic-db | [Creature displays](Notices/NOTICE-GuideArt.md) and [seasonal vendors](Notices/NOTICE-Availability.md) · [License](Licenses/ClassicDB-LICENSE.txt) |
 | DonData | [Quest starts](Notices/NOTICE-Quests-Supplement.txt) and [dungeon entrances](Notices/NOTICE-Dungeons.txt) · [License](Licenses/DonData-LICENSE.txt) |
-| ForeverDungeonRoutes | [Dungeon map data and license](../Data/Dungeons.lua) |
+| ForeverDungeonRoutes | [Dungeon map data and license](../Data/Dungeons.lua), [screen-edge projection](Notices/NOTICE-Navigation.md#screen-edge-projection) |
 | ForeverFishingUtilities and OneCast | [Fishing thresholds, observations and licenses](Notices/NOTICE-Fishing.txt) |
 | ForeverPlusPlus | [Unexplored map areas and license](Notices/NOTICE-Fog.txt) |
 | LibProfessionDB and LibQuestDB | [Recipes and NPC locations](Notices/NOTICE-Data.md), [quests and zone data](Notices/NOTICE-ZoneSources.md) · [LibProfessionDB license](Licenses/LibProfessionDB-LICENSE.txt) · [LibQuestDB license](Licenses/LibQuestDB-LICENSE.txt) |

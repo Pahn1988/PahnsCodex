@@ -28,6 +28,11 @@ No other addon is required. The interface follows your client language, with Eng
 
 PahnsCodex hides its own world map markers during combat. Some quest offers, recipe sources, boss locations and loot lists may be incomplete. In dungeons, WoW may only report the room or floor. Position estimates are experimental and off by default.
 
+With dungeon position estimates enabled, opening a dungeon map starts measurement
+automatically. It resumes after combat when navigation is free. **My position**
+centres the view and can restart a measurement manually. A quest or waypoint you
+track takes priority.
+
 ## Credits and license
 
 PahnsCodex is an independent project by Pahn, distributed under GPL-3.0-only. The addon includes third-party credits, original license texts and details about the AI-generated backgrounds and arrow in `ThirdParty`. World of Warcraft and its in-game artwork belong to Blizzard Entertainment.

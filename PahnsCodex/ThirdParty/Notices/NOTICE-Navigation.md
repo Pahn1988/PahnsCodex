@@ -39,6 +39,27 @@ in memory only while the user-authorized session is active.
 Neither technical availability nor the upstream addon's publication constitutes
 an individual Blizzard policy approval.
 
+## Screen-edge projection
+
+The edge-placement calculation in `Dungeons/MarkerPosition.lua` is adapted from
+`ForeverDungeonRoutes/Projection.lua`, Copyright (c) 2026 Checkov23,
+GPL-3.0-or-later:
+
+- Repository: <https://github.com/Checkov23/ForeverDungeonRoutes>
+- Revision: `10e1ba4c2b507617440a3b0a7f52ecd519f7766a`.
+- Source SHA-256: `e28f912bcd81b5f3772f148f993593a497fa525d300bb011c64482a46571d5c8`.
+- Full GPL version 3 text: `../Licenses/MapUtils-LICENSE.txt` and `../../LICENSE`.
+
+Pahn adapted this calculation to normalized screen coordinates and the existing
+bounded position fit in 2026. The original PahnsCodex perspective fit retains its
+MIT attribution; the combined file is distributed under GPL-3.0-only. The addon
+reads the current viewport, UI scale, marker size, field of view and camera zoom.
+The fit accepts at most seven samples and performs at most twelve iterations.
+Clamped samples need recorded heights; height-free public map references remain
+available to the original perspective fit. An underdetermined measurement does
+not produce a position. No upstream locator, window, map image or ground mesh is
+included by this adaptation.
+
 ## Distribution and README guidance
 
 A PahnsCodex distribution including this GPL-derived table must retain its GPL

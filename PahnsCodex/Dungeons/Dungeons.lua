@@ -322,6 +322,7 @@ function Dungeons:UpdatePlayer(elapsed, force)
     self.positionInstanceID = location.instanceID
     local locator=PC.DungeonLocator
     local method=locator and locator:Method()
+    local previousNeed=self.estimateNeeded
     self.estimateNeeded = method and (not location.world or location.world.source=="navigation-markers")
     if location and location.dungeonID and location.floorID and Enabled("dungeonFollowPlayer") and not self.followSuspended and CanChange() then
         local current = self:Get(location.dungeonID)
@@ -413,6 +414,7 @@ function Dungeons:UpdatePlayer(elapsed, force)
             or T("The client supplies no position for this floor."))
     end
     self.updatingPlayer = nil
+    if self.estimateNeeded and not previousNeed and locator and locator.TryAutoResume then locator:TryAutoResume() end
 end
 
 function Dungeons:FocusPlayer()
