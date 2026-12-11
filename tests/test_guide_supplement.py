@@ -149,5 +149,20 @@ class ConfirmedGuide(unittest.TestCase):
                 keys=row['sourceEvidenceKeys']
                 self.assertEqual(len(keys),len(set(k.replace(':n:COMMON_BOSS_DROPS',':shared:COMMON_BOSS_DROPS') for k in keys)))
 
+    def test_current_wowhead_drops_resolve_conflicting_raid_assignments(self):
+        barrow=self.facts['bosses']['barrowdeeps'];hyjal=self.facts['bosses']['hyjalsummit']
+        self.assertTrue({278663,279494}<=set(barrow['guide:n:259907']['itemIDs']))
+        self.assertIn(278927,barrow['guide:n:259866']['itemIDs'])
+        self.assertTrue({278259,278269,278539}<=set(hyjal['guide:e:3339']['itemIDs']))
+        self.assertIn(250081,hyjal['guide:e:3339']['memberCreatureIDs'])
+        self.assertFalse({278259,278269}&set(hyjal['guide:e:3347']['itemIDs']))
+        self.assertIn(278474,hyjal['guide:e:3346']['itemIDs'])
+        self.assertNotIn(278474,hyjal['guide:e:3348']['itemIDs'])
+        for dungeon,boss,item in [('hyjalsummit','guide:e:3340',278547),('hyjalsummit','guide:e:3344',278216)]:
+            self.assertIn(item,self.facts['bosses'][dungeon][boss]['itemIDs'])
+        for key,count in [('barrowdeeps',48),('hyjalsummit',172)]:
+            self.assertEqual(len({i for r in self.facts['bosses'][key].values()for i in r['itemIDs']}),count)
+        self.assertFalse({278959,278928,278929,278930,278932}&{i for r in barrow.values()for i in r['itemIDs']})
+
 
 if __name__=='__main__':unittest.main()

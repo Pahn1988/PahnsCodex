@@ -123,6 +123,42 @@
       "originalHeight": 1684,
       "headerSource": "https://forever.rexas.tools/api/file/7963783/raw?b=wowf",
       "headerSHA256": "428adae6774df8fda28adb579db1e68bbae3898977f9787cba7dbee8cca4e638"
+    },
+    {
+      "id": "barrowdeeps",
+      "instanceID": 3052,
+      "name": "The Barrow Deeps",
+      "fileDataID": 7963774,
+      "clientPath": "interface/glues/loadingscreens/expansion0/main/loadscreen_thebarrowdeeps_7963774.blp",
+      "originalWidth": 2992,
+      "originalHeight": 1684,
+      "headerSource": "https://forever.rexas.tools/api/file/7963774/raw?b=wowf",
+      "headerSHA256": "25b60db2ede8b287478726969ae5a7246df1fee070c1d3903ab275881d14d761",
+      "headerBytes": 148,
+      "loadingScreenID": 646,
+      "mapSourceURL": "https://wago.tools/db2/Map?build=1.60.1.71346&filter%5BID%5D=3052&page=1",
+      "build": "1.60.1.71346"
+    },
+    {
+      "id": "hyjalsummit",
+      "instanceID": 2981,
+      "name": "Hyjal Summit",
+      "fileDataID": 7963778,
+      "clientPath": "interface/glues/loadingscreens/expansion0/main/loadscreen_hyjalsummit_7963778.blp",
+      "originalWidth": 2992,
+      "originalHeight": 1684,
+      "headerSource": "https://forever.rexas.tools/api/file/7963778/raw?b=wowf",
+      "headerSHA256": "25b60db2ede8b287478726969ae5a7246df1fee070c1d3903ab275881d14d761",
+      "headerBytes": 148,
+      "loadingScreenID": 649,
+      "mapSourceURL": "https://wago.tools/db2/Map?build=1.60.1.71346&filter%5BID%5D=2981&page=1",
+      "build": "1.60.1.71346"
     }
-  ]
+  ],
+  "additionalReview": {
+    "date": "2026-12-11",
+    "build": "1.60.1.71346",
+    "fileListURL": "https://wago.tools/files?page=16&search=loadscreen",
+    "scope": "Two original Forever raid loading-screen file references, native map identities and raw BLP headers; no image files bundled."
+  }
 }

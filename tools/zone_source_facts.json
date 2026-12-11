@@ -1,6 +1,6 @@
 {
   "kind": "reviewed-forever-zone-sources",
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "questDB": {
     "version": "QuestDB-v0.2.3",
     "archiveSHA256": "3d4cd6375cdac0820ac0eaad239814a141756ca9413a46db949fc0494e07510d",
@@ -33,8 +33,8 @@
     }
   },
   "allTheThings": {
-    "revision": "9addf7127c986e446e483145724ad8b095d518c4",
-    "url": "https://github.com/ATTWoWAddon/AllTheThings/tree/9addf7127c986e446e483145724ad8b095d518c4",
+    "revision": "b096ead001007447ea7ed005a765a0e10674da2d",
+    "url": "https://github.com/ATTWoWAddon/AllTheThings/tree/b096ead001007447ea7ed005a765a0e10674da2d",
     "files": [
       {
         "path": ".contrib/.db/forever/.config/constants/maps.lua",
@@ -138,7 +138,7 @@
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
-        "sha256": "7dae96c2f459b87704b0dafbc1c06cfb0c5b5369cfb84443178df6c58321a951",
+        "sha256": "c68230a740c8338d96dd46c46a5d6e9934e52edee7d1552c69b9e3c57fd3779a",
         "bytes": 87988
       },
       {
@@ -168,8 +168,8 @@
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/blasted lands.lua",
-        "sha256": "8cb9a3ff0bb682df443fca1932f54a4af19376ffa533cfcb1c183e7032aad9ea",
-        "bytes": 20191
+        "sha256": "e408bcc04648819c03b19da550c37ebfd811cd200c6ff6b032f1553ff0c1b0b3",
+        "bytes": 20149
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/burning steppes.lua",
@@ -188,23 +188,23 @@
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/dun morogh.lua",
-        "sha256": "c3d6822cf930eab5945e4a35d3059ebabcfaabf5116a05b4ad32c3d021fa7ede",
-        "bytes": 68708
+        "sha256": "1674d58498af0748713deb28ac4ce058a6672206398b753f152ff42879157f20",
+        "bytes": 68975
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/duskwood.lua",
-        "sha256": "602ed65ce4cbf08ed0dec0e9b21f27954a271090d68d1962ffeeee54b2de2c45",
-        "bytes": 44074
+        "sha256": "acd799aa790671f9c4225189b0f88ac4c62879b046317d10cf780802b472787c",
+        "bytes": 44368
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/eastern plaguelands.lua",
-        "sha256": "793de2a127d8ed7a0802d45fbbd8b6c2af7cc21ff9ebe3a4422505eef35745db",
-        "bytes": 60399
+        "sha256": "8f195f3015ca44f15b0b51ba5add4f2286ca1a12e9bd39998a612709ce4c6beb",
+        "bytes": 60424
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/elwynn forest.lua",
-        "sha256": "e97918853c9349ea1d8ec6a2d1fbaafeec8dc83cc6100dca4b78d0ebe9e68306",
-        "bytes": 68495
+        "sha256": "406ff0c004799dab7f381afa2b6e79eda8c0c34819640f8cd04eb2f5e3b4ccb9",
+        "bytes": 68762
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/hillsbrad foothills.lua",
@@ -228,8 +228,8 @@
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/searing gorge.lua",
-        "sha256": "be3d7915d48b826d9bf75809668c440fe3fcc60c90154d3ec64aa2b929019937",
-        "bytes": 25770
+        "sha256": "f43356232660c29a9e68b0fea7f9edd9d54001b145bf15c4fa41b349193ef814",
+        "bytes": 26614
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/silverpine forest.lua",
@@ -248,13 +248,13 @@
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/the hinterlands.lua",
-        "sha256": "62f9e011413ed1ca01de5d5136b627b62ca16c3af6f76f454008b0ef9e137892",
-        "bytes": 33826
+        "sha256": "5bf811c0dd0ed626f13fa4d6d1a7d1fcaefde9cf7a11d90754ddac6c5f9afbce",
+        "bytes": 34610
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
-        "sha256": "edfa22862f6cea50a0c8d251b3f24c4ed291b8946711e251180ef6eeca81201b",
-        "bytes": 82801
+        "sha256": "b0618fdbce962318d04f206109f41a3dc7df6772c37e667989d26fd2c20bd669",
+        "bytes": 83388
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/western plaguelands.lua",
@@ -278,13 +278,13 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
-        "sha256": "f6a519dd9eeaa42b2fba268cc90c0d97b10be9599b24ed4b98f847fea92c113d",
-        "bytes": 34078
+        "sha256": "834d1f4d64c46ff345c08ff502196890bff00602d2eb724c84a8e45fbf4042ae",
+        "bytes": 34345
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
-        "sha256": "3ac12b383b4a1ac9538fc58609655abb29280516133c01836f04ed0475be03ed",
-        "bytes": 53646
+        "sha256": "370abb35a1a9ac2f61244af1299e25444b268ef9efbd7f2603fdf9f247f8b86c",
+        "bytes": 54707
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
@@ -313,8 +313,8 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/durotar.lua",
-        "sha256": "6ffeb19ae97132d06fbd5ce6b3c6e80936367c8e7d3f9ca703fc83dc28b207b1",
-        "bytes": 59885
+        "sha256": "d24abc62652faa3e30b6ec865fb1f2d7c7be70314589419e97d1ec48c018da37",
+        "bytes": 60152
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/dustwallow marsh.lua",
@@ -328,8 +328,8 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/feralas.lua",
-        "sha256": "c78224fe031b4e069a8ca693db2c50a4b38fcb45c3b869831d63f98c6dee9e35",
-        "bytes": 55330
+        "sha256": "6285c2254a2e37bdeced320d3c074042b0ba806351844eb8b8a20156a12afee1",
+        "bytes": 55380
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/moonglade.lua",
@@ -338,13 +338,13 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua",
-        "sha256": "fef18241cbd53c8613546fc7a30d13123ee66dd88630fc8be75c874816321612",
-        "bytes": 67665
+        "sha256": "d3bffe303dfe73ad130db726bcadef83111d945b208ece31ea4430a2287bc08f",
+        "bytes": 76645
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/mulgore.lua",
-        "sha256": "5bb71f3c230c30d98eb3c28b57bdaf2c052a0d0b3b723d6a7f038c1f6947eb4e",
-        "bytes": 59213
+        "sha256": "2afcb5c19b6ca0edeefa6ec6957e36b7a05fce90848004272e734aeb5b2160c6",
+        "bytes": 59480
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/shendralas.lua",
@@ -353,8 +353,8 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/silithus.lua",
-        "sha256": "58fceb0ef1cd0a35048eaa15856e7096f89a1c52792fe3fc7edc94d855f99518",
-        "bytes": 78054
+        "sha256": "8c98d3c8488a737cee42218448d1552abacb565d51d4d0184a54cfbd2eac9237",
+        "bytes": 79290
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/stonetalon mountains.lua",
@@ -363,8 +363,8 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/tanaris.lua",
-        "sha256": "e60010657af81458aa77bc41bfd7513d02da4d59c4d207cecc9a72e2a76519de",
-        "bytes": 49519
+        "sha256": "c66acb132edec8c0a5560976e6179b7b70f4af31f76ca9a469d8c6d1bb73643b",
+        "bytes": 49682
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
@@ -393,8 +393,8 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/winterspring.lua",
-        "sha256": "fed07f21f42dbddc0f3c911e800f5648ff5d8c69ef1d1388315079c5084b20c8",
-        "bytes": 40476
+        "sha256": "4317d85f4a234e620f0f03f607dda8ededa8e2e83dc63be5a068ca0d9795d5e7",
+        "bytes": 42514
       },
       {
         "path": ".contrib/.db/forever/zones/zephras isle.lua",
@@ -11996,16 +11996,6 @@
           1420,
           0.6025,
           0.5263
-        ]
-      ]
-    },
-    "246344": {
-      "name": null,
-      "points": [
-        [
-          1420,
-          0.218,
-          0.452
         ]
       ]
     },
@@ -34927,7 +34917,6 @@
         7506
       ],
       "source": "AllTheThings-Forever",
-      "requiredClasses": 1029,
       "level": 54,
       "minLevel": 45,
       "preQuestSingle": [
@@ -35544,7 +35533,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 56,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        95611
+      ]
     },
     "90647": {
       "givers": [
@@ -38597,7 +38589,11 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 56,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestGroup": [
+        95568,
+        95569
+      ]
     },
     "93759": {
       "givers": [
@@ -38605,7 +38601,11 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 56,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestGroup": [
+        95568,
+        95569
+      ]
     },
     "93773": {
       "givers": [
@@ -41636,7 +41636,11 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 56,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestGroup": [
+        93747,
+        93759
+      ]
     },
     "95613": {
       "givers": [
@@ -41763,7 +41767,11 @@
         205153
       ],
       "source": "AllTheThings-Forever",
-      "requiredFaction": "Alliance",
+      "requiredRaceIDs": [
+        1,
+        3
+      ],
+      "requiredClasses": 2,
       "clearRaceMask": true,
       "level": 10,
       "minLevel": 6
@@ -43998,7 +44006,8 @@
     },
     "97174": {
       "givers": [
-        246344
+        246349,
+        260093
       ],
       "source": "AllTheThings-Forever",
       "requiredRaceIDs": [
@@ -44062,9 +44071,16 @@
         246378
       ],
       "source": "AllTheThings-Forever",
+      "requiredRaceIDs": [
+        5
+      ],
       "requiredClasses": 2,
+      "clearRaceMask": true,
       "level": 60,
-      "minLevel": 60
+      "minLevel": 60,
+      "preQuestSingle": [
+        97174
+      ]
     },
     "97179": {
       "givers": [
@@ -58008,5 +58024,6191 @@
       "sourceFile": ".contrib/.db/forever/dungeons & raids/dire maul.lua"
     }
   ],
-  "recipeAdditionsSHA256": "7e95feef7335cbaaf7e6ddf606343cbb16496d61b514c251a84d59bb2b1380c6"
+  "recipeAdditionsSHA256": "7e95feef7335cbaaf7e6ddf606343cbb16496d61b514c251a84d59bb2b1380c6",
+  "wowhead": {
+    "date": "2026-12-11",
+    "environment": "Wowhead Forever (16)",
+    "vendorReview": {
+      "66": {
+        "name": "Tharynn Bouden",
+        "map": {
+          "zone": 12,
+          "coords": {
+            "0": [
+              [
+                41.8,
+                67
+              ]
+            ]
+          }
+        },
+        "sha256": "28dda297aea312f9c6bd97cfbe6555e1ed912a3d2ecd46a122fbfbaea1e0990d",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/66"
+      },
+      "340": {
+        "name": "Kendor Kabonka",
+        "map": {
+          "zone": 1519,
+          "coords": {
+            "0": [
+              [
+                77.2,
+                52.4
+              ],
+              [
+                77.4,
+                52.8
+              ]
+            ]
+          }
+        },
+        "sha256": "198716fa2d501c768b051eb89a176ee883a5005e7945e2518e7e5aaf2b5327d5",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/340"
+      },
+      "734": {
+        "name": "Corporal Bluth",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                38,
+                3
+              ]
+            ]
+          }
+        },
+        "sha256": "c500e5736d151d7165741bb1c253afeff0d6ecf2035996abf50c7cfa36302503",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/734"
+      },
+      "777": {
+        "name": "Amy Davenport",
+        "map": {
+          "zone": 44,
+          "coords": {
+            "0": [
+              [
+                23.8,
+                47.6
+              ],
+              [
+                24,
+                47.4
+              ],
+              [
+                29,
+                47.4
+              ],
+              [
+                29,
+                47.6
+              ]
+            ]
+          }
+        },
+        "sha256": "b20d27e5c387197b5614ea1708c5bd78ce63fd3f30705035f679f90a4fbcdf3a",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/777"
+      },
+      "843": {
+        "name": "Gina MacGregor",
+        "map": {
+          "zone": 40,
+          "coords": {
+            "0": [
+              [
+                57.4,
+                54
+              ],
+              [
+                57.6,
+                54
+              ]
+            ]
+          }
+        },
+        "sha256": "0c322a53b86b96351621920641c0b188ba53427958640b01743b23c3212dcc8d",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/843"
+      },
+      "989": {
+        "name": "Banalash",
+        "map": {
+          "zone": 8,
+          "coords": {
+            "0": [
+              [
+                44.4,
+                57
+              ],
+              [
+                44.6,
+                56.8
+              ]
+            ]
+          }
+        },
+        "sha256": "1dbf564bf1aff76ff1480f3e26f3d365845be29d48141d7beac0ec3f4bf27626",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/989"
+      },
+      "1146": {
+        "name": "Vharr",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                32.2,
+                28
+              ]
+            ]
+          }
+        },
+        "sha256": "88af027c7d4ecaf073c7d170ca6f0deaf5cf1fcbc56ce8615c6dac6a0c443c3e",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1146"
+      },
+      "1148": {
+        "name": "Nerrist",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                32.6,
+                29.2
+              ]
+            ]
+          }
+        },
+        "sha256": "40f176c8a26938a99a5d3712d57bf1572cf3fda3d3995e8e6aa0a944110cd87f",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1148"
+      },
+      "1149": {
+        "name": "Uthok",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                31.4,
+                28
+              ],
+              [
+                31.6,
+                28
+              ]
+            ]
+          }
+        },
+        "sha256": "56cafaf019c43d768cd3a64d3dd7680f8dc2741ae28110c143f9748b52d3f858",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1149"
+      },
+      "1250": {
+        "name": "Drake Lindgren",
+        "map": {
+          "zone": 12,
+          "coords": {
+            "0": [
+              [
+                83,
+                66.4
+              ],
+              [
+                83.2,
+                66.6
+              ]
+            ]
+          }
+        },
+        "sha256": "a14a4553475aca355ee9bf42bbfe01a3c77de34e5c910ffd5099a36ebef31931",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1250"
+      },
+      "1304": {
+        "name": "Darian Singh",
+        "map": {
+          "zone": 1519,
+          "coords": {
+            "0": [
+              [
+                42.6,
+                76.8
+              ]
+            ]
+          }
+        },
+        "sha256": "8ba3a0281111f5eaeb16d0cb2693b4785393fa6aa2f332c7a326a42f9e7253fe",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1304"
+      },
+      "1313": {
+        "name": "Maria Lumere",
+        "map": {
+          "zone": 1519,
+          "coords": {
+            "0": [
+              [
+                55.6,
+                85.4
+              ],
+              [
+                55.6,
+                85.6
+              ]
+            ]
+          }
+        },
+        "sha256": "a0f8b810dd5c18f6ba7756ad6a38c296aaf8f64331cd9e23a0b247a101ae7611",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1313"
+      },
+      "1347": {
+        "name": "Alexandra Bolero",
+        "map": {
+          "zone": 1519,
+          "coords": {
+            "0": [
+              [
+                53.2,
+                81.4
+              ],
+              [
+                53.2,
+                81.6
+              ]
+            ]
+          }
+        },
+        "sha256": "4be4e1fe608d79ef4fbb04c928fd9c15fcb4d967454fd934a987ee0ed578c4ac",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1347"
+      },
+      "1454": {
+        "name": "Jennabink Powerseam",
+        "map": {
+          "zone": 11,
+          "coords": {
+            "0": [
+              [
+                8,
+                55.8
+              ]
+            ]
+          }
+        },
+        "sha256": "483c0db9852eb33c344c82001171423d0366d44a14edc305cbb175d73ce76582",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1454"
+      },
+      "1465": {
+        "name": "Drac Roughcut",
+        "map": {
+          "zone": 38,
+          "coords": {
+            "0": [
+              [
+                35.4,
+                48.8
+              ],
+              [
+                35.6,
+                49
+              ]
+            ]
+          }
+        },
+        "sha256": "48ba4d0cd92a56bd16e04e9ea280f4ffc0df93c38ed4e999dc1d34079b40321a",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1465"
+      },
+      "1471": {
+        "name": "Jannos Ironwill",
+        "map": {
+          "zone": 45,
+          "coords": {
+            "0": [
+              [
+                46,
+                47.4
+              ],
+              [
+                46,
+                47.6
+              ]
+            ]
+          }
+        },
+        "sha256": "c68edf03c32370343c66ebeeb05408de9d0fde807a09c96b5fa2e16efdbfd163",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1471"
+      },
+      "1474": {
+        "name": "Rann Flamespinner",
+        "map": {
+          "zone": 38,
+          "coords": {
+            "0": [
+              [
+                36,
+                46
+              ]
+            ]
+          }
+        },
+        "sha256": "cb4607a8022ca65c39245f57e1fa478e3ca4e499d428068fc118c1a7a789e75e",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1474"
+      },
+      "1669": {
+        "name": "Defias Profiteer",
+        "map": {
+          "zone": 40,
+          "coords": {
+            "0": [
+              [
+                43.4,
+                66.8
+              ],
+              [
+                43.6,
+                67
+              ]
+            ]
+          }
+        },
+        "sha256": "9fdb5581c3b2a61cda6923e90b57133a499cb73d883c0d910b40a6cf97176cd6",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1669"
+      },
+      "1672": {
+        "name": "Lohgan Eva",
+        "map": {
+          "zone": 10,
+          "coords": {
+            "0": [
+              [
+                75.6,
+                44.6
+              ],
+              [
+                75.8,
+                44.4
+              ]
+            ]
+          }
+        },
+        "sha256": "893496a83695666ebe8ae39103af502aafd24b4211c53d7fbdeec170c3370006",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1672"
+      },
+      "1684": {
+        "name": "Khara Deepwater",
+        "map": {
+          "zone": 38,
+          "coords": {
+            "0": [
+              [
+                39.4,
+                39.2
+              ],
+              [
+                40.4,
+                39.4
+              ],
+              [
+                40.6,
+                39.4
+              ]
+            ]
+          }
+        },
+        "sha256": "40f0bef687f96983bd95a7d1852c27184847800db432312d617a106badfebcc3",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1684"
+      },
+      "1685": {
+        "name": "Xandar Goodbeard",
+        "map": {
+          "zone": 38,
+          "coords": {
+            "0": [
+              [
+                82.4,
+                63.2
+              ],
+              [
+                82.4,
+                63.6
+              ],
+              [
+                82.6,
+                63.4
+              ],
+              [
+                82.6,
+                63.6
+              ]
+            ]
+          }
+        },
+        "sha256": "7a04a8169c5ad4da23b0c3ab6218be12f1797811b87c0858bc6418f30e96bd7f",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/1685"
+      },
+      "2118": {
+        "name": "Abigail Shiel",
+        "map": {
+          "zone": 85,
+          "coords": {
+            "0": [
+              [
+                61,
+                52.4
+              ],
+              [
+                61,
+                52.6
+              ]
+            ]
+          }
+        },
+        "sha256": "94d33ae0d38f5a928144ec0d749f39569c0d0db5c8f9b334ed6887f4854b752c",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2118"
+      },
+      "2380": {
+        "name": "Nandar Branson",
+        "map": {
+          "zone": 267,
+          "coords": {
+            "0": [
+              [
+                50.8,
+                57
+              ]
+            ]
+          }
+        },
+        "sha256": "440ac958b1f4095bc9c40a85045b987bba7acb423d3febd733584e873adeda99",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2380"
+      },
+      "2381": {
+        "name": "Micha Yance",
+        "map": {
+          "zone": 267,
+          "coords": {
+            "0": [
+              [
+                49,
+                55.2
+              ]
+            ]
+          }
+        },
+        "sha256": "65db8792c6e29c9950f5495e148b1f6682f7b7d0f8adf5a1cd6f1397e57fbd9c",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2381"
+      },
+      "2383": {
+        "name": "Lindea Rabonne",
+        "map": {
+          "zone": 267,
+          "coords": {
+            "0": [
+              [
+                50,
+                62.4
+              ],
+              [
+                50,
+                62.6
+              ],
+              [
+                50.4,
+                61
+              ],
+              [
+                50.6,
+                61
+              ]
+            ]
+          }
+        },
+        "sha256": "0afbf8544dc70fc7f069ae6a9996b9715d1f5de10e01e2b05bcf92b699ca9a22",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2383"
+      },
+      "2393": {
+        "name": "Christoph Jeffcoat",
+        "map": {
+          "zone": 267,
+          "coords": {
+            "0": [
+              [
+                62.2,
+                19
+              ]
+            ]
+          }
+        },
+        "sha256": "35337c0ec7e73581c5b4cbaa5bd8dfd7a3161027a6ff8f30a7bb9af96b33c7be",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2393"
+      },
+      "2394": {
+        "name": "Mallen Swain",
+        "map": {
+          "zone": 267,
+          "coords": {
+            "0": [
+              [
+                62,
+                20.8
+              ]
+            ]
+          }
+        },
+        "sha256": "8643ca8f171657e42601cdd7c81f290edd07a3948bfb012a629a5ea65a3a94f6",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2394"
+      },
+      "2397": {
+        "name": "Derak Nightfall",
+        "map": {
+          "zone": 267,
+          "coords": {
+            "0": [
+              [
+                63,
+                19.4
+              ],
+              [
+                63,
+                19.6
+              ]
+            ]
+          }
+        },
+        "sha256": "ff7faa7502dc24b8b64aa35f4779b1ebd2028b0308c2dcfb3e942677e9022588",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2397"
+      },
+      "2480": {
+        "name": "Bro'kin",
+        "map": {
+          "zone": 36,
+          "coords": {
+            "0": [
+              [
+                38.4,
+                38.8
+              ]
+            ]
+          }
+        },
+        "sha256": "ad2fa421a4d0b560a6f22571901f484fb78ba43bf23ffd038c31a83d271b6774",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2480"
+      },
+      "2481": {
+        "name": "Bliztik",
+        "map": {
+          "zone": 10,
+          "coords": {
+            "0": [
+              [
+                18,
+                54.4
+              ],
+              [
+                18,
+                54.6
+              ]
+            ]
+          }
+        },
+        "sha256": "51ba4f359893d4dd32bee5162f57d3b1e42b72e0158992200d226f8f7b177506",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2481"
+      },
+      "2482": {
+        "name": "Zarena Cromwind",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                28.4,
+                75.4
+              ]
+            ]
+          }
+        },
+        "sha256": "9f121514819772b8b498eb17ae3957b6bc38c9d2d926f2799f22be2a63cd5cb1",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2482"
+      },
+      "2483": {
+        "name": "Jaquilina Dramet",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                35.6,
+                10.6
+              ]
+            ]
+          }
+        },
+        "sha256": "a27e0feee89b0496613dc9535ff60348432cb770873100466fb8eb65580f024a",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2483"
+      },
+      "2626": {
+        "name": "Old Man Heming",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                27.4,
+                77
+              ]
+            ]
+          }
+        },
+        "sha256": "6f33c708aaa9c43a319a74d968aa12755a02764b6fb42bf62a10e00d7e51def4",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2626"
+      },
+      "2663": {
+        "name": "Narkk",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                28.2,
+                74.4
+              ],
+              [
+                28.2,
+                74.6
+              ]
+            ]
+          }
+        },
+        "sha256": "097cc2aaafeb38200a7060c7a27b3104828f453511be562f5534616897966cf6",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2663"
+      },
+      "2664": {
+        "name": "Kelsey Yance",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                28.2,
+                74.4
+              ]
+            ]
+          }
+        },
+        "sha256": "d856e15882c1a5b6be4fb074e54d9253615e361881adfb75b69c78d74538ed38",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2664"
+      },
+      "2668": {
+        "name": "Danielle Zipstitch",
+        "map": {
+          "zone": 10,
+          "coords": {
+            "0": [
+              [
+                75.8,
+                45.4
+              ],
+              [
+                75.8,
+                45.6
+              ]
+            ]
+          }
+        },
+        "sha256": "493e543f8fc0b92fdd60c4c652ccf37e73f2e750bb26f73c02f4ab8632052447",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2668"
+      },
+      "2669": {
+        "name": "Sheri Zipstitch",
+        "map": {
+          "zone": 10,
+          "coords": {
+            "0": [
+              [
+                75.6,
+                45.4
+              ],
+              [
+                75.6,
+                45.6
+              ]
+            ]
+          }
+        },
+        "sha256": "d8637260d4ace500a01d6a980f89e92888ba9917fa2f35c1d6cc0c9524c4e45d",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2669"
+      },
+      "2670": {
+        "name": "Xizk Goodstitch",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                28.6,
+                76.8
+              ]
+            ]
+          }
+        },
+        "sha256": "65491cf484e1fa203e40cacc4ce02ec5ef1ea86320784c6a50bfa1c1cdd72284",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2670"
+      },
+      "2672": {
+        "name": "Cowardly Crosby",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                27,
+                82.4
+              ],
+              [
+                27,
+                82.6
+              ]
+            ]
+          }
+        },
+        "sha256": "ab5e064c61654f3b70a7231e2171e3716818ab4581884650697a73b8332a8f5c",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2672"
+      },
+      "2679": {
+        "name": "Wenna Silkbeard",
+        "map": {
+          "zone": 11,
+          "coords": {
+            "0": [
+              [
+                25.6,
+                25.8
+              ]
+            ]
+          }
+        },
+        "sha256": "d865aaec03cef7e99e176a6261391b7785fe146d0621bd68d2ad1374029ae6dd",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2679"
+      },
+      "2682": {
+        "name": "Fradd Swiftgear",
+        "map": {
+          "zone": 11,
+          "coords": {
+            "0": [
+              [
+                26.2,
+                25.4
+              ],
+              [
+                26.4,
+                25.8
+              ],
+              [
+                26.6,
+                25.6
+              ]
+            ]
+          }
+        },
+        "sha256": "e0f7d04f204c7a1f4e4e4deff304ff32c0c9098a7e67f6fef62ae17a50d47107",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2682"
+      },
+      "2684": {
+        "name": "Rizz Loosebolt",
+        "map": {
+          "zone": 36,
+          "coords": {
+            "0": [
+              [
+                47.2,
+                35.6
+              ],
+              [
+                47.4,
+                35.2
+              ],
+              [
+                47.6,
+                35.2
+              ]
+            ]
+          }
+        },
+        "sha256": "73c78c32b7311a08fbefa68841cdf884cf5b856f6e28ef12cd4fc63f221d1cff",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2684"
+      },
+      "2685": {
+        "name": "Mazk Snipeshot",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                28.4,
+                75
+              ]
+            ]
+          }
+        },
+        "sha256": "f1d477f528cd5cd06fa432c3a08e21dd651eeec97a8307f77694b2cd9d3d398b",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2685"
+      },
+      "2687": {
+        "name": "Gnaz Blunderflame",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                51,
+                35.2
+              ],
+              [
+                51,
+                35.6
+              ]
+            ]
+          }
+        },
+        "sha256": "751af5cec9bbf8dea51f6f0ee1725fe04c8b8d4fa71e2bd9f12e296b84b4d6c0",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2687"
+      },
+      "2688": {
+        "name": "Ruppo Zipcoil",
+        "map": {
+          "zone": 47,
+          "coords": {
+            "0": [
+              [
+                34.2,
+                37.8
+              ]
+            ]
+          }
+        },
+        "sha256": "0d88c621e98af757d78938d7ad2e6ba4c7ec0a33f9430210626a35ba9c04839b",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2688"
+      },
+      "2697": {
+        "name": "Clyde Ranthal",
+        "map": {
+          "zone": 44,
+          "coords": {
+            "0": [
+              [
+                83.8,
+                70.2
+              ],
+              [
+                83.8,
+                70.8
+              ],
+              [
+                88.8,
+                71
+              ],
+              [
+                89,
+                70.2
+              ]
+            ]
+          }
+        },
+        "sha256": "4d8f651e7b26d09f9fa997c0df9f703574c59187c009ea0cc77945dc33509237",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2697"
+      },
+      "2698": {
+        "name": "George Candarte",
+        "map": {
+          "zone": 267,
+          "coords": {
+            "0": [
+              [
+                92,
+                38.2
+              ],
+              [
+                92,
+                38.6
+              ]
+            ]
+          }
+        },
+        "sha256": "49207c0f545455b36fee917d7621c8cee26fbbb68e2c2b5956298c045f6b7933",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2698"
+      },
+      "2699": {
+        "name": "Rikqiz",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                28.4,
+                76
+              ]
+            ]
+          }
+        },
+        "sha256": "f7882dd0d05ba9df490f4cc7e5a1d4c70b7853c12b5b41910438b7fee008e8f4",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2699"
+      },
+      "2803": {
+        "name": "Malygen",
+        "map": {
+          "zone": 361,
+          "coords": {
+            "0": [
+              [
+                62.2,
+                25.4
+              ],
+              [
+                62.2,
+                25.6
+              ]
+            ]
+          }
+        },
+        "sha256": "13101865fd78204e4ac46e9d56a71e021dd4c8cee22677ab7a0e394f6ff7e561",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2803"
+      },
+      "2805": {
+        "name": "Deneb Walker",
+        "map": {
+          "zone": 45,
+          "coords": {
+            "0": [
+              [
+                27,
+                58.8
+              ]
+            ]
+          }
+        },
+        "sha256": "0427be24c917db6140cd06e307e5b08dc9b8a53267d9973f4a122f1b71edf7b3",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2805"
+      },
+      "2806": {
+        "name": "Bale",
+        "map": {
+          "zone": 361,
+          "coords": {
+            "0": [
+              [
+                34.6,
+                53
+              ]
+            ]
+          }
+        },
+        "sha256": "65bb92e07d1aeeb0f8dc0129a551ee5dbaafce0af1b68817c52bf192cc3bfa62",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2806"
+      },
+      "2810": {
+        "name": "Hammon Karwn",
+        "map": {
+          "zone": 45,
+          "coords": {
+            "0": [
+              [
+                46.4,
+                47.4
+              ]
+            ]
+          }
+        },
+        "sha256": "ef832ec72b603b869403cf9ad6af9d21b9a28786fdda27ffd8d049dca4b1e343",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2810"
+      },
+      "2812": {
+        "name": "Drovnar Strongbrew",
+        "map": {
+          "zone": 45,
+          "coords": {
+            "0": [
+              [
+                46.4,
+                47
+              ],
+              [
+                46.6,
+                47
+              ]
+            ]
+          }
+        },
+        "sha256": "ccf4026bae6038bc9ff79c13d6f97132bb71bfe6bcf81ad2c1bab237d81464ae",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2812"
+      },
+      "2814": {
+        "name": "Narj Deepslice",
+        "map": {
+          "zone": 45,
+          "coords": {
+            "0": [
+              [
+                45.4,
+                47.4
+              ],
+              [
+                45.4,
+                47.6
+              ],
+              [
+                45.6,
+                47.4
+              ],
+              [
+                45.6,
+                47.6
+              ]
+            ]
+          }
+        },
+        "sha256": "a5ae9901f9ae5cf569a4a55029c24a0185a38053cb06f42416e2de911d3887e4",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2814"
+      },
+      "2816": {
+        "name": "Androd Fadran",
+        "map": {
+          "zone": 45,
+          "coords": {
+            "0": [
+              [
+                45,
+                46.8
+              ]
+            ]
+          }
+        },
+        "sha256": "0b27b846f639c861fdf9d93e224cf06f213dbfa56064686a720614ecdbbd2b52",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2816"
+      },
+      "2819": {
+        "name": "Tunkk",
+        "map": {
+          "zone": 45,
+          "coords": {
+            "0": [
+              [
+                74.8,
+                34.4
+              ],
+              [
+                74.8,
+                34.6
+              ]
+            ]
+          }
+        },
+        "sha256": "d13932c8cb391bdf151b9b9ae2346426f5e7f30765b827e088efba21f9e2f8ba",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2819"
+      },
+      "2821": {
+        "name": "Keena",
+        "map": {
+          "zone": 45,
+          "coords": {
+            "0": [
+              [
+                74,
+                32.4
+              ],
+              [
+                74,
+                32.6
+              ]
+            ]
+          }
+        },
+        "sha256": "ac99662c0522f5b0e68d2e442fde17cec052d0a2c91a3c07bdbb19191f716658",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2821"
+      },
+      "2838": {
+        "name": "Crazk Sparks",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                28.2,
+                76.6
+              ]
+            ]
+          }
+        },
+        "sha256": "daa03ca566f12a78dacfc7e0f89018ee6301b03a4618e337050914e03436b53c",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2838"
+      },
+      "2843": {
+        "name": "Jutak",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                27.4,
+                77.4
+              ]
+            ]
+          }
+        },
+        "sha256": "24142bf81fd4c3229301fe939ef7db684886cbcc577ae1fa381b1c74c707185f",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2843"
+      },
+      "2846": {
+        "name": "Blixrez Goodstitch",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                28.2,
+                77.4
+              ],
+              [
+                28.2,
+                77.6
+              ]
+            ]
+          }
+        },
+        "sha256": "3202bbd90ce805bba130de3faa1e3182b683cb2449dfa14f9a1a4fe756af9c7d",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2846"
+      },
+      "2848": {
+        "name": "Glyx Brewright",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                28,
+                78
+              ]
+            ]
+          }
+        },
+        "sha256": "b58b4400c0524471fe8d85b0944fec507168f917ba52d89688ec3115251e5694",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/2848"
+      },
+      "3005": {
+        "name": "Mahu",
+        "map": {
+          "zone": 1638,
+          "coords": {
+            "0": [
+              [
+                43.4,
+                43.8
+              ],
+              [
+                43.4,
+                44.6
+              ],
+              [
+                43.6,
+                44.4
+              ],
+              [
+                43.8,
+                44.6
+              ]
+            ]
+          }
+        },
+        "sha256": "d2ccb94c313b9e7e178a0f40562953697e6f5a32f4479209b155d6a40761576f",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3005"
+      },
+      "3012": {
+        "name": "Nata Dawnstrider",
+        "map": {
+          "zone": 1638,
+          "coords": {
+            "0": [
+              [
+                45,
+                38.4
+              ],
+              [
+                45,
+                39
+              ],
+              [
+                45.2,
+                40
+              ],
+              [
+                45.6,
+                39.6
+              ],
+              [
+                45.8,
+                38.2
+              ],
+              [
+                45.8,
+                39
+              ]
+            ]
+          }
+        },
+        "sha256": "dcdc24e6983d79bd44d5146a8f3aefcd9626e37cdb965a6090c0db5c019d8355",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3012"
+      },
+      "3027": {
+        "name": "Naal Mistrunner",
+        "map": {
+          "zone": 1638,
+          "coords": {
+            "0": [
+              [
+                50.2,
+                51.6
+              ],
+              [
+                50.4,
+                51.4
+              ],
+              [
+                50.6,
+                51.2
+              ],
+              [
+                51,
+                52.2
+              ],
+              [
+                51.2,
+                52.6
+              ],
+              [
+                51.4,
+                53.6
+              ],
+              [
+                51.6,
+                51.4
+              ],
+              [
+                51.6,
+                53.4
+              ],
+              [
+                51.8,
+                52
+              ]
+            ]
+          }
+        },
+        "sha256": "4e2fb4cde47c4c0b925cc69f42330b129c73cf07e9d6fab193877c96a81ef8ff",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3027"
+      },
+      "3029": {
+        "name": "Sewa Mistrunner",
+        "map": {
+          "zone": 1638,
+          "coords": {
+            "0": [
+              [
+                55.2,
+                48
+              ],
+              [
+                55.4,
+                47.2
+              ],
+              [
+                55.6,
+                47.6
+              ],
+              [
+                56,
+                47.2
+              ],
+              [
+                56.6,
+                47.4
+              ],
+              [
+                56.6,
+                47.6
+              ]
+            ]
+          }
+        },
+        "sha256": "0597e1df9149fe5d95fd955ea6f75a35b29910ed711c844ae56af85de408342a",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3029"
+      },
+      "3081": {
+        "name": "Wunna Darkmane",
+        "map": {
+          "zone": 215,
+          "coords": {
+            "0": [
+              [
+                45.4,
+                61.8
+              ],
+              [
+                45.6,
+                61.8
+              ],
+              [
+                46.2,
+                58.2
+              ]
+            ]
+          }
+        },
+        "sha256": "bca70a48869f33b0615684c6f6d8583011ca61a30e4ac043587e52ea490bbee0",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3081"
+      },
+      "3085": {
+        "name": "Gloria Femmel",
+        "map": {
+          "zone": 44,
+          "coords": {
+            "0": [
+              [
+                21.6,
+                43.4
+              ],
+              [
+                21.6,
+                43.6
+              ],
+              [
+                26.6,
+                43.4
+              ],
+              [
+                26.8,
+                43.6
+              ]
+            ]
+          }
+        },
+        "sha256": "06d1349635b0b1abd2728a652d627e83025cedb83615488c0ab0bd0fa47fecfb",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3085"
+      },
+      "3134": {
+        "name": "Kzixx",
+        "map": {
+          "zone": 10,
+          "coords": {
+            "0": [
+              [
+                81.4,
+                19.8
+              ],
+              [
+                81.8,
+                19.8
+              ]
+            ]
+          }
+        },
+        "sha256": "06744739461f3e9f60d16cffc3e9eda335871f2eb578a34feefbccdd00cb6273",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3134"
+      },
+      "3178": {
+        "name": "Stuart Fleming",
+        "map": {
+          "zone": 11,
+          "coords": {
+            "0": [
+              [
+                8,
+                58.2
+              ],
+              [
+                8.2,
+                58.6
+              ]
+            ]
+          }
+        },
+        "sha256": "ceac5efeeeafc6d66beeb64e9d2eb921c680faa5e25c88e79591b3167b5468f4",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3178"
+      },
+      "3333": {
+        "name": "Shankys",
+        "map": {
+          "zone": 1637,
+          "coords": {
+            "0": [
+              [
+                69.4,
+                29
+              ],
+              [
+                69.4,
+                30.2
+              ],
+              [
+                69.8,
+                29.6
+              ],
+              [
+                70,
+                29.4
+              ]
+            ]
+          }
+        },
+        "sha256": "52ddd93de26478c24002ce318927c171202e81410414dd0f4e6c1757cbc26941",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3333"
+      },
+      "3335": {
+        "name": "Hagrus",
+        "map": {
+          "zone": 1637,
+          "coords": {
+            "0": [
+              [
+                46,
+                46
+              ],
+              [
+                46.2,
+                46.6
+              ]
+            ]
+          }
+        },
+        "sha256": "e76980d7d5ddd2b0e494414c77c9cf5251d14b238329d6596b39df08939b5256",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3335"
+      },
+      "3346": {
+        "name": "Kithas",
+        "map": {
+          "zone": 1637,
+          "coords": {
+            "0": [
+              [
+                53.4,
+                37.2
+              ],
+              [
+                53.6,
+                37.4
+              ],
+              [
+                53.6,
+                38
+              ]
+            ]
+          }
+        },
+        "sha256": "34308ac7ee104dc5289a988565f074eceba19560f67b9ef9d9241164c7faed9c",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3346"
+      },
+      "3348": {
+        "name": "Kor'geld",
+        "map": {
+          "zone": 1637,
+          "coords": {
+            "0": [
+              [
+                56,
+                33.4
+              ],
+              [
+                56.2,
+                34.2
+              ],
+              [
+                56.2,
+                34.6
+              ]
+            ]
+          }
+        },
+        "sha256": "2ef67b5cdda4bcf49c3cedc24cd374ca693f99043f4419d4cc0f448638abc4b4",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3348"
+      },
+      "3356": {
+        "name": "Sumi",
+        "map": {
+          "zone": 1637,
+          "coords": {
+            "0": [
+              [
+                82.4,
+                23.4
+              ],
+              [
+                82.4,
+                23.8
+              ],
+              [
+                82.6,
+                23.6
+              ]
+            ]
+          }
+        },
+        "sha256": "770ae130a4af2655d76556a48c01bc6b8620c53f77644cc5c3ffd08d120e79ea",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3356"
+      },
+      "3364": {
+        "name": "Borya",
+        "map": {
+          "zone": 1637,
+          "coords": {
+            "0": [
+              [
+                63,
+                51.2
+              ],
+              [
+                63.2,
+                50.4
+              ]
+            ]
+          }
+        },
+        "sha256": "29aada78923b7c011d828b028f3952bc1e29abc1eaf3bf4d562ce3c487f3188c",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3364"
+      },
+      "3366": {
+        "name": "Tamar",
+        "map": {
+          "zone": 1637,
+          "coords": {
+            "0": [
+              [
+                62.4,
+                45.4
+              ],
+              [
+                62.4,
+                45.6
+              ],
+              [
+                62.8,
+                45.6
+              ],
+              [
+                63,
+                45.2
+              ]
+            ]
+          }
+        },
+        "sha256": "3ca517cecf1dcf5c5dc317551464cedd07c963f1498325126a883d70c9d1dc91",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3366"
+      },
+      "3400": {
+        "name": "Xen'to",
+        "map": {
+          "zone": 1637,
+          "coords": {
+            "0": [
+              [
+                57.4,
+                53.2
+              ],
+              [
+                57.6,
+                53.2
+              ]
+            ]
+          }
+        },
+        "sha256": "78bdde8378b163bb354e1513814bb6ac5c2f41bf8f5ee9cb29b5a2a26e956155",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3400"
+      },
+      "3413": {
+        "name": "Sovik",
+        "map": {
+          "zone": 1637,
+          "coords": {
+            "0": [
+              [
+                75,
+                24.4
+              ],
+              [
+                75.4,
+                25
+              ],
+              [
+                75.6,
+                25.2
+              ]
+            ]
+          }
+        },
+        "sha256": "b50e3c9d75d00ece3c8ea75d704dbc0763824b5cde4b33db8dec46058799b3aa",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3413"
+      },
+      "3482": {
+        "name": "Tari'qa",
+        "map": {
+          "zone": 17,
+          "coords": {
+            "0": [
+              [
+                51.6,
+                30
+              ]
+            ]
+          }
+        },
+        "sha256": "310fdd459c3761495d1887e04caab698372c1e6e40453b47de4ff38f27f5b5b6",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3482"
+      },
+      "3485": {
+        "name": "Wrahk",
+        "map": {
+          "zone": 17,
+          "coords": {
+            "0": [
+              [
+                52.2,
+                31.6
+              ]
+            ]
+          }
+        },
+        "sha256": "4e32ed6fac81f03aa5ba46592e177bfe48650be47e9b239d566373c6ca1f7b17",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3485"
+      },
+      "3489": {
+        "name": "Zargh",
+        "map": {
+          "zone": 17,
+          "coords": {
+            "0": [
+              [
+                52.4,
+                29.8
+              ],
+              [
+                52.6,
+                29.8
+              ]
+            ]
+          }
+        },
+        "sha256": "ddb416bdb2dd34e5365db48fbf32b51474ca8395ea4253f05140aaaf87ac45e9",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3489"
+      },
+      "3490": {
+        "name": "Hula'mahi",
+        "map": {
+          "zone": 17,
+          "coords": {
+            "0": [
+              [
+                51.4,
+                30.2
+              ]
+            ]
+          }
+        },
+        "sha256": "bb879a410917404a36741e88c99f31481f5d6e8af9b09621d680c28748696828",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3490"
+      },
+      "3495": {
+        "name": "Gagsprocket",
+        "map": {
+          "zone": 17,
+          "coords": {
+            "0": [
+              [
+                62.6,
+                36.2
+              ]
+            ]
+          }
+        },
+        "sha256": "6fc12fde352e9fc812e30639e63c1baa09d3c6ccc16f9872eba9d5213949e153",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3495"
+      },
+      "3497": {
+        "name": "Kilxx",
+        "map": {
+          "zone": 17,
+          "coords": {
+            "0": [
+              [
+                62.8,
+                38.2
+              ]
+            ]
+          }
+        },
+        "sha256": "58c0711138dd805d0df7042eb892bb59a71367527ccea70f7ab992a227baffeb",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3497"
+      },
+      "3499": {
+        "name": "Ranik",
+        "map": {
+          "zone": 17,
+          "coords": {
+            "0": [
+              [
+                61.8,
+                38.6
+              ]
+            ]
+          }
+        },
+        "sha256": "94a441fa7ec979971eb8b9b6a5b3f1ea5f9d44830fd5de3a8f91a33215c30c62",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3499"
+      },
+      "3522": {
+        "name": "Constance Brisboise",
+        "map": {
+          "zone": 85,
+          "coords": {
+            "0": [
+              [
+                52.4,
+                55.6
+              ],
+              [
+                52.6,
+                55.6
+              ]
+            ]
+          }
+        },
+        "sha256": "7162b1ca8a12cbdde433c9998b35d1eb1d02edc17eea90bd7fb985df301ba6c0",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3522"
+      },
+      "3537": {
+        "name": "Zixil",
+        "map": {
+          "zone": 267,
+          "coords": {
+            "0": [
+              [
+                50.4,
+                50.8
+              ],
+              [
+                51,
+                48
+              ],
+              [
+                54.4,
+                33.8
+              ],
+              [
+                55.6,
+                34.6
+              ],
+              [
+                55.8,
+                28.2
+              ],
+              [
+                60.4,
+                21
+              ],
+              [
+                60.6,
+                20.6
+              ],
+              [
+                60.8,
+                19.8
+              ]
+            ]
+          }
+        },
+        "sha256": "2d838e77c59fca73d93adfc18d1c1b269b8e1b07532999d775d93f813bfe7128",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3537"
+      },
+      "3550": {
+        "name": "Martine Tramblay",
+        "map": {
+          "zone": 85,
+          "coords": {
+            "0": [
+              [
+                65.8,
+                59.4
+              ],
+              [
+                65.8,
+                59.6
+              ]
+            ]
+          }
+        },
+        "sha256": "d718c03535698ea1bda7f8eea4ef90df4bcfc244f197601e00d0bdcf41934713",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3550"
+      },
+      "3556": {
+        "name": "Andrew Hilbert",
+        "map": {
+          "zone": 130,
+          "coords": {
+            "0": [
+              [
+                43,
+                40.4
+              ],
+              [
+                43.2,
+                40.8
+              ]
+            ]
+          }
+        },
+        "sha256": "99f54faa261d958aca4213a8bd10b8e1acfe896f58a4facceda041100b3f5858",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3556"
+      },
+      "3683": {
+        "name": "Kiknikle",
+        "map": {
+          "zone": 17,
+          "coords": {
+            "0": [
+              [
+                41.8,
+                38.6
+              ]
+            ]
+          }
+        },
+        "sha256": "6bcd16e1fd260fcecd7de57b69e4403f3d5117a76109fcc3235f0e0f38238fed",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3683"
+      },
+      "3881": {
+        "name": "Grimtak",
+        "map": {
+          "zone": 14,
+          "coords": {
+            "0": [
+              [
+                51.2,
+                42.4
+              ],
+              [
+                51.2,
+                42.6
+              ]
+            ]
+          }
+        },
+        "sha256": "378202f4e38d02f732db6734b634143e988e6f68899d88b880b76ad4ea57852b",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3881"
+      },
+      "3954": {
+        "name": "Dalria",
+        "map": {
+          "zone": 331,
+          "coords": {
+            "0": [
+              [
+                35,
+                52
+              ]
+            ]
+          }
+        },
+        "sha256": "0e130ff9d8565242b008a5d4a3c0e03ed6333423ce14f272647d8712b37d398c",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3954"
+      },
+      "3955": {
+        "name": "Shandrina",
+        "map": {
+          "zone": 331,
+          "coords": {
+            "0": [
+              [
+                49.4,
+                67
+              ],
+              [
+                49.6,
+                67
+              ]
+            ]
+          }
+        },
+        "sha256": "c0ad3420bc44d41cdaa71312e3f72dd98324c9413fb6b95f5d9727d6c090e0b6",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3955"
+      },
+      "3956": {
+        "name": "Harklan Moongrove",
+        "map": {
+          "zone": 331,
+          "coords": {
+            "0": [
+              [
+                50.8,
+                67
+              ]
+            ]
+          }
+        },
+        "sha256": "c30fd98c22db4a58e1618cfac2e98facf95dca293b36d3dd2f1863ba8789c155",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3956"
+      },
+      "3958": {
+        "name": "Lardan",
+        "map": {
+          "zone": 331,
+          "coords": {
+            "0": [
+              [
+                34.8,
+                49.8
+              ]
+            ]
+          }
+        },
+        "sha256": "915a01df323f985f34f4b3c2e08fc17adfb088218ef673e026a8c51ea2788228",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3958"
+      },
+      "3960": {
+        "name": "Ulthaan",
+        "map": {
+          "zone": 331,
+          "coords": {
+            "0": [
+              [
+                50,
+                66.4
+              ],
+              [
+                50,
+                66.6
+              ]
+            ]
+          }
+        },
+        "sha256": "70aab7801fc488d14bca6a234f14286487ce2715f857c6c235dbeb8784150c30",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/3960"
+      },
+      "4083": {
+        "name": "Jeeda",
+        "map": {
+          "zone": 406,
+          "coords": {
+            "0": [
+              [
+                47.4,
+                61.8
+              ],
+              [
+                47.6,
+                61.6
+              ]
+            ]
+          }
+        },
+        "sha256": "338d4b9181eef9683e0ea08bd7906a6be0ad1cec79ed169d93fcdfe743965039",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4083"
+      },
+      "4086": {
+        "name": "Veenix",
+        "map": {
+          "zone": 406,
+          "coords": {
+            "0": [
+              [
+                58.2,
+                51.6
+              ]
+            ]
+          }
+        },
+        "sha256": "12b664dda1186c4892c85d5db6b046647272c0790de2f04de9be684fcc2a2373",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4086"
+      },
+      "4168": {
+        "name": "Elynna",
+        "map": {
+          "zone": 1657,
+          "coords": {
+            "0": [
+              [
+                64.2,
+                21.4
+              ],
+              [
+                64.2,
+                21.6
+              ],
+              [
+                64.6,
+                21.4
+              ],
+              [
+                64.6,
+                21.6
+              ]
+            ]
+          }
+        },
+        "sha256": "24b709d4820ae56d2c500d6058c1ec90105236cf908eaf756b90798d7e4cb8c7",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4168"
+      },
+      "4186": {
+        "name": "Mavralyn",
+        "map": {
+          "zone": 148,
+          "coords": {
+            "0": [
+              [
+                37,
+                41.2
+              ]
+            ]
+          }
+        },
+        "sha256": "8619bcef2afe7b1b165795958dcc2edad17df28806cb9aefedc1e8d9b5c99fb6",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4186"
+      },
+      "4189": {
+        "name": "Valdaron",
+        "map": {
+          "zone": 148,
+          "coords": {
+            "0": [
+              [
+                38,
+                40.6
+              ],
+              [
+                38.2,
+                40.4
+              ]
+            ]
+          }
+        },
+        "sha256": "a16669775fe97f96d8e05f219b2862fbdeb79860749ff542ad1c26114a490c6b",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4189"
+      },
+      "4200": {
+        "name": "Laird",
+        "map": {
+          "zone": 148,
+          "coords": {
+            "0": [
+              [
+                36.8,
+                44.2
+              ]
+            ]
+          }
+        },
+        "sha256": "992ae00f36357fc59298805e32f07f136bb958537a6d0d60ea2d8541292e0a42",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4200"
+      },
+      "4223": {
+        "name": "Fyldan",
+        "map": {
+          "zone": 1657,
+          "coords": {
+            "0": [
+              [
+                48.4,
+                21.4
+              ],
+              [
+                48.4,
+                21.6
+              ],
+              [
+                48.6,
+                21.4
+              ],
+              [
+                48.6,
+                21.6
+              ]
+            ]
+          }
+        },
+        "sha256": "bd614a034e6f0b89a22a5357c014cdb0bf543755d06e082628770d398f3b6cfd",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4223"
+      },
+      "4225": {
+        "name": "Saenorion",
+        "map": {
+          "zone": 1657,
+          "coords": {
+            "0": [
+              [
+                63.2,
+                22.6
+              ],
+              [
+                63.4,
+                22.2
+              ],
+              [
+                63.8,
+                22
+              ],
+              [
+                64.4,
+                21.4
+              ]
+            ]
+          }
+        },
+        "sha256": "6e15b3b2d93ff78038240ea8a2b575704c97775764405b360c0e56438479f6b8",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4225"
+      },
+      "4226": {
+        "name": "Ulthir",
+        "map": {
+          "zone": 1657,
+          "coords": {
+            "0": [
+              [
+                55.4,
+                23.2
+              ],
+              [
+                55.4,
+                24.4
+              ],
+              [
+                55.4,
+                24.6
+              ],
+              [
+                55.6,
+                23.4
+              ],
+              [
+                55.6,
+                24.4
+              ],
+              [
+                55.8,
+                24.6
+              ],
+              [
+                56.6,
+                24.6
+              ]
+            ]
+          }
+        },
+        "sha256": "3f1cf751d59daedceac80ac47572604a9c59e53fc98a12e32592ce791ea87e88",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4226"
+      },
+      "4229": {
+        "name": "Mythrin'dir",
+        "map": {
+          "zone": 1657,
+          "coords": {
+            "0": [
+              [
+                61,
+                17.4
+              ],
+              [
+                61,
+                18
+              ],
+              [
+                61.4,
+                18.8
+              ]
+            ]
+          }
+        },
+        "sha256": "5166305236fdaa414a8af418cdb8f49c5443a0bf501a13160a226fe9ab4b0a9d",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4229"
+      },
+      "4265": {
+        "name": "Nyoma",
+        "map": {
+          "zone": 141,
+          "coords": {
+            "0": [
+              [
+                57.2,
+                61.2
+              ]
+            ]
+          }
+        },
+        "sha256": "1b6dcafcf826a2a37b927980c1898edd16545e1a628b74f386612669c915d169",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4265"
+      },
+      "4305": {
+        "name": "Kriggon Talsone",
+        "map": {
+          "zone": 40,
+          "coords": {
+            "0": [
+              [
+                36.2,
+                90
+              ]
+            ]
+          }
+        },
+        "sha256": "b86fccc2f253147b408bee2def4c1ee4663ba5d79b4d764c73121ae26e1be2af",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4305"
+      },
+      "4307": {
+        "name": "Heldan Galesong",
+        "map": {
+          "zone": 148,
+          "coords": {
+            "0": [
+              [
+                37,
+                56.2
+              ]
+            ]
+          }
+        },
+        "sha256": "42e3ab50799306ce2d246e08c578aa28ff2512da829c45b42a8cc4bcfaa62007",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4307"
+      },
+      "4553": {
+        "name": "Ronald Burch",
+        "map": {
+          "zone": 1497,
+          "coords": {
+            "0": [
+              [
+                62.4,
+                43.4
+              ],
+              [
+                62.4,
+                43.6
+              ],
+              [
+                62.4,
+                44.6
+              ],
+              [
+                62.6,
+                43.4
+              ],
+              [
+                62.6,
+                43.6
+              ]
+            ]
+          }
+        },
+        "sha256": "26fd2437abbc20c60b78b5c555c2afe97bc34237782fca2340ce7b02d90f0c8a",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4553"
+      },
+      "4561": {
+        "name": "Daniel Bartlett",
+        "map": {
+          "zone": 1497,
+          "coords": {
+            "0": [
+              [
+                64,
+                38.8
+              ],
+              [
+                64.2,
+                37.4
+              ],
+              [
+                64.2,
+                37.8
+              ],
+              [
+                64.6,
+                38.6
+              ],
+              [
+                64.8,
+                38.2
+              ]
+            ]
+          }
+        },
+        "sha256": "81103beede5b4964a135da66f143827186842acbaaf909d3c0a37ba07f165f57",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4561"
+      },
+      "4574": {
+        "name": "Lizbeth Cromwell",
+        "map": {
+          "zone": 1497,
+          "coords": {
+            "0": [
+              [
+                81,
+                29.2
+              ],
+              [
+                81,
+                32
+              ],
+              [
+                81.2,
+                30.2
+              ],
+              [
+                81.2,
+                30.8
+              ],
+              [
+                82,
+                30.4
+              ],
+              [
+                82,
+                30.6
+              ]
+            ]
+          }
+        },
+        "sha256": "35b88a51a812ff191871405e1bda47d409cc2433234c40d14aa336ce86f8962c",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4574"
+      },
+      "4577": {
+        "name": "Millie Gregorian",
+        "map": {
+          "zone": 1497,
+          "coords": {
+            "0": [
+              [
+                70.4,
+                29.4
+              ],
+              [
+                70.4,
+                30.2
+              ],
+              [
+                70.6,
+                30.6
+              ],
+              [
+                70.8,
+                29.4
+              ],
+              [
+                70.8,
+                29.6
+              ]
+            ]
+          }
+        },
+        "sha256": "b0acc9ca7b08fe9e8f6a6b760045f145adb5fafb083e06b683b0227400b06d27",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4577"
+      },
+      "4589": {
+        "name": "Joseph Moore",
+        "map": {
+          "zone": 1497,
+          "coords": {
+            "0": [
+              [
+                70.2,
+                58
+              ],
+              [
+                70.4,
+                58.8
+              ],
+              [
+                70.6,
+                58.8
+              ],
+              [
+                70.6,
+                59.6
+              ]
+            ]
+          }
+        },
+        "sha256": "532c2b8ba99e3d614602d00488aa7d0afd546469c410dd074bd481b5572a4610",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4589"
+      },
+      "4610": {
+        "name": "Algernon",
+        "map": {
+          "zone": 1497,
+          "coords": {
+            "0": [
+              [
+                51.4,
+                74.4
+              ],
+              [
+                51.4,
+                74.6
+              ],
+              [
+                51.8,
+                74.4
+              ],
+              [
+                51.8,
+                74.6
+              ],
+              [
+                52.2,
+                73.4
+              ],
+              [
+                52.6,
+                74
+              ]
+            ]
+          }
+        },
+        "sha256": "9c250232d88c042bed8aeebe825723482d4aa23bbd9d218da422b4ff4c422f27",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4610"
+      },
+      "4782": {
+        "name": "Truk Wildbeard",
+        "map": {
+          "zone": 47,
+          "coords": {
+            "0": [
+              [
+                14.4,
+                42.4
+              ],
+              [
+                14.4,
+                42.6
+              ]
+            ]
+          }
+        },
+        "sha256": "c4deb7f76f4fa564a25a1b59e20c91ef0fec445d201ebf791b56df07e5511751",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4782"
+      },
+      "4877": {
+        "name": "Jandia",
+        "map": {
+          "zone": 400,
+          "coords": {
+            "0": [
+              [
+                46,
+                51.4
+              ],
+              [
+                46,
+                51.6
+              ]
+            ]
+          }
+        },
+        "sha256": "17f764eb8c58dca8d690cf2316ceae99a109e34fc14a5ed035849127e0c1e6bb",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4877"
+      },
+      "4878": {
+        "name": "Montarr",
+        "map": {
+          "zone": 400,
+          "coords": {
+            "0": [
+              [
+                45,
+                50.4
+              ],
+              [
+                45.2,
+                50.6
+              ]
+            ]
+          }
+        },
+        "sha256": "19dfdcc570494b4d928ce8816fb5d6f0e74d4a0d3c5df851987475304d7c8961",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4878"
+      },
+      "4879": {
+        "name": "Ogg'marr",
+        "map": {
+          "zone": 15,
+          "coords": {
+            "0": [
+              [
+                36.6,
+                31
+              ]
+            ]
+          }
+        },
+        "sha256": "10057b5201edd3697138bffb5f549facfc3fecebdf6c411f42e7d68ab21e592d",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4879"
+      },
+      "4897": {
+        "name": "Helenia Olden",
+        "map": {
+          "zone": 15,
+          "coords": {
+            "0": [
+              [
+                66.4,
+                51.4
+              ],
+              [
+                66.4,
+                51.6
+              ]
+            ]
+          }
+        },
+        "sha256": "155599f48603c698d44d59f9552670f0ef92b8274e6747ad471e983084067160",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/4897"
+      },
+      "5128": {
+        "name": "Bombus Finespindle",
+        "map": {
+          "zone": 1537,
+          "coords": {
+            "0": [
+              [
+                39.4,
+                33.4
+              ],
+              [
+                39.4,
+                34
+              ],
+              [
+                39.6,
+                34
+              ],
+              [
+                40,
+                33.4
+              ],
+              [
+                40.2,
+                35.2
+              ]
+            ]
+          }
+        },
+        "sha256": "d0fd4c485fa6fca7fe0b584ab80736677fa8e7a1a91fa43c9477cb99671fe6c0",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5128"
+      },
+      "5158": {
+        "name": "Tilli Thistlefuzz",
+        "map": {
+          "zone": 1537,
+          "coords": {
+            "0": [
+              [
+                60.4,
+                44.2
+              ],
+              [
+                60.6,
+                44.6
+              ],
+              [
+                60.8,
+                44.2
+              ]
+            ]
+          }
+        },
+        "sha256": "c6337490307aa11a670d59e7f0344b9cf312a43c4b517718cc86ace6aee3d03b",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5158"
+      },
+      "5160": {
+        "name": "Emrul Riknussun",
+        "map": {
+          "zone": 1537,
+          "coords": {
+            "0": [
+              [
+                58.8,
+                37.2
+              ],
+              [
+                59.2,
+                37.8
+              ],
+              [
+                60,
+                37.4
+              ],
+              [
+                60,
+                37.8
+              ],
+              [
+                60.2,
+                38.6
+              ],
+              [
+                60.6,
+                37
+              ],
+              [
+                60.6,
+                38.2
+              ],
+              [
+                60.6,
+                38.6
+              ]
+            ]
+          }
+        },
+        "sha256": "b8b9fb5f47b2b15f847707fc855a9b98005baa6f735b30376f0aa19d1984fb31",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5160"
+      },
+      "5162": {
+        "name": "Tansy Puddlefizz",
+        "map": {
+          "zone": 1537,
+          "coords": {
+            "0": [
+              [
+                47.8,
+                6.4
+              ],
+              [
+                47.8,
+                6.6
+              ],
+              [
+                48.4,
+                8.2
+              ]
+            ]
+          }
+        },
+        "sha256": "7ba75255f9a71e7942b420688a85dc12ae57630dbd1df47bc2db64d9d99b8300",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5162"
+      },
+      "5175": {
+        "name": "Gearcutter Cogspinner",
+        "map": {
+          "zone": 1537,
+          "coords": {
+            "0": [
+              [
+                67.8,
+                43
+              ],
+              [
+                68.2,
+                44
+              ]
+            ]
+          }
+        },
+        "sha256": "c503dfa8defa6aea4c5066a55c834a976523908584fa6ade1d70fdc26974457a",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5175"
+      },
+      "5178": {
+        "name": "Soolie Berryfizz",
+        "map": {
+          "zone": 1537,
+          "coords": {
+            "0": [
+              [
+                66.4,
+                54.4
+              ],
+              [
+                66.4,
+                54.6
+              ],
+              [
+                66.6,
+                54.4
+              ],
+              [
+                66.6,
+                54.6
+              ]
+            ]
+          }
+        },
+        "sha256": "fbc25099cee50ba74aa810457b4866a3dc0bc9b227268c10377ce360c0ce6616",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5178"
+      },
+      "5411": {
+        "name": "Krinkle Goodsteel",
+        "map": {
+          "zone": 440,
+          "coords": {
+            "0": [
+              [
+                51.4,
+                28.8
+              ],
+              [
+                51.6,
+                28.8
+              ]
+            ]
+          }
+        },
+        "sha256": "9c54915c8917c0640741cc410857b67c861bbfe2468be4e6913330773a7fd0b0",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5411"
+      },
+      "5483": {
+        "name": "Erika Tate",
+        "map": {
+          "zone": 1519,
+          "coords": {
+            "0": [
+              [
+                78.4,
+                53
+              ]
+            ]
+          }
+        },
+        "sha256": "0e50351cc77125508461e911001471f85e4eaa3861f1b603ab0f9f3f0ab18575",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5483"
+      },
+      "5494": {
+        "name": "Catherine Leland",
+        "map": {
+          "zone": 1519,
+          "coords": {
+            "0": [
+              [
+                55,
+                69.4
+              ],
+              [
+                55,
+                69.6
+              ]
+            ]
+          }
+        },
+        "sha256": "d9ec976262e93f0463141cb8e2b665bef9c82dc372e899f5e5d904c3394a2221",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5494"
+      },
+      "5512": {
+        "name": "Kaita Deepforge",
+        "map": {
+          "zone": 1519,
+          "coords": {
+            "0": [
+              [
+                63.2,
+                37.4
+              ],
+              [
+                63.4,
+                37.6
+              ],
+              [
+                63.6,
+                37.4
+              ],
+              [
+                63.6,
+                37.6
+              ]
+            ]
+          }
+        },
+        "sha256": "ad3d89dde274b0314d9879946ac3eac622041713e3a47173b68c493900803624",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5512"
+      },
+      "5565": {
+        "name": "Jillian Tanner",
+        "map": {
+          "zone": 1519,
+          "coords": {
+            "0": [
+              [
+                71.6,
+                62.6
+              ],
+              [
+                71.8,
+                62.4
+              ]
+            ]
+          }
+        },
+        "sha256": "8f6490e561e47f22b4c09cf2a5441c1afbdc2a93c8fd46ba1c2028d9a3e256ef",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5565"
+      },
+      "5594": {
+        "name": "Alchemist Pestlezugg",
+        "map": {
+          "zone": 440,
+          "coords": {
+            "0": [
+              [
+                50.8,
+                27
+              ]
+            ]
+          }
+        },
+        "sha256": "7d1264559d8ad1549d1127fbaa35e872d5ee653823f5a551ecfd9b828ff1cf1d",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5594"
+      },
+      "5748": {
+        "name": "Killian Sanatha",
+        "map": {
+          "zone": 130,
+          "coords": {
+            "0": [
+              [
+                33,
+                17.4
+              ],
+              [
+                33,
+                17.8
+              ]
+            ]
+          }
+        },
+        "sha256": "f49f9754b2db7e6eb07fc5636abda03e085f1ae11dad9c4c89c6af73ea031849",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5748"
+      },
+      "5757": {
+        "name": "Lilly",
+        "map": {
+          "zone": 130,
+          "coords": {
+            "0": [
+              [
+                43,
+                50.8
+              ]
+            ]
+          }
+        },
+        "sha256": "63fb3ef7bb6837d825b76856dc0ba56091af7d4edab503dedb6067d0b218c8a3",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5757"
+      },
+      "5758": {
+        "name": "Leo Sarn",
+        "map": {
+          "zone": 130,
+          "coords": {
+            "0": [
+              [
+                53.8,
+                82.6
+              ],
+              [
+                54,
+                82.2
+              ]
+            ]
+          }
+        },
+        "sha256": "7bb32e44152bb4f720c4dceddf2b0660d0cfe4275b1c1c0c61639113339caaab",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5758"
+      },
+      "5940": {
+        "name": "Harn Longcast",
+        "map": {
+          "zone": 215,
+          "coords": {
+            "0": [
+              [
+                46.6,
+                59.2
+              ],
+              [
+                47.4,
+                55
+              ],
+              [
+                47.6,
+                55
+              ]
+            ]
+          }
+        },
+        "sha256": "79e33c19d2c49e0be42e9f33975311fa3afb9bdfa406fd9e26922feb07e0497a",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5940"
+      },
+      "5942": {
+        "name": "Zansoa",
+        "map": {
+          "zone": 14,
+          "coords": {
+            "0": [
+              [
+                56,
+                73.4
+              ]
+            ]
+          }
+        },
+        "sha256": "7aee7bc9c1f15c4ec24503c726361b92ffbb40194ee9e0460044d71a589450fa",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5942"
+      },
+      "5944": {
+        "name": "Yonada",
+        "map": {
+          "zone": 17,
+          "coords": {
+            "0": [
+              [
+                45,
+                59.2
+              ]
+            ]
+          }
+        },
+        "sha256": "496901d38d046713f8a3d7914df8c6c281755d00097cf018959eca60dad2c7a0",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/5944"
+      },
+      "6567": {
+        "name": "Ghok'kah",
+        "map": {
+          "zone": 15,
+          "coords": {
+            "0": [
+              [
+                35.2,
+                30.8
+              ]
+            ]
+          }
+        },
+        "sha256": "863a5ecf13316500ff00f6dc5e253c6f03794a1548f36ac1810959a3dad4cf4e",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/6567"
+      },
+      "6568": {
+        "name": "Vizzklick",
+        "map": {
+          "zone": 440,
+          "coords": {
+            "0": [
+              [
+                51,
+                27.4
+              ]
+            ]
+          }
+        },
+        "sha256": "d73b7540d5f7b071c65ecbe1a461f94a99292f9d53414c27e2de910cd4b30b0e",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/6568"
+      },
+      "6574": {
+        "name": "Jun'ha",
+        "map": {
+          "zone": 45,
+          "coords": {
+            "0": [
+              [
+                72.6,
+                36.4
+              ],
+              [
+                72.8,
+                36.6
+              ]
+            ]
+          }
+        },
+        "sha256": "055d043343f66f2b778460f3492d8a226a266dd81eee57b7d58084f320ef1822",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/6574"
+      },
+      "6576": {
+        "name": "Brienna Starglow",
+        "map": {
+          "zone": 357,
+          "coords": {
+            "0": [
+              [
+                89,
+                45.8
+              ]
+            ]
+          }
+        },
+        "sha256": "d394ed09647af49dbb388866c682843c0054964030895c456d73b20abe0e7998",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/6576"
+      },
+      "6730": {
+        "name": "Jinky Twizzlefixxit",
+        "map": {
+          "zone": 400,
+          "coords": {
+            "0": [
+              [
+                77.6,
+                77.8
+              ]
+            ]
+          }
+        },
+        "sha256": "d531ea719105c4f46a9119247f9a7d9e41783822dc2619830488382c74d03fe6",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/6730"
+      },
+      "6731": {
+        "name": "Harlown Darkweave",
+        "map": {
+          "zone": 331,
+          "coords": {
+            "0": [
+              [
+                18.2,
+                60
+              ]
+            ]
+          }
+        },
+        "sha256": "cebfe27823f47851b063ae1218b86af1284a98eac1430eb99c4b5138c4287856",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/6731"
+      },
+      "6777": {
+        "name": "Zan Shivsproket",
+        "map": {
+          "zone": 36,
+          "coords": {
+            "0": [
+              [
+                86,
+                80
+              ]
+            ]
+          }
+        },
+        "sha256": "52ece515da953e466ecc17f03f0877e12eee5490f240476ddd3f96e5a4b62e63",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/6777"
+      },
+      "7733": {
+        "name": "Innkeeper Fizzgrimble",
+        "map": {
+          "zone": 440,
+          "coords": {
+            "0": [
+              [
+                52.4,
+                27.8
+              ],
+              [
+                52.6,
+                28
+              ]
+            ]
+          }
+        },
+        "sha256": "976d2757948d8ab15888e7b84c0605e98d797a229d4da10be8d70ba5731f1565",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/7733"
+      },
+      "7852": {
+        "name": "Pratt McGrubben",
+        "map": {
+          "zone": 357,
+          "coords": {
+            "0": [
+              [
+                30.4,
+                42.8
+              ],
+              [
+                30.6,
+                42.6
+              ]
+            ]
+          }
+        },
+        "sha256": "81ded11fa4bb8684601836b80f644301c714e57f0005c4a2a98f2d47b5712f8a",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/7852"
+      },
+      "7854": {
+        "name": "Jangdor Swiftstrider",
+        "map": {
+          "zone": 357,
+          "coords": {
+            "0": [
+              [
+                74.4,
+                42.8
+              ],
+              [
+                74.6,
+                42.8
+              ]
+            ]
+          }
+        },
+        "sha256": "c34e075a115570d39d321d1087b533c3227a9ccec94cb4ca48a0afd5eb1180a7",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/7854"
+      },
+      "7940": {
+        "name": "Darnall",
+        "map": {
+          "zone": 493,
+          "coords": {
+            "0": [
+              [
+                51.4,
+                33.2
+              ],
+              [
+                51.6,
+                33.2
+              ],
+              [
+                51.6,
+                33.6
+              ]
+            ]
+          }
+        },
+        "sha256": "6f8cc80e849fb7d96c322d9e442a8e460f421ce18220d58977d17a4258b9adda",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/7940"
+      },
+      "7947": {
+        "name": "Vivianna",
+        "map": {
+          "zone": 357,
+          "coords": {
+            "0": [
+              [
+                31.2,
+                43.4
+              ]
+            ]
+          }
+        },
+        "sha256": "4d0d5f9ad89e226dfc3f8f9d419e9a8ba2a36b4c8a8ddffb85900a80d15cb9db",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/7947"
+      },
+      "8125": {
+        "name": "Dirge Quikcleave",
+        "map": {
+          "zone": 440,
+          "coords": {
+            "0": [
+              [
+                52.4,
+                28
+              ],
+              [
+                52.6,
+                28
+              ]
+            ]
+          }
+        },
+        "sha256": "c00de4eb1eb081f28b99cd452f6fa3bf100fb816d66292e7c29ebf6e5c9cf609",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8125"
+      },
+      "8131": {
+        "name": "Blizrik Buckshot",
+        "map": {
+          "zone": 440,
+          "coords": {
+            "0": [
+              [
+                50.8,
+                27.4
+              ],
+              [
+                50.8,
+                27.6
+              ]
+            ]
+          }
+        },
+        "sha256": "bc6d937507ed4c4c8ae895c0711a3ee7e977db9b88d1a813ef9cec13f68ea854",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8131"
+      },
+      "8137": {
+        "name": "Gikkix",
+        "map": {
+          "zone": 440,
+          "coords": {
+            "0": [
+              [
+                66.6,
+                22
+              ]
+            ]
+          }
+        },
+        "sha256": "30b252fba3871db1042522df375e676c6ccfcffbebb89b93be40db9a05eea081",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8137"
+      },
+      "8139": {
+        "name": "Jabbey",
+        "map": {
+          "zone": 440,
+          "coords": {
+            "0": [
+              [
+                67,
+                22
+              ]
+            ]
+          }
+        },
+        "sha256": "dd949763f37cee1968a94e44e76f3d97a98c5395a99beb2583eac9f87e9c91ee",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8139"
+      },
+      "8145": {
+        "name": "Sheendra Tallgrass",
+        "map": {
+          "zone": 357,
+          "coords": {
+            "0": [
+              [
+                74.4,
+                42.8
+              ],
+              [
+                74.6,
+                42.8
+              ]
+            ]
+          }
+        },
+        "sha256": "d1e8f89568af69ba57b2ed4dea0842f8d6965bead29b4188020058ee070759c2",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8145"
+      },
+      "8150": {
+        "name": "Janet Hommers",
+        "map": {
+          "zone": 405,
+          "coords": {
+            "0": [
+              [
+                66.2,
+                6.6
+              ]
+            ]
+          }
+        },
+        "sha256": "96dea5e2066839103ab748c777b3960fcebccbc8af5f43c8c57f27f07e759261",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8150"
+      },
+      "8157": {
+        "name": "Logannas",
+        "map": {
+          "zone": 357,
+          "coords": {
+            "0": [
+              [
+                32.4,
+                44
+              ],
+              [
+                32.6,
+                44
+              ]
+            ]
+          }
+        },
+        "sha256": "b0ed9711b6fbf5378bffdbc68ff51f23d10f816c368aead79dd9d0cb83716436",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8157"
+      },
+      "8158": {
+        "name": "Bronk",
+        "map": {
+          "zone": 357,
+          "coords": {
+            "0": [
+              [
+                76,
+                43.4
+              ]
+            ]
+          }
+        },
+        "sha256": "673b6ca854dc76c8a046efa24dc3bc34abb261e85b727da0b62b29fde3babdf6",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8158"
+      },
+      "8160": {
+        "name": "Nioma",
+        "map": {
+          "zone": 47,
+          "coords": {
+            "0": [
+              [
+                13.4,
+                43.4
+              ]
+            ]
+          }
+        },
+        "sha256": "d897c02560428670714c47a73af32319b7f7dad3b0339f73564f64775ca3d880",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8160"
+      },
+      "8161": {
+        "name": "Harggan",
+        "map": {
+          "zone": 47,
+          "coords": {
+            "0": [
+              [
+                13.4,
+                44
+              ]
+            ]
+          }
+        },
+        "sha256": "3b01dd36275fcf0913aecfb2548a557af1fbba79445711f7c79b0bd4bef4da9a",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8161"
+      },
+      "8176": {
+        "name": "Gharash",
+        "map": {
+          "zone": 8,
+          "coords": {
+            "0": [
+              [
+                45.4,
+                51.4
+              ],
+              [
+                45.4,
+                51.6
+              ],
+              [
+                45.6,
+                51.4
+              ],
+              [
+                45.6,
+                51.6
+              ]
+            ]
+          }
+        },
+        "sha256": "f407fa58193afeebfdb6cff0b2f10e89593c30b94aed4cc04a09fe890118fa20",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8176"
+      },
+      "8177": {
+        "name": "Rartar",
+        "map": {
+          "zone": 8,
+          "coords": {
+            "0": [
+              [
+                45.4,
+                57
+              ]
+            ]
+          }
+        },
+        "sha256": "953ab634bd12e0c89d38f9f37616fff14d6dbe22721864badb6b90411e2efbf3",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8177"
+      },
+      "8178": {
+        "name": "Nina Lightbrew",
+        "map": {
+          "zone": 4,
+          "coords": {
+            "0": [
+              [
+                66.8,
+                18.4
+              ],
+              [
+                66.8,
+                18.6
+              ]
+            ]
+          }
+        },
+        "sha256": "8fef5a9a40c148df50221a420cae68166a491ea68afd74c83ae40f656e431163",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8178"
+      },
+      "8307": {
+        "name": "Tarban Hearthgrain",
+        "map": {
+          "zone": 17,
+          "coords": {
+            "0": [
+              [
+                55,
+                32
+              ]
+            ]
+          }
+        },
+        "sha256": "29abe119408753059dc692a5591e3cac96053f17929f483474dbdf60d0390234",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8307"
+      },
+      "8508": {
+        "name": "Gretta Ganter",
+        "map": {
+          "zone": 1,
+          "coords": {
+            "0": [
+              [
+                31.4,
+                44.6
+              ],
+              [
+                31.6,
+                44.6
+              ]
+            ]
+          }
+        },
+        "sha256": "1c64cd792f119091a959a787a283fd56c4a651971943efcce6c4455421163236",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8508"
+      },
+      "8678": {
+        "name": "Jubie Gadgetspring",
+        "map": {
+          "zone": 16,
+          "coords": {
+            "0": [
+              [
+                45.2,
+                90.8
+              ]
+            ]
+          }
+        },
+        "sha256": "9c47213423a438912acfed77dd92e64dc373c43b75f4ba3e274d1a11b4ec07d2",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8678"
+      },
+      "8679": {
+        "name": "Knaz Blunderflame",
+        "map": {
+          "zone": 33,
+          "coords": {
+            "0": [
+              [
+                50.8,
+                35.8
+              ],
+              [
+                51,
+                35.2
+              ]
+            ]
+          }
+        },
+        "sha256": "35f60a43d8088b636d96510db9a5769a2627331b4f77fb2bd2780fca3f5b72b2",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8679"
+      },
+      "8681": {
+        "name": "Outfitter Eric",
+        "map": {
+          "zone": 1537,
+          "coords": {
+            "0": [
+              [
+                43.2,
+                29.2
+              ],
+              [
+                43.4,
+                28
+              ],
+              [
+                43.6,
+                29
+              ],
+              [
+                43.8,
+                30.2
+              ]
+            ]
+          }
+        },
+        "sha256": "3b571a2f62b63a9d89f7394b7e0719c871f0688a5136df14f3d616ba5a19fb7c",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8681"
+      },
+      "8878": {
+        "name": "Muuran",
+        "map": {
+          "zone": 405,
+          "coords": {
+            "0": [
+              [
+                55.6,
+                56.4
+              ],
+              [
+                55.6,
+                56.6
+              ]
+            ]
+          }
+        },
+        "sha256": "1d7bc9a03a044a9726a07134b24f6d903c3c689a032efa078297656b098f3a7f",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/8878"
+      },
+      "9179": {
+        "name": "Jazzrik",
+        "map": {
+          "zone": 3,
+          "coords": {
+            "0": [
+              [
+                42.4,
+                52.4
+              ],
+              [
+                42.4,
+                52.6
+              ],
+              [
+                42.6,
+                52.4
+              ],
+              [
+                42.6,
+                52.6
+              ]
+            ]
+          }
+        },
+        "sha256": "72cff7385298a1f59c6bab7d12fb8014148f5c3af5b08a0e24be640a9effdeac",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/9179"
+      },
+      "9544": {
+        "name": "Yuka Screwspigot",
+        "map": {
+          "zone": 46,
+          "coords": {
+            "0": [
+              [
+                66,
+                22
+              ]
+            ]
+          }
+        },
+        "sha256": "d63c30ef4af888cb7908da5eb5ee025a8d50bffca02ada63344fbdf57823e8bb",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/9544"
+      },
+      "9636": {
+        "name": "Kireena",
+        "map": {
+          "zone": 405,
+          "coords": {
+            "0": [
+              [
+                51,
+                53.4
+              ],
+              [
+                51,
+                53.6
+              ]
+            ]
+          }
+        },
+        "sha256": "51e07d1860a4badc854a64dd74b8634f22a048b46ca8f784741bfd12db75d002",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/9636"
+      },
+      "10118": {
+        "name": "Nessa Shadowsong",
+        "map": {
+          "zone": 141,
+          "coords": {
+            "0": [
+              [
+                56.2,
+                92.4
+              ]
+            ]
+          }
+        },
+        "sha256": "aba77fe3dae5fb59f0b3e7cd9f9e09cf7b1feb194762072fd8decd9f6fc53b3e",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/10118"
+      },
+      "11185": {
+        "name": "Xizzer Fizzbolt",
+        "map": {
+          "zone": 618,
+          "coords": {
+            "0": [
+              [
+                60.8,
+                38.4
+              ],
+              [
+                60.8,
+                38.6
+              ]
+            ]
+          }
+        },
+        "sha256": "3ea24d6871fcdbd1a6826280ab7c2ef32e359bb8432a0c87bffc23ebcd15bdb1",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/11185"
+      },
+      "11187": {
+        "name": "Himmik",
+        "map": {
+          "zone": 618,
+          "coords": {
+            "0": [
+              [
+                61.2,
+                39
+              ]
+            ]
+          }
+        },
+        "sha256": "7bae8012a5cd74da4ae52c6ef48d698f6a14c422cf0050b1b8cfea8f4aaf1c7c",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/11187"
+      },
+      "11189": {
+        "name": "Qia",
+        "map": {
+          "zone": 618,
+          "coords": {
+            "0": [
+              [
+                61.2,
+                37.2
+              ]
+            ]
+          }
+        },
+        "sha256": "5f6c61f52baa2b909e25750b8e8d8cfb9b79c14732a70c1aaba85d9f7fd194ec",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/11189"
+      },
+      "11278": {
+        "name": "Magnus Frostwake",
+        "map": {
+          "zone": 28,
+          "coords": {
+            "0": [
+              [
+                68,
+                77.4
+              ],
+              [
+                68,
+                77.6
+              ]
+            ]
+          }
+        },
+        "sha256": "9d9bfe022be6f3a792abc0c988aea0319f78deaa30752e5a124fcd0301ce6c01",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/11278"
+      },
+      "11536": {
+        "name": "Quartermaster Miranda Breechlock",
+        "map": {
+          "zone": 139,
+          "coords": {
+            "0": [
+              [
+                71.6,
+                50.2
+              ],
+              [
+                81.4,
+                60
+              ],
+              [
+                81.6,
+                60
+              ]
+            ]
+          }
+        },
+        "sha256": "164cdc583cdff41e7ed072de45da15b255b7bb95bbf26ba305c31c619acd4bee",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/11536"
+      },
+      "11557": {
+        "name": "Meilosh",
+        "map": {
+          "zone": 361,
+          "coords": {
+            "0": [
+              [
+                65.3,
+                1.3
+              ],
+              [
+                65.4,
+                2.8
+              ],
+              [
+                65.6,
+                2.8
+              ]
+            ]
+          }
+        },
+        "sha256": "fa3ef7a6f4a93e504d67ea5d7b677cb79ccfe17f3964ad717bfb6d3528b9f875",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/11557"
+      },
+      "11874": {
+        "name": "Masat T'andr",
+        "map": {
+          "zone": 8,
+          "coords": {
+            "0": [
+              [
+                26.2,
+                31.4
+              ],
+              [
+                26.4,
+                31.6
+              ],
+              [
+                26.6,
+                31.6
+              ]
+            ]
+          }
+        },
+        "sha256": "b8df92b0fdd7feda368af8c569aa6689205f4ca74f5714daac03eef5787fec7d",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/11874"
+      },
+      "12022": {
+        "name": "Lorelae Wintersong",
+        "map": {
+          "zone": 493,
+          "coords": {
+            "0": [
+              [
+                48.4,
+                40
+              ],
+              [
+                48.4,
+                40.6
+              ],
+              [
+                48.6,
+                40.2
+              ]
+            ]
+          }
+        },
+        "sha256": "13533bd833575653c9b43b45f6dd8cca1610b53481e8212eb77df92372834c7c",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12022"
+      },
+      "12033": {
+        "name": "Wulan",
+        "map": {
+          "zone": 405,
+          "coords": {
+            "0": [
+              [
+                26.2,
+                69.8
+              ]
+            ]
+          }
+        },
+        "sha256": "b876fbedf92e64c330f4c263f3d44fb0cbb1f9e4caa245e0cd4e18bb40a49fe6",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12033"
+      },
+      "12043": {
+        "name": "Kulwia",
+        "map": {
+          "zone": 406,
+          "coords": {
+            "0": [
+              [
+                45.4,
+                59.4
+              ],
+              [
+                45.4,
+                59.6
+              ]
+            ]
+          }
+        },
+        "sha256": "67e51cb8d4cd3f714a217acd4860f48c6109bcb171b0deb7ea08524c047b159f",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12043"
+      },
+      "12245": {
+        "name": "Vendor-Tron 1000",
+        "map": {
+          "zone": 405,
+          "coords": {
+            "0": [
+              [
+                60.2,
+                38
+              ]
+            ]
+          }
+        },
+        "sha256": "3c59ff815bc67258b518f3557b07b3087b5141a6cddc1a0d55774da0bcf5afcd",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12245"
+      },
+      "12246": {
+        "name": "Super-Seller 680",
+        "map": {
+          "zone": 405,
+          "coords": {
+            "0": [
+              [
+                40.4,
+                79.2
+              ],
+              [
+                40.6,
+                79.2
+              ]
+            ]
+          }
+        },
+        "sha256": "1a3dd9478fbb046247e6fbbe1dbf7016cc178fb319b87a9f4f0318e12614a438",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12246"
+      },
+      "12941": {
+        "name": "Jase Farlane",
+        "map": {
+          "zone": 139,
+          "coords": {
+            "0": [
+              [
+                70.8,
+                48.2
+              ],
+              [
+                80.4,
+                57.6
+              ],
+              [
+                80.6,
+                57.6
+              ]
+            ]
+          }
+        },
+        "sha256": "13b950c18333e64035d9a38680ceb33085c28d1ea88633a503c2b1395ce52ca0",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12941"
+      },
+      "12942": {
+        "name": "Leonard Porter",
+        "map": {
+          "zone": 28,
+          "coords": {
+            "0": [
+              [
+                43,
+                84.2
+              ]
+            ]
+          }
+        },
+        "sha256": "cc2edd5556e4de2572d46aa10b9c91e8bd1a5eba80fbe88990dd1bf6d73ece83",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12942"
+      },
+      "12943": {
+        "name": "Werg Thickblade",
+        "map": {
+          "zone": 85,
+          "coords": {
+            "0": [
+              [
+                82.5,
+                70.7
+              ],
+              [
+                83.2,
+                69.4
+              ],
+              [
+                83.2,
+                69.6
+              ]
+            ]
+          }
+        },
+        "sha256": "ab73e11bc37f861e2ffb22d57d7a98d542b5dde390e6f54d900cf31fa63232e6",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12943"
+      },
+      "12956": {
+        "name": "Zannok Hidepiercer",
+        "map": {
+          "zone": 1377,
+          "coords": {
+            "0": [
+              [
+                81.8,
+                17.8
+              ],
+              [
+                82,
+                17.4
+              ]
+            ]
+          }
+        },
+        "sha256": "b4ca3b5326475ecd23963130826730bfd372ab1c5ca6d9b9aef08ec3601d955b",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12956"
+      },
+      "12957": {
+        "name": "Blimo Gadgetspring",
+        "map": {
+          "zone": 16,
+          "coords": {
+            "0": [
+              [
+                45.2,
+                90.8
+              ]
+            ]
+          }
+        },
+        "sha256": "5c5adc81bb966c44b0fbe7de9cd63ca661b64d43a0104e3e04f4df12f85a09e2",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12957"
+      },
+      "12958": {
+        "name": "Gigget Zipcoil",
+        "map": {
+          "zone": 47,
+          "coords": {
+            "0": [
+              [
+                34.4,
+                38.4
+              ],
+              [
+                34.4,
+                38.6
+              ],
+              [
+                34.6,
+                38.4
+              ],
+              [
+                34.6,
+                38.6
+              ]
+            ]
+          }
+        },
+        "sha256": "5db827acaa1da965b30c56e70c5b86454c9ddbeb03615524c322098573c899e0",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12958"
+      },
+      "12959": {
+        "name": "Nergal",
+        "map": {
+          "zone": 490,
+          "coords": {
+            "0": [
+              [
+                43.2,
+                7.8
+              ]
+            ]
+          }
+        },
+        "sha256": "929737f27df359b01541337d8f0064cab6996c311f085e6f0635281c09c15db6",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12959"
+      },
+      "12962": {
+        "name": "Wik'Tar",
+        "map": {
+          "zone": 331,
+          "coords": {
+            "0": [
+              [
+                11.8,
+                34
+              ]
+            ]
+          }
+        },
+        "sha256": "fd5604b73a97b484deb5d59df97e7016f4b8a5db8847cdff03cdb76de6d63d28",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/12962"
+      },
+      "13476": {
+        "name": "Balai Lok'Wein",
+        "map": {
+          "zone": 15,
+          "coords": {
+            "0": [
+              [
+                36.4,
+                30.4
+              ],
+              [
+                36.4,
+                30.6
+              ],
+              [
+                36.6,
+                30.4
+              ],
+              [
+                36.6,
+                30.6
+              ]
+            ]
+          }
+        },
+        "sha256": "42156980ee6c48855be9fae44fff80e27dcfc4ea3e95931444fac44e1c95a8ef",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/13476"
+      },
+      "14637": {
+        "name": "Zorbin Fandazzle",
+        "map": {
+          "zone": 357,
+          "coords": {
+            "0": [
+              [
+                44.8,
+                43.4
+              ]
+            ]
+          }
+        },
+        "sha256": "193dcc6a9b77eb544001ded2e1d02cb951864aba0f30f0c06c4700d87aef0f00",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/14637"
+      },
+      "14738": {
+        "name": "Otho Moji'ko",
+        "map": {
+          "zone": 47,
+          "coords": {
+            "0": [
+              [
+                79.2,
+                79
+              ]
+            ]
+          }
+        },
+        "sha256": "7029a9a228aa8e0d2d45dcb83dc5cfc582a7158268360f2996e37b010262e3d2",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/14738"
+      },
+      "15176": {
+        "name": "Vargus",
+        "map": {
+          "zone": 1377,
+          "coords": {
+            "0": [
+              [
+                51.2,
+                38.8
+              ]
+            ]
+          }
+        },
+        "sha256": "a569bab95e23d0aa1f500df3dccdf66c6da5a13a2959989d8f462a47c129482a",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/15176"
+      },
+      "15179": {
+        "name": "Mishta",
+        "map": {
+          "zone": 1377,
+          "coords": {
+            "0": [
+              [
+                49.8,
+                36.4
+              ],
+              [
+                49.8,
+                36.6
+              ]
+            ]
+          }
+        },
+        "sha256": "99b45a38fd493799b4c4fc1400ed0a7faf3492e9a092876f617df8819a437fb1",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/15179"
+      },
+      "15293": {
+        "name": "Aendel Windspear",
+        "map": {
+          "zone": 1377,
+          "coords": {
+            "0": [
+              [
+                62.4,
+                50
+              ],
+              [
+                62.6,
+                49.8
+              ]
+            ]
+          }
+        },
+        "sha256": "99248cf96a39641c23925faf95569f39dede482478204a7b70dbbf9735fc147f",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/15293"
+      },
+      "15419": {
+        "name": "Kania",
+        "map": {
+          "zone": 1377,
+          "coords": {
+            "0": [
+              [
+                52,
+                39.4
+              ],
+              [
+                52,
+                39.6
+              ]
+            ]
+          }
+        },
+        "sha256": "9f8068398aa32b5700d57bc751fa7d7a5345942fed72663174472b7b4ffb5354",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/15419"
+      },
+      "32287": {
+        "name": "Archmage Alvareaux",
+        "map": {
+          "zone": 36,
+          "coords": {
+            "0": [
+              [
+                14,
+                63.2
+              ]
+            ]
+          }
+        },
+        "sha256": "809c50108c9221187dce711ca3a557a2718a0b74121a61091a7736870896747b",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/32287"
+      },
+      "240604": {
+        "name": "Carrie Hearthfire",
+        "map": {
+          "zone": 139,
+          "coords": {
+            "0": [
+              [
+                95.2,
+                78.4
+              ],
+              [
+                95.2,
+                78.6
+              ]
+            ]
+          }
+        },
+        "sha256": "286712e3cd1fd44b8d21064a1ecf72042a785d2854837f8388eba491d2aeab4d",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/240604"
+      },
+      "251905": {
+        "name": "Zerril Softbreeze",
+        "map": {
+          "zone": 16593,
+          "coords": {
+            "0": [
+              [
+                43.8,
+                43.8
+              ]
+            ]
+          }
+        },
+        "sha256": "9c52c7140693597441dd349dfdc4643ffa3e9fc3bd3fa91f2172cc226092de20",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/251905"
+      },
+      "252083": {
+        "name": "Derek Odds",
+        "map": {
+          "zone": 36,
+          "coords": {
+            "0": [
+              [
+                12.4,
+                65.8
+              ],
+              [
+                12.6,
+                66
+              ]
+            ]
+          }
+        },
+        "sha256": "d6cbbaea4b5beb89faf4fe4353508ff96d47d49e5f50cf53ed0e7f8ca60d2f15",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/252083"
+      },
+      "253139": {
+        "name": "Gorhak",
+        "map": {
+          "zone": 405,
+          "coords": {
+            "0": [
+              [
+                66.2,
+                79.4
+              ],
+              [
+                66.4,
+                79.6
+              ]
+            ]
+          }
+        },
+        "sha256": "fd5ed57c19d75797c9d87b3d7df0ce6918072c547ad4f169ba23b694d696bb83",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/253139"
+      },
+      "253140": {
+        "name": "Molkar",
+        "map": {
+          "zone": 405,
+          "coords": {
+            "0": [
+              [
+                35.6,
+                92
+              ]
+            ]
+          }
+        },
+        "sha256": "c196ec17df700da1dd0d8d195db310e68bdba140233be1ca75f7e3cc57c64123",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/253140"
+      },
+      "254151": {
+        "name": "Vayn Moongaze",
+        "map": {
+          "zone": 16593,
+          "coords": {
+            "0": [
+              [
+                63.3,
+                38.1
+              ],
+              [
+                63.4,
+                36.3
+              ],
+              [
+                63.6,
+                36.9
+              ],
+              [
+                63.8,
+                36
+              ],
+              [
+                64.1,
+                37.7
+              ]
+            ]
+          }
+        },
+        "sha256": "6749f623ddb44e49a5826845139bcd4501b6fc64d7b126597f042588e4618c84",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/254151"
+      },
+      "255894": {
+        "name": "Innkeeper Zizplink",
+        "map": {
+          "zone": 16591,
+          "coords": {
+            "0": [
+              [
+                78.8,
+                54
+              ]
+            ]
+          }
+        },
+        "sha256": "fd7c74435dad7980bd46bc9c8d93e74bc217f86183c894dd9a0f52a695150bc2",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/255894"
+      },
+      "255895": {
+        "name": "Grizzek",
+        "map": {
+          "zone": 16591,
+          "coords": {
+            "0": [
+              [
+                76.6,
+                53.2
+              ]
+            ]
+          }
+        },
+        "sha256": "12c6ddf0ad0ebdf58738621d520d646148714148d5127ec1d3aa0b57e7a5f9ea",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/255895"
+      },
+      "256629": {
+        "name": "Dala Fairmaw",
+        "map": {
+          "zone": 616,
+          "coords": {
+            "0": [
+              [
+                21,
+                78.4
+              ],
+              [
+                21,
+                78.6
+              ]
+            ]
+          }
+        },
+        "sha256": "9aee5b00e9675c9232644bb91bce3bf9906c10cfd4378e86d869bad7d07cd6a7",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/256629"
+      },
+      "257006": {
+        "name": "Nyalah Brightfire",
+        "map": {
+          "zone": 16593,
+          "coords": {
+            "0": [
+              [
+                60.6,
+                72.6
+              ]
+            ]
+          }
+        },
+        "sha256": "caa3dcd091c39f88c11de9ae35d29e543393e781a52ffdec176cd16567f241f0",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/257006"
+      },
+      "258306": {
+        "name": "Granny Finespindle",
+        "map": {
+          "zone": 1537,
+          "coords": {
+            "0": [
+              [
+                39.2,
+                33.4
+              ],
+              [
+                39.2,
+                33.6
+              ],
+              [
+                39.6,
+                33.8
+              ]
+            ]
+          }
+        },
+        "sha256": "79c75e714e1e015126cd8fcb35c83417e1f261652b65f0e9fbd5f4f787a901ae",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/258306"
+      },
+      "259860": {
+        "name": "Martha Wellsworth",
+        "map": {
+          "zone": 16591,
+          "coords": {
+            "0": [
+              [
+                64.2,
+                84
+              ]
+            ]
+          }
+        },
+        "sha256": "d92ff067b22064f9c13d2e6e22c788c46ccd760192cb64f68c7b3a2dfc62c1da",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/259860"
+      },
+      "259962": {
+        "name": "Fimbo Greasemitz",
+        "map": {
+          "zone": 16591,
+          "coords": {
+            "0": [
+              [
+                79,
+                54.2
+              ]
+            ]
+          }
+        },
+        "sha256": "6fc123a6f9ae7bec2d265711ebbcd4f86e7bf163077c741e99eda5aebe7d48c0",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/259962"
+      },
+      "260487": {
+        "name": "Gritta Chumwater",
+        "map": {
+          "zone": 16591,
+          "coords": {
+            "0": [
+              [
+                78.4,
+                55
+              ]
+            ]
+          }
+        },
+        "sha256": "010747084a675b4af3d397f1afe52fb2cc2a005771e912b10c12ffa195a4655d",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/260487"
+      },
+      "260565": {
+        "name": "Kor'gar",
+        "map": {
+          "zone": 16591,
+          "coords": {
+            "0": [
+              [
+                77.6,
+                50.8
+              ]
+            ]
+          }
+        },
+        "sha256": "79ed963a42aed80605d11cd00577908b80e533575429b8136d264c03ddb527f7",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/260565"
+      },
+      "260566": {
+        "name": "Fizzix Boomshot",
+        "map": {
+          "zone": 16591,
+          "coords": {
+            "0": [
+              [
+                78.4,
+                53.6
+              ],
+              [
+                78.6,
+                53.4
+              ],
+              [
+                78.6,
+                53.6
+              ]
+            ]
+          }
+        },
+        "sha256": "942cacd3797720af0ed98519f48e9853c367fec2274656817d09e2e787453d14",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/260566"
+      },
+      "264078": {
+        "name": "Sutara Plainstalker",
+        "map": {
+          "zone": 215,
+          "coords": {
+            "0": [
+              [
+                34.4,
+                22.8
+              ],
+              [
+                34.6,
+                22.8
+              ]
+            ]
+          }
+        },
+        "sha256": "3d3f47067ad0a555fcab4f4f6590984b5f7033e7f78cff2875b5b22178a6e962",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/264078"
+      },
+      "264797": {
+        "name": "Aisarra Nightmeadow",
+        "map": {
+          "zone": 616,
+          "coords": {
+            "0": [
+              [
+                71,
+                51.2
+              ]
+            ]
+          }
+        },
+        "sha256": "95298522e5cdc69f76c0654016954d728843b437bdd974013db560169592bd81",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/264797"
+      },
+      "266901": {
+        "name": "Pexmit",
+        "map": {
+          "zone": 616,
+          "coords": {
+            "0": [
+              [
+                46.8,
+                80.4
+              ],
+              [
+                46.8,
+                80.6
+              ],
+              [
+                48.2,
+                33.6
+              ],
+              [
+                49.2,
+                39.8
+              ],
+              [
+                56.2,
+                44
+              ],
+              [
+                58.8,
+                34
+              ],
+              [
+                58.8,
+                41.8
+              ],
+              [
+                59.6,
+                49.2
+              ]
+            ]
+          }
+        },
+        "sha256": "eef8ae1a7c5607b0176d414dc11c6cd93fe2ab8535f2fe3fc412e9577406cbfd",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/266901"
+      },
+      "270780": {
+        "name": "Qujo",
+        "map": {
+          "zone": 47,
+          "coords": {
+            "0": [
+              [
+                77.8,
+                78
+              ]
+            ]
+          }
+        },
+        "sha256": "37120984417bd74eb019bc219d0cecf8e81832cfb3e408687525320ab86b7cf4",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/270780"
+      },
+      "272646": {
+        "name": "Miranda Turner",
+        "map": {
+          "zone": 16591,
+          "coords": {
+            "0": [
+              [
+                63.4,
+                82.4
+              ],
+              [
+                63.4,
+                82.6
+              ],
+              [
+                63.6,
+                82.4
+              ],
+              [
+                63.6,
+                82.6
+              ]
+            ]
+          }
+        },
+        "sha256": "e4e983c7039bbd7e132d20afbbf35eadd28cab149ecd0eddce30266edb8c1177",
+        "url": "https://nether.wowhead.com/forever/tooltip/npc/272646"
+      }
+    },
+    "vendorPositions": {
+      "734": {
+        "name": "Corporal Bluth",
+        "locations": [
+          {
+            "mapID": 1434,
+            "x": 0.38,
+            "y": 0.03
+          }
+        ],
+        "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/734",
+        "sha256": "c500e5736d151d7165741bb1c253afeff0d6ecf2035996abf50c7cfa36302503"
+      },
+      "2698": {
+        "name": "George Candarte",
+        "locations": [
+          {
+            "mapID": 1424,
+            "x": 0.92,
+            "y": 0.382
+          }
+        ],
+        "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/2698",
+        "sha256": "49207c0f545455b36fee917d7621c8cee26fbbb68e2c2b5956298c045f6b7933"
+      },
+      "11557": {
+        "name": "Meilosh",
+        "locations": [
+          {
+            "mapID": 1448,
+            "x": 0.654,
+            "y": 0.028
+          }
+        ],
+        "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/11557",
+        "sha256": "fa3ef7a6f4a93e504d67ea5d7b677cb79ccfe17f3964ad717bfb6d3528b9f875"
+      },
+      "12942": {
+        "name": "Leonard Porter",
+        "locations": [
+          {
+            "mapID": 1422,
+            "x": 0.43,
+            "y": 0.842
+          }
+        ],
+        "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/12942",
+        "sha256": "cc2edd5556e4de2572d46aa10b9c91e8bd1a5eba80fbe88990dd1bf6d73ece83"
+      },
+      "12943": {
+        "name": "Werg Thickblade",
+        "locations": [
+          {
+            "mapID": 1420,
+            "x": 0.832,
+            "y": 0.696
+          }
+        ],
+        "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/12943",
+        "sha256": "ab73e11bc37f861e2ffb22d57d7a98d542b5dde390e6f54d900cf31fa63232e6"
+      },
+      "251905": {
+        "name": "Zerril Softbreeze",
+        "locations": [
+          {
+            "mapID": 2521,
+            "x": 0.438,
+            "y": 0.438
+          }
+        ],
+        "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/251905",
+        "sha256": "9c52c7140693597441dd349dfdc4643ffa3e9fc3bd3fa91f2172cc226092de20"
+      },
+      "253139": {
+        "name": "Gorhak",
+        "locations": [
+          {
+            "mapID": 1443,
+            "x": 0.662,
+            "y": 0.794
+          }
+        ],
+        "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/253139",
+        "sha256": "fd5ed57c19d75797c9d87b3d7df0ce6918072c547ad4f169ba23b694d696bb83"
+      }
+    },
+    "objectives": {
+      "92500": [
+        {
+          "type": "item",
+          "id": 272974,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.477,
+              "y": 0.594,
+              "objectID": 650219,
+              "label": "The Jewel of the Horizon",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/650219",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "A Bit of the Sky",
+            "map": null,
+            "sha256": "349dcf508a3ee7738f9d2cdd43fd5ee21a1d49bf54d1b26b997f87b3f89131c1",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/92500"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 650219,
+              "sha256": "8998f0c49a628f292d2068296e4ffbe355d4cc34cc59c98d715849118fa8a962",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/650219"
+            }
+          ]
+        }
+      ],
+      "93407": [
+        {
+          "type": "item",
+          "id": 263227,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.718,
+              "y": 0.384,
+              "objectID": 617435,
+              "label": "Thorn Bush",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617435",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.721,
+              "y": 0.424,
+              "objectID": 617435,
+              "label": "Thorn Bush",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617435",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.758,
+              "y": 0.408,
+              "objectID": 617435,
+              "label": "Thorn Bush",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617435",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.773,
+              "y": 0.369,
+              "objectID": 617435,
+              "label": "Thorn Bush",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617435",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "A Thorn in the Paw",
+            "map": null,
+            "sha256": "ace6ccfe4db672f206db2e6193a2e9188f86d4cdc848b9053e73b4ac24f301b9",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/93407"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 617435,
+              "sha256": "3472b8aa4f80125c8d86461df02f24c09daa8d9fa1bdff81a1912a11c0262af6",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/617435"
+            }
+          ]
+        }
+      ],
+      "92335": [
+        {
+          "type": "item",
+          "id": 253239,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.493,
+              "y": 0.343,
+              "objectID": 650227,
+              "label": "Azgalor's Remains",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/650227",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Ashes of the Legion Ascent",
+            "map": null,
+            "sha256": "03c34be142d213667740cb1c8ae144055d9b736bbb8bce8491788d5e7625206b",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/92335"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 650227,
+              "sha256": "f8de3b651d0a397f18123314bb4135ad6d41e9478ed46dcd874e1301e0616b69",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/650227"
+            }
+          ]
+        }
+      ],
+      "93825": [
+        {
+          "type": "item",
+          "id": 262802,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.129,
+              "y": 0.555,
+              "objectID": 617262,
+              "label": "Moonveil Moss",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617262",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.144,
+              "y": 0.464,
+              "objectID": 617262,
+              "label": "Moonveil Moss",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617262",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.159,
+              "y": 0.607,
+              "objectID": 617262,
+              "label": "Moonveil Moss",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617262",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.16,
+              "y": 0.517,
+              "objectID": 617262,
+              "label": "Moonveil Moss",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617262",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.181,
+              "y": 0.654,
+              "objectID": 617262,
+              "label": "Moonveil Moss",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617262",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.201,
+              "y": 0.7,
+              "objectID": 617262,
+              "label": "Moonveil Moss",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617262",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.221,
+              "y": 0.65,
+              "objectID": 617262,
+              "label": "Moonveil Moss",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617262",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.244,
+              "y": 0.693,
+              "objectID": 617262,
+              "label": "Moonveil Moss",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617262",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Barkbound Blessings",
+            "map": null,
+            "sha256": "29b57a1b0f246255b2227e976cb00ad5e7b4804565550d366c1c4f09231f48b0",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/93825"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 617262,
+              "sha256": "2e01feddf38611954479ed900cdf12fd9519bdc1ad5b26462b56d4c9820439bd",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/617262"
+            }
+          ]
+        }
+      ],
+      "96957": [
+        {
+          "type": "item",
+          "id": 275927,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.224,
+              "y": 0.569,
+              "objectID": 656518,
+              "label": "Sun-Bleached Bonepile",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/656518",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.226,
+              "y": 0.483,
+              "objectID": 656518,
+              "label": "Sun-Bleached Bonepile",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/656518",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.236,
+              "y": 0.523,
+              "objectID": 656518,
+              "label": "Sun-Bleached Bonepile",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/656518",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.263,
+              "y": 0.559,
+              "objectID": 656518,
+              "label": "Sun-Bleached Bonepile",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/656518",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Bone Sweet Bone",
+            "map": null,
+            "sha256": "beb0d2c58684c76edb8b50c82fea2d1c774a79e5239242bad2b70fb3eabea258",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/96957"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 656518,
+              "sha256": "c41ece535a881d18c18bd9bf03888af82b1be84597f0542e87504f622ead2947",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/656518"
+            }
+          ]
+        }
+      ],
+      "92702": [
+        {
+          "type": "item",
+          "id": 274617,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.248,
+              "y": 0.774,
+              "objectID": 653120,
+              "label": "Sturdy Tree Branch",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/653120",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Branch Out",
+            "map": null,
+            "sha256": "2f3d2910a7bcee49ce6a9bbc39aafae3ea56a21c4dd43d97ec0e4e78edce967e",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/92702"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 653120,
+              "sha256": "3b429ed224c12f7030cd5aca47637e404189b2bd58e6bcedba6da1ce6ea457d3",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/653120"
+            }
+          ]
+        }
+      ],
+      "95319": [
+        {
+          "type": "item",
+          "id": 274412,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.408,
+              "y": 0.804,
+              "objectID": 637622,
+              "label": "Crystallized Fel-Slime",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/637622",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.425,
+              "y": 0.724,
+              "objectID": 637622,
+              "label": "Crystallized Fel-Slime",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/637622",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.434,
+              "y": 0.841,
+              "objectID": 637622,
+              "label": "Crystallized Fel-Slime",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/637622",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.439,
+              "y": 0.765,
+              "objectID": 637622,
+              "label": "Crystallized Fel-Slime",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/637622",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.472,
+              "y": 0.741,
+              "objectID": 637622,
+              "label": "Crystallized Fel-Slime",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/637622",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.48,
+              "y": 0.824,
+              "objectID": 637622,
+              "label": "Crystallized Fel-Slime",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/637622",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Crystalline Collection",
+            "map": null,
+            "sha256": "af405970ae761101d8d6fe1deb00288f83125efb857867bcc5bc042d259a49de",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/95319"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 637622,
+              "sha256": "f9080cf0c598c8b4ba651fafbd3c9656b997be0b4af1af8e4153d9b74ef4a3e3",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/637622"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "id": 268990,
+          "index": 2,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.48,
+              "y": 0.825,
+              "objectID": 652442,
+              "label": "Pristine Crystallized Fel-Slime",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/652442",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Crystalline Collection",
+            "map": null,
+            "sha256": "af405970ae761101d8d6fe1deb00288f83125efb857867bcc5bc042d259a49de",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/95319"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 652442,
+              "sha256": "b5c32d771bb1c6477ffcba945f191cc19eb5511cf2a3d85136805d5264f90ef8",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/652442"
+            }
+          ]
+        }
+      ],
+      "95027": [
+        {
+          "type": "item",
+          "id": 253341,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.219,
+              "y": 0.729,
+              "objectID": 577746,
+              "label": "Hyjal Owl Nest",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577746",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.29,
+              "y": 0.81,
+              "objectID": 577746,
+              "label": "Hyjal Owl Nest",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577746",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.332,
+              "y": 0.704,
+              "objectID": 577746,
+              "label": "Hyjal Owl Nest",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577746",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.339,
+              "y": 0.779,
+              "objectID": 577746,
+              "label": "Hyjal Owl Nest",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577746",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.344,
+              "y": 0.828,
+              "objectID": 577746,
+              "label": "Hyjal Owl Nest",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577746",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Feathers in Flight",
+            "map": null,
+            "sha256": "f40f0b455b8a1d0dea5b3d82e3f3f4cfb419db0a8cb36980d51768140498e245",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/95027"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 577746,
+              "sha256": "3c2b01ea52cc1f212a06a8a663ec2e5a22803acdaf7b793b1dc555cd9eba6bb5",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/577746"
+            }
+          ]
+        }
+      ],
+      "92609": [
+        {
+          "type": "item",
+          "id": 253341,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.219,
+              "y": 0.729,
+              "objectID": 577746,
+              "label": "Hyjal Owl Nest",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577746",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.29,
+              "y": 0.81,
+              "objectID": 577746,
+              "label": "Hyjal Owl Nest",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577746",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.332,
+              "y": 0.704,
+              "objectID": 577746,
+              "label": "Hyjal Owl Nest",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577746",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.339,
+              "y": 0.779,
+              "objectID": 577746,
+              "label": "Hyjal Owl Nest",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577746",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.344,
+              "y": 0.828,
+              "objectID": 577746,
+              "label": "Hyjal Owl Nest",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577746",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Feathers in Flight",
+            "map": null,
+            "sha256": "9cc01fb483877d3a9628172f36138103be949521c50f18cad50d6558cbf0ac0a",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/92609"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 577746,
+              "sha256": "3c2b01ea52cc1f212a06a8a663ec2e5a22803acdaf7b793b1dc555cd9eba6bb5",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/577746"
+            }
+          ]
+        }
+      ],
+      "91794": [
+        {
+          "type": "item",
+          "id": 253249,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.494,
+              "y": 0.315,
+              "objectID": 577731,
+              "label": "Horde Flag",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577731",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.497,
+              "y": 0.371,
+              "objectID": 577731,
+              "label": "Horde Flag",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577731",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.498,
+              "y": 0.318,
+              "objectID": 577731,
+              "label": "Horde Flag",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577731",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.531,
+              "y": 0.339,
+              "objectID": 577731,
+              "label": "Horde Flag",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577731",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.593,
+              "y": 0.408,
+              "objectID": 577731,
+              "label": "Horde Flag",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/577731",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Flags of Our Forebears",
+            "map": null,
+            "sha256": "7ee8f8078461b502f9408e4df48180afa295a72d73f1b64125064b491659f768",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/91794"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 577731,
+              "sha256": "8113a71dd6df2aeb5b34ac6d21c79f7a2d7d09cf11472a06bcac88f8a3fdc50c",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/577731"
+            }
+          ]
+        }
+      ],
+      "95569": [
+        {
+          "type": "item",
+          "id": 269920,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.587,
+              "y": 0.756,
+              "objectID": 644820,
+              "label": "Hyjal Owl Egg",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/644820",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.605,
+              "y": 0.795,
+              "objectID": 644820,
+              "label": "Hyjal Owl Egg",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/644820",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.644,
+              "y": 0.805,
+              "objectID": 644820,
+              "label": "Hyjal Owl Egg",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/644820",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.669,
+              "y": 0.71,
+              "objectID": 644820,
+              "label": "Hyjal Owl Egg",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/644820",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.671,
+              "y": 0.85,
+              "objectID": 644820,
+              "label": "Hyjal Owl Egg",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/644820",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.69,
+              "y": 0.798,
+              "objectID": 644820,
+              "label": "Hyjal Owl Egg",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/644820",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.716,
+              "y": 0.835,
+              "objectID": 644820,
+              "label": "Hyjal Owl Egg",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/644820",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.718,
+              "y": 0.744,
+              "objectID": 644820,
+              "label": "Hyjal Owl Egg",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/644820",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Hope for Hatchlings",
+            "map": null,
+            "sha256": "e45dce941d9ddfc5d20e571f0de65f919aedbb579505399977b3d0acf613cbaa",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/95569"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 644820,
+              "sha256": "cf29e51a1de7ddf3b22d0ca3066328cecc6c34d0ccf9142f7f039b08218c2082",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/644820"
+            }
+          ]
+        }
+      ],
+      "96262": [
+        {
+          "type": "item",
+          "id": 273304,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.4,
+              "y": 0.833,
+              "objectID": 651048,
+              "label": "Prickly Pinecone",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/651048",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.428,
+              "y": 0.878,
+              "objectID": 651048,
+              "label": "Prickly Pinecone",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/651048",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.483,
+              "y": 0.879,
+              "objectID": 651048,
+              "label": "Prickly Pinecone",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/651048",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.5,
+              "y": 0.816,
+              "objectID": 651048,
+              "label": "Prickly Pinecone",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/651048",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Prickly Pinecones",
+            "map": null,
+            "sha256": "0f41ee4b0d2e073207d61c207e8d4778b9f946abb75bc8f450d87e0942345a2b",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/96262"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 651048,
+              "sha256": "c1eabb5256fdf1b37ad8d4223ed6483043d3371a31f484365ecc0b1d67332d2c",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/651048"
+            }
+          ]
+        }
+      ],
+      "91754": [
+        {
+          "type": "item",
+          "id": 247889,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.515,
+              "y": 0.885,
+              "objectID": 562377,
+              "label": "Untainted Soil",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/562377",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.555,
+              "y": 0.889,
+              "objectID": 562377,
+              "label": "Untainted Soil",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/562377",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.562,
+              "y": 0.823,
+              "objectID": 562377,
+              "label": "Untainted Soil",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/562377",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.596,
+              "y": 0.864,
+              "objectID": 562377,
+              "label": "Untainted Soil",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/562377",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.602,
+              "y": 0.796,
+              "objectID": 562377,
+              "label": "Untainted Soil",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/562377",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.629,
+              "y": 0.831,
+              "objectID": 562377,
+              "label": "Untainted Soil",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/562377",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.652,
+              "y": 0.788,
+              "objectID": 562377,
+              "label": "Untainted Soil",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/562377",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.679,
+              "y": 0.829,
+              "objectID": 562377,
+              "label": "Untainted Soil",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/562377",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Rub Some Dirt In It",
+            "map": null,
+            "sha256": "9de9ac2fc6fd978355a922ab5b36178cadfd61881ea448245ace31273a2e18d6",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/91754"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 562377,
+              "sha256": "b62f382416df147a58ce3e05cc6b91c0a2ce3d82d31316d263e2e400e89ece31",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/562377"
+            }
+          ]
+        }
+      ],
+      "92011": [
+        {
+          "type": "item",
+          "id": 250775,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.486,
+              "y": 0.364,
+              "objectID": 571603,
+              "label": "Tangle of Wire",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/571603",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.494,
+              "y": 0.323,
+              "objectID": 571603,
+              "label": "Tangle of Wire",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/571603",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.511,
+              "y": 0.398,
+              "objectID": 571603,
+              "label": "Tangle of Wire",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/571603",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.531,
+              "y": 0.342,
+              "objectID": 571603,
+              "label": "Tangle of Wire",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/571603",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.535,
+              "y": 0.434,
+              "objectID": 571603,
+              "label": "Tangle of Wire",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/571603",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.54,
+              "y": 0.294,
+              "objectID": 571603,
+              "label": "Tangle of Wire",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/571603",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.574,
+              "y": 0.343,
+              "objectID": 571603,
+              "label": "Tangle of Wire",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/571603",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.602,
+              "y": 0.455,
+              "objectID": 571603,
+              "label": "Tangle of Wire",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/571603",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Rubble Rummage",
+            "map": null,
+            "sha256": "736c77d352cdef9fae7e2b6d1efbef28c77e1ca85f89674a9b57e2e2b47ef0a9",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/92011"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 571603,
+              "sha256": "1ddee8fcb4ca311a4a3622d3ae8c5b73f67b29d926a97a93a4959547605443f7",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/571603"
+            }
+          ]
+        }
+      ],
+      "95568": [
+        {
+          "type": "item",
+          "id": 260176,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.723,
+              "y": 0.807,
+              "objectID": 642131,
+              "label": "Untainted Flower",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/642131",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Seeds for a New Season",
+            "map": null,
+            "sha256": "08bdd25b3a70af48efd8d8fb9fa77a2f687704fd9df4f076e841ddf1f7789ecd",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/95568"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 642129,
+              "sha256": "3be3c9a3dccf171777174ff8ada6d49f5f797ab576dca74b6d7b3f6cdbc74194",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/642129"
+            },
+            {
+              "objectID": 642130,
+              "sha256": "3dd2404b8bba9b6b8a6cb5fab4d41cfaba2a79248776cbf8d5953ccb0ac30882",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/642130"
+            },
+            {
+              "objectID": 642131,
+              "sha256": "2a0b08d15ff398d245a411da3a9e8662705a1b3267b41947d3a57870c1f60a54",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/642131"
+            }
+          ]
+        }
+      ],
+      "93831": [
+        {
+          "type": "item",
+          "id": 262818,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.112,
+              "y": 0.513,
+              "objectID": 617265,
+              "label": "Bear Berries",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617265",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.131,
+              "y": 0.549,
+              "objectID": 617265,
+              "label": "Bear Berries",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617265",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.14,
+              "y": 0.466,
+              "objectID": 617265,
+              "label": "Bear Berries",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617265",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.152,
+              "y": 0.586,
+              "objectID": 617265,
+              "label": "Bear Berries",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617265",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.192,
+              "y": 0.682,
+              "objectID": 617265,
+              "label": "Bear Berries",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617265",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.221,
+              "y": 0.731,
+              "objectID": 617265,
+              "label": "Bear Berries",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617265",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.235,
+              "y": 0.788,
+              "objectID": 617265,
+              "label": "Bear Berries",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617265",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.241,
+              "y": 0.645,
+              "objectID": 617265,
+              "label": "Bear Berries",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/617265",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Sweetpaw Jam",
+            "map": null,
+            "sha256": "a1e0e96b15eb362d8c16d19afb77cb36b6e39bd423f110547198e1d1354ce353",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/93831"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 617265,
+              "sha256": "5524197c8ef3da0624f208432d75281a6302f0e77527013a0e8cbaafcdbcc3a7",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/617265"
+            }
+          ]
+        }
+      ],
+      "96252": [
+        {
+          "type": "item",
+          "id": 273164,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 2482,
+              "x": 0.449,
+              "y": 0.552,
+              "objectID": 650902,
+              "label": "Tarnished Highfeather Bangle",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/650902",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.45,
+              "y": 0.594,
+              "objectID": 650902,
+              "label": "Tarnished Highfeather Bangle",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/650902",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.486,
+              "y": 0.571,
+              "objectID": 650902,
+              "label": "Tarnished Highfeather Bangle",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/650902",
+              "approximate": true
+            },
+            {
+              "mapID": 2482,
+              "x": 0.523,
+              "y": 0.599,
+              "objectID": 650902,
+              "label": "Tarnished Highfeather Bangle",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/object/650902",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua"
+          ],
+          "questEvidence": {
+            "name": "Tarnished Treasures",
+            "map": null,
+            "sha256": "c3f9ba89d5cd559d1f169edbdbf585063d38d01b0fa2333b9620458590d310a9",
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/96252"
+          },
+          "spawnEvidence": [
+            {
+              "objectID": 650902,
+              "sha256": "f8d6cfd2e2f25d3321180578bf55330ac5d6f387ad5f639165ba4ea0c566672a",
+              "url": "https://nether.wowhead.com/forever/tooltip/object/650902"
+            }
+          ]
+        }
+      ]
+    },
+    "recipeSources": [
+      {
+        "spellID": 19067,
+        "kind": "vendor",
+        "sourceID": 12942,
+        "name": "Leonard Porter",
+        "locations": [
+          {
+            "mapID": 1422,
+            "x": 0.43,
+            "y": 0.842
+          }
+        ],
+        "sourceURL": "https://worldofwarcraft.blizzard.com/en-gb/news/24315281",
+        "corroboratingURL": "https://www.wowhead.com/forever/news/stormshroud-pants-now-available-in-wow-forever-384155",
+        "npcEvidenceSHA256": "cc2edd5556e4de2572d46aa10b9c91e8bd1a5eba80fbe88990dd1bf6d73ece83"
+      },
+      {
+        "spellID": 19067,
+        "kind": "vendor",
+        "sourceID": 12943,
+        "name": "Werg Thickblade",
+        "locations": [
+          {
+            "mapID": 1420,
+            "x": 0.832,
+            "y": 0.696
+          }
+        ],
+        "sourceURL": "https://worldofwarcraft.blizzard.com/en-gb/news/24315281",
+        "corroboratingURL": "https://www.wowhead.com/forever/news/stormshroud-pants-now-available-in-wow-forever-384155",
+        "npcEvidenceSHA256": "ab73e11bc37f861e2ffb22d57d7a98d542b5dde390e6f54d900cf31fa63232e6"
+      },
+      {
+        "spellID": 23077,
+        "kind": "vendor",
+        "sourceID": 11185,
+        "name": "Xizzer Fizzbolt",
+        "locations": [
+          {
+            "mapID": 1452,
+            "x": 0.608,
+            "y": 0.384
+          }
+        ],
+        "sourceURL": "https://worldofwarcraft.blizzard.com/en-gb/news/24315281",
+        "corroboratingURL": "https://www.wowhead.com/forever/item=18652",
+        "npcEvidenceSHA256": "3ea24d6871fcdbd1a6826280ab7c2ef32e359bb8432a0c87bffc23ebcd15bdb1"
+      },
+      {
+        "spellID": 19435,
+        "kind": "quest",
+        "sourceID": 6032,
+        "name": "Sacred Cloth",
+        "locations": [
+          {
+            "mapID": 1448,
+            "x": 0.654,
+            "y": 0.028
+          }
+        ],
+        "sourceURL": "https://worldofwarcraft.blizzard.com/en-gb/news/24315281",
+        "corroboratingURL": "https://www.wowhead.com/forever/quest=6032/sacred-cloth",
+        "questEvidenceSHA256": "b19c014246b29a7bafa7a4c68f8a125a2843db7d99ef5797d289cb2b4a34b78e",
+        "npcEvidenceSHA256": "fa3ef7a6f4a93e504d67ea5d7b677cb79ccfe17f3964ad717bfb6d3528b9f875"
+      }
+    ],
+    "questCoordinates": {
+      "92553": [
+        251905
+      ],
+      "6031": [
+        11557
+      ],
+      "6032": [
+        11557
+      ]
+    }
+  }
 }

@@ -123,3 +123,16 @@ Only numeric identifiers, bounds and factual provenance are shipped. No original
 image bytes, third-party TGA files, DungeonJournal UI code or bundled addon
 artwork are copied into either distribution. The real installed client must
 still confirm resource resolution and visual rendering.
+
+
+## New raid loading screens, 11 December 2026
+
+The existing native-art table now also binds The Barrow Deeps (game map 3052) to
+Blizzard FileDataID 7963774 and Hyjal Summit (game map 2981) to FileDataID 7963778.
+Their exact filenames were checked in Wago's client listfile; both original BLP
+headers report 2992 × 1684. Native map metadata names loading-screen records 646
+and 649 respectively. The file paths independently identify the matching raids.
+The existing crop and aspect-preserving card rendering are reused. The two
+images stay in the installed game client; no extra image bytes are bundled.
+Source URLs and header hashes are recorded in the existing
+`tools/native_loading_art_manifest.json`.

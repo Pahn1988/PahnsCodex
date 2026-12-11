@@ -98,4 +98,51 @@ class ZoneSources(unittest.TestCase):
         self.assertEqual(source.int_array('{1,GetNPC()}'),[])
         self.assertEqual(len(list(source.blocks('-- q(99,{})\nq(1,{name="{",groups={i(3)}})','q'))),1)
 
+    def test_wowhead_vendor_corrections_keep_identity_faction_and_unique_offers(self):
+        expected={734:1434,2698:1424,11557:1448,12942:1422,12943:1420,253139:1443}
+        for npc,mid in expected.items():
+            row=self.pc.ProfessionData.sources['npc:'+str(npc)]
+            self.assertEqual(row.locations[1].mapID,mid,npc)
+            self.assertTrue(row.sourceVerified)
+        self.assertEqual(self.pc.ProfessionData.sources['npc:251905'].name,'Zerril Softbreeze')
+        for spell,npc,faction in [(19067,12942,'Alliance'),(19067,12943,'Horde')]:
+            recipe=self.pc.ProfessionData.recipes[spell]
+            offers=[s for s in recipe.sources.values()if s.kind=='vendor'and s.sourceID==npc]
+            self.assertEqual(len(offers),1);self.assertTrue(offers[0].confirmed)
+            self.assertEqual(self.pc.ProfessionData.sources['npc:'+str(npc)].faction,faction)
+
+    def test_mooncloth_boots_have_the_exact_quest_source_and_correct_meilosh_map(self):
+        recipe=self.pc.ProfessionData.recipes[19435]
+        self.assertEqual(recipe.requiredSkill,290)  # Crafting rank, not the recovery-dialog condition.
+        rows=[s for s in recipe.sources.values()if s.kind=='quest'and s.sourceID==6032]
+        self.assertEqual(len(rows),1);self.assertTrue(rows[0].confirmed)
+        self.assertEqual(self.pc.ProfessionData.sources['quest:6032'].locations[1].mapID,1448)
+        for key in ('referenceStarts','referenceEnds'):
+            points=self.pc.Data.Quests[6032][key]
+            self.assertEqual(len(points),1);self.assertEqual(points[1].npcID,11557)
+            self.assertEqual(points[1].mapID,1448)
+
+    def test_hyjal_spawn_facts_follow_live_objective_progress_without_duplicate_pins(self):
+        self.lua.execute('''
+            PC.db={};PC.Util.IsPublic=function()return true end
+            PC.Util.IsNumber=function(v)return type(v)=="number" and v==v and math.abs(v)<math.huge end
+            PC.RegisterModule=function()end
+        ''')
+        self.lua.execute('assert(loadfile(...))("PahnsCodex", PC)',str(ROOT/'PahnsCodex/Quests/Quests.lua'))
+        self.lua.execute('''
+            local quest={id=95319,title="Secret of the Slime",isComplete=false,objectiveStates={
+                {index=1,type="item",text="Fel-Slime Crystal",finished=true},
+                {index=2,type="item",text="Pristine Fel-Slime Crystal",finished=false}}}
+            local pins,has=PC.Quests:BuildCatalogDestinations(quest)
+            assert(has and #pins==1 and pins[1].objectiveID==268990)
+            assert(pins[1].mapID==2482 and pins[1].catalogSource=="Wowhead")
+            quest.objectiveStates[1].finished=false
+            pins=PC.Quests:BuildCatalogDestinations(quest)
+            local seen={};assert(#pins>1)
+            for _,p in ipairs(pins)do assert(not seen[p.id]);seen[p.id]=true end
+            quest.objectiveStates[1].finished=true;quest.objectiveStates[2].finished=true
+            pins,has=PC.Quests:BuildCatalogDestinations(quest)
+            assert(has and #pins==0)
+        ''')
+
 if __name__=='__main__':unittest.main()

@@ -1,8 +1,8 @@
 {
-  "factsSHA256": "39ab57d104e2cdb6ca21d4e09576eb775bec60b05cbdbe80e2f01e5054aa87b4",
+  "factsSHA256": "ecf24ce492a72018c33fa546f4bcf62e4d54a5640f7ff043c68603304ee874bd",
   "questCount": 3429,
-  "giverNPCs": 1430,
-  "giverPoints": 1440,
+  "giverNPCs": 1429,
+  "giverPoints": 1439,
   "giverMaps": [
     1411,
     1412,
@@ -106,5 +106,10 @@
     2521,
     2548
   ],
-  "observedObjectiveQuests": 131
+  "observedObjectiveQuests": 131,
+  "wowheadVendorNPCs": 222,
+  "wowheadVendorCorrections": 7,
+  "wowheadObjectiveQuests": 17,
+  "wowheadObjectivePoints": 82,
+  "wowheadQuestCoordinateCorrections": 3
 }

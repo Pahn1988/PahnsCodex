@@ -11,11 +11,11 @@ from collections import defaultdict, Counter
 from pathlib import Path
 from import_quest_data import read_packed_table, load_areas, parse_spawns, generated_catalog, SEPARATOR, lua
 ROOT=Path(__file__).resolve().parents[1]
-REV='9addf7127c986e446e483145724ad8b095d518c4'
+REV='b096ead001007447ea7ed005a765a0e10674da2d'
 QSHA='3d4cd6375cdac0820ac0eaad239814a141756ca9413a46db949fc0494e07510d'
 QVERSION='QuestDB-v0.2.3'
 QURL='https://mediafilez.forgecdn.net/files/10147/170/QuestDB-QuestDB-v0.2.3.zip'
-REVIEW_DATE='2026-12-09'
+REVIEW_DATE='2026-12-11'
 FACTS=ROOT/'tools/zone_source_facts.json'
 MANIFEST=ROOT/'tools/zone_source_manifest.json'
 RECIPE_ADDITIONS=ROOT/'tools/recipe_additions.json'
@@ -70,6 +70,11 @@ def int_array(value):
 
 
 def review(research):
+    # Direct Wowhead checks are a separately reviewed snapshot. Re-extracting
+    # QuestDB/ATT must not discard those independent corrections.
+    previous=json.loads(FACTS.read_text()) if FACTS.exists() else {}
+    if previous and hashlib.sha256(FACTS.read_bytes()).hexdigest()!=json.loads(MANIFEST.read_text())['factsSHA256']:
+        raise ValueError('Unreviewed previous zone-source facts')
     archive=research/'questdb.zip'
     if hashlib.sha256(archive.read_bytes()).hexdigest()!=QSHA:raise ValueError('Unreviewed QuestDB archive')
     qroot=research/'questdb/QuestDB';core=qroot/'Data/Forever/_core';loc=qroot/'Data/Forever/enUS'
@@ -276,11 +281,17 @@ def review(research):
         'quests':quests,'recipeVendors':recipe_vendors,'recipeRelations':relations,'observedObjectives':objectives,
         'recipeObjects':object_sources,
         'recipeAdditionsSHA256':hashlib.sha256(RECIPE_ADDITIONS.read_bytes()).hexdigest()}
+    if previous.get('wowhead'):facts['wowhead']=previous['wowhead']
     FACTS.write_text(json.dumps(facts,ensure_ascii=False,indent=2)+'\n')
     manifest={'factsSHA256':hashlib.sha256(FACTS.read_bytes()).hexdigest(),'questCount':len(quests),'giverNPCs':len(used),
               'giverPoints':sum(len(npc_points[n]) for n in used),'giverMaps':sorted({p[0] for n in used for p in npc_points[n]}),
               'recipeVendors':len(recipe_vendors),'recipeRelations':len(relations),'recipesWithVendors':len({r[0] for r in relations}),
               'vendorMaps':sorted({p[0] for v in recipe_vendors.values() for p in v['points']}),'observedObjectiveQuests':len(objectives)}
+    direct=facts.get('wowhead')
+    if direct:
+        manifest.update(wowheadVendorNPCs=len(direct['vendorReview']),wowheadVendorCorrections=len(direct['vendorPositions']),
+            wowheadObjectiveQuests=len(direct['objectives']),wowheadObjectivePoints=sum(len(r['points'])for rows in direct['objectives'].values()for r in rows),
+            wowheadQuestCoordinateCorrections=len(direct['questCoordinates']))
     MANIFEST.write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(manifest,indent=2))
 
 
@@ -298,7 +309,11 @@ def build():
     for spell,record in sorted(json.loads(additions)['recipes'].items(),key=lambda x:int(x[0])):
         out.append('if not P.recipes['+spell+'] then P.recipes['+spell+']='+lua(record)+' end')
     for npc,row in sorted(facts['questGivers'].items(),key=lambda x:int(x[0])):
-        points=[{'mapID':p[0],'x':p[1],'y':p[2],'npcID':int(npc),'label':row['name'],'confirmed':True,'sourceVerified':True,'source':'ForeverZoneSources'} for p in row['points']]
+        direct=facts.get('wowhead',{}).get('vendorPositions',{}).get(npc)
+        places=[[p['mapID'],p['x'],p['y']] for p in direct['locations']] if direct else row['points']
+        points=[{'mapID':p[0],'x':p[1],'y':p[2],'npcID':int(npc),'label':direct['name'] if direct else row['name'],'confirmed':True,'sourceVerified':True,'source':'Wowhead' if direct else 'ForeverZoneSources'} for p in places]
+        if direct:
+            for point in points:point['sourceURL']=direct['sourceURL']
         out.append('N['+npc+']='+lua(points))
     # Merge any earlier verified starts, without retaining duplicate identity or
     # duplicate coordinates from a second independently reviewed publication.
@@ -348,6 +363,28 @@ def build():
         for spell,item in source['recipes']:
             relation={'kind':'object','sourceID':identifier,'confirmed':True,'sourceVerified':True,'source':'ForeverZoneSources'}
             out.append('do local r=P.recipes['+str(spell)+'];if r and r.itemID=='+str(item)+' then r.sources=copy(r.sources);local found=false;for _,s in ipairs(r.sources)do if s.kind=="object" and s.sourceID=='+str(identifier)+' then found=true end end;if not found then r.sources[#r.sources+1]='+lua(relation)+';r.sourceTotals=copy(r.sourceTotals);r.sourceTotals.object=(r.sourceTotals.object or 0)+1 end end end')
+    direct=facts.get('wowhead',{})
+    for qid,npcs in sorted(direct.get('questCoordinates',{}).items(),key=lambda x:int(x[0])):
+        if any(str(npc) not in facts['questGivers'] for npc in npcs):raise ValueError('Quest coordinate correction lacks an exact giver identity')
+        wanted={npc:True for npc in npcs}
+        out.append('do local original=Q['+qid+'];if original then local q=copy(original);local wanted='+lua(wanted)+';for _,key in ipairs({"starts","ends","referenceStarts","referenceEnds"})do if q[key]then local list={};for _,raw in ipairs(q[key])do local p=PC.GetQuestPoint and PC:GetQuestPoint(raw)or raw;if p and wanted[p.npcID]then for _,new in ipairs(N[p.npcID])do addUnique(list,new)end;else list[#list+1]=raw end end;q[key]=list end end;Q['+qid+']=q end end')
+    for npc,row in sorted(direct.get('vendorPositions',{}).items(),key=lambda x:int(x[0])):
+        source={'name':row['name'],'locations':row['locations'],'locationReference':'WowheadForever',
+                'sourceVerified':True,'sourceURL':row['sourceURL']}
+        out.append('do local s=copy(P.sources["npc:'+npc+'"]);local v='+lua(source)+';for k,value in pairs(v)do s[k]=value end;P.sources["npc:'+npc+'"] =s end')
+    for qid,records in sorted(direct.get('objectives',{}).items(),key=lambda x:int(x[0])):
+        for record in records:
+            objective={k:record[k] for k in ('type','id','index','points')}
+            objective['indexVerified']=True
+            out.append('do local original=Q['+qid+'];if original then local q=copy(original);local list=copy(q.objectives);local new='+lua(objective)+';local match;local observed=false;for i,o in ipairs(list)do if o.observed and o.indexVerified and o.index==new.index then observed=true end;if not match and o.type==new.type and o.id==new.id then match=i end end;if not observed then if match then local old=list[match];if #(old.points or {})==0 then local o=copy(old);o.points=new.points;o.index=new.index;o.indexVerified=true;list[match]=o end;else list[#list+1]=new end end;q.objectives=list;Q['+qid+']=q end end')
+    for record in direct.get('recipeSources',[]):
+        spell,kind,identifier=record['spellID'],record['kind'],record['sourceID']
+        entity={'id':identifier,'name':record['name'],'locations':record['locations'],'locationReference':'WowheadForever',
+                'sourceVerified':True,'sourceURL':record['sourceURL']}
+        relation={'kind':kind,'sourceID':identifier,'confirmed':True,'sourceVerified':True,'source':'WowheadForever','sourceURL':record['sourceURL']}
+        source_key=('quest:' if kind=='quest' else 'npc:')+str(identifier)
+        out.append('do local s=copy(P.sources['+lua(source_key)+']);for k,v in pairs('+lua(entity)+')do s[k]=v end;P.sources['+lua(source_key)+']=s end')
+        out.append('do local original=P.recipes['+str(spell)+'];if original then local r=copy(original);r.sources=copy(r.sources);local found=false;for i,s in ipairs(r.sources)do if s.kind=='+lua(kind)+' and s.sourceID=='+str(identifier)+' then r.sources[i]='+lua(relation)+';found=true end end;if not found then r.sources[#r.sources+1]='+lua(relation)+';r.sourceTotals=copy(r.sourceTotals);r.sourceTotals['+lua(kind)+']=(r.sourceTotals['+lua(kind)+']or 0)+1 end;P.recipes['+str(spell)+']=r end end')
     out+=['-- Build only the small giver index once; no spawn expansion on movement.',
           'local index={};for id,q in pairs(Q) do if not q.hidden then local seen={};for _,p in ipairs(q.starts or {}) do if PC.GetQuestPoint then p=PC:GetQuestPoint(p) end;if p and p.mapID and not seen[p.mapID] then seen[p.mapID]=true;local z=index[p.mapID] or {};index[p.mapID]=z;z[#z+1]=id end end end end',
           'for _,z in pairs(index) do table.sort(z) end;PC.Data.QuestStarterIndex=index',

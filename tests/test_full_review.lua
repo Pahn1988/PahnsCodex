@@ -315,11 +315,16 @@ do
     for id,count in pairs(expected)do
         check(seen[id],"new raid is available in the existing Guide")
         check(guide:Open(id),"new raid's loot view opens")
+        local art,crop,floorID=guide:GetInstanceArt(PC.Dungeons:Get(id))
+        eq(art,id=="barrowdeeps" and 7963774 or 7963778,"new raid uses its exact original client loading screen")
+        check(crop and not floorID,"raid art does not invent a map floor")
         eq(#guide.bosses,count,"only documented raid bosses are listed")
         check(not guide.mapButton:IsEnabled(),"unknown raid map remains unavailable")
         for _,boss in ipairs(guide.bosses)do
             check(guide:SelectBoss(boss),"each documented raid boss can be selected")
             local reference=guide:GetReference(id,boss)
+            local _,display=guide:GetBossArt(boss)
+            check(display and display==PC.Data.GuideNPCs[reference.portraitCreatureID].displayID,"every new raid boss has its exact current NPC portrait")
             eq(#guide.loot,#reference.itemIDs,"each boss shows its specific current loot")
             local items={}
             for _,item in ipairs(guide.loot)do

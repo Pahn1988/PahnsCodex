@@ -1,20 +1,20 @@
 {
   "kind": "pahnscodex-confirmed-guide-facts",
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "baseNPCSource": "PahnsCodex/Data/ForeverNPCs.lua (retained audited Forever NPC observations)",
-  "attRevision": "858e5033daf99a680d71e44c8398b6807dc75cf3",
+  "attRevision": "b096ead001007447ea7ed005a765a0e10674da2d",
   "attFiles": {
     "0.5 - dungeon sets.lua": "2ef790a1fcdab3d2ffec4be75af189744459a9a5eca2af66972ee4071b9a5a23",
     "0.6 - world bosses.lua": "6537151ffc3f95216bcad1ccdb2812dd93e62198a1b27b03f4d5df236f3b883a",
-    "1.0 - barrow deeps.lua": "c7e5c06c5a6caad294b5218421f8d52b1ce32dcc5f69d0419ce7892e86cdea0e",
-    "1.0 - hyjal summit.lua": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+    "1.0 - barrow deeps.lua": "82ded5c072a0a84b6481e2a42b5c08071b90918907d500e5bf3755b5c50cfc06",
+    "1.0 - hyjal summit.lua": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
     "1.0 - molten core.lua": "fcfa7ed151f5ce94d2034a58df02960c237925c9ee825e822e4e4ea4d0cfeca1",
     "1.0 - onyxia's lair.lua": "0a1e98b68e652e2604521ba05d1807adbffc25aae2c6bcec8b7f5dc2915c2698",
     "alcaz prison.lua": "26fcbd95636e82f604f3064afa561ae91ac1f629bcedfa3f2be0bc679ca75530",
     "blackfathom deeps.lua": "6a4657cabcb19486c0725370d8a37b25b48f042710aa6377e3ca14d1d398ed16",
     "blackmaw hold.lua": "142bfb06efa6d517ca0b320c3823b23e40c05caf033a297e1359d27f47b2d57c",
     "blackrock depths.lua": "fd655cd36fb1071636e31dbb146f717f86fb1c67214ab5966912215b2e17d78d",
-    "blackrock spire.lua": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+    "blackrock spire.lua": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
     "blackwing lair.lua": "21e84447e5208cd845189a9b3a4608e08a40f9c73d089707b6557308d0e7872a",
     "city of dalaran.lua": "2b29300162a34b09504f6277c4944b6f136c654791473b94fb5092bc761837bc",
     "dire maul.lua": "b5179e21195bd6666b1092282660b185dafc2fd253326ea340ad2ea484f5d371",
@@ -1417,6 +1417,114 @@
       "name": "Umbra",
       "sourceURL": "https://nether.wowhead.com/tooltip/npc/264172?dataEnv=16&locale=3",
       "use": "Localized name and zone only, no drop inference."
+    },
+    "249787": {
+      "sha256": "0e9ad99019547536abfc9f7258a1156a0a697fe578c81b6f55ee809e84089fba",
+      "name": "Anara Chillwind",
+      "sourceURL": "https://www.wowhead.com/forever/npc=249787",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "249790": {
+      "sha256": "217c17921b98fd00c006df469fd4cbda180cf1bde40b8cf7717ca1c89b8c0614",
+      "name": "Bandalar, Summit Guardian",
+      "sourceURL": "https://www.wowhead.com/forever/npc=249790",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "250070": {
+      "sha256": "3d93e1324d5aacfd460efce7481d6faa9a550701eacf31763ae9c31ac19e00e8",
+      "name": "Old Gloomlurker",
+      "sourceURL": "https://www.wowhead.com/forever/npc=250070",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "250074": {
+      "sha256": "41cd5f0e6fb3dc61ecfcf8293ada5047b0177caa4628239b4b31e8d40d3bb7bc",
+      "name": "Tracker Stillwind",
+      "sourceURL": "https://www.wowhead.com/forever/npc=250074",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "250075": {
+      "sha256": "f5f549a6e7a0731b9bd16d8f6a8184f18207490ca9cb2d3d35dfa56cdbb11032",
+      "name": "Gharalis the Abyssal",
+      "sourceURL": "https://www.wowhead.com/forever/npc=250075",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "250076": {
+      "sha256": "277f8807836ef6f4e2e6f3d110540f1220cb4f28ef019d11b1185c338dc1ab2b",
+      "name": "Ancient of Decay",
+      "sourceURL": "https://www.wowhead.com/forever/npc=250076",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "250077": {
+      "sha256": "c7bd8ccc182dbf4ded365718ef4af342d32157b2b2192d214014252c01c05f6c",
+      "name": "Kathris",
+      "sourceURL": "https://www.wowhead.com/forever/npc=250077",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "250078": {
+      "sha256": "87530b690d1876f942e25750a2705a6f2b40e5baf078c2302bdb528db2270a84",
+      "name": "Nythus the Dreambound",
+      "sourceURL": "https://www.wowhead.com/forever/npc=250078",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "250079": {
+      "sha256": "7742f27c39a5883332bd0155fd216e51799503faafe0970828d0287042afd793",
+      "name": "Valdrus Blackthorne",
+      "sourceURL": "https://www.wowhead.com/forever/npc=250079",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "250081": {
+      "sha256": "a326b6fe2745eca963d992cef4cbbbeac445b4eba4d40671b933bf8fa7b81558",
+      "name": "Vaelorian",
+      "sourceURL": "https://www.wowhead.com/forever/npc=250081",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "250084": {
+      "sha256": "9e2df946709aaac1296cffccde8005c9a3680fdb7ca26179478e94a2d08f1fec",
+      "name": "Baelin Ashleaf",
+      "sourceURL": "https://www.wowhead.com/forever/npc=250084",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "253861": {
+      "sha256": "1c1d77a70d10a3a7a63916e26d902c072e410ebf3f22c04369e603379a06c346",
+      "name": "Elder Minderel",
+      "sourceURL": "https://www.wowhead.com/forever/npc=253861",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "257638": {
+      "sha256": "87c11dbcd75fad89384b87e6771f1b3cad99b2e63f0333b20c3c9acfa6b93910",
+      "name": "Sylvestris Dusksong",
+      "sourceURL": "https://www.wowhead.com/forever/npc=257638",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "259866": {
+      "sha256": "cbdacaba470bae554c5d9ea7303d2aa410c0433b307baee574b0b7bf0604f88d",
+      "name": "Well of Sorrow",
+      "sourceURL": "https://www.wowhead.com/forever/npc=259866",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "259867": {
+      "sha256": "5ebfde35e33391ae1f0e23253b6536d826c5e44410c4b94c6012dc7256f3841c",
+      "name": "Chillhowl",
+      "sourceURL": "https://www.wowhead.com/forever/npc=259867",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "259902": {
+      "sha256": "9b2d74649a3656406d6027c0e91969c9c5d96e5ffc47488b38460afdc1b1ac10",
+      "name": "Khalith the Dreadspinner",
+      "sourceURL": "https://www.wowhead.com/forever/npc=259902",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "259904": {
+      "sha256": "ebfd6dcb4528b494ca9295e685ad1080859337e07017cbd87f547c7ba9a26fe0",
+      "name": "Elder Tangleclaw",
+      "sourceURL": "https://www.wowhead.com/forever/npc=259904",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "259907": {
+      "sha256": "38fda7df8ae5f5bb57ff4e3b184d19408722cc3ffc5c965640efc6b3ded1aeb7",
+      "name": "Amethrax",
+      "sourceURL": "https://www.wowhead.com/forever/npc=259907",
+      "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
     }
   },
   "npcs": {
@@ -8426,6 +8534,186 @@
       "confirmed": true,
       "evidence": "Current Forever source model pair with independently checked NPC name and zone",
       "modelSourceKey": "AtlasLootClassic-Forever-fix7"
+    },
+    "249787": {
+      "name": "Anara Chillwind",
+      "creatureID": 249787,
+      "displayID": 136065,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=249787",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "249790": {
+      "name": "Bandalar, Summit Guardian",
+      "creatureID": 249790,
+      "displayID": 136071,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=249790",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "250070": {
+      "name": "Old Gloomlurker",
+      "creatureID": 250070,
+      "displayID": 140148,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=250070",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "250074": {
+      "name": "Tracker Stillwind",
+      "creatureID": 250074,
+      "displayID": 136167,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=250074",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "250075": {
+      "name": "Gharalis the Abyssal",
+      "creatureID": 250075,
+      "displayID": 138177,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=250075",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "250076": {
+      "name": "Ancient of Decay",
+      "creatureID": 250076,
+      "displayID": 137771,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=250076",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "250077": {
+      "name": "Kathris",
+      "creatureID": 250077,
+      "displayID": 136184,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=250077",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "250078": {
+      "name": "Nythus the Dreambound",
+      "creatureID": 250078,
+      "displayID": 137726,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=250078",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "250079": {
+      "name": "Valdrus Blackthorne",
+      "creatureID": 250079,
+      "displayID": 136172,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=250079",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "250081": {
+      "name": "Vaelorian",
+      "creatureID": 250081,
+      "displayID": 136165,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=250081",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "250084": {
+      "name": "Baelin Ashleaf",
+      "creatureID": 250084,
+      "displayID": 136171,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=250084",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "253861": {
+      "name": "Elder Minderel",
+      "creatureID": 253861,
+      "displayID": 138023,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=253861",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "257638": {
+      "name": "Sylvestris Dusksong",
+      "creatureID": 257638,
+      "displayID": 140306,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=257638",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "259866": {
+      "name": "Well of Sorrow",
+      "creatureID": 259866,
+      "displayID": 144287,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=259866",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "259867": {
+      "name": "Chillhowl",
+      "creatureID": 259867,
+      "displayID": 141938,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=259867",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "259902": {
+      "name": "Khalith the Dreadspinner",
+      "creatureID": 259902,
+      "displayID": 144154,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=259902",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "259904": {
+      "name": "Elder Tangleclaw",
+      "creatureID": 259904,
+      "displayID": 145087,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=259904",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
+    },
+    "259907": {
+      "name": "Amethrax",
+      "creatureID": 259907,
+      "displayID": 144670,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=259907",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-11",
+      "itemIDs": []
     }
   },
   "bosses": {
@@ -17496,11 +17784,13 @@
           278614,
           278658,
           278662,
+          278663,
           278914,
           278918,
           278919,
           278920,
-          278921
+          278921,
+          279494
         ],
         "confirmed": true,
         "confirmedLoot": true,
@@ -17509,7 +17799,9 @@
         "sourceKey": "reviewed-Forever:barrowdeeps:guide:n:259907",
         "sourceEvidenceKeys": [
           "ATT:1.0 - barrow deeps.lua:n:259907",
-          "AtlasLootClassicForever:barrowdeeps:n:259907"
+          "AtlasLootClassicForever:barrowdeeps:n:259907",
+          "WowheadForever:barrowdeeps:item:278663",
+          "WowheadForever:barrowdeeps:item:279494"
         ],
         "creatureID": 259907
       },
@@ -17522,6 +17814,7 @@
         "itemIDs": [
           277178,
           278661,
+          278927,
           278931,
           278933
         ],
@@ -17531,7 +17824,8 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:barrowdeeps:guide:n:259866",
         "sourceEvidenceKeys": [
-          "ATT:1.0 - barrow deeps.lua:n:259866"
+          "ATT:1.0 - barrow deeps.lua:n:259866",
+          "WowheadForever:barrowdeeps:item:278927"
         ],
         "creatureID": 259866
       },
@@ -17642,9 +17936,10 @@
       "guide:e:3339": {
         "name": "Time-Lost Battalion",
         "memberCreatureIDs": [
+          250081,
           263564
         ],
-        "portraitCreatureID": 263564,
+        "portraitCreatureID": 250081,
         "itemIDs": [
           278218,
           278254,
@@ -17652,14 +17947,17 @@
           278256,
           278257,
           278258,
+          278259,
           278260,
           278263,
           278264,
           278266,
           278267,
           278268,
+          278269,
           278520,
           278526,
+          278539,
           279489
         ],
         "confirmed": true,
@@ -17668,9 +17966,11 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3339",
         "sourceEvidenceKeys": [
-          "ATT:1.0 - hyjal summit.lua:e:3339"
-        ],
-        "creatureID": 263564
+          "ATT:1.0 - hyjal summit.lua:e:3339",
+          "WowheadForever:hyjalsummit:item:278539",
+          "WowheadForever:hyjalsummit:item:278259",
+          "WowheadForever:hyjalsummit:item:278269"
+        ]
       },
       "guide:e:3340": {
         "name": "Sylvestris and Stormwraith",
@@ -17693,7 +17993,8 @@
           278295,
           278296,
           278297,
-          278546
+          278546,
+          278547
         ],
         "confirmed": true,
         "confirmedLoot": true,
@@ -17701,7 +18002,8 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3340",
         "sourceEvidenceKeys": [
-          "ATT:1.0 - hyjal summit.lua:e:3340"
+          "ATT:1.0 - hyjal summit.lua:e:3340",
+          "WowheadForever:hyjalsummit:item:278547"
         ],
         "creatureID": 257638
       },
@@ -17804,6 +18106,7 @@
         "portraitCreatureID": 250076,
         "itemIDs": [
           272403,
+          278216,
           278217,
           278236,
           278237,
@@ -17828,7 +18131,8 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3344",
         "sourceEvidenceKeys": [
-          "ATT:1.0 - hyjal summit.lua:e:3344"
+          "ATT:1.0 - hyjal summit.lua:e:3344",
+          "WowheadForever:hyjalsummit:item:278216"
         ],
         "creatureID": 250076
       },
@@ -17882,6 +18186,7 @@
           278450,
           278453,
           278463,
+          278474,
           279028,
           279029,
           279030
@@ -17892,21 +18197,22 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3346",
         "sourceEvidenceKeys": [
-          "ATT:1.0 - hyjal summit.lua:e:3346"
+          "ATT:1.0 - hyjal summit.lua:e:3346",
+          "WowheadForever:hyjalsummit:item:278474"
         ],
         "creatureID": 250077
       },
       "guide:e:3347": {
         "name": "Council of Thorns",
         "memberCreatureIDs": [
+          250080,
+          250082,
           250084,
           263142,
           263143
         ],
         "portraitCreatureID": 250084,
         "itemIDs": [
-          278259,
-          278269,
           278443,
           278455,
           278456
@@ -17934,7 +18240,6 @@
           278461,
           278464,
           278473,
-          278474,
           278475
         ],
         "confirmed": true,
@@ -23009,7 +23314,9 @@
     "2026-12-06: Corrected individual Dreamscythe (5721), Weaver (5720), Morphaz (5719), Hazzas (5722), and Lady Illucia Barov (10502) identities. A source containing several separately listed creatures is not proof that each creature drops every other member’s observed items. Individually observed dragon drops and Illucia’s own drops plus the explicit common source remain. Canonicalized duplicate COMMON_BOSS_DROPS evidence keys.",
     "2026-12-06: The existing Deathless Guardians encounter/arena note already identifies Deathless Marrow. Linked the main creature 260202 to that group for the portrait and active specific drops, retaining the native encounter name, original guards and all map positions. Added rare Umbra only to the existing Guide extra-NPC catalog without guessed coordinates. Their explicit current Forever NPC/display pairs come from AtlasLootClassic v3.2.0-fix7; loot uses independently active ATT specific/common sources, not Classic fallback tables.",
     "The 10 December source supplies loot for five Barrow Deeps bosses and thirteen Hyjal Summit encounters. These are incomplete source catalogs, not live drop captures. Raid positions and map floors remain unavailable in this guide snapshot.",
-    "AtlasLoot Classic Forever 1.6.5 supplies three additional specific Barrow Deeps item relationships: 278936 for Khalith, 278914 and 278920 for Amethrax. Only these factual identifiers are transcribed; the separate raid-only source section and current ATT NPC identities agree."
+    "AtlasLoot Classic Forever 1.6.5 supplies three additional specific Barrow Deeps item relationships: 278936 for Khalith, 278914 and 278920 for Amethrax. Only these factual identifiers are transcribed; the separate raid-only source section and current ATT NPC identities agree.",
+    "2026-12-11: All current instance source files rechecked. Nine direct Wowhead Forever item tooltips confirm six new drops and correct three conflicting boss assignments. Unobserved Atlas-only raid candidates are withheld. Existing raid map coverage is unchanged.",
+    "2026-12-11: All eighteen documented new raid encounter portraits now bind to exact current Wowhead Forever NPC display records. Group portraits remain actual members; Vaelorian represents the Time-Lost Battalion."
   ],
   "activeSources": {
     "ATT:the deadmines.lua:n:596": {
@@ -24002,7 +24309,7 @@
     },
     "ATT:blackrock spire.lua:n:9257": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24015,7 +24322,7 @@
     },
     "ATT:blackrock spire.lua:n:10263": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24029,7 +24336,7 @@
     },
     "ATT:blackrock spire.lua:n:9218": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24043,7 +24350,7 @@
     },
     "ATT:blackrock spire.lua:n:9219": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24057,7 +24364,7 @@
     },
     "ATT:blackrock spire.lua:n:9217": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24072,7 +24379,7 @@
     },
     "ATT:blackrock spire.lua:n:9596": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24088,7 +24395,7 @@
     },
     "ATT:blackrock spire.lua:n:10376": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24103,7 +24410,7 @@
     },
     "ATT:blackrock spire.lua:n:9718": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24118,7 +24425,7 @@
     },
     "ATT:blackrock spire.lua:e:388": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24138,7 +24445,7 @@
     },
     "ATT:blackrock spire.lua:e:389": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24159,7 +24466,7 @@
     },
     "ATT:blackrock spire.lua:e:390": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24183,7 +24490,7 @@
     },
     "ATT:blackrock spire.lua:n:16080": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24200,7 +24507,7 @@
     },
     "ATT:blackrock spire.lua:e:391": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24217,7 +24524,7 @@
     },
     "ATT:blackrock spire.lua:e:392": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24235,7 +24542,7 @@
     },
     "ATT:blackrock spire.lua:e:393": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24252,7 +24559,7 @@
     },
     "ATT:blackrock spire.lua:e:394": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24268,7 +24575,7 @@
     },
     "ATT:blackrock spire.lua:e:395": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24284,7 +24591,7 @@
     },
     "ATT:blackrock spire.lua:e:396": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24309,7 +24616,7 @@
     },
     "ATT:blackrock spire.lua:n:9816": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24330,7 +24637,7 @@
     },
     "ATT:blackrock spire.lua:n:10264": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24348,7 +24655,7 @@
     },
     "ATT:blackrock spire.lua:n:10509": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24363,7 +24670,7 @@
     },
     "ATT:blackrock spire.lua:n:10899": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24384,7 +24691,7 @@
     },
     "ATT:blackrock spire.lua:n:10339": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24403,7 +24710,7 @@
     },
     "ATT:blackrock spire.lua:n:10429": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24434,7 +24741,7 @@
     },
     "ATT:blackrock spire.lua:n:10430": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24468,7 +24775,7 @@
     },
     "ATT:blackrock spire.lua:n:16042": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -24488,7 +24795,7 @@
     },
     "ATT:blackrock spire.lua:n:10363": {
       "file": "blackrock spire.lua",
-      "fileSHA256": "37cc251104c9d443a11f8930a1e5ac5035865f9e65e3a8b5e1ca80e1daae86b6",
+      "fileSHA256": "39daf6cace9fe66d081a3d8656578e4ba5f894487d0adbba602532e9d75349d9",
       "instanceID": 229,
       "rootName": "Blackrock Spire",
       "memberCreatureIDs": [
@@ -28377,7 +28684,7 @@
     },
     "ATT:1.0 - barrow deeps.lua:n:259904": {
       "file": "1.0 - barrow deeps.lua",
-      "fileSHA256": "c7e5c06c5a6caad294b5218421f8d52b1ce32dcc5f69d0419ce7892e86cdea0e",
+      "fileSHA256": "82ded5c072a0a84b6481e2a42b5c08071b90918907d500e5bf3755b5c50cfc06",
       "instanceID": 3052,
       "rootName": "Barrow Deeps",
       "memberCreatureIDs": [
@@ -28399,7 +28706,7 @@
     },
     "ATT:1.0 - barrow deeps.lua:n:259902": {
       "file": "1.0 - barrow deeps.lua",
-      "fileSHA256": "c7e5c06c5a6caad294b5218421f8d52b1ce32dcc5f69d0419ce7892e86cdea0e",
+      "fileSHA256": "82ded5c072a0a84b6481e2a42b5c08071b90918907d500e5bf3755b5c50cfc06",
       "instanceID": 3052,
       "rootName": "Barrow Deeps",
       "memberCreatureIDs": [
@@ -28421,7 +28728,7 @@
     },
     "ATT:1.0 - barrow deeps.lua:n:259907": {
       "file": "1.0 - barrow deeps.lua",
-      "fileSHA256": "c7e5c06c5a6caad294b5218421f8d52b1ce32dcc5f69d0419ce7892e86cdea0e",
+      "fileSHA256": "82ded5c072a0a84b6481e2a42b5c08071b90918907d500e5bf3755b5c50cfc06",
       "instanceID": 3052,
       "rootName": "Barrow Deeps",
       "memberCreatureIDs": [
@@ -28432,15 +28739,18 @@
         278614,
         278658,
         278662,
+        278663,
+        278914,
         278918,
         278919,
-        278921
+        278921,
+        279494
       ],
       "activeForever": true
     },
     "ATT:1.0 - barrow deeps.lua:n:259866": {
       "file": "1.0 - barrow deeps.lua",
-      "fileSHA256": "c7e5c06c5a6caad294b5218421f8d52b1ce32dcc5f69d0419ce7892e86cdea0e",
+      "fileSHA256": "82ded5c072a0a84b6481e2a42b5c08071b90918907d500e5bf3755b5c50cfc06",
       "instanceID": 3052,
       "rootName": "Barrow Deeps",
       "memberCreatureIDs": [
@@ -28449,6 +28759,7 @@
       "itemIDs": [
         277178,
         278661,
+        278927,
         278931,
         278933
       ],
@@ -28456,7 +28767,7 @@
     },
     "ATT:1.0 - barrow deeps.lua:n:259867": {
       "file": "1.0 - barrow deeps.lua",
-      "fileSHA256": "c7e5c06c5a6caad294b5218421f8d52b1ce32dcc5f69d0419ce7892e86cdea0e",
+      "fileSHA256": "82ded5c072a0a84b6481e2a42b5c08071b90918907d500e5bf3755b5c50cfc06",
       "instanceID": 3052,
       "rootName": "Barrow Deeps",
       "memberCreatureIDs": [
@@ -28479,7 +28790,7 @@
     },
     "ATT:1.0 - hyjal summit.lua:e:3337": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
@@ -28510,7 +28821,7 @@
     },
     "ATT:1.0 - hyjal summit.lua:e:3338": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
@@ -28540,10 +28851,11 @@
     },
     "ATT:1.0 - hyjal summit.lua:e:3339": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
+        250081,
         263564
       ],
       "itemIDs": [
@@ -28561,13 +28873,14 @@
         278268,
         278520,
         278526,
+        278539,
         279489
       ],
       "activeForever": true
     },
     "ATT:1.0 - hyjal summit.lua:e:3340": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
@@ -28588,13 +28901,14 @@
         278295,
         278296,
         278297,
-        278546
+        278546,
+        278547
       ],
       "activeForever": true
     },
     "ATT:1.0 - hyjal summit.lua:e:3341": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
@@ -28622,7 +28936,7 @@
     },
     "ATT:1.0 - hyjal summit.lua:e:3342": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
@@ -28646,7 +28960,7 @@
     },
     "ATT:1.0 - hyjal summit.lua:e:3343": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
@@ -28667,7 +28981,7 @@
     },
     "ATT:1.0 - hyjal summit.lua:e:3344": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
@@ -28675,6 +28989,7 @@
       ],
       "itemIDs": [
         272403,
+        278216,
         278217,
         278236,
         278237,
@@ -28697,7 +29012,7 @@
     },
     "ATT:1.0 - hyjal summit.lua:e:3345": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
@@ -28728,7 +29043,7 @@
     },
     "ATT:1.0 - hyjal summit.lua:e:3346": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
@@ -28741,6 +29056,7 @@
         278450,
         278453,
         278463,
+        278474,
         279028,
         279029,
         279030
@@ -28749,10 +29065,12 @@
     },
     "ATT:1.0 - hyjal summit.lua:e:3347": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
+        250080,
+        250082,
         250084,
         263142,
         263143
@@ -28768,7 +29086,7 @@
     },
     "ATT:1.0 - hyjal summit.lua:e:3348": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
@@ -28782,14 +29100,13 @@
         278461,
         278464,
         278473,
-        278474,
         278475
       ],
       "activeForever": true
     },
     "ATT:1.0 - hyjal summit.lua:e:3349": {
       "file": "1.0 - hyjal summit.lua",
-      "fileSHA256": "f4ac9020f156afa4a9035271d7e10c51b80b8f211890198575c420dbe38b4aaa",
+      "fileSHA256": "46230759bb93248f82c9061b5b952b761165ed8db0763fcc642c30db7e479659",
       "instanceID": 2981,
       "rootName": "Hyjal Summit",
       "memberCreatureIDs": [
@@ -28806,7 +29123,7 @@
     },
     "AtlasLootClassicForever:barrowdeeps:n:259902": {
       "file": "AtlasLootClassic_DungeonsAndRaids/data.lua",
-      "fileSHA256": "d30fdb2a5c35c23745e8230037d694de09aea041b4bf16584d340b876fe8b25e",
+      "fileSHA256": "c772f5187c60d89c54b15cf33e7c5c238ec7c75e22d281feae6bc464493289a6",
       "instanceID": 3052,
       "rootName": "Barrow Deeps",
       "memberCreatureIDs": [
@@ -28819,7 +29136,7 @@
     },
     "AtlasLootClassicForever:barrowdeeps:n:259907": {
       "file": "AtlasLootClassic_DungeonsAndRaids/data.lua",
-      "fileSHA256": "d30fdb2a5c35c23745e8230037d694de09aea041b4bf16584d340b876fe8b25e",
+      "fileSHA256": "c772f5187c60d89c54b15cf33e7c5c238ec7c75e22d281feae6bc464493289a6",
       "instanceID": 3052,
       "rootName": "Barrow Deeps",
       "memberCreatureIDs": [
@@ -28828,6 +29145,123 @@
       "itemIDs": [
         278914,
         278920
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:barrowdeeps:item:278663": {
+      "file": "WowheadForever/item/278663.json",
+      "fileSHA256": "410e830670370e8d400e626dc56e0b0b343109176f6fa8f0c81099273ba58abb",
+      "instanceID": 3052,
+      "rootName": "The Barrow Deeps",
+      "memberCreatureIDs": [
+        259907
+      ],
+      "itemIDs": [
+        278663
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:barrowdeeps:item:279494": {
+      "file": "WowheadForever/item/279494.json",
+      "fileSHA256": "93cdd45b91b3e4192aa55db3e7383a5a2c2368045c8303f472113bb8148246e3",
+      "instanceID": 3052,
+      "rootName": "The Barrow Deeps",
+      "memberCreatureIDs": [
+        259907
+      ],
+      "itemIDs": [
+        279494
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:barrowdeeps:item:278927": {
+      "file": "WowheadForever/item/278927.json",
+      "fileSHA256": "93bbd35571a5ca9fcf86c43ca74f1ce480b7d3757d4012b50d699ab04bfed1ea",
+      "instanceID": 3052,
+      "rootName": "The Barrow Deeps",
+      "memberCreatureIDs": [
+        259866
+      ],
+      "itemIDs": [
+        278927
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:item:278539": {
+      "file": "WowheadForever/item/278539.json",
+      "fileSHA256": "7874eb97bc5f6dd9d7e8b27550c4a474790d938de73f3489ebcdfb17c9496f3b",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250081
+      ],
+      "itemIDs": [
+        278539
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:item:278547": {
+      "file": "WowheadForever/item/278547.json",
+      "fileSHA256": "3dc471366e65b8be16b772150e62aececbd0ce9cf84cf7d7a8181a39436117e5",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        257638
+      ],
+      "itemIDs": [
+        278547
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:item:278216": {
+      "file": "WowheadForever/item/278216.json",
+      "fileSHA256": "e9ef4336540513619e2999e2b50f5d8bceb0ff723b1690c349e4d0690eb2263c",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250076
+      ],
+      "itemIDs": [
+        278216
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:item:278474": {
+      "file": "WowheadForever/item/278474.json",
+      "fileSHA256": "6d94618ba594838c30ae3e21ae164cb2cd3453f024f6a8fe0b083668d53cf05c",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250077
+      ],
+      "itemIDs": [
+        278474
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:item:278259": {
+      "file": "WowheadForever/item/278259.json",
+      "fileSHA256": "3f57db6303a9996f5e5ee5c801cfba5df4bb57847a00fa38e49fe34ed5b3f14c",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250081
+      ],
+      "itemIDs": [
+        278259
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:item:278269": {
+      "file": "WowheadForever/item/278269.json",
+      "fileSHA256": "d61573b488cbedc535328e06e72d43f901a645ae3b54f29998768c3cc10506c7",
+      "instanceID": 2981,
+      "rootName": "Hyjal Summit",
+      "memberCreatureIDs": [
+        250081
+      ],
+      "itemIDs": [
+        278269
       ],
       "activeForever": true
     }
@@ -28946,7 +29380,7 @@
         "id": "guide:e:3339",
         "name": "Time-Lost Battalion",
         "kind": "boss",
-        "creatureID": 263564,
+        "creatureID": 250081,
         "encounterIDs": [
           3339
         ]
@@ -29163,48 +29597,85 @@
       "dataFile": "AtlasLootClassic_DungeonsAndRaids/data.lua",
       "dataSHA256": "b1713deda2b50a5c67e8eb29b509c7d9c7036343baad11d256b1f9d9ee008225",
       "use": "Two explicit Forever NPC/display-ID pairs in TheDrownedCity. Numeric game facts only; no code or artwork copied. No Classic fallback rows used."
+    },
+    "Wowhead-Forever-raid-models-2026-12-11": {
+      "name": "Wowhead Forever NPC records",
+      "date": "2026-12-11",
+      "environment": 16,
+      "scope": "Numeric model/name records read from each exact current NPC page DOM, WH.Gatherer.addData(1,16). No HTML, model files or image bytes distributed."
     }
   },
   "lootReview": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "sourceFiles": 40,
-    "sourceGroups": 339,
+    "sourceGroups": 348,
     "changes": [
       {
-        "dungeon": "upperblackrock",
-        "boss": "upperblackrock:1:6",
+        "dungeon": "barrowdeeps",
+        "boss": "guide:n:259907",
         "added": [
-          12731
+          278663,
+          279494
         ],
         "removed": []
       },
       {
-        "dungeon": "onyxia",
-        "boss": "onyxia:1:1",
+        "dungeon": "barrowdeeps",
+        "boss": "guide:n:259866",
         "added": [
-          17064,
-          17067,
-          17068,
-          17075,
-          17078,
-          18205,
-          18813,
-          228162,
-          228165,
-          228166,
-          278548,
-          278549,
-          278550,
-          278551,
-          278552,
-          278553,
-          279031,
-          279032,
-          279033,
-          279047
+          278927
         ],
+        "removed": []
+      },
+      {
+        "dungeon": "hyjalsummit",
+        "boss": "guide:e:3339",
+        "added": [
+          278259,
+          278269,
+          278539
+        ],
+        "removed": []
+      },
+      {
+        "dungeon": "hyjalsummit",
+        "boss": "guide:e:3340",
+        "added": [
+          278547
+        ],
+        "removed": []
+      },
+      {
+        "dungeon": "hyjalsummit",
+        "boss": "guide:e:3344",
+        "added": [
+          278216
+        ],
+        "removed": []
+      },
+      {
+        "dungeon": "hyjalsummit",
+        "boss": "guide:e:3346",
+        "added": [
+          278474
+        ],
+        "removed": []
+      },
+      {
+        "dungeon": "hyjalsummit",
+        "boss": "guide:e:3347",
+        "added": [],
         "removed": [
-          18705
+          278259,
+          278269
+        ]
+      },
+      {
+        "dungeon": "hyjalsummit",
+        "boss": "guide:e:3348",
+        "added": [],
+        "removed": [
+          278474
         ]
       }
     ],
@@ -29212,13 +29683,39 @@
     "raids": {
       "barrowdeeps": {
         "bossesWithLoot": 5,
-        "distinctItems": 45
+        "distinctItems": 48
       },
       "hyjalsummit": {
         "bossesWithLoot": 13,
-        "distinctItems": 169
+        "distinctItems": 172
       }
-    }
+    },
+    "conflictsResolved": [
+      {
+        "itemIDs": [
+          278259,
+          278269
+        ],
+        "rejectedEncounter": "guide:e:3347",
+        "currentEncounter": "guide:e:3339",
+        "source": "Wowhead Forever item drop tooltips and Hyjal Summit rewards guide"
+      },
+      {
+        "itemIDs": [
+          278474
+        ],
+        "rejectedEncounter": "guide:e:3348",
+        "currentEncounter": "guide:e:3346",
+        "source": "Wowhead Forever item drop tooltip; current ATT agrees"
+      }
+    ],
+    "withheldAtlasOnlyItems": [
+      278959,
+      278928,
+      278929,
+      278930,
+      278932
+    ]
   },
   "instances": {
     "barrowdeeps": {
@@ -29267,11 +29764,110 @@
   "additionalLootFiles": {
     "AtlasLootClassic_DungeonsAndRaids/data.lua": {
       "name": "AtlasLoot Classic Forever",
-      "version": "1.6.5-101226-16001",
-      "url": "https://www.curseforge.com/wow/addons/atlasloot-forever/files/10181090",
-      "sha256": "d30fdb2a5c35c23745e8230037d694de09aea041b4bf16584d340b876fe8b25e",
-      "archiveSHA256": "f79b563a0547d2a762044e5d17e8e87b67e69201b33c354decc9142949f1835b",
+      "version": "1.6.6-111226-16001",
+      "url": "https://www.curseforge.com/wow/addons/atlasloot-forever/files/10207465",
+      "sha256": "c772f5187c60d89c54b15cf33e7c5c238ec7c75e22d281feae6bc464493289a6",
+      "archiveSHA256": "fe2af702880b9d86c545fcb1907b09ed3e0a683e07478469e06318b8746da5a9",
       "meaning": "Three factual item-to-boss identifiers from explicit Forever Normal raid sections, matched to current ATT NPC and game-instance identities. No code, table layout, guide text or artwork copied."
+    },
+    "WowheadForever/item/278663.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-11",
+      "url": "https://nether.wowhead.com/forever/tooltip/item/278663",
+      "pageURL": "https://www.wowhead.com/forever/item=278663",
+      "sha256": "410e830670370e8d400e626dc56e0b0b343109176f6fa8f0c81099273ba58abb",
+      "itemID": 278663,
+      "dropNPCID": 259907,
+      "dropName": "Amethrax",
+      "meaning": "Current Forever item tooltip names this NPC as the drop source; same-instance NPC membership checked against the active encounter source. Numeric identities only; no tooltip HTML or statistics copied."
+    },
+    "WowheadForever/item/279494.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-11",
+      "url": "https://nether.wowhead.com/forever/tooltip/item/279494",
+      "pageURL": "https://www.wowhead.com/forever/item=279494",
+      "sha256": "93cdd45b91b3e4192aa55db3e7383a5a2c2368045c8303f472113bb8148246e3",
+      "itemID": 279494,
+      "dropNPCID": 259907,
+      "dropName": "Amethrax",
+      "meaning": "Current Forever item tooltip names this NPC as the drop source; same-instance NPC membership checked against the active encounter source. Numeric identities only; no tooltip HTML or statistics copied."
+    },
+    "WowheadForever/item/278927.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-11",
+      "url": "https://nether.wowhead.com/forever/tooltip/item/278927",
+      "pageURL": "https://www.wowhead.com/forever/item=278927",
+      "sha256": "93bbd35571a5ca9fcf86c43ca74f1ce480b7d3757d4012b50d699ab04bfed1ea",
+      "itemID": 278927,
+      "dropNPCID": 259866,
+      "dropName": "Well of Sorrow",
+      "meaning": "Current Forever item tooltip names this NPC as the drop source; same-instance NPC membership checked against the active encounter source. Numeric identities only; no tooltip HTML or statistics copied."
+    },
+    "WowheadForever/item/278539.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-11",
+      "url": "https://nether.wowhead.com/forever/tooltip/item/278539",
+      "pageURL": "https://www.wowhead.com/forever/item=278539",
+      "sha256": "7874eb97bc5f6dd9d7e8b27550c4a474790d938de73f3489ebcdfb17c9496f3b",
+      "itemID": 278539,
+      "dropNPCID": 250081,
+      "dropName": "Vaelorian",
+      "meaning": "Current Forever item tooltip names this NPC as the drop source; same-instance NPC membership checked against the active encounter source. Numeric identities only; no tooltip HTML or statistics copied."
+    },
+    "WowheadForever/item/278547.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-11",
+      "url": "https://nether.wowhead.com/forever/tooltip/item/278547",
+      "pageURL": "https://www.wowhead.com/forever/item=278547",
+      "sha256": "3dc471366e65b8be16b772150e62aececbd0ce9cf84cf7d7a8181a39436117e5",
+      "itemID": 278547,
+      "dropNPCID": 257638,
+      "dropName": "Sylvestris Dusksong",
+      "meaning": "Current Forever item tooltip names this NPC as the drop source; same-instance NPC membership checked against the active encounter source. Numeric identities only; no tooltip HTML or statistics copied."
+    },
+    "WowheadForever/item/278216.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-11",
+      "url": "https://nether.wowhead.com/forever/tooltip/item/278216",
+      "pageURL": "https://www.wowhead.com/forever/item=278216",
+      "sha256": "e9ef4336540513619e2999e2b50f5d8bceb0ff723b1690c349e4d0690eb2263c",
+      "itemID": 278216,
+      "dropNPCID": 250076,
+      "dropName": "Ancient of Decay",
+      "meaning": "Current Forever item tooltip names this NPC as the drop source; same-instance NPC membership checked against the active encounter source. Numeric identities only; no tooltip HTML or statistics copied."
+    },
+    "WowheadForever/item/278474.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-11",
+      "url": "https://nether.wowhead.com/forever/tooltip/item/278474",
+      "pageURL": "https://www.wowhead.com/forever/item=278474",
+      "sha256": "6d94618ba594838c30ae3e21ae164cb2cd3453f024f6a8fe0b083668d53cf05c",
+      "itemID": 278474,
+      "dropNPCID": 250077,
+      "dropName": "Kathris",
+      "meaning": "Current Forever item tooltip names this NPC as the drop source; same-instance NPC membership checked against the active encounter source. Numeric identities only; no tooltip HTML or statistics copied."
+    },
+    "WowheadForever/item/278259.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-11",
+      "url": "https://nether.wowhead.com/forever/tooltip/item/278259",
+      "pageURL": "https://www.wowhead.com/forever/item=278259",
+      "sha256": "3f57db6303a9996f5e5ee5c801cfba5df4bb57847a00fa38e49fe34ed5b3f14c",
+      "itemID": 278259,
+      "dropNPCID": 250081,
+      "dropName": "Vaelorian",
+      "meaning": "Current Forever item tooltip names this NPC as the drop source; same-instance NPC membership checked against the active encounter source. Numeric identities only; no tooltip HTML or statistics copied."
+    },
+    "WowheadForever/item/278269.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-11",
+      "url": "https://nether.wowhead.com/forever/tooltip/item/278269",
+      "pageURL": "https://www.wowhead.com/forever/item=278269",
+      "sha256": "d61573b488cbedc535328e06e72d43f901a645ae3b54f29998768c3cc10506c7",
+      "itemID": 278269,
+      "dropNPCID": 250081,
+      "dropName": "Vaelorian",
+      "meaning": "Current Forever item tooltip names this NPC as the drop source; same-instance NPC membership checked against the active encounter source. Numeric identities only; no tooltip HTML or statistics copied."
     }
   }
 }

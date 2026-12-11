@@ -55,8 +55,9 @@ local NATIVE_LOADING_ART={
     dalaran={2959,7963775},excavationsite={2998,7963777},ruinsoflordaeron={2999,7963782},
     hallofthanes={3065,7963781},drownedcity={2970,7963741},kroldok={3039,7963780},
     alcazprison={2994,7963734},blackmawhold={2974,7963784},shapersterrace={3001,7963783},
+    barrowdeeps={3052,7963774},hyjalsummit={2981,7963778},
 }
--- All nine originals are 2992x1684 with letterboxed scenery. Fill the same
+-- All eleven originals are 2992x1684 with letterboxed scenery. Fill the same
 -- card rectangle, preserving aspect ratio and cropping only its outer scenery.
 local loadingWidth=(CARD_WIDTH/CARD_ART_HEIGHT)*(.84-.16)/(2992/1684)
 local NATIVE_LOADING_CROP={(1-loadingWidth)/2,(1+loadingWidth)/2,.16,.84}

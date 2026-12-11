@@ -3,8 +3,8 @@
 Only numeric identities, coordinates, proper names and structural prerequisite facts are retained. Upstream addon code is neither executed by the importer nor distributed as runtime code.
 
 - LibQuestDB / QuestDB, © 2026 Pimptasty, MIT. Official QuestDB-v0.2.3: https://mediafilez.forgecdn.net/files/10147/170/QuestDB-QuestDB-v0.2.3.zip ; archive SHA-256 `3d4cd6375cdac0820ac0eaad239814a141756ca9413a46db949fc0494e07510d`. Existing complete MIT license remains in `../Licenses/LibQuestDB-LICENSE.txt`. Its classic world-template facts originate from CMaNGOS classic-db, GPL-3.0; existing combined distribution license remains GPL-3.0-only.
-- AllTheThings, © its contributors, MIT. Reviewed exact Forever zone tables and class/race/map constants at https://github.com/DFortun81/AllTheThings/tree/9addf7127c986e446e483145724ad8b095d518c4 . Existing complete license remains in `../Licenses/AllTheThings-LICENSE.txt`.
-- Reviewed/retrieved 2026-12-09. Per-input SHA-256 values, source paths and identities are in `tools/zone_source_facts.json`; the manifest pins the facts hash. Every downloaded ATT file was also matched to its Git blob SHA at the pinned revision.
+- AllTheThings, © its contributors, MIT. Reviewed exact Forever zone tables and class/race/map constants at https://github.com/DFortun81/AllTheThings/tree/b096ead001007447ea7ed005a765a0e10674da2d . Existing complete license remains in `../Licenses/AllTheThings-LICENSE.txt`.
+- Reviewed/retrieved 2026-12-11. Per-input SHA-256 values, source paths and identities are in `tools/zone_source_facts.json`; the manifest pins the facts hash. Every downloaded ATT file was also matched to its Git blob SHA at the pinned revision.
 
 Quest giver relationships require an explicit current Forever relationship. Borrowed Classic giver references alone are not promoted. Current ATT class/race/faction/prerequisite fields are read as literal facts, including race IDs 95/96; unresolved restrictions suppress static availability. Live public quest offers may independently establish an offer. Harvested QuestDB structure supplies native quest levels, not invented giver identities or unknown minimum levels. Captured objective progress keeps its exact native index and approximate location.
 
@@ -21,3 +21,36 @@ The generator adds numeric prerequisite relationships checked on 6 December 2026
 Quest 93606 follows 93604. The documented Vindael path to 93546 uses 93450. It no longer requires completing both quests named Phantasmal Problems. The pickup conditions of the separate recovery quest 93451 remain unknown. No guide text or images are bundled.
 
 The current snapshot also identifies eleven teaching items in Knot Thimblejack’s Cache (game object 179501), unlocked by quest 5525 in Dire Maul North. Object IDs retain their own namespace. A known instance and quest unlock supply source information, not an invented floor coordinate.
+
+
+## Direct Wowhead Forever checks, 11 December 2026
+
+The existing facts snapshot records a separate check of all 222 recipe-vendor
+NPCs against Wowhead's public Forever tooltip responses. NPC identity, AreaID and
+native map percentages are retained independently of the older QuestDB spawn
+conversion. Six positions are corrected; Zerril Softbreeze's NPC ID 251905 keeps
+its identity and receives its current name. A single actual recorded sample is
+selected for each corrected vendor, without averaging spawn coordinates. The
+same Meilosh coordinates correct the existing quest reference arrays. Character
+reputation, learning conditions and current vendor stock are not inferred from
+these positions.
+
+Seventeen Hyjal quests receive 82 bounded gathering samples. The exact quest,
+item and objective-index relationship comes from the current ATT record; the
+coordinates are actual same-zone Wowhead object samples near those published
+locations. Quest names and requirement labels were cross-checked against the
+Forever quest and item tooltips. These are attributed reference facts, not new
+PahnsCodex player observations. Existing captured objective indices and populated
+objective locations take priority. There are no new map scans, movement updates
+or network calls in the addon.
+
+[Blizzard's hotfix notes](https://worldofwarcraft.blizzard.com/en-gb/news/24315281),
+also available in [Wowhead's official-post mirror](https://www.wowhead.com/forever/blue-tracker/news/eu/wow-forever-hotfixes-december-10-2026-world-of-warcraft-blizzard-news-24315281),
+confirm the restored Stormshroud Pants and Gyrofreeze Ice Reflector vendor
+sources and Mooncloth Boots from quest 6032, Sacred Cloth. The boots' recorded
+crafting rank is not replaced with the separate recovery-dialog condition.
+Current item statistics, reagent costs and actual stock remain client data.
+
+Response URLs, retrieval date, factual identities and SHA-256 values are in the
+existing zone-source facts. No Wowhead page code, tooltip HTML, commentary,
+guide text or images are distributed.

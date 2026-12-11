@@ -11,8 +11,12 @@ exclamation marks. Fixed navigation to turn-ins that use reference locations.
 \- Fixed circular quest shading returning on square minimaps after quest or zoom
 updates when Hide quest areas is enabled.
 
-\- Updated recipe vendors and quest locations. Added Centaur Hoofwarmers and
-the sources for eleven patterns from Knot Thimblejack's Cache in Dire Maul North.
+\- Updated recipe vendors and corrected their map positions and Zerril Softbreeze's
+name. Added Centaur Hoofwarmers, the quest source for Mooncloth Boots and the sources
+for eleven patterns from Knot Thimblejack's Cache in Dire Maul North.
+
+\- Added gathering locations for 17 Hyjal quests and updated quest prerequisites.
+Corrected Meilosh's quest locations.
 
 \- Recipe tooltips now show recorded sources, including sources without map
 coordinates. Seasonal sources remain listed while their event is inactive.
@@ -33,8 +37,10 @@ My position. Existing navigation targets take priority.
 
 \- Added the currently documented loot for five Barrow Deeps bosses and thirteen
 Hyjal Summit encounters to the Dungeon Guide. Maps remain unavailable for these
-two raids. Updated Onyxia's loot, including the three corrupted helm tokens.
+two raids. Both now have their original loading-screen images and boss portraits.
+Updated Onyxia's loot, including the three corrupted helm tokens.
 Removed Mature Black Dragon Sinew and the old Tier 2 helmets from its current list.
+Corrected three Hyjal boss drop assignments using current Wowhead records.
 
 \- Added Pristine Hide of the Beast to The Beast, with its Skinning 315
 requirement in the tooltip.
