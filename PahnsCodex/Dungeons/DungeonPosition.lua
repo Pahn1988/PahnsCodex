@@ -8,15 +8,12 @@ local Position = {}
 PC:RegisterModule("DungeonPosition", Position)
 local U = PC.Util
 local WIDTH, HEIGHT = 1002, 668
-local function Public(value) return U.IsPublic(value) end
-local function Number(value) return U.IsNumber(value) end
+local Public = U.IsPublic
+local Number = U.IsNumber
 local function ID(value) return Number(value) and value > 0 and value % 1 == 0 end
 local function Text(value) return Public(value) and type(value) == "string" and value or nil end
 local function Table(value) return Public(value) and type(value) == "table" and value or nil end
-local function Read(func, ...)
-    if type(func) ~= "function" then return false end
-    return pcall(func, ...)
-end
+local Read = U.Read
 local function Enabled(player)
     if PC.IsFeatureEnabled then
         return PC:IsFeatureEnabled("enableDungeons") and (not player or PC:IsFeatureEnabled("showDungeonPlayer"))
@@ -78,22 +75,36 @@ function Position:GetFacingAngle(floorID, facing, width, height)
     return Atan2(-dx, dy)
 end
 
+-- A public coordinate can belong to the right instance but lie outside
+-- every floor we can draw. Only a usable point should preempt the next source.
+local function OnMappedFloor(self, point)
+    if not point then return end
+    local candidates = self.byInstance[point.instanceID]
+    if not candidates then return end
+    local dungeonID, floorID, overlaps = self:FindWorldFloor(candidates, point)
+    if floorID or overlaps then return point, nil, dungeonID, floorID end
+end
+
 function Position:ReadWorld(instanceID,mapID)
     local ok, north, west, z, worldInstanceID = Read(UnitPosition, "player")
-    -- Missing and explicitly restricted coordinates are different. A
-    -- secret position stops estimation even when screen markers exist.
     if ok and not (Public(north) and Public(west) and Public(z) and Public(worldInstanceID)) then return nil,true end
     if ok and Number(north) and Number(west) and Number(z) and ID(worldInstanceID) and worldInstanceID == instanceID
-        and not (north==0 and west==0 and z==0) then
-        return {north = north, west = west, z = z, instanceID = worldInstanceID, source = "UnitPosition"}
+        and not (north==0 and west==0) then
+        local point, _, dungeonID, floorID = OnMappedFloor(self,
+            {north=north, west=west, z=z, instanceID=instanceID, source="UnitPosition"})
+        if point then return point,nil,dungeonID,floorID end
     end
-    -- A current Forever map can have a different ID than the artwork.
-    -- Require world coordinates in this instance (never the outdoor portal).
-    local publicPoint,restricted=self:ReadMapWorld(instanceID,mapID)
-    if publicPoint or restricted then return publicPoint,restricted end
+    local point, restricted, dungeonID, floorID = self:ReadMapWorld(instanceID,mapID)
+    if point or restricted then return point,restricted,dungeonID,floorID end
+    local got, miniID = Read(C_Minimap and C_Minimap.GetUiMapID)
+    if got and ID(miniID) and miniID ~= mapID then
+        point,restricted,dungeonID,floorID = self:ReadMapWorld(instanceID,miniID)
+        if point then point.source="C_Minimap.GetUiMapID" end
+        if point or restricted then return point,restricted,dungeonID,floorID end
+    end
     local fix=PC.DungeonLocator and PC.DungeonLocator:GetFix(instanceID)
     if Table(fix) and Number(fix.north) and Number(fix.west) and ID(fix.instanceID)
-        and fix.instanceID==instanceID and Text(fix.source)=="navigation-markers" then return fix end
+        and fix.instanceID==instanceID and Text(fix.source)=="navigation-markers" then return OnMappedFloor(self,fix) end
 end
 
 function Position:FindNativeFloor(candidates, mapID)
@@ -111,22 +122,45 @@ function Position:FindNativeFloor(candidates, mapID)
     return foundDungeon, foundFloor
 end
 
-function Position:FindRoomFloor(candidates,subzone)
+function Position:RoomName()
+    local got, name = Read(GetSubZoneText)
+    if got and not Public(name) then return end
+    if not got or not name or name == "" then got, name = Read(GetMinimapZoneText) end
+    return got and Text(name) or nil
+end
+
+function Position:FindRoomFloor(candidates,subzone,knownFloor)
     if not subzone or subzone == "" then return end
-    local foundDungeon, foundFloor
+    local foundDungeon, foundFloor, areas
     for _, dungeon in ipairs(candidates) do
         for _, room in ipairs(dungeon.rooms or {}) do
             local names = room.names or {}
             local name = names[self.locale] or names.enUS or room.name
-            if room.areaID and C_Map and type(C_Map.GetAreaInfo) == "function" then
+            if name ~= subzone and room.areaID and C_Map and type(C_Map.GetAreaInfo) == "function" then
                 local got, nativeName = Read(C_Map.GetAreaInfo, room.areaID)
                 if got and Text(nativeName) then name = nativeName end
             end
             if name == subzone then
                 for _, floorID in ipairs(room.floorIDs or {}) do
-                    if foundFloor and (foundFloor ~= floorID or foundDungeon ~= dungeon.id) then return end
-                    foundDungeon, foundFloor = dungeon.id, floorID
+                    if not knownFloor or knownFloor == floorID then
+                        if foundFloor and (foundFloor ~= floorID or foundDungeon ~= dungeon.id) then return end
+                        foundDungeon, foundFloor, areas = dungeon.id, floorID, room.areas
+                    end
                 end
+            end
+        end
+    end
+    if foundFloor then return foundDungeon, foundFloor, areas end
+    -- A name shared with a multi-floor instance cannot identify its first floor.
+    for _, dungeon in ipairs(candidates) do
+        local single = #dungeon.floorIDs == 1
+        local instanceName = U.LocalizedName and U.LocalizedName(dungeon) or dungeon.name
+        for _, floorID in ipairs(dungeon.floorIDs) do
+            local floor = self.data.floors[floorID]
+            local name = floor and (U.LocalizedName and U.LocalizedName(floor) or floor.name)
+            if (name == subzone and name ~= instanceName) or (single and instanceName == subzone) then
+                if foundFloor then return end
+                foundDungeon, foundFloor = dungeon.id, floorID
             end
         end
     end
@@ -140,7 +174,7 @@ function Position:FindWorldFloor(candidates, world)
         for _, floorID in ipairs(dungeon.floorIDs) do
             local x, y = self:Project(floorID, world.north, world.west)
             if Inside(x, y) then
-                if foundFloor and (foundFloor ~= floorID or foundDungeon ~= dungeon.id) then return end
+                if foundFloor and (foundFloor ~= floorID or foundDungeon ~= dungeon.id) then return nil, nil, true end
                 foundDungeon, foundFloor = dungeon.id, floorID
             end
         end
@@ -148,37 +182,83 @@ function Position:FindWorldFloor(candidates, world)
     return foundDungeon, foundFloor
 end
 
+local function InSections(self, world, floorID, areas)
+    local x, y = self:Project(floorID, world.north, world.west)
+    if not Inside(x, y) then return false end
+    for _, box in ipairs(areas) do
+        if math.abs(x - box[1]) <= box[3] / 2 and math.abs(y - box[2]) <= box[4] / 2 then return true end
+    end
+    return false
+end
+
+-- The temple map extends past its rooms. A point above a mapped temple
+-- room still needs a specific room name or a native floor ID.
+local function OverlapsRoom(self, dungeon, world)
+    for _, room in ipairs(dungeon.rooms) do
+        local floorID = room.floorIDs[1]
+        if floorID ~= dungeon.courtyard.floorID and room.areas and InSections(self, world, floorID, room.areas) then return true end
+    end
+    return false
+end
+
 -- A sample can identify the actual instance even when its floor/position is
 -- unavailable. It is safe to reuse this exact sample during one display update.
 function Position:Locate()
     if not Enabled(true) then return nil, T("Player display is disabled.") end
     self:ReadLocale()
-    local ok, _, instanceType, _, _, _, _, _, instanceID = Read(GetInstanceInfo)
+    local ok, instanceName, instanceType, _, _, _, _, _, instanceID = Read(GetInstanceInfo)
     if not ok or (Text(instanceType) ~= "party" and Text(instanceType) ~= "raid" and Text(instanceType) ~= "scenario")
         or not ID(instanceID) then
         self.lastSample = nil
         return nil, T("You are not in a supported instance.")
     end
     local candidates = self.byInstance[instanceID] or {}
+    if candidates[1] and candidates[1].outdoorsOnly then
+        local known, outside = Read(IsOutdoors)
+        if not known or not Public(outside) or outside ~= true then
+            self.lastSample = nil
+            return nil, T("No map image is available for this floor.")
+        end
+    end
     local got, mapID = Read(C_Map and C_Map.GetBestMapForUnit, "player")
     mapID = got and ID(mapID) and mapID or nil
-    local world,restricted = self:ReadWorld(instanceID,mapID)
-    local gotName,subzone=Read(GetSubZoneText)
-    subzone=gotName and Text(subzone) or nil
+    local world,restricted,worldDungeon,worldFloor = self:ReadWorld(instanceID,mapID)
+    if world and world.playerMapID then mapID=world.playerMapID end
+    local subzone = self:RoomName()
+    local dungeon = #candidates == 1 and candidates[1]
+    local zoneOnly = dungeon and subzone and subzone ~= "" and
+        (subzone == Text(instanceName) or subzone == dungeon.name or subzone == dungeon.nameDE)
     local dungeonID, floorID = self:FindNativeFloor(candidates, mapID)
     local evidence = floorID and "native-map" or nil
-    if not floorID then
-        dungeonID, floorID = self:FindRoomFloor(candidates,subzone)
-        evidence = floorID and "subzone" or nil
+    local areas
+    if not floorID or not world then
+        local wing, floor, sections = self:FindRoomFloor(candidates,subzone,floorID)
+        if zoneOnly and not sections then
+            local read, area = Read(GetAreaText)
+            if read and Text(area) and area ~= subzone then
+                local id, level, bounds = self:FindRoomFloor(candidates,area,floorID)
+                if bounds then
+                    wing, floor, sections = id, level, bounds
+                    subzone, zoneOnly = area, false
+                end
+            end
+        end
+        if not floorID and floor then dungeonID, floorID, evidence = wing, floor, "subzone" end
+        if wing == dungeonID and floor == floorID then areas = sections end
     end
     if not floorID then
-        dungeonID, floorID = self:FindWorldFloor(candidates, world)
+        dungeonID, floorID = worldDungeon, worldFloor
         evidence = floorID and "world-bounds" or nil
     end
     if not floorID and #candidates==1 and #candidates[1].floorIDs==1 then
         dungeonID,floorID,evidence=candidates[1].id,candidates[1].floorIDs[1],"single-floor"
     end
-    local sample = {instanceID = instanceID, mapID = mapID, world = world, subzone=subzone, restricted=restricted,
+    local yard = zoneOnly and dungeon.courtyard
+    if yard and world and not floorID and InSections(self, world, yard.floorID, yard.areas)
+        and not OverlapsRoom(self, dungeon, world) then
+        dungeonID, floorID, evidence = dungeon.id, yard.floorID, "courtyard"
+    end
+    local sample = {instanceID = instanceID, mapID = mapID, world = world, subzone=subzone, areas=areas, restricted=restricted,
         dungeonID = dungeonID or (#candidates == 1 and candidates[1].id or nil),
         floorID = floorID, floorEvidence = evidence, source = evidence or "unknown"}
     self.lastSample = sample
@@ -211,7 +291,9 @@ function Position:ReadMapWorld(instanceID,mapID)
     if restricted then return nil,true end
     if not Inside(u,v) or (u==0 and v==0) then return end
     local id,north,west=self:MapToWorld(mapID,u,v)
-    if id==instanceID then return {north=north,west=west,instanceID=id,source="C_Map.GetPlayerMapPosition"} end
+    if id==instanceID then
+        return OnMappedFloor(self, {north=north,west=west,instanceID=id,playerMapID=mapID,source="C_Map.GetPlayerMapPosition"})
+    end
 end
 
 function Position:ProjectMapPoint(floorID, mapID, x, y)

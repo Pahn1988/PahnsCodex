@@ -4,9 +4,6 @@ local Window = {page = 1}
 PC:RegisterModule("CooldownWindow", Window)
 
 local WIDTH, HEADER, ROW, PER_PAGE = 244, 22, 30, 4
-local anchors = {TOPLEFT=true, TOP=true, TOPRIGHT=true, LEFT=true, CENTER=true, RIGHT=true,
-    BOTTOMLEFT=true, BOTTOM=true, BOTTOMRIGHT=true}
-
 local function tick(frame, elapsed)
     frame.elapsed = frame.elapsed + elapsed
     if frame.elapsed >= 1 then
@@ -50,36 +47,12 @@ function Window:Build()
     local frame = CreateFrame("Frame", "PahnsCodexCooldownWindow", UIParent)
     self.frame = frame
     frame:SetSize(WIDTH, HEADER + ROW)
-    frame:SetMovable(true)
-    frame:SetClampedToScreen(true)
-    local pos = PC.db.cooldownWindowPosition
-    if type(pos) == "table" and anchors[pos.point] and anchors[pos.relativePoint]
-        and U.IsNumber(pos.x) and U.IsNumber(pos.y) then
-        frame:SetPoint(pos.point, UIParent, pos.relativePoint, pos.x, pos.y)
-    else
-        frame:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 25, -180)
-    end
     frame.elapsed = 0
     local header = CreateFrame("Frame", nil, frame)
     self.header = header
     header:SetPoint("TOPLEFT")
     header:SetSize(WIDTH - 44, HEADER)
-    header:EnableMouse(true)
-    header:RegisterForDrag("LeftButton")
-    header:SetScript("OnDragStart", function()
-        if not PC:IsCombat() then frame:StartMoving(); self.moving = true end
-    end)
-    local function stopMoving()
-        if not self.moving then return end
-        self.moving = nil
-        frame:StopMovingOrSizing()
-        local point, _, relativePoint, x, y = frame:GetPoint()
-        if anchors[point] and anchors[relativePoint] and U.IsNumber(x) and U.IsNumber(y) then
-            PC.db.cooldownWindowPosition = {point=point, relativePoint=relativePoint, x=x, y=y}
-        end
-    end
-    header:SetScript("OnDragStop", stopMoving)
-    frame:SetScript("OnHide", stopMoving)
+    U.MakeDraggable(frame, header, "cooldownWindowPosition", -180)
     local title = header:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     title:SetAllPoints(header)
     title:SetJustifyH("LEFT")

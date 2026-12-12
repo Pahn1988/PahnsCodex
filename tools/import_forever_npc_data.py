@@ -17,7 +17,7 @@ from import_dungeon_data import lua_value
 
 ROOT=Path(__file__).resolve().parents[1]
 MANIFEST=Path('tools/forever_npc_manifest.json')
-OUTPUT=Path('PahnsCodex/Data/ForeverNPCs.lua')
+OUTPUT=Path('tools/reference_forever_npcs.lua')
 
 
 def positive(value):

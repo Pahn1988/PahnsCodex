@@ -22,13 +22,10 @@ local ICONS = {
     boss = "Interface\\TargetingFrame\\UI-TargetingFrame-Skull",
 }
 
-local function read(fn, ...)
-    if type(fn) ~= "function" then return false end
-    return pcall(fn, ...)
-end
+local read = U.Read
 
-local function public(value) return U.IsPublic(value) end
-local function number(value) return U.IsNumber(value) end
+local public = U.IsPublic
+local number = U.IsNumber
 local function text(value) return public(value) and type(value) == "string" and value or nil end
 local function id(value) return number(value) and value > 0 and value % 1 == 0 and value or nil end
 local function feature(key)

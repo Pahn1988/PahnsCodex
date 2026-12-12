@@ -278,8 +278,8 @@ do
         if entrance then eq(state.mapOpened,entrance.mapID,"Entrance opens the existing native zone map")end
         eq(state.calls,0,"floor and Entrance buttons create no waypoint")
     end
-    eq(instances,41,"all supported dungeons and raids are exercised")
-    eq(floors,88,"all supported dungeon and raid floors are exercised")
+    eq(instances,43,"all supported dungeons and raids are exercised")
+    eq(floors,90,"all supported dungeon and raid floors are exercised")
     eq(#state.errors,0,"complete instance-button sweep has no callback errors")
     scenarios=scenarios+1
 end
@@ -317,9 +317,9 @@ do
         check(guide:Open(id),"new raid's loot view opens")
         local art,crop,floorID=guide:GetInstanceArt(PC.Dungeons:Get(id))
         eq(art,id=="barrowdeeps" and 7963774 or 7963778,"new raid uses its exact original client loading screen")
-        check(crop and not floorID,"raid art does not invent a map floor")
+        check(crop and floorID==PC.Dungeons:Get(id).floorIDs[1],"art and raid map match")
         eq(#guide.bosses,count,"only documented raid bosses are listed")
-        check(not guide.mapButton:IsEnabled(),"unknown raid map remains unavailable")
+        local placed=0
         for _,boss in ipairs(guide.bosses)do
             check(guide:SelectBoss(boss),"each documented raid boss can be selected")
             local reference=guide:GetReference(id,boss)
@@ -331,9 +331,16 @@ do
                 check(not items[item.itemID],"raid loot is not duplicated")
                 items[item.itemID]=true
             end
-            check(boss.x==nil and boss.floorID==nil,"raid loot adds no guessed boss position")
+            if boss.floorID then
+                placed=placed+1
+                check(boss.floorID==floorID and guide.mapButton:IsEnabled(),"raid encounter uses its mapped floor")
+            else
+                check(id=="hyjalsummit" and not boss.x and not guide.mapButton:IsEnabled(),"indoor boss never links to the outdoor map")
+            end
         end
-        check(not PC.DungeonMap:OpenDungeon(id),"unavailable raid map does not open a stale dungeon image")
+        eq(placed,id=="barrowdeeps" and 5 or 8,"boss positions on client tiles")
+        check(PC.DungeonMap:OpenDungeon(id) and PC.Dungeons.selectedID==id,"the selected raid map opens")
+        WorldMapFrame:Hide()
     end
     check(guide:Open("onyxia"),"Onyxia's updated loot opens")
     eq(#guide.loot,23,"Onyxia shows its current specific loot")
@@ -346,4 +353,4 @@ do
     scenarios=scenarios+1
 end
 
-print(string.format("Full review: %d scenarios, 550 zone/filter changes, 41 mapped instances / 88 floors, %d assertions passed",scenarios,checks))
+print(string.format("Full review: %d scenarios, 550 zone/filter changes, 43 mapped instances / 90 floors, %d assertions passed",scenarios,checks))

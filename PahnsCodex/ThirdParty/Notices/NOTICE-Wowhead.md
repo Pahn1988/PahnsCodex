@@ -49,13 +49,4 @@ To verify extraction against the exact originally reviewed page bytes:
 
     python3 tools/import_wowhead_supplement.py --source /path/to/reviewed-pages --check
 
-Live UI behavior and availability in the user's installed game client remain
-separate tests; adding data does not establish that an unrelated display or
-navigation bug is fixed.
-
-In Beta 22, exact reviewed quest/entity/map relationships are accepted as
-confirmed source facts independently of a PahnsCodex player capture. The importer
-compares against the installed quest base so positions retained only in offline
-references cannot suppress reviewed replacements. This admits 1,570 source
-positions for 13 quests, without promoting the unrelated old reference catalog
-or asserting that every objective has a known position.
+The importer compares new quest positions against the installed dataset. This adds 1,570 positions for 13 quests. Positions found only in the offline reference data do not suppress those additions.

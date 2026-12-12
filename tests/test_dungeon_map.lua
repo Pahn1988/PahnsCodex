@@ -124,6 +124,7 @@ local function setup(settings, options)
     native.AddDataProvider,native.RemoveDataProvider,native.RemoveAllPinsByTemplate = forbidden,forbidden,forbidden
     local PC={db={enableDungeons=true,dungeonMapButton=true,enableMapTools=false},Util={}}
     for key,value in pairs(settings or {}) do PC.db[key]=value end
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     function PC.Util.IsPublic(value) return value ~= SECRET end
     function PC.Util.IsNumber(value) return value~=SECRET and type(value)=="number" and value==value and value~=math.huge and value~=-math.huge end
     function PC.Util.Text(value, fallback) return value~=SECRET and type(value)=="string" and value or fallback or "" end

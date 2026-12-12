@@ -81,6 +81,7 @@ local function setup()
     C_CVar = {SetCVar = SetCVar}
     SetNamePlateFriendlySize = function() error("native nameplate layout must not be changed") end
     local PC = {db={showNPCIcons=true},Util={}}
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic=function(value) return value ~= SECRET end
     PC.Util.IsNumber=function(value) return value ~= SECRET and type(value)=="number" and value==value and value~=math.huge and value~=-math.huge end
     function PC:RegisterModule(name, module) self[name]=module end

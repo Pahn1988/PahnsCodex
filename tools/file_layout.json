@@ -25,7 +25,6 @@
   "Navigation.lua": "Navigation/Navigation.lua",
   "Waypoints.lua": "Navigation/Waypoints.lua",
   "MapPins.xml": "Map/MapPins.xml",
-  "Data/Journal.lua": "Data/DungeonGuide.lua",
   "ThirdParty/NOTICE-Wowhead.md": "ThirdParty/Notices/NOTICE-Wowhead.md",
   "ThirdParty/NOTICE-Zones.md": "ThirdParty/Notices/NOTICE-Zones.md",
   "ThirdParty/NOTICE-GuideArt.md": "ThirdParty/Notices/NOTICE-GuideArt.md",

@@ -11,15 +11,12 @@ local function Enabled()
     return PC.db and PC.db.revealFog == true
 end
 
-local function Public(value) return U.IsPublic(value) end
-local function Number(value) return U.IsNumber(value) end
+local Public = U.IsPublic
+local Number = U.IsNumber
 local function Integer(value) return Number(value) and value % 1 == 0 end
 local function Table(value) return Public(value) and type(value) == "table" end
 local function Usable(frame) return frame and (not frame.IsForbidden or not frame:IsForbidden()) end
-local function Read(method, ...)
-    if type(method) ~= "function" then return false end
-    return pcall(method, ...)
-end
+local Read = U.Read
 
 local function Visible(map)
     if not Usable(map) then return false end

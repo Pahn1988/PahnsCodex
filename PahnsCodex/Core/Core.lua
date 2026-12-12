@@ -2,7 +2,7 @@ local addonName, PC = ...
 local T = PC.Translate or function(text) return text end
 
 PC.name = "PahnsCodex"
-PC.version = "1.0.4"
+PC.version = "1.0.5"
 PC.title = PC.name .. " " .. PC.version
 PC.modules = {}
 PC.events = {}
@@ -11,13 +11,29 @@ PC.errors = {}
 PC.Util = {}
 
 local U = PC.Util
-local unpack = unpack or table.unpack
+
+function U.Read(fn, ...)
+    if type(fn) ~= "function" then return false end
+    return pcall(fn, ...)
+end
 
 function U.IsPublic(value)
-    if type(issecretvalue) == "function" and issecretvalue(value) then
-        return false
+    if issecretvalue and issecretvalue(value) then return false end
+    -- A public table reference can still have restricted contents.
+    if type(value) == "table" then
+        if issecrettable and issecrettable(value) then return false end
+        if canaccesstable and not canaccesstable(value) then return false end
     end
     return true
+end
+
+function U.NPCID(guid)
+    if not U.IsPublic(guid) or type(guid) ~= "string" then return end
+    local kind, id = guid:match("^([^-]+)%-[^-]+%-[^-]+%-[^-]+%-[^-]+%-(%d+)%-")
+    if kind == "Creature" or kind == "Vehicle" then
+        id = tonumber(id)
+        if U.IsInteger(id) and id > 0 then return id end
+    end
 end
 
 function U.IsNumber(value)
@@ -88,6 +104,38 @@ function U.CleanLabel(value, fallback)
     return value
 end
 
+local anchors = {TOPLEFT=true, TOP=true, TOPRIGHT=true, LEFT=true, CENTER=true, RIGHT=true,
+    BOTTOMLEFT=true, BOTTOM=true, BOTTOMRIGHT=true}
+
+function U.MakeDraggable(frame, header, key, yOffset)
+    local moving
+    frame:SetMovable(true)
+    frame:SetClampedToScreen(true)
+    local pos = PC.db[key]
+    if type(pos) == "table" and anchors[pos.point] and anchors[pos.relativePoint]
+        and U.IsNumber(pos.x) and U.IsNumber(pos.y) then
+        frame:SetPoint(pos.point, UIParent, pos.relativePoint, pos.x, pos.y)
+    else
+        frame:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 25, yOffset)
+    end
+    header:EnableMouse(true)
+    header:RegisterForDrag("LeftButton")
+    header:SetScript("OnDragStart", function()
+        if not PC:IsCombat() then frame:StartMoving(); moving = true end
+    end)
+    local function stopMoving()
+        if not moving then return end
+        moving = nil
+        frame:StopMovingOrSizing()
+        local point, _, relativePoint, x, y = frame:GetPoint()
+        if anchors[point] and anchors[relativePoint] and U.IsNumber(x) and U.IsNumber(y) then
+            PC.db[key] = {point=point, relativePoint=relativePoint, x=x, y=y}
+        end
+    end
+    header:SetScript("OnDragStop", stopMoving)
+    frame:SetScript("OnHide", stopMoving)
+end
+
 function PC:IsCombat()
     return type(InCombatLockdown) == "function" and InCombatLockdown() and true or false
 end
@@ -103,9 +151,22 @@ function PC:IsConfirmedRecord(record)
         and (record.confirmed==true or record.confirmed~=false and record.reference~=true and record.isReference~=true)
 end
 
-local sourceSettings={vendor="showVendorSources",trainer="showTrainerSources",drop="showDropSources",quest="showQuestSources",object="showObjectSources",container="showObjectSources"}
+PC.professionIDs = {129, 164, 165, 171, 182, 185, 186, 197, 202, 333, 356, 393, 755, 773}
+local sourceSettings = {
+    vendor = "showVendorSources", trainer = "showTrainerSources", drop = "showDropSources",
+    quest = "showQuestSources", object = "showObjectSources", container = "showObjectSources",
+}
+
+function PC:IsSourceSetting(key)
+    for _, setting in pairs(sourceSettings) do
+        if key == setting then return true end
+    end
+    return false
+end
+
 function PC:IsSourceEnabled(kind)
-    return self:IsFeatureEnabled("enableProfessions") and self:IsFeatureEnabled(sourceSettings[kind])
+    local setting = sourceSettings[kind]
+    return setting ~= nil and self:IsFeatureEnabled("enableProfessions") and self:IsFeatureEnabled(setting)
 end
 
 function PC:IsInInstance()
@@ -135,8 +196,8 @@ end
 function PC:RegisterEvent(event, callback)
     if type(event) ~= "string" or type(callback) ~= "function" then return false end
     if not self.events[event] then
-        local ok = pcall(self.eventFrame.RegisterEvent, self.eventFrame, event)
-        if not ok then return false end
+        local ok, registered = pcall(self.eventFrame.RegisterEvent, self.eventFrame, event)
+        if not ok or not U.IsPublic(registered) or registered == false then return false end
         self.events[event] = {}
     end
     table.insert(self.events[event], callback)
@@ -178,6 +239,8 @@ local defaults = {
     showQuestSources = true,
     showObjectSources = true,
     showDungeonBosses = true,
+    pulseRareBosses = true,
+    showRareWindow = false,
     showDungeonJournal = true,
     showDungeonRoutes = false,
     showDungeonPlayer = true,
@@ -308,7 +371,7 @@ function PC:InitializeDatabase()
     end
     if not U.IsNumber(saved.settings.minimapButtonAngle) then saved.settings.minimapButtonAngle=225 end
     saved.settings.minimapButtonAngle=saved.settings.minimapButtonAngle%360
-    -- Enable the darker unexplored overlay once for profiles predating Beta 4.
+    -- Migrate the old unexplored-area setting once per profile.
     if saved.fogPresentationVersion~=1 then
         saved.settings.revealFog=true
         saved.fogPresentationVersion=1

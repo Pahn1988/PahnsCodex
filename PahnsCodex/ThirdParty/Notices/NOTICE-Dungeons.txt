@@ -1,5 +1,24 @@
-Supplemental dungeon entrance and access references
-=================================================
+Dungeon maps, rooms and entrances
+=================================
+
+ForeverDungeonRoutes, Copyright (c) 2026 Checkov23
+The room bounds from Rooms.lua and Pictures.lua for the first 41 maps use the
+MIT revision credited in Data/Dungeons.lua.
+
+ForeverDungeonRoutes 1.7.0, Copyright (c) 2026 Checkov23, GPL-3.0-or-later
+https://github.com/Checkov23/ForeverDungeonRoutes/tree/10e1ba4c2b507617440a3b0a7f52ecd519f7766a/ForeverDungeonRoutes/Data
+Minimaps.lua, Pictures.lua, Entrances.lua and DefaultRoutes.lua supply minimap
+tile IDs, placement, room bounds, entrances and selected boss locations for
+The Barrow Deeps and outdoor Hyjal Summit. PahnsCodex uses the game's own
+tiles and converts the bounds to map coordinates. See ../../LICENSE for GPLv3.
+
+The Drowned City
+
+The courtyard outlines in tools/dungeon_supplement.json are approximate
+walkway bounds fitted to the in-game minimap and first-floor layout.
+They are separate from the named rooms in the source data.
+
+Supplemental references
 
 The reproducible numerical input is tools/dungeon_supplement.json in the full
 source project. Its file hash and source revisions are retained in
@@ -47,14 +66,9 @@ Map pictures use references to original files installed in the game client.
 No artwork is distributed, and no artist-drawn replacement map is used. A floor
 without a verified original-client image remains explicitly unavailable.
 
-Beta 23 display correction (2026-12-01)
--------------------------------------
-All 42 existing entrance/access map bindings retain exactly their previous
-coordinates. Current published source facts are accepted independently of a
-personal PahnsCodex capture. The retained raw reference flags describe provenance;
-reviewed sources in dungeon_supplement.json may supply displayed fallback facts.
-Explicitly unconfirmed or unreviewed sources remain excluded. An approach stays
-labeled access and is never relabeled a precise portal coordinate.
+Entrance locations
+------------------
+The 42 entrance and access points retain their source coordinates. The map can use a reviewed location from tools/dungeon_supplement.json when the client supplies none. Access points identify an approach to a dungeon and may be outside the portal.
 
 Public native GetDungeonEntrancesForMap results take precedence, with exact
 GetInstanceForGameMap identity binding. Existing native pins, click handlers,

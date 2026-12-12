@@ -1203,16 +1203,6 @@
       "line": 129
     }
   ],
-  "Navigation is in use. Choose My position to resume.": [
-    {
-      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
-      "line": 185
-    },
-    {
-      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
-      "line": 629
-    }
-  ],
   "Navigation state is unavailable.": [
     {
       "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
@@ -2789,7 +2779,7 @@
       "line": 861
     }
   ],
-  "Estimate position from visible markers (test)": [
+  "Use navigation for my position": [
     {
       "file": "PahnsCodex/Core/UI.lua",
       "line": 52
@@ -2847,7 +2837,7 @@
       "line": 557
     }
   ],
-  "WoW blocked an action. Marker test stopped.": [
+  "WoW blocked an action. Position tracking stopped.": [
     {
       "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
       "line": 190
@@ -2891,7 +2881,7 @@
       "line": 404
     }
   ],
-  "Choose My position on the dungeon map. Estimation needs idle navigation and stops in combat or when you close the map.": [
+  "While the map is open, quest guidance pauses briefly. Waypoints take priority. Turn the camera if no marker appears.": [
     {
       "file": "PahnsCodex/Core/UI.lua",
       "line": 884
@@ -3009,6 +2999,76 @@
     {
       "file": "PahnsCodex/Core/UI.lua",
       "line": 932
+    }
+  ],
+  "Pulse the ring around visible rare bosses": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 48
+    }
+  ],
+  "Show rare boss window": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 49
+    }
+  ],
+  "In sight": [
+    {
+      "file": "PahnsCodex/Dungeons/Rares.lua",
+      "line": 8
+    }
+  ],
+  "Seen earlier": [
+    {
+      "file": "PahnsCodex/Dungeons/Rares.lua",
+      "line": 9
+    }
+  ],
+  "Not available": [
+    {
+      "file": "PahnsCodex/Dungeons/Rares.lua",
+      "line": 11
+    }
+  ],
+  "Rare boss": [
+    {
+      "file": "PahnsCodex/Dungeons/Rares.lua",
+      "line": 49
+    }
+  ],
+  "Rare bosses": [
+    {
+      "file": "PahnsCodex/Dungeons/Rares.lua",
+      "line": 110
+    }
+  ],
+  "Left-drag to move": [
+    {
+      "file": "PahnsCodex/Dungeons/Rares.lua",
+      "line": 102
+    }
+  ],
+  "Position estimate paused during navigation.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 161
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 184
+    }
+  ],
+  "Position estimate paused during quest navigation.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 181
+    }
+  ],
+  "Position estimate paused while tracking a waypoint.": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
+      "line": 183
     }
   ]
 }

@@ -108,11 +108,11 @@ local function equations(samples,p,normal,g)
             -- The public map API gives no elevation. Eliminate it from
             -- the two perspective equations to get one horizontal bearing.
             if a<.005 then return end
-            local u,g=b/a,f*cp-s.y*sp
-            ex,ey=s.x-g*u,0
+            local u,scale=b/a,f*cp-s.y*sp
+            ex,ey=s.x-scale*u,0
             if normal then
-                j[1],j[2],j[3]=g/a*(u*cy-sy),g/a*(u*sy+cy),0
-                j[4],j[5],j[6]=g*(1+u*u),(-f*sp-s.y*cp)*u,cp*u
+                j[1],j[2],j[3]=scale/a*(u*cy-sy),scale/a*(u*sy+cy),0
+                j[4],j[5],j[6]=scale*(1+u*u),(-f*sp-s.y*cp)*u,cp*u
                 for c=1,6 do k[c]=0 end
             end
         end
@@ -154,14 +154,19 @@ function Fit:Solve(samples,seed,aspect,zoom,prior)
     local count=#samples
     if count<4 or count>7 then return end
     local heights,clamped,g=0,0
+    local bottom,highest=0,-1
     for _,s in ipairs(samples) do
+        highest=math.max(highest,s.y)
         if s.anchor.z then heights=heights+1 end
         if s.clamped then
             local nextG=s.geometry
             if not nextG or g and (g.focal~=nextG.focal or g.margin~=nextG.margin or g.aspect~=nextG.aspect) then return end
             clamped,g=clamped+1,nextG
+            if s.y <= g.margin - 1 + .001 then bottom=bottom+1 end
         end
     end
+    -- Nearly collinear pins below the horizon can fit two distant positions.
+    if bottom>=count-1 and highest<0 then return end
     if clamped>0 and (not g or heights~=count) then return end
     local dof=count+heights-clamped-(g and 5 or heights>0 and 6 or 5)
     if dof<2 then return end
@@ -171,9 +176,9 @@ function Fit:Solve(samples,seed,aspect,zoom,prior)
         if g then p[6]=g.focal end
     elseif g then
         local best
-        for _,pitch in ipairs({-1,-.55,-.2,.2}) do
-            for step=0,11 do
-                local candidate={seed.north*.001,seed.west*.001,0,step*math.pi/6,pitch,g.focal}
+        for _,pitch in ipairs({-1,-.75,-.5,-.25,0,.25}) do
+            for step=0,23 do
+                local candidate={seed.north*.001,seed.west*.001,0,step*math.pi/12,pitch,g.focal}
                 local cost=edgeEquations(samples,candidate,nil,g)
                 if cost and (not best or cost<best) then p,best=candidate,cost end
             end
@@ -194,7 +199,7 @@ function Fit:Solve(samples,seed,aspect,zoom,prior)
     end
     local m={{},{},{},{},{},{}}
     local trial={}
-    for iter=1,12 do
+    for iter=1,16 do
         for i=1,6 do
             for j=1,9 do m[i][j]=0 end
         end
@@ -209,7 +214,7 @@ function Fit:Solve(samples,seed,aspect,zoom,prior)
         if magnitude<1e-6 then
             local residual=sqrt(cost/dof)
             local error=1000*math.max(.000005,residual)*sqrt(sensitivity)
-            if not (peak<.000004 and error<8) then return end
+            if not (peak<.000004 and error<5) then return end
             -- Project from the camera towards its look-at point. Camera
             -- collision and offsets can shift the player relative to it.
             local range=zoom*cos(p[5])

@@ -185,6 +185,7 @@ local function setup(settings,options)
     for _,key in ipairs(display)do PC.db[key]=key~="quietView"and key~="showSources"end
     for _,key in ipairs(sources)do PC.db[key]=true end
     for key,value in pairs(settings or{})do PC.db[key]=value end
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     function PC.Util.IsPublic(value)return value~=SECRET end
     if options.highPins then
         function PC.Util.MapOverlayLevel(frame,offset)

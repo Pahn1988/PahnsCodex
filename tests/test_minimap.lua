@@ -70,6 +70,7 @@ local function setup()
     C_Timer={After=function(_,callback) s.timers[#s.timers+1]=callback end}
     GameTooltip=nil
     local PC={db={showMinimapPins=true,showPins=true,showQuests=true,showSources=true,quietView=false},Util={}}
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic=function(value) return value~=SECRET end
     PC.Util.IsNumber=function(value) return value~=SECRET and type(value)=="number" and value==value and value~=math.huge and value~=-math.huge end
     function PC:RegisterModule(name,module) self[name]=module end

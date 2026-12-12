@@ -1,6 +1,6 @@
 # Forever NPC display and observed loot facts
 
-`Data/ForeverNPCs.lua` supplements existing boss references with numeric display
+The development file `tools/reference_forever_npcs.lua` contains numeric display
 and item IDs read from the exact NPC pages at
 `https://www.wowhead.com/forever/npc={npcID}` on 29 November 2026.
 

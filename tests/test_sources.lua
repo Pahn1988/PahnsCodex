@@ -72,6 +72,7 @@ local function setup(saved,settings)
     BuyMerchantItem = function() error("must never buy automatically") end
     GameTooltip, TooltipDataProcessor = nil, nil
     local PC = { db = settings or { showSourceTooltips = true,recipeDisplayMode="all" }, char = saved or {}, Util = {} }
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic = function(value) return value ~= SECRET end
     PC.Util.IsNumber = function(value) return value ~= SECRET and type(value) == "number"
         and value == value and value ~= math.huge and value ~= -math.huge end

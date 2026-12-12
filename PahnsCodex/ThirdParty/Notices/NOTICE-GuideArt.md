@@ -24,14 +24,11 @@ preserves the artwork aspect ratio instead of stretching square portraits.
 Upper/lower Blackrock Spire, Dire Maul wings and Scarlet Monastery wings use
 that actual original instance's shared LFG image, not an invented wing image.
 
-Beta 15 adds independently verified loading-screen resources for all nine new
-Forever instances (see below). Their exact first-floor references remain a
-fallback if the installed client cannot resolve its scene. No unrelated arena,
-other dungeon scenery or custom replacement picture is assigned.
+The guide uses Blizzard’s loading screens for 11 Forever instances. Where available, a thumbnail of the first floor serves as a fallback.
 
 ## Creature display references
 
-Beta 12 additionally asks the installed native dungeonfinder for its own
+The guide also queries the installed Dungeon Finder for its
 instance artwork when a verified static scenic card is absent. Discovery is
 read-only, limited to 512 choices, cached during the explicit catalogue view,
 and requires the same instance name. Conflicting same-name pictures are not
@@ -41,12 +38,8 @@ come from `C_LFGInfo.GetAllEntriesForCategory(LE_LFG_CATEGORY_LFD)` or the legac
 `GetLFDChoiceOrder`. These public API contracts were checked in Gethe's
 `wow-ui-source`, `forever` commit `d9c22e32cb240afb82bb2ecefbb78ef935333f59`.
 No native selection, queue, filters or windows are changed to discover art.
-Static native loading-screen references now cover all nine new instances;
-original-map thumbnails remain a fallback if the installed resource is missing.
 
-Exact current Forever NPC-page model facts in `Data/ForeverNPCs.lua` now
-supplement and take priority over historical display references for the same
-established NPC identity. Native encounter display facts retain priority.
+The guide prefers native encounter display IDs, followed by confirmed Forever NPC IDs from `Data/GuideSupplement.lua`. The original NPC records are in `tools/reference_forever_npcs.lua`.
 Their separate source guards, observed-drop limits and provenance are in
 `NOTICE-ForeverNPCs.md`; no new image or model bytes are distributed.
 
@@ -100,9 +93,9 @@ The input journal identities and dungeon/floor references are the existing
 PahnsCodex generated files. If those identities change, regenerate this output
 from the same reviewed sources before checking it.
 
-## Original Forever loading screens (Beta 15)
+## Dungeon loading screens
 
-All nine exact instance/FileDataID bindings are recorded in
+The nine dungeon bindings are recorded in
 `tools/native_loading_art_manifest.json`. This includes The Hall of Thanes
 (3065, 7963781, native Old Ironforge), The Drowned City (2970, 7963741),
 Krol'dok Stronghold (3039, 7963780), Alcaz Prison (2994, 7963734),
@@ -115,8 +108,7 @@ The exact instance-to-art association was cross-checked against the extracted
 client dataset at `https://forever.rexas.tools/api/dungeons?b=wowf`, build
 1.60.1.71139; only `id`, `name`, `art` fields are used. Its full-response hash
 and the listfile hash are in the manifest. The native BLP2 headers confirm
-2992 × 1684 pixels for each source. An internal-only image inspection confirmed
-the common letterbox bounds. PahnsCodex uses identical 174 × 96 rectangles,
+2992 × 1684 pixels for each source. The loading screens share the same letterbox bounds. PahnsCodex uses identical 174 × 96 rectangles,
 crops the letterboxes and center-fills while preserving the source aspect.
 
 Only numeric identifiers, bounds and factual provenance are shipped. No original
@@ -125,7 +117,7 @@ artwork are copied into either distribution. The real installed client must
 still confirm resource resolution and visual rendering.
 
 
-## New raid loading screens, 11 December 2026
+## Raid loading screens
 
 The existing native-art table now also binds The Barrow Deeps (game map 3052) to
 Blizzard FileDataID 7963774 and Hyjal Summit (game map 2981) to FileDataID 7963778.

@@ -9,10 +9,7 @@ PC:RegisterModule("Launcher", Launcher)
 local U = PC.Util
 local DEFAULT_ANGLE = 225
 
-local function Read(fn,...)
-    if type(fn)~="function" then return false end
-    return pcall(fn,...)
-end
+local Read = PC.Util.Read
 local function Usable(frame)
     if not U.IsPublic(frame) or not frame or (type(frame)~="table" and type(frame)~="userdata") then return false end
     if type(frame.IsForbidden)=="function" then

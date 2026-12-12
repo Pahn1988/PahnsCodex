@@ -21,6 +21,7 @@ local function setup(settings, realData)
     local events, callbacks = {}, {}
     local PC = {Util = {}, db = {enableDungeons = true, showDungeonPlayer = true}}
     for key, value in pairs(settings or {}) do PC.db[key] = value end
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic = function(value) return value ~= SECRET end
     PC.Util.IsNumber = function(value) return value ~= SECRET and type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge end
     function PC:RegisterModule(name, module) self[name] = module end
@@ -316,9 +317,9 @@ do
             for _, floorID in ipairs(room.floorIDs) do check(owned[floorID], "room references only its own dungeon floors") end
         end
     end
-    equal(floors, 88, "all real floors imported")
+    equal(floors, 90, "all real floors imported")
     equal(affine, 17, "rotated floor projections retained")
-    equal(rooms, 216, "all usable localized room facts retained")
+    equal(rooms, 230, "all usable localized room facts retained")
     scenarios = scenarios + 1
 end
 

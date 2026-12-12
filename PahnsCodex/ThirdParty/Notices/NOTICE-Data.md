@@ -1,7 +1,7 @@
 # Profession and class-training data
 
 PahnsCodex compiles the factual data described below into its own table format.
-The original license texts are included beside this notice. None of the upstream
+The original license texts are in `../Licenses/`. None of the upstream
 addons, communication modules, purchase actions, version checkers or UI code is
 required or loaded by PahnsCodex.
 
@@ -143,7 +143,7 @@ Historical observations never imply current stock. NPC "learnable" badges use
 confirmed evidence; generic historical class roles do not establish offers.
 No purchase, training, movement, combat action or chat transmission is automated.
 
-## Beta 21 display correction
+## Recipe visibility and training costs
 
 A valid Forever recipe record remains visible before this character's learned state is known. The normal view hides only positive learned evidence. Source availability, profession requirements and personal knowledge are independent facts.
 

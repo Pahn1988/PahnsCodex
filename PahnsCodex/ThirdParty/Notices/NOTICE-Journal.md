@@ -1,6 +1,6 @@
 # Boss, creature and loot references
 
-`Data/DungeonGuide.lua` contains a partial set of numeric boss-to-creature and
+`tools/reference_journal.lua` contains a partial set of numeric boss-to-creature and
 boss-to-item reference facts adapted from **AllTheThings**, Copyright (c) 2026
 AllTheThings WoW Addon, under the **MIT License**. Its exact license is retained
 in `../Licenses/AllTheThings-LICENSE.txt`; SHA-256:
@@ -84,27 +84,6 @@ group can supply shared encounter loot to a listed creature. The exact
 list; it is not applied to an entire instance. Group attribution is retained in
 `sourceCreatureIDs`, `sharedEncounterLoot` and/or `sharedSourceKeys`.
 
-The combined import covers **338 of 371 route-boss records across all 41
-instances**. There are **275 records with loot references**, **335 with a unique
-NPC ID**, and **1,234 distinct item IDs**. ATT supplies 277 records: 53 have
-matching numeric source IDs plus exact instance/boss names, 219 use exact NPC
-identity, four exact unique instance/boss names, and one is established solely
-by an explicit common-boss creature list. LibQuestDB adds 61 NPC-only records.
-The other 33 route-boss records remain unknown. Counts include repeated bosses
-in different route variants; an instance reference does not imply full coverage.
+The reference dataset covers 339 of 371 route entries across 41 instances. Of these, 276 include loot references, with 1,238 distinct item IDs. Counts include repeated bosses in different routes.
 
-The Beta 6 expansion adds 70 loot-bearing route rows and 395 distinct item IDs
-without importing different game versions or reactivating disabled source.
-For example, Oggleflint now receives the three active Forever references
-272996/272998/272999, and Deadmines and Upper Blackrock Spire have loot
-references for every route boss. Source files for Molten Core, Blackwing Lair,
-Zul'Gurub, AQ and Naxxramas that are inside long Lua comments remain excluded.
-The uncertain Onyxia item block also remains excluded. Disabled source alone
-does not establish whether a raid is currently available on the server, and
-older Classic loot is not promoted to confirmed Forever drops.
-
-All records are partial, unfiltered **references**, not PahnsCodex observations
-or guarantees about current Forever drops, chances, difficulty, class
-eligibility or item availability. An absent record or item does not mean a
-boss drops nothing. Native exact-target data takes priority where available.
-Creature IDs must never be passed to APIs expecting display IDs.
+This snapshot is used for imports and tests. The addon loads `Data/GuideSupplement.lua` for current portraits and drops. See [Guide sources](NOTICE-GuideSupplement.md) for the updated records.

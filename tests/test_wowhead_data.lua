@@ -4,6 +4,7 @@ local function check(value,message) assertions=assertions+1;assert(value,message
 local PC={Data={},Util={},db={},char={}}
 function PC:IsFeatureEnabled()return true end
 function PC:RegisterModule(name,module)self[name]=module end
+assert(loadfile("tests/core_fixture.lua"))(PC)
 function PC.Util.IsPublic()return true end
 function PC.Util.IsNumber(v)return type(v)=="number" and v==v and math.abs(v)<math.huge end
 assert(loadfile("PahnsCodex/Quests/QuestPoints.lua"))("PahnsCodex",PC)

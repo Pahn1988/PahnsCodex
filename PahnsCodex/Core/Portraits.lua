@@ -5,10 +5,7 @@ local U = PC.Util
 function Portraits:Initialize()
     -- Portrait surfaces are bound only when an actual guide/map row is shown.
 end
-local function read(fn, ...)
-    if type(fn) ~= "function" then return false end
-    return pcall(fn, ...)
-end
+local read = PC.Util.Read
 local function allowed()
     return not PC:IsCombat() and (not PC.IsFeatureEnabled or PC:IsFeatureEnabled("enableDungeons"))
 end

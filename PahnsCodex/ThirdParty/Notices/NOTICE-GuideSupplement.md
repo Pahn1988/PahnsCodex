@@ -1,70 +1,44 @@
-# Reviewed current Forever guide facts
+# Dungeon Guide sources
 
-The supplement contains exact current NPC identities and native display IDs, positive specific Normal-mode drop observations, and unambiguous active Forever AllTheThings boss/item relationships. Personal learned state, current stock and actual map coordinates remain separate evidence questions. A model pair alone never establishes loot or a location.
+The guide matches encounters to NPCs in the same instance. A portrait uses one member of a group. Loot shared by the encounter stays with the group unless the source identifies an individual boss. The guide leaves unknown locations blank.
 
-Numeric source facts, localized-name checks, per-file hashes, explicit encounter members, source keys and original source manifests are recorded in `tools/guide_supplement_facts.json`. `tools/guide_supplement_manifest.json` protects this reviewed snapshot. No source HTML, website code, guide paragraphs, model files or pictures are distributed.
+The source files, URLs, hashes and encounter assignments are listed in `tools/guide_supplement_facts.json`. Run `python3 tools/import_guide_supplement.py --check` to verify the generated data against the snapshot and its manifest.
 
-## Active loot evidence
+## AllTheThings
 
-All 40 current instance files were rechecked on 2026-12-11 at ATT revision b096ead001007447ea7ed005a765a0e10674da2d. The retained MIT license is `../Licenses/AllTheThings-LICENSE.txt`. Only an exact same-instance encounter/NPC relationship contributes items. The importer validates source identity, file hash, member subset and positive item union. Shared common drops require their explicit common source. Group-specific item evidence does not establish that each separate member drops every item. Explicit unconfirmed/isBounty relationships are withheld unless independently positively observed for that NPC. Disabled/commented source and Classic Era fallback are not current raid proof.
+The [Forever dungeon and raid data](https://github.com/ATTWoWAddon/AllTheThings/tree/8cdb0290d2e3604b20ea9a686392b4167c319eae/.contrib/.db/forever/dungeons%20%26%20raids) covers 40 files at revision `8cdb0290d2e3604b20ea9a686392b4167c319eae` (12 December 2026). See the [MIT license](../Licenses/AllTheThings-LICENSE.txt).
 
-## Additional current model facts
+The importer checks each file hash, encounter members and item IDs. It skips commented entries and Classic Era fallbacks. Unconfirmed and `isBounty` items require a second source. Loot lists reflect documented Normal drops and may be incomplete.
 
-Two numeric NPC/display pairs for Deathless Marrow (260202 / 142245) and Umbra (264172 / 144022) come from the explicit Forever TheDrownedCity section of AtlasLootClassic (Forever & Era Fix), HoliestWoW, v3.2.0-fix7, published 2026-12-02:
+- Onyxia has 23 direct drops, including three corrupted helm tokens. Mature Black Dragon Sinew (18705) and the old Tier 2 helmets are excluded.
+- Pristine Hide of the Beast (12731) requires Skinning 315. The guide lists it separately from boss drops.
+- The Ring of Law includes four items from Theldren. Eric the Swift in the Lost Dwarves encounter drops item 7453.
 
-https://www.curseforge.com/wow/addons/atlaslootclassic-forever-era-fix/files/9968394
+## Raid data
 
-Published archive SHA-256: 055412072796604c846e40e13a77b9684162a007e548c66b30ace0b1baaa16ef.
-Numeric data file SHA-256: b1713deda2b50a5c67e8eb29b509c7d9c7036343baad11d256b1f9d9ee008225.
-No AtlasLoot implementation, translated descriptions, wholesale tables or artwork is included. Only independently checked numeric game identifiers are transcribed. No Classic display fallback pairs are imported. The release identifies GPLv2 for its code, which is not copied. The corresponding loot comes independently from the active specific/common ATT sources above; localized NPC names/zone identities were cross-checked against the current Forever NPC tooltip records.
+[Blizzard Map DB2, build 1.60.1.71346](https://wago.tools/db2/Map?build=1.60.1.71346) supplies the game map IDs 3052 and 2981 and their English and German names. The [map references](NOTICE-Dungeons.txt) cover The Barrow Deeps and the outdoor section of Hyjal Summit.
 
-## Encounter identity
+As of 12 December 2026, The Barrow Deeps has 55 distinct items across five bosses and Hyjal Summit has 189 across thirteen encounters. The [AllTheThings changes](https://github.com/ATTWoWAddon/AllTheThings/compare/b096ead001007447ea7ed005a765a0e10674da2d...8cdb0290d2e3604b20ea9a686392b4167c319eae) and Wowhead Forever tooltips account for the latest additions, including [Lady Starsong's item 279488](https://www.wowhead.com/forever/item=279488) and [Mave Whisperwind's item 278407](https://www.wowhead.com/forever/item=278407).
 
-Group portraits represent a real member, without conflating the group with a single NPC. The Deathless Guardians encounter retains its original name, guards and arena point; its existing note already identifies Deathless Marrow, now linked as the primary creature for portrait and loot. Additional confirmed rare NPCs can appear in the existing Guide catalog without guessed floor or map points. Individual Sunken Temple dragons and Lady Illucia now use their own identities and drops. Duplicate common-source aliases are canonicalized.
+Wowhead Forever identifies Amethrax (278663, 279494), Well of Sorrow (278927), Vaelorian (278539), Sylvestris Dusksong (278547), Ancient of Decay (278216) and Kathris (278474). The [Hyjal loot guide](https://www.wowhead.com/forever/guide/raids/hyjal-summit/rewards-loot-item-levels) and item tooltips place 278259 and 278269 with Vaelorian in the Time-Lost Battalion. The [Council of Thorns](https://guildos.me/forever/raids/hyjal-summit/council-of-thorns?lang=en) and [Time-Lost Battalion](https://www.warcrafttavern.com/forever/guides/time-lost-battalion/) rosters place Basaltus with Vaelorian.
 
-The Butcher / The Baron (3355), Infurnus / Magmatus (3495), and Mana Elemental / Arcanic Enigma (3301) retain reviewed same-instance aliases. Theldren's four supported specific items are linked to the Ring of Law encounter. Item 7453 remains linked to Eric the Swift / Lost Dwarves.
+[The Hyjal update](https://github.com/ATTWoWAddon/AllTheThings/commit/39fe00a18a0b35aedc00a011e3ee999c2c41c3e1) assigns Shoulders of the First Priestess (279487) to Priestess of the Eclipse. Unsullied Owl Statuette (275985) is a Frost Elemental quest drop in The Barrow Deeps and is excluded from boss loot.
 
-The current audit covers 343 raw name/floor/extra associations across all 41 supported instances, with a confirmed portrait for each and positive current-source loot for 281. This is not a complete current loot catalog. The additional raid catalog now contains specific current-source loot for five Barrow Deeps bosses and thirteen Hyjal Summit encounters. These rows have no invented map floors, entrances or boss positions. Empty observations never prove that a boss drops nothing.
+## NPCs and portraits
 
-Regenerate with `python3 tools/import_guide_supplement.py`, or use `--check`.
+Wowhead Forever NPC records supply localized names and eighteen NPC/display ID pairs for raid portraits. Each hash covers the fields used from the environment-16 record. The Time-Lost Battalion portrait shows Vaelorian. Deathless Marrow represents the Deathless Guardians at their arena.
 
-The 9 December review withdraws Mature Black Dragon Sinew (18705) from Onyxia’s current source table. Pristine Hide of the Beast (12731) now has an active skinning relationship in the current source, requiring Skinning 315. This requirement is retained and displayed separately from ordinary boss drops.
+The guide also matches The Butcher / The Baron (3355), Infurnus / Magmatus (3495) and Mana Elemental / Arcanic Enigma (3301) within their respective instances. [Mor Grayhoof](https://www.wowhead.com/forever/npc=16080) has six known drops in Lower Blackrock Spire, including item 249519.
 
+## AtlasLoot
 
-## Raid launch source update
+Only numeric identifiers from the following GPLv2 releases are used. No AtlasLoot code, full tables, descriptions or artwork are included.
 
-The 10 December source supplies 23 direct Onyxia item relationships, including three corrupted helm tokens. The old Tier 2 helmets remain commented out upstream and are not promoted to current drops. Barrow Deeps contributes 48 distinct item relationships across five NPCs; Hyjal Summit contributes 172 across thirteen encounters. These are source catalogs, not claims that every drop or boss is documented.
+- HoliestWoW, [AtlasLootClassic (Forever & Era Fix) v3.2.0-fix7](https://www.curseforge.com/wow/addons/atlaslootclassic-forever-era-fix/files/9968394), 2 December 2026. The Drowned City records supply NPC/display pairs for Deathless Marrow (260202 / 142245) and Umbra (264172 / 144022). AllTheThings supplies their loot.
+- [AtlasLoot Classic Forever 1.6.6](https://www.curseforge.com/wow/addons/atlasloot-forever/files/10207465), 11 December 2026. The Barrow Deeps records supply item 278936 for Khalith the Dreadspinner and items 278914 and 278920 for Amethrax.
+- [AtlasLoot Classic Forever 1.6.7](https://www.curseforge.com/wow/addons/atlasloot-forever/files/10233268) supplies Mor Grayhoof's NPC/display pair (16080 / 15997).
 
-The two raid identities (game maps 3052 and 2981) and their English/German names were checked against Blizzard's `Map` DB2 exports for Forever build 1.60.1.71346. Source URL and export hashes are recorded in the existing guide facts file. ATT's instance-root identifier is not assumed to be a game-map identifier. Guide-only instances do not register an unsupported dungeon map or automatic map replacement.
+SHA-256 for v3.2.0-fix7
 
-Client source: <https://wago.tools/db2/Map?build=1.60.1.71346>
-Current ATT source: <https://github.com/ATTWoWAddon/AllTheThings/tree/b096ead001007447ea7ed005a765a0e10674da2d/.contrib/.db/forever/dungeons%20%26%20raids>
-
-Three of those Barrow Deeps relationships are selected numeric facts from AtlasLoot Classic Forever 1.6.6, published 2026-12-11: item 278936 for Khalith the Dreadspinner, and 278914/278920 for Amethrax. Its explicit Forever Normal raid sections were matched to the same-instance NPC identities above. The archive and member-file hashes are recorded in the existing guide facts. No AtlasLoot code, full table layout, guide text or artwork is redistributed; its GPLv2 implementation is not incorporated.
-Source release: <https://www.curseforge.com/wow/addons/atlasloot-forever/files/10207465>
-
-
-## Direct Wowhead Forever comparison, 11 December 2026
-
-Nine current Forever item tooltips independently identify six newly added drops
-and settle three conflicting boss assignments. Amethrax supplies 278663/279494,
-Well of Sorrow 278927, Vaelorian 278539, Sylvestris Dusksong 278547, and Ancient of
-Decay 278216. Item 278474 belongs to Kathris, not Nythus. Items 278259/278269 belong
-to Vaelorian in the Time-Lost Battalion, not the Council of Thorns. The current
-[Hyjal loot guide](https://www.wowhead.com/forever/guide/raids/hyjal-summit/rewards-loot-item-levels)
-also places the latter two items with the Battalion. The guide's encounter
-membership supplies the same-instance numeric NPC binding; a tooltip name alone
-is not used for a cross-instance guess.
-
-Only item IDs, NPC identities, source URLs and response hashes are retained in
-the existing facts file. Tooltip HTML, drop percentages and item stat tables are
-not distributed. Five additional Atlas-only candidates (278959, 278928, 278929,
-278930, 278932) lack current Wowhead drop evidence and remain withheld. Existing
-positive observations are not erased merely because another source is incomplete.
-
-
-The 11 December portrait update adds eighteen exact Forever NPC/display-ID pairs
-read from the current Wowhead NPC pages' embedded environment-16 records. Each
-canonical numeric/name record has its own recorded hash and URL; these are not
-whole-page hashes. No models or pictures are redistributed. The Time-Lost
-Battalion uses its visible member Vaelorian rather than the encounter controller.
+- Archive `055412072796604c846e40e13a77b9684162a007e548c66b30ace0b1baaa16ef`
+- Data file `b1713deda2b50a5c67e8eb29b509c7d9c7036343baad11d256b1f9d9ee008225`

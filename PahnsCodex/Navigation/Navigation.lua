@@ -9,10 +9,7 @@ local function feature(key)
     return PC.db and PC.db[key]~=false
 end
 
-local function read(fn,...)
-    if type(fn)~="function"then return false end
-    return pcall(fn,...)
-end
+local read = PC.Util.Read
 
 local function label(value,fallback)
     return U.IsPublic(value)and type(value)=="string"and value or fallback or ""
@@ -224,7 +221,8 @@ function Navigation:GetTarget()
         if not ok or not U.IsInteger(questID)or questID<=0 then return end
         local got,title=read(C_QuestLog and C_QuestLog.GetTitleForQuestID,questID)
         if not got or not U.IsPublic(title)or type(title)~="string"then
-            got,title=read(C_SuperTrack.GetSuperTrackedItemName)
+            local ok, fallback = read(C_SuperTrack.GetSuperTrackedItemName)
+            title = ok and fallback or nil
         end
         return {id=0,label=label(title,T("Tracked quest")),nativeKind="quest",questID=questID,readOnly=true},true,true
     elseif kind=="waypoint"and not blockedWaypoint and feature("enableWaypoints")then
@@ -327,9 +325,7 @@ function Navigation:PointWorldState(point,playerMapID,x,y)
     if not ok or not got then return nil,false end
     if not U.IsPublic(world) or not U.IsPublic(targetWorld) or not U.IsPublic(position) or not U.IsPublic(targetPosition) then return nil,true end
     if not U.IsNumber(world) or not U.IsNumber(targetWorld) or not position or not targetPosition then return nil,false end
-    local px,py=xy(position)
-    local tx,ty=xy(targetPosition)
-    if not px or not tx then return nil,true end
+    if not xy(position) or not xy(targetPosition) then return nil,true end
     return world==targetWorld,false
 end
 
@@ -676,7 +672,7 @@ function Navigation:FormatDistance(yards)
     -- Public map world coordinates use yards. Do not label raw yards as metres
     -- or divide them by 1,000 and claim kilometres.
     if not U.IsNumber(yards) or yards<0 then return "" end
-    
+
     return string.format(T("%d yd"),math.floor(yards+.5))
 end
 

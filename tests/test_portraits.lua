@@ -6,6 +6,7 @@ local PC={Util={}}
 function PC:RegisterModule(name,module)self[name]=module end
 function PC:IsCombat()return s.combat end
 function PC:IsFeatureEnabled()return s.enabled end
+assert(loadfile("tests/core_fixture.lua"))(PC)
 function PC.Util.IsPublic(v)return v~=SECRET end
 function PC.Util.IsNumber(v)return v~=SECRET and type(v)=="number" and v==v end
 C_Timer={After=function(delay,fn)s.timers[#s.timers+1]=fn end}

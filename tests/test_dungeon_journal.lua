@@ -158,6 +158,7 @@ local function setup(locale)
     GetItemInfo,GetItemInfoInstant=nil,nil
     GetLFDChoiceOrder,GetLFGDungeonInfo,C_LFGInfo,LE_LFG_CATEGORY_LFD=nil,nil,nil,nil
     local PC={Util={},db={enableDungeons=true,showDungeonBosses=true,showDungeonJournal=true},Data={}}
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic=function(v)return v~=SECRET end
     PC.Util.IsNumber=function(v)return v~=SECRET and type(v)=="number"and v==v and v~=math.huge and v~=-math.huge end
     function PC:RegisterModule(name,module)self[name]=module end
@@ -571,7 +572,7 @@ do
     s.catalog=PC.DungeonData.dungeons
     local seen,scenic,maps={},0,0
     local expectedLoading={hallofthanes=7963781,dalaran=7963775,excavationsite=7963777,ruinsoflordaeron=7963782,
-        drownedcity=7963741,kroldok=7963780,alcazprison=7963734,blackmawhold=7963784,shapersterrace=7963783}
+        drownedcity=7963741,kroldok=7963780,alcazprison=7963734,blackmawhold=7963784,shapersterrace=7963783,barrowdeeps=7963774,hyjalsummit=7963778}
     for _,category in ipairs({"dungeons","raids"})do
         check(J:OpenCatalog(category),"actual instance category opens with original client representations")
         for index=1,#J.catalogEntries do
@@ -600,10 +601,10 @@ do
             end
         end
     end
-    equal(scenic,41,"verified scenic cards cover every classic and Forever dungeon and raid")
-    equal(maps,0,"all nine new Forever instances have their own genuine loading screen")
+    equal(scenic,43,"verified scenic cards cover every classic and Forever dungeon and raid")
+    equal(maps,0,"all eleven new Forever instances have their own genuine loading screen")
     local count=0;for _ in pairs(seen)do count=count+1 end
-    equal(count,41,"both categories collectively retain all actual instance identities")
+    equal(count,43,"both categories collectively retain all actual instance identities")
     equal(s.nativeWrites,0,"actual map thumbnails never change native journal selection")
     equal(J:GetInstanceArt({id="hallofthanes",instanceID=99999}),nil,"a reused label cannot bind a different instance to Thanes artwork")
     scenarios=scenarios+1

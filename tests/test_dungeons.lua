@@ -130,6 +130,7 @@ local function setup(settings)
     local events, callbacks = {}, {}
     local PC={Util={},db={enableDungeons=true,showDungeonBosses=true,showDungeonRoutes=true,showDungeonPlayer=true},char={}}
     for key,value in pairs(settings or {}) do PC.db[key]=value end
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic=function(value) return value~=SECRET end
     PC.Util.IsNumber=function(value) return value~=SECRET and type(value)=="number" and value==value and value~=math.huge and value~=-math.huge end
     function PC:RegisterModule(name,module) self[name]=module end
@@ -173,7 +174,7 @@ end
 
 do
     local PC=setup()
-    equal(#PC.Dungeons:List(),41,"all upstream dungeons and raids retained")
+    equal(#PC.Dungeons:List(),43,"all upstream dungeons and raids retained")
     local floorCount, tileCount, missingCount = 0,0,0
     for id,floor in pairs(PC.DungeonData.floors) do
         floorCount=floorCount+1
@@ -197,8 +198,8 @@ do
             check(type(tile[1])=="number" and tile[1]>0,"only original installed-client art is referenced by fileID")
         end
     end
-    equal(floorCount,88,"all floors retained")
-    equal(tileCount,1827,"original minimap and classic parchment resources only")
+    equal(floorCount,90,"all floors retained")
+    equal(tileCount,1956,"original minimap and classic parchment resources only")
     equal(missingCount,0,"every floor references original client resources without distributed artwork")
     for _,dungeon in ipairs(PC.Dungeons:List()) do
         check(PC.Dungeons:Get(dungeon.id)==dungeon,"catalog lookup")
@@ -211,7 +212,7 @@ do
             for _,link in ipairs(route.links) do check(PC.DungeonData.floors[link.toFloorID],"floor transition destination exists") end
         end
     end
-    equal(PC.Dungeons:GetSummary(),"34 dungeons · 7 raids","catalog summary")
+    equal(PC.Dungeons:GetSummary(),"34 dungeons · 9 raids","catalog summary")
     scenarios=scenarios+1
 end
 
@@ -231,7 +232,7 @@ do
     for _,dungeon in ipairs(PC.Dungeons:List())do
         if #dungeon.entrances>0 then withEntrance=withEntrance+1 end
     end
-    equal(withEntrance,41,"all nine previously missing dungeon access references now exist")
+    equal(withEntrance,43,"all nine previously missing dungeon access references now exist")
     local krol=PC.Dungeons:Get("kroldok").entrances[1]
     equal(krol.mapID,2548,"Riverglades source area is joined to its actual Forever map")
     equal(krol.x,.375,"published Riverglades entry waypoint retained")
@@ -432,7 +433,7 @@ do
     PC.Dungeons:Render()
     callbacks.SETTINGS_CHANGED()
     equal(state.queries+state.frameCalls+state.navigationCalls,0,"disabled module makes no client queries, frames or gameplay calls")
-    equal(#PC.Dungeons:List(),41,"disabled module preserves static catalog")
+    equal(#PC.Dungeons:List(),43,"disabled module preserves static catalog")
     scenarios=scenarios+1
 end
 
@@ -1094,8 +1095,8 @@ do
             bindings=bindings+1
         end
     end
-    equal(instances,41,"all dungeons and raids checked")
-    equal(bindings,42,"all recorded native-map bindings checked")
+    equal(instances,43,"all dungeons and raids checked")
+    equal(bindings,44,"all recorded native-map bindings checked")
     equal(nativeCalls,0,"addon neither reads nor reinterprets native entrance pins")
     equal(state.navigationCalls,0,"entrances never start navigation")
     state.combat=true
@@ -1228,7 +1229,7 @@ do
             end
         end
     end
-    equal(floors,88,"edge sampling is checked on every supported floor")
+    equal(floors,90,"edge sampling is checked on every supported floor")
     check(rotated>0,"the render check includes actual rotated and cropped client tiles")
     scenarios=scenarios+1
 end

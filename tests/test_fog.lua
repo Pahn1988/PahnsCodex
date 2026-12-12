@@ -21,6 +21,7 @@ local function setup(enabled, loaded)
             [2] = {{256, 256, 5, 6, 201}},
         },
     }}}
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic = function(value) return value ~= SECRET end
     PC.Util.IsNumber = function(value)
         return value ~= SECRET and type(value) == "number" and value == value

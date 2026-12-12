@@ -15,6 +15,7 @@ local function setup(initialID)
         hooks = 0, combat = false, watchChanges = 0, notifications = 0 }
     local events, callbacks = {}, {}
     local PC = { Util = {}, db = {}, char = {} }
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic = function(value) return not rawequal(value, SECRET) end
     PC.Util.IsNumber = function(value)
         return not rawequal(value, SECRET) and type(value) == "number" and value == value

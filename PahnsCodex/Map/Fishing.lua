@@ -172,7 +172,7 @@ function Fishing:GetSummary(mapID)
     local info = self:GetInfo(mapID)
     if not info then return nil end
     if not info.sourceVerified and not info.observation then return nil end
-    
+
     local observation = info.observation
     local summary
     if info.sourceVerified then

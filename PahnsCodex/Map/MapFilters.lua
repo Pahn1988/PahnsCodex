@@ -8,10 +8,7 @@ PC:RegisterModule("MapFilters", Filters)
 local U = PC.Util
 local WIDTH,ROW_HEIGHT=280,22
 
-local function Read(fn,...)
-    if type(fn)~="function" then return false end
-    return pcall(fn,...)
-end
+local Read = PC.Util.Read
 local function Usable(frame)
     if not U.IsPublic(frame) or not frame then return false end
     if type(frame.IsForbidden)=="function" then

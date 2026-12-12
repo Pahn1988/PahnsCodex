@@ -23,7 +23,6 @@ local L = {
     questSpell = T("Learned from a class quest"),
     skillOnly = T("Skill comparison; check other conditions and the current offer when learning."),
 }
-local professionIDs = {129,164,165,171,182,185,186,197,202,333,356,393,755,773}
 
 local function publicTable(value) return U.IsPublic(value) and type(value) == "table" and value or nil end
 local function text(value) return U.IsPublic(value) and type(value) == "string" and value or nil end
@@ -60,11 +59,6 @@ local function enabled(key)
     return not PC.db or PC.db[key]~=false
 end
 function Professions:IsEnabled() return enabled("enableProfessions") end
-local sourceSettings={vendor="showVendorSources",trainer="showTrainerSources",drop="showDropSources",quest="showQuestSources",object="showObjectSources",container="showObjectSources"}
-local function sourceEnabled(kind)
-    if type(PC.IsSourceEnabled)=="function" then return PC:IsSourceEnabled(kind) end
-    return Professions:IsEnabled() and sourceSettings[kind] and enabled(sourceSettings[kind]) or false
-end
 local function sourceKey(kind,id) return (kind == "container" and "item:" or kind == "quest" and "quest:" or kind == "object" and "object:" or "npc:") .. id end
 
 function Professions:Changed()
@@ -91,7 +85,7 @@ function Professions:RefreshProfessions()
         end
     end
     if C_SkillInfo then
-        for _,id in ipairs(professionIDs) do
+        for _,id in ipairs(PC.professionIDs) do
             local info = publicTable(call(C_SkillInfo.GetSkillLineInfoByID,id))
             if info and integer(info.skillID)==id and U.IsNumber(info.rank) and info.rank>=0 then
                 if info.rank>0 then own[id]=info.rank;names[id]=clean(info.name,tostring(id));updateCap(id,info.rank,info.maxRank)
@@ -337,8 +331,7 @@ function Professions:ScanKnowledge()
     for spell,record in pairs(self.data.recipes) do
         local professionID = self:OwnProfession(record)
         if professionID then
-            -- A positive native spell-known result is sufficient. False is
-            -- not: recipe spells need not be exposed in the spellbook.
+            -- Some learned recipes never appear in the spellbook.
             local bank = Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player
             local known = C_SpellBook and call(C_SpellBook.IsSpellKnown,spell,bank) or call(IsPlayerSpell,spell)
             if isTrue(known) then changed = self:SetKnown(spell,true,professionID) or changed end
@@ -346,9 +339,7 @@ function Professions:ScanKnowledge()
             for _,id in ipairs(record.professionIDs or {record.professionID}) do if id == currentID then belongsCurrent = true end end
             if ownWindow and belongsCurrent and not self.craftOpen then
                 local info = api and publicTable(call(api.GetRecipeInfo,spell))
-                -- This is direct evidence for this exact recipe. An absent
-                -- filtered list row, a nil info response, or a foreign window
-                -- never becomes "missing". No player filters are changed.
+                -- A filtered list can omit learned recipes. Check the recipe itself.
                 if info and integer(info.recipeID) == spell and U.IsPublic(info.learned) and type(info.learned) == "boolean" then
                     changed = self:SetKnown(spell,isTrue(known) or info.learned,professionID) or changed
                     if PC.ProfessionCooldowns then PC.ProfessionCooldowns:ObserveRecipe(record,info,professionID) end
@@ -434,7 +425,7 @@ function Professions:SourceRows(record,mapID,kind)
         local source = self.data.sources[sourceKey(ref.kind,ref.sourceID)]
         local allowed = true
         if source and source.faction and self.faction and source.faction ~= self.faction then allowed = false end
-        if allowed and (not kind or ref.kind==kind) and sourceEnabled(ref.kind) and ref.confirmed==true then
+        if allowed and (not kind or ref.kind==kind) and PC:IsSourceEnabled(ref.kind) and ref.confirmed==true then
             local name = source and source.name
             if ref.kind == "quest" then
                 local quest=PC.Data and PC.Data.Quests and PC.Data.Quests[ref.sourceID]
@@ -556,7 +547,7 @@ function Professions:GetEntries(mapID)
         if #entry.professionIDs==1 then entry.professionID=entry.professionIDs[1] end
         if entry.recipeCount>4 then entry.details[#entry.details+1]=L.more:format(entry.recipeCount-4) end
     end
-    if mapID and ranks and ranks.data and sourceEnabled("trainer") then ranks:AppendMapTrainers(entries,mapID) end
+    if mapID and ranks and ranks.data and PC:IsSourceEnabled("trainer") then ranks:AppendMapTrainers(entries,mapID) end
     table.sort(entries,function(a,b) return a.id<b.id end)
     return entries
 end
@@ -570,7 +561,7 @@ function Professions:GetNPCOffers(npcID)
         local professionID=self:OwnProfession(record)
         if professionID and self:GetKnown(spell)==false and self:MatchesRecipe(record) then
             for _,ref in ipairs(record.sources or {}) do
-                if ref.sourceID==npcID and sourceEnabled(ref.kind) and (ref.kind=="trainer" or ref.kind=="vendor") and ref.confirmed==true then
+                if ref.sourceID==npcID and PC:IsSourceEnabled(ref.kind) and (ref.kind=="trainer" or ref.kind=="vendor") and ref.confirmed==true then
                     local source=self.data.sources["npc:"..npcID]
                     if not source or not source.faction or not self.faction or source.faction==self.faction then
                         offers[#offers+1]={id=spell,name=self:GetName(record),kind="recipe",sourceKind=ref.kind,known=false,learnable=nil,professionID=professionID,
@@ -693,7 +684,7 @@ end
 
 function Professions:GetTrainingSources(spell)
     local rows={}
-    if not self:IsEnabled() or not sourceEnabled("trainer") or not integer(spell) then return rows end
+    if not self:IsEnabled() or not PC:IsSourceEnabled("trainer") or not integer(spell) then return rows end
     local info=C_Spell and publicTable(call(C_Spell.GetSpellInfo,spell))
     local name=info and text(info.name)
     if not name then return rows end
@@ -742,7 +733,7 @@ local poisonTurnIn={2,3,3,2,1}
 
 function Professions:GetClassQuestSources(hint)
     local rows={}
-    if not sourceEnabled("quest") or not publicTable(hint) then return rows end
+    if not PC:IsSourceEnabled("quest") or not publicTable(hint) then return rows end
     local quests=PC.Data and PC.Data.Quests or {}
     for _,reward in ipairs(hint.quests or {}) do
         local chain=poisonChains[reward]
@@ -1000,8 +991,7 @@ function Professions:Initialize()
     end)
     PC:RegisterCallback("SOURCES_CHANGED",function() self.trainingRows=nil;self:ScanObservedKnowledge() end)
     PC:RegisterCallback("SETTINGS_CHANGED",function(key)
-        local sourceSetting=false
-        for _,setting in pairs(sourceSettings) do if key==setting then sourceSetting=true end end
+        local sourceSetting = PC:IsSourceSetting(key)
         if key and not sourceSetting and key~="enableProfessions" and key~="observeSources" and key~="recipeDisplayMode" then return end
         if sourceSetting or key=="recipeDisplayMode" then self:Changed();return end
         if not self:IsEnabled() then

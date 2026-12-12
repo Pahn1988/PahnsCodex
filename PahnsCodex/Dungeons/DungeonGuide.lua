@@ -7,7 +7,7 @@ local U = PC.Util
 local function Text(v) return U.IsPublic(v) and type(v)=="string" and v or nil end
 local function ID(v) return U.IsNumber(v) and v>0 and v%1==0 and v or nil end
 local function Table(v) return U.IsPublic(v) and type(v)=="table" and v or nil end
-local function Read(fn,...) if type(fn)=="function" then return pcall(fn,...) end;return false end
+local Read = PC.Util.Read
 local function Name(v) return type(U.LocalizedName)=="function" and U.LocalizedName(v) or (Text(v.name)) or "" end
 local function Enabled()
     return PC:IsFeatureEnabled("enableDungeons") and PC:IsFeatureEnabled("showDungeonJournal")
@@ -20,6 +20,7 @@ local FRAME_WIDTH=940
 local RIGHT_PAGE=508
 local PAGE_WIDTH=368
 local CONTENT_WIDTH=360
+local BOSS_HEIGHT,BOSS_STRIDE=55,63
 local INK={.25,.1484375,.02}
 local HEADING={1,.84,.55}
 local BOSS_NAME={.94,.78,.55}
@@ -115,9 +116,9 @@ end
 function Guide:ItemRecord(itemID)
     if not ID(itemID) then return end
     local itemAPI=C_Item or {}
-    local ok,name,link,quality,_,_,_,_,_,equipLoc,icon=Read(itemAPI.GetItemInfo or GetItemInfo,itemID)
+    local ok,name,link,_,_,_,_,_,_,equipLoc,icon=Read(itemAPI.GetItemInfo or GetItemInfo,itemID)
     local instant,id,_,_,instantSlot,instantIcon=Read(itemAPI.GetItemInfoInstant or GetItemInfoInstant,itemID)
-    if not ok then name,link,quality,equipLoc,icon=nil,nil,nil,nil,nil end
+    if not ok then name,link,equipLoc,icon=nil,nil,nil,nil end
     if not ID(icon) and instant and ID(id)==itemID then icon=ID(instantIcon) end
     if not Text(equipLoc) and instant and ID(id)==itemID then equipLoc=Text(instantSlot) end
     local slot=Text(equipLoc)
@@ -130,14 +131,23 @@ function Guide:GetBosses(dungeonID)
     if not Enabled() then return {} end
     local dungeon=PC.Dungeons and PC.Dungeons:Get(dungeonID)
     local rows,seen,memberNPCs={},{},{}
+    local sharedPins
     for _,floorID in ipairs(dungeon and dungeon.floorIDs or {}) do
         for _,boss in ipairs(PC.Dungeons:GetBosses(dungeonID,floorID,true)) do
             local reference=self:GetReference(dungeonID,boss)
-            local key=boss.encounterIDs and boss.encounterIDs[1] and "encounter:"..boss.encounterIDs[1]
-                or reference and reference.creatureID and "npc:"..reference.creatureID or boss.name or boss.id
-            if not seen[key] and not(reference and reference.separateNPCs) then
-                seen[key]=true;rows[#rows+1]=boss
-                for _,npc in ipairs(reference and reference.memberCreatureIDs or {}) do memberNPCs[npc]=true end
+            if reference and reference.separateNPCs then
+                sharedPins=sharedPins or {}
+                for _,member in ipairs(reference.memberCreatureIDs or {}) do sharedPins[member]=boss end
+            else
+                -- Bosses in the same encounter can have different loot.
+                local npc=reference and ID(reference.creatureID) or ID(boss.creatureID) or ID(boss.npcID)
+                local encounter=boss.encounterIDs and boss.encounterIDs[1]
+                local key=npc or (encounter and "encounter:"..encounter) or boss.name or boss.id
+                if not seen[key] then
+                    seen[key]=true
+                    rows[#rows+1]=boss
+                    for _,member in ipairs(reference and reference.memberCreatureIDs or {}) do memberNPCs[member]=true end
+                end
             end
         end
     end
@@ -146,7 +156,14 @@ function Guide:GetBosses(dungeonID)
         local npc=ID(boss.creatureID)
         local reference=self:GetReference(dungeonID,boss)
         if npc and not memberNPCs[npc] and reference and reference.confirmed==true then
-            rows[#rows+1]=boss;memberNPCs[npc]=true
+            local pin=sharedPins and sharedPins[npc]
+            local row=boss
+            if pin then
+                -- A shared pin does not establish individual spawn coordinates.
+                row={mapStopID=pin.id,mapFloorID=pin.floorID}
+                for field,value in pairs(boss) do row[field]=value end
+            end
+            rows[#rows+1]=row;memberNPCs[npc]=true
         end
     end
     return rows
@@ -254,7 +271,7 @@ function Guide:GetCatalog(kind)
     local ok,list=Read(PC.Dungeons and PC.Dungeons.List,PC.Dungeons)
     if not ok or not Table(list) then return end
     local rows,seen,hasRaids={},{},false
-    local function append(dungeon)
+    for _,dungeon in ipairs(list) do
         if Table(dungeon) and Text(dungeon.id) and dungeon.id~="" and not seen[dungeon.id] and Name(dungeon)~="" then
             seen[dungeon.id]=true
             local raid=U.IsPublic(dungeon.raid) and dungeon.raid==true
@@ -262,8 +279,6 @@ function Guide:GetCatalog(kind)
             if raid==(kind=="raids") then rows[#rows+1]=dungeon end
         end
     end
-    for _,dungeon in ipairs(list)do append(dungeon)end
-    for _,dungeon in pairs(PC.Data and PC.Data.GuideInstances or {})do append(dungeon)end
     return rows,hasRaids
 end
 
@@ -324,23 +339,18 @@ function Guide:GetInstanceArt(dungeon)
             if art then return art,{0,.68359375,0,.7421875},firstFloor end
         end
     end
-    -- Independently verified original client resources; no foreign addon image
-    -- files are bundled. Exact instance identity is required for each binding.
+    -- Check the instance ID before using the client's loading screen.
     local original=Text(dungeon.id) and NATIVE_LOADING_ART[dungeon.id]
     if original and dungeon.instanceID==original[1] then return original[2],NATIVE_LOADING_CROP,firstFloor end
     local catalog=PC.Data and Table(PC.Data.GuideArt)
     local entry=catalog and Table(catalog.instances) and Table(catalog.instances[dungeon.id])
+    local fallback = entry and ID(entry.mapFloorID) or firstFloor
     if entry then
         local art=Artwork(entry.texture)
-        local fallback=ID(entry.mapFloorID) or firstFloor
         if art then return art,Crop(entry.texCoord),fallback end
-        local native,crop=self:GetLFGInstanceArt(dungeon)
-        if native then return native,crop,fallback end
-        if fallback then return nil,nil,fallback end
     end
     local native,crop=self:GetLFGInstanceArt(dungeon)
-    if native then return native,crop,firstFloor end
-    if firstFloor then return nil,nil,firstFloor end
+    if native or fallback then return native,crop,fallback end
 end
 
 function Guide:HideMapPreview(row)
@@ -575,10 +585,23 @@ function Guide:Open(dungeonID,stop)
     if not Table(dungeon) then return nil,T("Unknown dungeon.") end
     if not U.IsPublic(stop) or (stop~=nil and not Table(stop)) then return nil,T("Invalid boss selection.") end
     local bosses=self:GetBosses(dungeonID)
-    local selected
+    local selected,selectedIndex
     if Table(stop) then
-        for _,boss in ipairs(bosses) do if boss.id==stop.id and boss.floorID==stop.floorID then selected=boss;break end end
-    else selected=bosses[1] end
+        local ref=self:GetReference(dungeonID,stop)
+        local pinNPC=ref and ref.portraitCreatureID
+        if ref and ref.separateNPCs and PC.DungeonRares then
+            local _,visibleNPC=PC.DungeonRares:Status(stop.id)
+            pinNPC=visibleNPC or pinNPC
+        end
+        for index,boss in ipairs(bosses) do
+            local matchesPin=boss.mapStopID and boss.mapStopID==stop.id and boss.mapFloorID==stop.floorID
+                and pinNPC and boss.creatureID==pinNPC
+            if matchesPin or (boss.id==stop.id and boss.floorID==stop.floorID) then
+                selected,selectedIndex=boss,index
+                break
+            end
+        end
+    else selected,selectedIndex=bosses[1],1 end
     if not selected then return nil,T("No boss is available for this selection.") end
     local details=PC.Dungeons:GetEncounterDetails(dungeonID,selected,true)
     if not Table(details) then return nil,T("Boss information is unavailable.") end
@@ -593,6 +616,9 @@ function Guide:Open(dungeonID,stop)
     self.instanceTitle:SetText(PC.Dungeons:GetName(dungeonID))
     self.breadcrumb:SetText(">  "..PC.Dungeons:GetName(dungeonID))
     if not self:SelectBoss(selected,details) then self:Close();return nil,T("Boss information is unavailable.") end
+    local height=self.bossScroll:GetHeight()
+    local offset=(selectedIndex-1)*BOSS_STRIDE - (height-BOSS_HEIGHT)/2
+    self.bossScroll:SetVerticalScroll(math.max(0,math.min(offset,self.bossChild:GetHeight()-height)))
     return true
 end
 
@@ -681,7 +707,7 @@ function Guide:RenderBosses()
         local row=self.bossRows[index]
         if not row then
             row=CreateFrame("Button",nil,self.bossChild)
-            row:SetSize(325,55);row:SetPoint("TOPLEFT",0,-(index-1)*63)
+            row:SetSize(325,BOSS_HEIGHT);row:SetPoint("TOPLEFT",0,-(index-1)*BOSS_STRIDE)
             row.paper=row:CreateTexture(nil,"BACKGROUND");row.paper:SetAllPoints();row.paper:SetTexture(SHEET)
             row.paper:SetTexCoord(.00195313,.63671875,.21386719,.26757813)
             row.selected=row:CreateTexture(nil,"BORDER");row.selected:SetAllPoints();row.selected:SetTexture(SHEET)
@@ -721,7 +747,7 @@ function Guide:RenderBosses()
         row:Show()
     end
     for index=#self.bosses+1,#self.bossRows do self.bossRows[index].boss=nil;self.bossRows[index]:Hide() end
-    self.bossChild:SetHeight(math.max(1,#self.bosses*63-8))
+    self.bossChild:SetHeight(math.max(1,(#self.bosses-1)*BOSS_STRIDE+BOSS_HEIGHT))
     UpdateScroll(self.bossScroll,self.bossChild)
 end
 
@@ -732,7 +758,7 @@ function Guide:RenderContent(reuseLoot)
     self.nativeButton:SetEnabled(hasNative);self.nativeButton:SetShown(hasNative)
     self.mapButton:ClearAllPoints();self.mapButton:SetPoint("BOTTOMLEFT",120,18)
     local dungeon=PC.Dungeons:Get(self.dungeonID)
-    self.mapButton:SetEnabled(dungeon and #dungeon.floorIDs>0)
+    self.mapButton:SetEnabled(dungeon and #dungeon.floorIDs>0 and (not dungeon.outdoorsOnly or self.stop.floorID~=nil))
     self.status:SetText("")
     for _,row in ipairs(self.lootRows) do row:Hide() end
     self.body:SetText("");self.body:Show()

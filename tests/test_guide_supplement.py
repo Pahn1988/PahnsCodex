@@ -20,8 +20,8 @@ class ConfirmedGuide(unittest.TestCase):
     def test_every_dungeon_and_raid_has_an_explicit_audit_result(self):
         source=own_table(ROOT/'PahnsCodex/Data/Dungeons.lua','PC.DungeonData')
         expected={d['id']for d in source['dungeons'].values()}
-        self.assertEqual(len(expected),41)
-        self.assertEqual({r['dungeon']for r in self.facts['audit']},expected)
+        self.assertEqual(len(expected),43)
+        self.assertEqual({r['dungeon']for r in self.facts['audit']} | set(self.facts['instances']),expected)
         for row in self.facts['audit']:
             self.assertIsInstance(row['confirmedPortrait'],bool)
             self.assertGreaterEqual(row['confirmedLootItems'],0)
@@ -51,7 +51,7 @@ class ConfirmedGuide(unittest.TestCase):
 
     def test_every_audited_route_boss_has_a_current_portrait_and_extras_have_no_guessed_position(self):
         self.assertTrue(all(r['confirmedPortrait']for r in self.facts['audit']))
-        self.assertEqual(len(self.facts['audit']),343)
+        self.assertEqual(len(self.facts['audit']),344)
         for dungeon,rows in self.facts['extraBosses'].items():
             seen=set()
             for row in rows:
@@ -160,9 +160,27 @@ class ConfirmedGuide(unittest.TestCase):
         self.assertNotIn(278474,hyjal['guide:e:3348']['itemIDs'])
         for dungeon,boss,item in [('hyjalsummit','guide:e:3340',278547),('hyjalsummit','guide:e:3344',278216)]:
             self.assertIn(item,self.facts['bosses'][dungeon][boss]['itemIDs'])
-        for key,count in [('barrowdeeps',48),('hyjalsummit',172)]:
+        for key,count in [('barrowdeeps',55),('hyjalsummit',189)]:
             self.assertEqual(len({i for r in self.facts['bosses'][key].values()for i in r['itemIDs']}),count)
-        self.assertFalse({278959,278928,278929,278930,278932}&{i for r in barrow.values()for i in r['itemIDs']})
+        self.assertEqual([k for k,r in hyjal.items() if 279487 in r['itemIDs']],['guide:e:3341'])
+        self.assertFalse(any(275985 in r['itemIDs'] for r in barrow.values()))
+        self.assertIn(278959,barrow['guide:n:259904']['itemIDs'])
+        self.assertTrue({278667,278928,278929,278930,278932,279495}<=set(barrow['guide:n:259866']['itemIDs']))
+        council=hyjal['guide:e:3347']
+        self.assertTrue({250083,250085}<=set(council['memberCreatureIDs']))
+        self.assertIn(250080,hyjal['guide:e:3339']['memberCreatureIDs'])
+        self.assertNotIn(250080,council['memberCreatureIDs'])
+        for item,npc in [(278407,250085),(279488,250083)]:
+            self.assertIn(item,council['itemIDs'])
+            source=self.facts['activeSources'][f'WowheadForever:hyjalsummit:item:{item}']
+            self.assertEqual(source['memberCreatureIDs'],[npc])
+        self.assertTrue({280207,278481,279482,291869,278427}<=set(hyjal['guide:e:3349']['itemIDs']))
+
+    def test_mor_grayhoof_has_specific_gear_and_formula(self):
+        row=self.facts['bosses']['lowerblackrock']['guide:npc:16080']
+        self.assertEqual(row['memberCreatureIDs'],[16080])
+        self.assertEqual(self.facts['npcs']['16080']['displayID'],15997)
+        self.assertEqual(row['itemIDs'],[22306,22319,22322,22325,22398,249519])
 
 
 if __name__=='__main__':unittest.main()

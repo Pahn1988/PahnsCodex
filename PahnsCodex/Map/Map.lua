@@ -25,10 +25,7 @@ local function Text(value)
     return Public(value) and type(value) == "string" and value or nil
 end
 
-local function Read(method, ...)
-    if type(method) ~= "function" then return false end
-    return pcall(method, ...)
-end
+local Read = PC.Util.Read
 
 local function UsableFrame(frame)
     return frame and (not frame.IsForbidden or not frame:IsForbidden())
@@ -116,7 +113,11 @@ local function SetPinIcon(icon, record)
         icon:SetTexture(record.stage=="turnin" and "Interface\\GossipFrame\\ActiveQuestIcon" or "Interface\\GossipFrame\\AvailableQuestIcon")
         return
     end
-    icon:SetTexture(icons[record.kind] or icons.waypoint)
+    if record.kind == "boss" and record.defeated then
+        icon:SetTexture("Interface\\RaidFrame\\ReadyCheck-NotReady")
+    else
+        icon:SetTexture(icons[record.kind] or icons.waypoint)
+    end
 end
 
 function Map:SetPinIcon(icon, record) return SetPinIcon(icon, record) end
@@ -184,6 +185,7 @@ local function PinRecord(entry, mapID, waypoint)
         mapID = mapID, x = entry.x, y = entry.y,
         label = Text(entry.label) or "Waypoint",
         kind = kind,
+        defeated = kind == "boss" and Public(entry.defeated) and entry.defeated == true or nil,
         isRaid = Public(entry.isRaid) and entry.isRaid == true or Text(entry.dungeonType) == "raid",
         isActive = Public(entry.isActive) and entry.isActive == true or false,
         isSelected = kind == "quest" and Public(entry.isSelected) and entry.isSelected == true or false,

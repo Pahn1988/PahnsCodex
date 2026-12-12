@@ -157,12 +157,76 @@ for i,room in ipairs({"Sunken Hollow","Ataal'Byzal"}) do
     s.survey={north=bounds[3]-.45*(bounds[3]-bounds[1]),west=bounds[4]-.4*(bounds[4]-bounds[2]),z=75}
     event("PLAYER_ENTERING_WORLD")
     check(D:Open("drownedcity"),"Drowned City map opens")
+    if i == 1 then
+        D.frame:Hide()
+        C_SuperTrack.SetSuperTrackedQuestID(781)
+        check(PC.Quests:InstallNavigationHooks())
+        PC.Quests.nativeNavigation={id=781,title="Quest"}
+        check(D:Open("drownedcity"))
+        step(10)
+        check(not PC.Quests:GetNavigationTarget() and PC.Quests.nativeNavigation,"suspend our active quest without dropping it")
+        step(130)
+        check(D.positionRecord and L.questID==781,"an already tracked quest allows a fix while the map is open")
+        D.frame:Hide()
+        eq(s.gpsMode,"quest","closing the dungeon map restores tracking")
+        eq(C_SuperTrack.GetSuperTrackedQuestID(),781,"restore the same quest")
+        eq(PC.Quests:GetNavigationTarget().id,781,"our own quest is still tracked after cleanup")
+        local wasMoving=IsPlayerMoving
+        IsPlayerMoving=function()return false end
+        check(D:Open("drownedcity"));step(130)
+        check(L.stationary and D.positionRecord,"keep the stationary fix")
+        eq(C_SuperTrack.GetSuperTrackedQuestID(),781,"restore quest between measurements")
+        IsPlayerMoving=wasMoving
+        D.frame:Hide()
+        check(D:Open("drownedcity"))
+        step(10)
+        eq(s.gpsMode,"taxi")
+        C_SuperTrack.SetSuperTrackedQuestID(782)
+        step(100)
+        eq(C_SuperTrack.GetSuperTrackedQuestID(),782,"manual quest changes take priority while the map is open")
+        check(not PC.Quests.nativeNavigation,"new selection releases our previous quest")
+        D.frame:Hide()
+        eq(C_SuperTrack.GetSuperTrackedQuestID(),782,"never revert a manual change on close")
+        check(D:Open("drownedcity"));step(10)
+        s.combat=true; event("PLAYER_REGEN_DISABLED")
+        D.frame:Hide()
+        eq(s.gpsMode,"taxi","no tracking write in combat")
+        s.combat=false; event("PLAYER_REGEN_ENABLED")
+        eq(C_SuperTrack.GetSuperTrackedQuestID(),782,"restore the saved quest after combat")
+        check(D:Open("drownedcity"));step(10)
+        event("QUEST_REMOVED",782)
+        D.frame:Hide()
+        eq(s.gpsMode,"idle","never reselect an abandoned quest")
+        check(D:Open("drownedcity"))
+        C_Map.ClearUserWaypoint=function()
+            s.nativePoint,s.gpsMode,s.userTracking=nil,"idle",false
+            event("SUPER_TRACKING_CHANGED")
+            event("USER_WAYPOINT_UPDATED")
+        end
+        check(PC.Waypoints:NavigatePoint(37,.5,.5,"Waypoint"))
+        local before=s.gpsWrites
+        local started,reason=D:FocusPlayer()
+        step(60)
+        check(not started and reason:find("waypoint") and s.gpsWrites==before,"never replace a waypoint")
+        check(D.roomAreas and #D.roomAreas==5 and not D.positionRecord,"Sunken Hollow remains visible while navigation is busy")
+        SlashCmdList.PAHNSCODEX("clear")
+        step(210)
+        check(D.positionRecord and not D.roomAreas,"estimate resumes after the addon releases its own waypoint")
+    end
     D:FocusPlayer();step(300)
     check(D.positionRecord and not D.positionRecord.stale,"Drowned City marker capture: "..D:GetPlayerStatus())
     eq(D.positionRecord.floorID,city.floorIDs[i],"room selects the measured floor")
     check(math.abs(L.fix.north-s.survey.north)<.05 and math.abs(L.fix.west-s.survey.west)<.05,"Drowned City estimate agrees with the independent camera")
     D:HidePlayerOverlay()
 end
+s.subZone="The Drowned City"
+s.survey={north=-13412,west=2607,z=75}
+event("PLAYER_ENTERING_WORLD")
+check(D:Open("drownedcity"))
+D:FocusPlayer();step(300)
+check(D.positionRecord and D.positionRecord.floorID==city.floorIDs[1] and D.positionRecord.source=="navigation-markers"
+    and not D.roomAreas,"the measured east walkway position survives overlapping floor maps")
+D:HidePlayerOverlay()
 s.instanceID,s.subZone,s.survey,yaw=129,nil,survey,oldYaw
 event("PLAYER_ENTERING_WORLD")
 check(D:Open("razorfendowns"))

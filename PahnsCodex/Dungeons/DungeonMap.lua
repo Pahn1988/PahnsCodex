@@ -1,8 +1,7 @@
 local addonName, PC = ...
 local T = PC.Translate or function(text) return text end
 
--- This module hosts OUR dungeon window inside the existing world-map panel.
--- Native map IDs, key bindings, providers and scripts are never replaced.
+-- Embed the dungeon view without changing the world map's providers or key bindings.
 local DungeonMap = {}
 PC:RegisterModule("DungeonMap", DungeonMap)
 local U = PC.Util
@@ -10,12 +9,9 @@ local unpack = unpack or table.unpack
 
 local PARCHMENT = "Interface\\EncounterJournal\\UI-EJ-JournalBG"
 
-local function Read(fn, ...)
-    if type(fn) ~= "function" then return false end
-    return pcall(fn, ...)
-end
-local function Public(value) return U.IsPublic(value) end
-local function Number(value) return U.IsNumber(value) end
+local Read = U.Read
+local Public = U.IsPublic
+local Number = U.IsNumber
 local function Usable(frame)
     if not Public(frame) or not frame then return false end
     if type(frame.IsForbidden) == "function" then
@@ -156,11 +152,19 @@ local function NativeContext(worldMap, requestedID)
     return foundID, foundIndex
 end
 
-function DungeonMap:ResolveContext(worldMap, requestedID)
-    local currentID, currentIndex = CurrentContext()
+function DungeonMap:ResolveContext(worldMap, requestedID, requestedFloorID)
+    local dungeon
     if requestedID ~= nil then
-        local dungeon = CatalogDungeon(requestedID)
+        dungeon = CatalogDungeon(requestedID)
         if not dungeon then return nil, T("Unknown dungeon.") end
+        if Number(requestedFloorID) then
+            for index, id in ipairs(dungeon.floorIDs) do
+                if id == requestedFloorID then return dungeon.id, index end
+            end
+        end
+    end
+    local currentID, currentIndex = CurrentContext()
+    if dungeon then
         if dungeon.id == currentID then return currentID, currentIndex end
         local nativeID, nativeIndex = NativeContext(worldMap, dungeon.id)
         return nativeID or dungeon.id, nativeIndex or 1
@@ -487,7 +491,10 @@ function DungeonMap:Embed(worldMap, dungeonID, backTarget)
     if not Usable(self.worldMap) or not self.worldMap:IsShown() then
         return nil, T("Open the world map first.")
     end
-    local selectedID, floorIndex = self:ResolveContext(self.worldMap, dungeonID)
+    -- Only a Guide handoff requests the selected boss's floor.
+    local boss = backTarget and backTarget.dungeonID == dungeonID and backTarget.boss
+    local floorID = Public(boss) and type(boss) == "table" and (boss.floorID or boss.mapFloorID)
+    local selectedID, floorIndex = self:ResolveContext(self.worldMap, dungeonID, floorID)
     if not selectedID then return nil, floorIndex end
     local dungeons = PC.Dungeons
     if not dungeons or type(dungeons.Show) ~= "function" then return nil, T("The dungeon map is unavailable.") end

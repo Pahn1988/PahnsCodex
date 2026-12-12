@@ -11,16 +11,14 @@ local VIEW_WIDTH, VIEW_HEIGHT = 732, 488
 local MAP_HEADER = 36
 local PARCHMENT = "Interface\\EncounterJournal\\UI-EJ-JournalBG"
 local BOSS_PIN = {kind="boss"}
+local PLAYER_SIZE = 38
 
-local function Public(value) return U.IsPublic(value) end
-local function Number(value) return U.IsNumber(value) end
+local Public = U.IsPublic
+local Number = U.IsNumber
 local function Text(value) return Public(value) and type(value) == "string" and value or nil end
 local function ValidID(value) return Number(value) and value > 0 and value % 1 == 0 end
 local function Coordinate(value) return Number(value) and value >= 0 and value <= 1 end
-local function Read(func, ...)
-    if type(func) ~= "function" then return false end
-    return pcall(func, ...)
-end
+local Read = U.Read
 local function Name(record, field)
     if not record then return "" end
     field = field or "name"
@@ -131,8 +129,44 @@ function Dungeons:ApplySettings()
     if self.frame and self.frame:IsShown() and CanChange() then self:Render() end
 end
 
+function Dungeons:CurrentBossInstance()
+    local ok, _, kind, _, _, _, _, _, instanceID = Read(GetInstanceInfo)
+    if ok and (Text(kind) == "party" or Text(kind) == "raid") and ValidID(instanceID) then return instanceID end
+end
+
+local function RefreshBossDisplay(self)
+    if PC.DungeonRares then PC.DungeonRares:UpdateKills() end
+    if not Enabled("showDungeonBosses") or not CanChange() then return end
+    if self.frame and self.frame:IsShown() then self:Render() end
+    if PC.Map and PC.Map.ScheduleRefresh then PC.Map:ScheduleRefresh() end
+end
+
+function Dungeons:BossVisit(instanceID)
+    local visit = PC.char.dungeonBossKills
+    if not visit or visit.instanceID ~= instanceID then
+        visit = {instanceID = instanceID, kills = {}}
+        PC.char.dungeonBossKills = visit
+    end
+    return visit
+end
+
+local function RememberBossKill(self, encounterID, name)
+    if not Enabled() then return end
+    encounterID = ValidID(encounterID) and encounterID or nil
+    name = Text(name)
+    if name == "" then name = nil end
+    if not encounterID and not name then return end
+    local instanceID = self:CurrentBossInstance()
+    if not instanceID then return end
+    local kills = self:BossVisit(instanceID).kills
+    if (not encounterID or kills[encounterID]) and (not name or kills[name]) then return end
+    if encounterID then kills[encounterID] = true end
+    if name then kills[name] = true end
+    RefreshBossDisplay(self)
+end
+
 function Dungeons:Initialize()
-    
+
     self.data = PC.DungeonData or {dungeons = {}, floors = {}}
     self.byID = {}
     for _, dungeon in ipairs(self.data.dungeons) do self.byID[dungeon.id] = dungeon end
@@ -149,24 +183,33 @@ function Dungeons:Initialize()
         self:ApplySettings()
     end)
     for _, event in ipairs({"PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA", "ZONE_CHANGED_INDOORS"}) do
-        PC:RegisterEvent(event, function()
+        PC:RegisterEvent(event, function(_, _, reloading)
+            -- The map ID identifies the dungeon, not a particular copy. Only a
+            -- UI reload is known to continue the same visit.
+            if event == "PLAYER_ENTERING_WORLD" and reloading ~= true then
+                PC.char.dungeonBossKills = nil
+            end
             self.engineFloorID = nil
             self.engineAttemptFloor = nil
             self:HidePlayerOverlay()
-            if self.frame and self.frame:IsShown() then self:UpdatePlayer(0, true) end
+            if self.frame and self.frame:IsShown() then
+                if event == "PLAYER_ENTERING_WORLD" and CanChange() then self:Render()
+                else self:UpdatePlayer(0, true) end
+            end
         end)
     end
-    PC:RegisterEvent("ENCOUNTER_END", function()
-        if self.frame and self.frame:IsShown() and CanChange() then self:Render() end
+    PC:RegisterEvent("ENCOUNTER_END", function(_, id, name, _, _, success)
+        if Number(success) and success == 1 then RememberBossKill(self, id, name) end
     end)
+    PC:RegisterEvent("BOSS_KILL", function(_, id, name) RememberBossKill(self, id, name) end)
+    PC:RegisterEvent("UPDATE_INSTANCE_INFO", function() RefreshBossDisplay(self) end)
     PC:RegisterCallback("SETTINGS_CHANGED", function() self:ApplySettings() end)
 end
 
 function Dungeons:List() return self.data.dungeons end
 function Dungeons:Get(id)
     if not Text(id) then return end
-    local guide=PC.Data and PC.Data.GuideInstances
-    return self.byID[id] or guide and guide[id]
+    return self.byID[id]
 end
 function Dungeons:GetName(id) return Name(self:Get(id)) end
 
@@ -255,7 +298,7 @@ function Dungeons:ConfigurePlayerOverlay(floorID)
         if self.engineFloorID ~= floorID then
             frame:SetUiMapID(capability.mapID)
             frame:ClearUnits()
-            frame:AddUnit("player", "UI-WorldMapArrow", 26, 26, 1, 1, 1, 1, 0, true)
+            frame:AddUnit("player", "UI-WorldMapArrow", PLAYER_SIZE, PLAYER_SIZE, 1, 1, 1, 1, 0, true)
             frame:FinalizeUnits()
         end
         frame:Show()
@@ -268,12 +311,41 @@ function Dungeons:ConfigurePlayerOverlay(floorID)
     return true, T("Player position: controlled by the client, where supported.")
 end
 
+-- A room name describes an area only. Keep its shading below clickable pins.
+function Dungeons:ShowRoom(areas)
+    if areas == self.roomAreas then return end
+    if areas and #areas > #self.roomShading and not CanChange() then areas = nil end
+    self.roomAreas = areas
+    for _, texture in ipairs(self.roomShading) do texture:Hide() end
+    if not areas then return end
+    local width, height = self:GetMapSize()
+    for i, area in ipairs(areas) do
+        local texture = self.roomShading[i]
+        if not texture then
+            texture = self.canvas:CreateTexture(nil, "OVERLAY", nil, -1)
+            texture:SetTexture(132039) -- GradientCircle
+            texture:SetTexCoord(.26, .74, .26, .74)
+            texture:SetBlendMode("ADD")
+            texture:SetVertexColor(1, .68, .08, .42)
+            self.roomShading[i] = texture
+        end
+        local x, y = self:CanvasPoint(area[1], area[2])
+        texture:SetPoint("CENTER", self.canvas, "TOPLEFT", x, -y)
+        texture:SetSize(math.max(18, area[3] * width * 1.35), math.max(18, area[4] * height * 1.35))
+        texture:Show()
+    end
+end
+
 function Dungeons:HidePlayerOverlay()
+    self:ShowRoom(nil)
     if self.playerFrame then self.playerFrame:Hide() end
     if self.unitFrame then self.unitFrame:Hide() end
     self.positionRecord,self.positionMessage = nil,nil
     self.estimateNeeded, self.positionInstanceID = nil, nil
-    if PC.DungeonLocator then PC.DungeonLocator:Stop() end
+    if PC.DungeonLocator then
+        PC.DungeonLocator:Stop()
+        PC.DungeonLocator.manualTarget = nil
+    end
 end
 
 function Dungeons:GetPlayerStatus()
@@ -282,9 +354,10 @@ function Dungeons:GetPlayerStatus()
     local count=method:find("marker",1,true) and loc and loc.visibleCount
     local total=loc and (loc.anchors and #loc.anchors or loc.anchorCount)
     if count and total then count=count.."/"..total end
+    local message=self.positionMessage or T("No position in this instance is available.")
     return table.concat({T("Dungeon position"),tostring(self.positionInstanceID or "-"),self.selectedID or "-",
         tostring(self.floorIndex or "-"),method..(count and (" ("..count..")") or ""),
-        self.positionMessage or T("No position in this instance is available.")}," · ")
+        (message:gsub("[\r\n]+"," · "))}," · ")
 end
 
 function Dungeons:UpdateLocator(elapsed)
@@ -312,10 +385,10 @@ function Dungeons:UpdatePlayer(elapsed, force)
     local controller = PC.DungeonPosition
     if not controller then self:HidePlayerOverlay(); return end
     self.updatingPlayer = true
-    local location = controller:Locate()
+    local location, unavailable = controller:Locate()
     if not location then
         self:HidePlayerOverlay()
-        self:PositionStatus(T("No position in this instance is available."))
+        self:PositionStatus(unavailable or T("No position in this instance is available."))
         self.updatingPlayer = nil
         return
     end
@@ -363,6 +436,8 @@ function Dungeons:UpdatePlayer(elapsed, force)
             last.stale,last.facing,last.angle,last.directionOfTravel=true,nil,nil,nil
         end
     end
+    local current = location.dungeonID == self.selectedID and location.floorID == floorID
+    self:ShowRoom(not position and current and location.areas or nil)
     if position then
         if position.source~="navigation-markers" then self.estimateNeeded = nil end
         if self.unitFrame then self.unitFrame:Hide() end
@@ -400,7 +475,6 @@ function Dungeons:UpdatePlayer(elapsed, force)
             else engineReason = self.engineReason end
         end
         if not engine and self.unitFrame then self.unitFrame:Hide() end
-        local current=location.dungeonID==self.selectedID and location.floorID==floorID
         local area
         local room=location.subzone
         if location.dungeonID==self.selectedID and (current or not location.floorID) and room and room~="" then
@@ -423,17 +497,20 @@ function Dungeons:FocusPlayer()
     local location = PC.DungeonPosition and PC.DungeonPosition:Locate()
     local calculating = PC.DungeonLocator and PC.DungeonLocator:Method() and location and not location.restricted
         and (not location.world or location.world.source=="navigation-markers")
-    if calculating then
-        local started,reason=PC.DungeonLocator:Resume()
-        if not started then self:PositionStatus(reason);return nil,reason end
-    end
+    local started, reason
+    if calculating then started, reason = PC.DungeonLocator:Resume() end
     if location and location.dungeonID and location.floorID then
         local dungeon = self:Get(location.dungeonID)
         for index, floorID in ipairs(dungeon and dungeon.floorIDs or {}) do
-            if floorID == location.floorID then self:Show(dungeon.id, index, false); return true end
+            if floorID == location.floorID then
+                self:Show(dungeon.id, index, false)
+                if calculating and not started then return nil, reason end
+                return true
+            end
         end
     end
     self:UpdatePlayer(0, true)
+    if calculating and not started then return nil, reason end
     if calculating then self:SetStatus(PC.DungeonLocator:GetSummary());return true end
     self:SetStatus(T("The current floor could not be determined. Calculated positioning can be enabled under Dungeon position."), true)
 end
@@ -446,6 +523,38 @@ function Dungeons:ToNativePoint(floorID, x, y)
     if Coordinate(nativeX) and Coordinate(nativeY) then return placement.mapID, nativeX, nativeY end
 end
 
+local function MatchesEncounter(stop, encounterID)
+    if not ValidID(encounterID) then return false end
+    for _, id in ipairs(stop.encounterIDs or {}) do if id == encounterID then return true end end
+    return false
+end
+
+function Dungeons:ApplyVisitKills(instanceID, bosses)
+    if #bosses == 0 or self:CurrentBossInstance() ~= instanceID then return end
+    local visit = PC.char.dungeonBossKills
+    local kills = visit and visit.instanceID == instanceID and visit.kills
+    -- Lock data can also identify bosses killed before the player arrived.
+    local ok, _, _, count = Read(GetInstanceLockTimeRemaining)
+    local locked
+    if ok and ValidID(count) then
+        for index = 1, math.min(count, 100) do
+            local got, name, _, dead = Read(GetInstanceLockTimeRemainingEncounter, index)
+            if got and Text(name) and name ~= "" and Public(dead) and dead == true then
+                locked = locked or {}
+                locked[name] = true
+            end
+        end
+    end
+    if not kills and not locked then return end
+    for _, boss in ipairs(bosses) do
+        local name = Name(boss)
+        if (locked and locked[name]) or (kills and kills[name]) then boss.defeated = true end
+        for _, encounterID in ipairs(boss.encounterIDs or {}) do
+            if kills and kills[encounterID] then boss.defeated = true; break end
+        end
+    end
+end
+
 function Dungeons:GetBosses(id, floorID, forGuide)
     local dungeon = self:Get(id)
     local floor = dungeon and self.data.floors[floorID]
@@ -454,7 +563,7 @@ function Dungeons:GetBosses(id, floorID, forGuide)
     -- Boss visibility is independent of the chosen optional route variant.
     for _, route in ipairs(dungeon.routes) do
         for _, stop in ipairs(route.stops) do
-            if stop.floorID == floorID and (stop.kind == "boss" or stop.kind == "optional" or stop.kind=="rare" or #(stop.encounterIDs or {}) > 0) then
+            if stop.floorID == floorID and BossStop(stop) then
                 local key = Name(stop) .. ":" .. floorID
                 if not seen[key] then
                     local record = {}
@@ -468,7 +577,14 @@ function Dungeons:GetBosses(id, floorID, forGuide)
                         and Coordinate(stop.x) and Coordinate(stop.y) or false
                     result[#result + 1] = record
                     seen[key] = record
-                    for _, encounterID in ipairs(stop.encounterIDs or {}) do byEncounter[encounterID] = record end
+                    for _, encounterID in ipairs(stop.encounterIDs or {}) do
+                        local first = byEncounter[encounterID]
+                        if first then
+                            first.sharedEncounter, record.sharedEncounter = true, true
+                        else
+                            byEncounter[encounterID] = record
+                        end
+                    end
                 end
             end
         end
@@ -493,21 +609,30 @@ function Dungeons:GetBosses(id, floorID, forGuide)
                                 if ValidID(dungeonEncounterID) then record.encounterIDs[1] = dungeonEncounterID end
                                 result[#result + 1] = record
                             end
-                            record.name, record.nameDE = name, name
-                            record.x, record.y, record.journalEncounterID = x, y, journalID
-                            record.positionConfirmed=true
                             local completeOK, complete = Read(C_EncounterJournal.IsEncounterComplete, journalID)
-                            record.defeated = completeOK and Public(complete) and complete == true or false
-                            local portraitOK, journalCreatureID, _, _, displayID, iconImage = Read(EJ_GetCreatureInfo, 1, journalID)
-                            if portraitOK and ValidID(journalCreatureID) then record.journalCreatureID = journalCreatureID end
-                            if portraitOK and ValidID(displayID) then record.displayInfo = displayID end
-                            if portraitOK and (ValidID(iconImage) or Text(iconImage)) then record.iconImage = iconImage end
+                            local defeated = completeOK and Public(complete) and complete == true or false
+                            if record.sharedEncounter then
+                                -- Only the kill is shared. Each boss keeps its own portrait and location.
+                                for _, boss in ipairs(result) do
+                                    if MatchesEncounter(boss, dungeonEncounterID) then boss.defeated = defeated end
+                                end
+                            else
+                                record.name, record.nameDE = name, name
+                                record.x, record.y, record.journalEncounterID = x, y, journalID
+                                record.positionConfirmed=true
+                                record.defeated=defeated
+                                local portraitOK, journalCreatureID, _, _, displayID, iconImage = Read(EJ_GetCreatureInfo, 1, journalID)
+                                if portraitOK and ValidID(journalCreatureID) then record.journalCreatureID = journalCreatureID end
+                                if portraitOK and ValidID(displayID) then record.displayInfo = displayID end
+                                if portraitOK and (ValidID(iconImage) or Text(iconImage)) then record.iconImage = iconImage end
+                            end
                         end
                     end
                 end
             end
         end
     end
+    if not forGuide then self:ApplyVisitKills(dungeon.instanceID, result) end
     return result
 end
 
@@ -560,11 +685,13 @@ function Dungeons:GetEntries(mapID)
                     for _, stop in ipairs(self:GetBosses(dungeon.id, floorID)) do
                         local _, x, y = self:ToNativePoint(floorID, stop.x, stop.y)
                         if stop.positionConfirmed and x and y then
+                            local rare = stop.kind == "rare" and PC.DungeonRares
+                            local dead = stop.defeated or rare and rare:Status(stop.id) == "dead"
                             result[#result + 1] = {
                                 id = "boss:" .. stop.id, dungeonID = dungeon.id, mapID = mapID,
                                 x = x, y = y, label = Name(stop), kind = "boss",
-                                reference = false, confirmed=true,
-                                details = {},
+                                reference = false, confirmed=true, defeated = dead,
+                                details = dead and {DEAD or "Dead"} or {},
                             }
                         end
                     end
@@ -587,12 +714,6 @@ function Dungeons:GetEntrancePoint(id)
     if entrance and ValidID(entrance.mapID) then return entrance end
 end
 
-local function MatchesEncounter(stop, encounterID)
-    if not ValidID(encounterID) then return false end
-    for _, id in ipairs(stop.encounterIDs or {}) do if id == encounterID then return true end end
-    return false
-end
-
 -- Read by explicit instance/encounter IDs. Never select a native journal entry
 -- as a side effect of browsing our map, and never confuse dungeonEncounterID
 -- with journalEncounterID (they are different ID spaces).
@@ -606,14 +727,14 @@ function Dungeons:GetEncounterDetails(id, stop, forGuide)
         displayInfo = ValidID(stop.displayInfo) and stop.displayInfo or nil,
         creatureID = ValidID(stop.creatureID) and stop.creatureID or ValidID(stop.npcID) and stop.npcID or nil,
         iconImage = (ValidID(stop.iconImage) or Text(stop.iconImage)) and stop.iconImage or nil}
-    if not BossStop(stop) then return result end
+    if not BossStop(stop) or stop.sharedEncounter then return result end
     if not CanChange() then return result end
     local ok, instanceID = Read(C_EncounterJournal and C_EncounterJournal.GetInstanceForGameMap, dungeon.instanceID)
     if not ok or not ValidID(instanceID) or type(EJ_GetEncounterInfoByIndex) ~= "function" then return result end
     for index = 1, 100 do
-        local indexOK, name, description, journalID, rootSectionID = Read(EJ_GetEncounterInfoByIndex, index, instanceID)
+        local indexOK, name, description, journalID = Read(EJ_GetEncounterInfoByIndex, index, instanceID)
         if not indexOK or not Text(name) or name == "" or not ValidID(journalID) then break end
-        local infoOK, nativeName, nativeDescription, confirmedID, nativeSectionID, _, nativeInstanceID, dungeonEncounterID = Read(EJ_GetEncounterInfo, journalID)
+        local infoOK, nativeName, nativeDescription, confirmedID, _, _, nativeInstanceID, dungeonEncounterID = Read(EJ_GetEncounterInfo, journalID)
         if infoOK and ValidID(confirmedID) and confirmedID == journalID and MatchesEncounter(stop, dungeonEncounterID)
             and ValidID(nativeInstanceID) and nativeInstanceID == instanceID then
             result.name = Text(nativeName) or result.name
@@ -707,6 +828,10 @@ function Dungeons:GetCurrent()
             if floorID == location.floorID then return dungeon.id, index end
         end
     end
+    return self:GetCurrentWing()
+end
+
+function Dungeons:GetCurrentWing()
     local ok, _, _, _, _, _, _, _, instanceID = Read(GetInstanceInfo)
     if not ok or not ValidID(instanceID) then return end
     local mapOK, mapID = Read(C_Map and C_Map.GetBestMapForUnit, "player")
@@ -726,8 +851,7 @@ function Dungeons:GetCurrent()
     local controller=PC.DungeonPosition
     if controller and controller.FindRoomFloor then
         controller:ReadLocale()
-        local got,room=Read(GetSubZoneText)
-        local id,floorID=controller:FindRoomFloor(candidates,got and Text(room))
+        local id,floorID=controller:FindRoomFloor(candidates,controller:RoomName())
         local dungeon=id and self:Get(id)
         for index,value in ipairs(dungeon and dungeon.floorIDs or {})do
             if value==floorID then return id,index end
@@ -929,18 +1053,30 @@ function Dungeons:Build()
     self.mapEmpty:SetWidth(500)
     self.mapEmpty:SetText(T("No map image is available for this floor."))
     viewport:SetScrollChild(canvas)
-    self.viewport, self.canvas = viewport, canvas
+    self.viewport, self.canvas, self.roomShading = viewport, canvas, {}
     self.playerFrame = CreateFrame("Frame", nil, canvas)
-    self.playerFrame:SetSize(28,28)
+    self.playerFrame:SetSize(PLAYER_SIZE, PLAYER_SIZE)
     self.playerFrame:SetFrameLevel(canvas:GetFrameLevel() + 5)
     self.playerFrame:EnableMouse(false)
     self.playerFrame.Arrow = self.playerFrame:CreateTexture(nil,"OVERLAY")
     self.playerFrame.Arrow:SetAllPoints()
     if self.playerFrame.Arrow.SetAtlas then self.playerFrame.Arrow:SetAtlas("UI-WorldMapArrow")
     else self.playerFrame.Arrow:SetTexture("Interface\\Minimap\\MinimapArrow") end
-    self.playerFrame.Dot = self.playerFrame:CreateTexture(nil,"OVERLAY")
-    self.playerFrame.Dot:SetSize(8,8);self.playerFrame.Dot:SetPoint("CENTER")
-    self.playerFrame.Dot:SetColorTexture(.2,.65,1,1)
+    local dot = CreateFrame("Frame", nil, self.playerFrame)
+    dot:SetSize(24, 24)
+    dot:SetPoint("CENTER")
+    dot:EnableMouse(false)
+    local function Circle(size, layer, r, g, b)
+        local texture = dot:CreateTexture(nil, layer)
+        texture:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask")
+        texture:SetVertexColor(r, g, b)
+        texture:SetSize(size, size)
+        texture:SetPoint("CENTER")
+    end
+    Circle(24, "BACKGROUND", .12, .08, .03)
+    Circle(20, "ARTWORK", 1, 1, 1)
+    Circle(14, "OVERLAY", 1, .66, .05)
+    self.playerFrame.Dot = dot
     self.playerFrame:Hide()
 
     self.details = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -1165,11 +1301,30 @@ function Dungeons:AcquireMarker(index)
     return marker
 end
 
+function Dungeons:UpdateBossMarker(marker)
+    local record, scale = marker.record, marker.scaleFactor
+    local rare = record.kind == "rare" and PC.DungeonRares
+    local state = rare and rare:Status(record.id)
+    local dead = marker.category == "boss" and (record.defeated == true or state == "dead")
+    marker.dead = dead
+    if PC.DungeonRares then PC.DungeonRares:SetRing(marker, not dead and state == "live") end
+    if marker.Icon.SetDesaturated then marker.Icon:SetDesaturated(dead) end
+    if dead and not marker.Dead then
+        marker.Dead = marker:CreateTexture(nil, "OVERLAY", nil, 2)
+        marker.Dead:SetTexture("Interface\\RaidFrame\\ReadyCheck-NotReady")
+        marker.Dead:SetPoint("BOTTOMRIGHT", marker, "BOTTOMRIGHT")
+    end
+    if marker.Dead then
+        marker.Dead:SetSize(18 * scale, 18 * scale)
+        marker.Dead:SetShown(dead)
+    end
+end
+
 function Dungeons:DrawMarker(index, record, label, icon, action)
     local marker = self:AcquireMarker(index)
-    marker.category = BossStop(record) and "boss" or (record.kind and "route" or "transition")
+    local boss = BossStop(record)
+    marker.category = boss and "boss" or (record.kind and "route" or "transition")
     marker.record = record
-    local boss=BossStop(record)
     local transition=marker.category=="transition"
     local scale=boss and PC.Map and PC.Map.GetPinScale and PC.Map:GetPinScale(BOSS_PIN) or 1
     marker:SetSize((boss and 32 or (transition and 25 or 22))*scale,(boss and 32 or (transition and 24 or 22))*scale)
@@ -1197,13 +1352,16 @@ function Dungeons:DrawMarker(index, record, label, icon, action)
         PC.Portraits:Apply(marker.Icon,marker,portrait and portrait.displayID,
             portrait and portrait.texture,portrait and portrait.texCoord,icon)
     end
-    if marker.SetAlpha then marker:SetAlpha(record.defeated and .5 or 1) end
+    marker.scaleFactor = scale
+    self:UpdateBossMarker(marker)
     marker.Text:SetText(transition and "" or label or "")
     marker:SetScript("OnClick", function() if CanChange() and Enabled() then action() end end)
     marker:SetScript("OnEnter", function()
         if not CanChange() or not Enabled() or not GameTooltip then return end
         GameTooltip:SetOwner(marker, "ANCHOR_RIGHT")
         GameTooltip:SetText(Name(record) ~= "" and Name(record) or label, 1, .82, 0)
+        if marker.dead then GameTooltip:AddLine(DEAD or "Dead", 1, .36, .3)
+        elseif PC.DungeonRares and record.kind == "rare" then PC.DungeonRares:Tooltip(record) end
         local note = Name(record, "note")
         if note ~= "" then GameTooltip:AddLine(note, 1, 1, 1, true) end
         GameTooltip:Show()
@@ -1212,6 +1370,31 @@ function Dungeons:DrawMarker(index, record, label, icon, action)
         if GameTooltip and GameTooltip:IsOwned(marker) then GameTooltip:Hide() end
     end)
     marker:Show()
+end
+
+-- Bosses are drawn first. Trim an overlapping button at the midpoint
+-- so the portrait stays clickable without moving either marker.
+local function FitMarkerClicks(markers, count, bossCount, width, height)
+    for i = 1, count do
+        local marker = markers[i]
+        local halfWidth, halfHeight = marker:GetWidth() / 2, marker:GetHeight() / 2
+        local left, right, top, bottom = 0, 0, 0, 0
+        local limit = i <= bossCount and count or bossCount
+        for j = 1, limit do
+            local other = markers[j].record
+            local dx = (other.x - marker.record.x) * width
+            local dy = (other.y - marker.record.y) * height
+            local x, y = math.abs(dx), math.abs(dy)
+            if x <= halfWidth and y <= halfHeight then
+                if x > y then
+                    if dx < 0 then left = math.max(left, halfWidth - x / 2)
+                    else right = math.max(right, halfWidth - x / 2) end
+                elseif dy < 0 then top = math.max(top, halfHeight - y / 2)
+                elseif dy > 0 then bottom = math.max(bottom, halfHeight - y / 2) end
+            end
+        end
+        marker:SetHitRectInsets(left, right, top, bottom)
+    end
 end
 
 function Dungeons:Render()
@@ -1228,6 +1411,7 @@ function Dungeons:Render()
     self.entranceButton:SetText(entrance and entrance.locationType == "approach" and T("Access") or T("Entrance"))
     self.entranceButton:SetEnabled(entrance~=nil and ValidID(entrance.mapID) and Coordinate(entrance.x) and Coordinate(entrance.y) and CanChange())
     self:ConfigureMapGeometry(dungeon, floor)
+    self:ShowRoom(nil)
     local width, height = self:GetViewSize()
     local mapWidth, mapHeight = self:GetMapSize()
     self.canvas:SetSize(width * self.zoom, height * self.zoom)
@@ -1283,14 +1467,16 @@ function Dungeons:Render()
         texture:SetShown(available)
     end
     local markerIndex, lineIndex = 0, 0
-    if #floor.tiles > 0 then
-        for _, stop in ipairs(showBosses and self:GetBosses(dungeon.id, floorID) or {}) do
+    if #floor.tiles > 0 and showBosses then
+        for _, stop in ipairs(self:GetBosses(dungeon.id, floorID)) do
             if stop.positionConfirmed or stop.artworkPosition then
-            markerIndex = markerIndex + 1
-            self:DrawMarker(markerIndex, stop, "", "Interface\\TargetingFrame\\UI-RaidTargetingIcon_8", function() self:SelectEncounter(stop) end)
+                markerIndex = markerIndex + 1
+                self:DrawMarker(markerIndex, stop, "", "Interface\\TargetingFrame\\UI-RaidTargetingIcon_8", function() self:SelectEncounter(stop) end)
             end
         end
-        if route then
+    end
+    local bossCount = markerIndex
+    if #floor.tiles > 0 and route then
         if showRoutes then
             for _, stop in ipairs(route.stops) do
                 if stop.floorID == floorID and not BossStop(stop) then
@@ -1327,8 +1513,8 @@ function Dungeons:Render()
                 end
             end
         end
-        end
     end
+    FitMarkerClicks(self.markers, markerIndex, bossCount, mapWidth, mapHeight)
     local status = ""
     if floor.referenceCalibration and not floor.referenceCalibration.verifiedInClient then
         status = T("Map alignment: confirm in game. ")

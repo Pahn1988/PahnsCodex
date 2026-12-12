@@ -17,6 +17,7 @@ local function setup()
     local events, callbacks = {}, {}
     local PC = { Util = {}, db = { showPins = true, showSources = true, showQuests = true,
         showCoordinates = true, showLevels = true }, char = {} }
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic = function(value) return value ~= SECRET end
     PC.Util.IsNumber = function(value)
         return value ~= SECRET and type(value) == "number" and value == value

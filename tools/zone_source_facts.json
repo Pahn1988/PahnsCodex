@@ -1,6 +1,6 @@
 {
   "kind": "reviewed-forever-zone-sources",
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "questDB": {
     "version": "QuestDB-v0.2.3",
     "archiveSHA256": "3d4cd6375cdac0820ac0eaad239814a141756ca9413a46db949fc0494e07510d",
@@ -33,8 +33,8 @@
     }
   },
   "allTheThings": {
-    "revision": "b096ead001007447ea7ed005a765a0e10674da2d",
-    "url": "https://github.com/ATTWoWAddon/AllTheThings/tree/b096ead001007447ea7ed005a765a0e10674da2d",
+    "revision": "8cdb0290d2e3604b20ea9a686392b4167c319eae",
+    "url": "https://github.com/ATTWoWAddon/AllTheThings/tree/8cdb0290d2e3604b20ea9a686392b4167c319eae",
     "files": [
       {
         "path": ".contrib/.db/forever/.config/constants/maps.lua",
@@ -103,8 +103,8 @@
       },
       {
         "path": ".contrib/.db/forever/professions/mining.lua",
-        "sha256": "0415331061fde01d1d55c1b803f90961ae9f54c6be74b2bd56a30e1cfecc0149",
-        "bytes": 18339
+        "sha256": "a433e60ae986c1bf89477de4762603406358acf5710b0ca1792e4da057197be3",
+        "bytes": 18447
       },
       {
         "path": ".contrib/.db/forever/professions/poisons.lua",
@@ -138,13 +138,13 @@
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua",
-        "sha256": "c68230a740c8338d96dd46c46a5d6e9934e52edee7d1552c69b9e3c57fd3779a",
-        "bytes": 87988
+        "sha256": "c48d1dfd68d589c6c4263bb6f7c70b4f343368f783d660b33b1932dbc1f3e619",
+        "bytes": 88274
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/1 - undercity.lua",
-        "sha256": "e99685508024d862cb1712510786a8d5d5f69105c847ceaeea017ced0c118175",
-        "bytes": 50310
+        "sha256": "e247551c81af367ee910ffa0e48658d849652b1daaed0bddbbdd1f1139962408",
+        "bytes": 50369
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/alterac mountains.lua",
@@ -218,8 +218,8 @@
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/redridge mountains.lua",
-        "sha256": "d919e29a4e047cd13a25fa835f7a4372e5cf4881fef77e8ba6f02714badb4f72",
-        "bytes": 37574
+        "sha256": "efddc9b2349c9bcf824ef087bfac8d3e8f4672457fa7f5cc7ab5fc1732d2601f",
+        "bytes": 37716
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/riverglades.lua",
@@ -248,8 +248,8 @@
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/the hinterlands.lua",
-        "sha256": "5bf811c0dd0ed626f13fa4d6d1a7d1fcaefde9cf7a11d90754ddac6c5f9afbce",
-        "bytes": 34610
+        "sha256": "2e346ed831eefb537f02a19952f0a9bbce23a58980e5c9d077d66cef99fd282a",
+        "bytes": 34475
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/tirisfal glades.lua",
@@ -263,8 +263,8 @@
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/westfall.lua",
-        "sha256": "95589f8fd63409e1be9f7f32de1ac44d0cfecf4053f896a5036be6fa9e67b3b5",
-        "bytes": 36993
+        "sha256": "e999033c0b29013f446882a0ed8c8973ad6c6e58cc8b34cd0b511d4fdf37dc7c",
+        "bytes": 37070
       },
       {
         "path": ".contrib/.db/forever/zones/eastern kingdoms/wetlands.lua",
@@ -278,13 +278,13 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/1 - darnassus.lua",
-        "sha256": "834d1f4d64c46ff345c08ff502196890bff00602d2eb724c84a8e45fbf4042ae",
-        "bytes": 34345
+        "sha256": "9e8b85a6e5e7e12f3c47366828898d17385c5b9966c55163daa3ef3d913e8436",
+        "bytes": 34521
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/1 - orgrimmar.lua",
-        "sha256": "370abb35a1a9ac2f61244af1299e25444b268ef9efbd7f2603fdf9f247f8b86c",
-        "bytes": 54707
+        "sha256": "ad751e692d9e4db4b3ff69a5a87a68f12886dd4bc82cde719d3fc09d829e6fd6",
+        "bytes": 54976
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/1 - thunder bluff.lua",
@@ -318,28 +318,28 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/dustwallow marsh.lua",
-        "sha256": "4cbdd09edafc4a569a5e8936609d305633244750045bc131fd3adbf37758531b",
-        "bytes": 43227
+        "sha256": "6e4346824aeedfae755ca54168ab6edadc06cd34f6b837c8be221c95709be63b",
+        "bytes": 43110
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/felwood.lua",
-        "sha256": "8b57431438a93c5419ec56156aa598be5fa39ca7f0a5bebbc6b1102b67fe710a",
-        "bytes": 50733
+        "sha256": "d5610c6eef7f62871d08bf1c3f6e36404b330a6559b548a69bf2392caa2b9d7d",
+        "bytes": 51033
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/feralas.lua",
-        "sha256": "6285c2254a2e37bdeced320d3c074042b0ba806351844eb8b8a20156a12afee1",
-        "bytes": 55380
+        "sha256": "1da106558daa209ea4a16ca2da9b5a1167bb6a1b3e8b41458611453cdd146769",
+        "bytes": 55415
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/moonglade.lua",
-        "sha256": "9cac7736ac527af7ee8217e588a145826a16412359c6092b132dd9d24e450770",
-        "bytes": 24072
+        "sha256": "b6eb76806a02113e0718652661601e45d1626da54eee7e6f3a15e6fcd0036616",
+        "bytes": 24341
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/mount hyjal.lua",
-        "sha256": "d3bffe303dfe73ad130db726bcadef83111d945b208ece31ea4430a2287bc08f",
-        "bytes": 76645
+        "sha256": "03dfdf84ad3f0986cc2a521b75d4e144c41aeab4a8cf7b96647d3c09af420eb6",
+        "bytes": 89894
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/mulgore.lua",
@@ -353,7 +353,7 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/silithus.lua",
-        "sha256": "8c98d3c8488a737cee42218448d1552abacb565d51d4d0184a54cfbd2eac9237",
+        "sha256": "cf9e9a35ef7ad046bd65491f0dc08f472e19887324804ecf1eea118d286f7861",
         "bytes": 79290
       },
       {
@@ -363,8 +363,8 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/tanaris.lua",
-        "sha256": "c66acb132edec8c0a5560976e6179b7b70f4af31f76ca9a469d8c6d1bb73643b",
-        "bytes": 49682
+        "sha256": "e52fec1b9df844e679431b4dbaa6a6656d53d1d6a15e79085f9a47113c931833",
+        "bytes": 49716
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/teldrassil.lua",
@@ -393,8 +393,8 @@
       },
       {
         "path": ".contrib/.db/forever/zones/kalimdor/winterspring.lua",
-        "sha256": "4317d85f4a234e620f0f03f607dda8ededa8e2e83dc63be5a068ca0d9795d5e7",
-        "bytes": 42514
+        "sha256": "70f6a9d2887e63ebca5214a7a849076afd7eb188ef1c4d30270acff801d56e8b",
+        "bytes": 42985
       },
       {
         "path": ".contrib/.db/forever/zones/zephras isle.lua",
@@ -12116,6 +12116,16 @@
           2482,
           0.546,
           0.844
+        ]
+      ]
+    },
+    "248415": {
+      "name": null,
+      "points": [
+        [
+          1429,
+          0.489,
+          0.416
         ]
       ]
     },
@@ -36035,7 +36045,23 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 56,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestGroup": [
+        91754,
+        91755
+      ]
+    },
+    "91772": {
+      "givers": [
+        248415
+      ],
+      "source": "AllTheThings-Forever",
+      "requiredFaction": "Alliance",
+      "clearRaceMask": true,
+      "level": 4,
+      "preQuestSingle": [
+        91758
+      ]
     },
     "91775": {
       "givers": [
@@ -36145,7 +36171,10 @@
       "requiredFaction": "Alliance",
       "clearRaceMask": true,
       "level": 57,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        95316
+      ]
     },
     "91882": {
       "givers": [
@@ -36421,7 +36450,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 58,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        93773
+      ]
     },
     "92189": {
       "givers": [
@@ -37727,7 +37759,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 56,
-      "minLevel": 55
+      "minLevel": 55,
+      "preQuestSingle": [
+        91770
+      ]
     },
     "92960": {
       "givers": [
@@ -39876,7 +39911,10 @@
       "requiredFaction": "Horde",
       "clearRaceMask": true,
       "level": 57,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        95316
+      ]
     },
     "94792": {
       "givers": [
@@ -41205,7 +41243,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 57,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        95380
+      ]
     },
     "95317": {
       "givers": [
@@ -41221,7 +41262,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 57,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        95320
+      ]
     },
     "95319": {
       "givers": [
@@ -41337,7 +41381,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 58,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        95319
+      ]
     },
     "95379": {
       "givers": [
@@ -41345,7 +41392,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 58,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        95319
+      ]
     },
     "95380": {
       "givers": [
@@ -41353,7 +41403,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 57,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        95317
+      ]
     },
     "95383": {
       "givers": [
@@ -41737,7 +41790,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 56,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        91770
+      ]
     },
     "95769": {
       "givers": [
@@ -42823,7 +42879,10 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 57,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestSingle": [
+        95317
+      ]
     },
     "96264": {
       "givers": [
@@ -42952,7 +43011,11 @@
       ],
       "source": "AllTheThings-Forever",
       "level": 58,
-      "minLevel": 54
+      "minLevel": 54,
+      "preQuestGroup": [
+        95378,
+        95379
+      ]
     },
     "96438": {
       "givers": [
@@ -51855,6 +51918,16 @@
       10317
     ],
     [
+      435841,
+      3364,
+      215369
+    ],
+    [
+      435848,
+      3364,
+      215370
+    ],
+    [
       23190,
       3366,
       18731
@@ -52078,6 +52151,16 @@
       12064,
       4168,
       10311
+    ],
+    [
+      435841,
+      4168,
+      215369
+    ],
+    [
+      435848,
+      4168,
+      215370
     ],
     [
       6702,
@@ -58026,7 +58109,7 @@
   ],
   "recipeAdditionsSHA256": "7e95feef7335cbaaf7e6ddf606343cbb16496d61b514c251a84d59bb2b1380c6",
   "wowhead": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "environment": "Wowhead Forever (16)",
     "vendorReview": {
       "66": {
@@ -64130,6 +64213,100 @@
             }
           ]
         }
+      ],
+      "96476": [
+        {
+          "type": "event",
+          "id": 221832,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 1448,
+              "x": 0.51,
+              "y": 0.818,
+              "npcID": 221832,
+              "label": "Silver Hand Charger",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/221832",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua"
+          ],
+          "questEvidence": {
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/96476",
+            "sha256": "8e3a4a071a898ba6e448dd6e0a49e293ca939f479d7fc62dfad12e6fb085e82a"
+          },
+          "spawnEvidence": {
+            "url": "https://nether.wowhead.com/forever/tooltip/npc/221832",
+            "sha256": "b06911f1bf849d13088a98c802e14ee6dfaf7fd4599b3e6759f24aae39cf56d1"
+          }
+        },
+        {
+          "type": "event",
+          "id": 221587,
+          "index": 2,
+          "points": [
+            {
+              "mapID": 1448,
+              "x": 0.45,
+              "y": 0.52,
+              "npcID": 221587,
+              "label": "Aeonas the Vindicated",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/221587",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/eastern kingdoms/1 - stormwind city.lua"
+          ],
+          "questEvidence": {
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/96476",
+            "sha256": "8e3a4a071a898ba6e448dd6e0a49e293ca939f479d7fc62dfad12e6fb085e82a"
+          },
+          "spawnEvidence": {
+            "url": "https://nether.wowhead.com/forever/tooltip/npc/221587",
+            "sha256": "d0729f3a259e78dae3bf7239395683f430072dc8342fac9e927118def9a9e33d"
+          }
+        }
+      ],
+      "86814": [
+        {
+          "type": "monster",
+          "id": 235892,
+          "index": 1,
+          "points": [
+            {
+              "mapID": 1447,
+              "x": 0.666,
+              "y": 0.186,
+              "npcID": 235892,
+              "label": "Prince Halanox",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/235892",
+              "approximate": true
+            }
+          ],
+          "sourceFiles": [
+            ".contrib/.db/forever/zones/kalimdor/felwood.lua"
+          ],
+          "questEvidence": {
+            "url": "https://nether.wowhead.com/forever/tooltip/quest/86814",
+            "sha256": "5e2d15e93f99b89bef0beea52fc20ac5b14c73cbb287ac95da4741bcbbc75cb3"
+          },
+          "spawnEvidence": {
+            "url": "https://nether.wowhead.com/forever/tooltip/npc/235892",
+            "sha256": "a591348b4330e78b537da1099657b8055bbc0a9569811ce9a4d49d0027667944"
+          }
+        }
       ]
     },
     "recipeSources": [
@@ -64209,6 +64386,124 @@
       "6032": [
         11557
       ]
+    },
+    "questUpdates": {
+      "96265": {
+        "fields": {
+          "ends": [
+            {
+              "mapID": 1452,
+              "x": 0.528,
+              "y": 0.404,
+              "npcID": 268606,
+              "label": "Thera Duskwhisper",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/268606"
+            }
+          ]
+        },
+        "questEvidence": {
+          "url": "https://nether.wowhead.com/forever/tooltip/quest/96265",
+          "sha256": "0a53f788890a08fbed91fede5abb4b508f53da9c130ae5f62e895fa13913fe6c"
+        },
+        "spawnEvidence": {
+          "url": "https://nether.wowhead.com/forever/tooltip/npc/268606",
+          "sha256": "ec8076f5b2b477078424f911860abdade88cc1537de8d4f99829bc8f859b9937"
+        },
+        "sourceFile": {
+          "path": ".contrib/.db/forever/zones/kalimdor/winterspring.lua",
+          "sha256": "70f6a9d2887e63ebca5214a7a849076afd7eb188ef1c4d30270acff801d56e8b"
+        }
+      },
+      "96266": {
+        "fields": {
+          "starts": [
+            {
+              "mapID": 1452,
+              "x": 0.528,
+              "y": 0.404,
+              "npcID": 268606,
+              "label": "Thera Duskwhisper",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/268606"
+            }
+          ],
+          "ends": [
+            {
+              "mapID": 1452,
+              "x": 0.528,
+              "y": 0.404,
+              "npcID": 268606,
+              "label": "Thera Duskwhisper",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/268606"
+            }
+          ],
+          "requiredFaction": "Alliance",
+          "minLevel": 60,
+          "preQuestSingle": [
+            96265
+          ],
+          "name": "Secret of the Barrow Deeps",
+          "source": "ForeverZoneSources",
+          "coverage": "text-only",
+          "objectives": []
+        },
+        "questEvidence": {
+          "url": "https://nether.wowhead.com/forever/tooltip/quest/96266",
+          "sha256": "504e4bfe3d6677e2eb92f14cf758d437c6dd80ff3b8dcd9c1d04535990b124bb"
+        },
+        "spawnEvidence": {
+          "url": "https://nether.wowhead.com/forever/tooltip/npc/268606",
+          "sha256": "ec8076f5b2b477078424f911860abdade88cc1537de8d4f99829bc8f859b9937"
+        },
+        "sourceFile": {
+          "path": ".contrib/.db/forever/zones/kalimdor/winterspring.lua",
+          "sha256": "70f6a9d2887e63ebca5214a7a849076afd7eb188ef1c4d30270acff801d56e8b"
+        }
+      },
+      "96917": {
+        "fields": {
+          "starts": [
+            {
+              "mapID": 1446,
+              "x": 0.518,
+              "y": 0.272,
+              "npcID": 267525,
+              "label": "Wizzik Dustfizz",
+              "confirmed": true,
+              "sourceVerified": true,
+              "source": "Wowhead",
+              "sourceURL": "https://nether.wowhead.com/forever/tooltip/npc/267525"
+            }
+          ],
+          "minLevel": 60,
+          "availabilityUnknown": true,
+          "name": "Field of Honor: Week 6",
+          "source": "ForeverZoneSources",
+          "coverage": "text-only",
+          "ends": [],
+          "objectives": []
+        },
+        "questEvidence": {
+          "url": "https://nether.wowhead.com/forever/tooltip/quest/96917",
+          "sha256": "46b6695fe4319e94632bebdea58981122c65ebfaee75be76fc06459b633183da"
+        },
+        "spawnEvidence": {
+          "url": "https://nether.wowhead.com/forever/tooltip/npc/267525",
+          "sha256": "3328674ff102e887a4c2917582155e8b3d1c50e8e0bd7e547cfca6d9d544f95d"
+        },
+        "sourceFile": {
+          "path": ".contrib/.db/forever/pvp/quests.lua",
+          "sha256": "f053bc750fe7e24f7f277425e1526a42222f171233c44a0ba9ead14ba89c24d4"
+        }
+      }
     }
   }
 }

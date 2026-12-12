@@ -86,6 +86,7 @@ local function setup(settings)
     function GameTooltip:Show()self.shown=true end
     function GameTooltip:Hide()self.shown=false end
     local PC={name="PahnsCodex",db=settings or {showMinimapButton=true},Util={}}
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic=function(value)return value~=SECRET end
     PC.Util.IsNumber=function(value)return value~=SECRET and type(value)=="number"and value==value and value~=math.huge and value~=-math.huge end
     function PC:RegisterModule(name,module)self[name]=module end

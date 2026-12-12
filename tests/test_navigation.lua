@@ -75,6 +75,7 @@ local function setup(locale)
     SuperTrackedFrame,InGameNavigationFrame,WUIWaypointFrame,WUIPinpointFrame,WUINavigatorFrame=nil,nil,nil,nil,nil
     s.textureMethods=Methods
     local PC={db={showNavigation=true,navigationScale=1,navigationLocked=true,quietView=false,autoAdvance=false},Util={}}
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic=function(value) return value~=SECRET end
     PC.Util.IsNumber=function(value)
         return value~=SECRET and type(value)=="number" and value==value and value~=math.huge and value~=-math.huge

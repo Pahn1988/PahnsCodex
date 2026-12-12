@@ -27,13 +27,15 @@ def build():
         if row['itemIDs']!=sorted(set(row['itemIDs'])):raise ValueError('Duplicate/unsorted item observations')
     instances={d['id']:d for d in own_table(ROOT/'PahnsCodex/Data/Dungeons.lua','PC.DungeonData')['dungeons'].values()}
     for key,row in facts.get('instances',{}).items():
-        if key in instances or row.get('id')!=key or row.get('raid')is not True or row.get('floorIDs')!=[]:
-            raise ValueError('Additional guide instance must be a distinct raid without invented map floors')
-        if type(row.get('instanceID'))is not int or row['instanceID']<=0 or not row.get('name'):
-            raise ValueError('Additional guide instance lacks its client identity')
-        if row.get('routes')!=[] or row.get('entrances')!=[] or row.get('rooms')!=[]:
-            raise ValueError('Unverified raid positions are not supported')
-        instances[key]=row
+        raid=instances[key]
+        if not raid['raid'] or row['instanceID']!=raid['instanceID'] or row['name']!=raid['name']:
+            raise ValueError('Raid map and guide refer to different instances')
+        placed={s['id'] for route in raid['routes'].values() for s in route['stops'].values()}
+        remaining=[boss for boss in facts['extraBosses'][key] if boss['id'] not in placed]
+        if remaining:
+            facts['extraBosses'][key]=remaining
+        else:
+            del facts['extraBosses'][key]
     for dungeon,rows in facts['bosses'].items():
         for row in rows.values():
             members=row['memberCreatureIDs']
@@ -55,6 +57,15 @@ def build():
                     raise ValueError('Unconfirmed item marker has no matching source row')
                 known.update(set(source['itemIDs'])-unconfirmed)
             if not set(row['itemIDs'])<=known:raise ValueError('Unconfirmed drop added to guide')
+    # Keep the audit trail in the source snapshot. The guide only needs the
+    # validated records and the catalog hash that identifies that snapshot.
+    for row in npcs.values():
+        for field in ('referenceFlavor', 'evidence', 'modelSource', 'modelSourceKey'):
+            row.pop(field, None)
+    for rows in facts['bosses'].values():
+        for row in rows.values():
+            for field in ('sourceEvidenceKeys', 'sourceBossID', 'sourceEncounterID', 'zoneEvidence', 'completeLootCatalog'):
+                row.pop(field, None)
     catalog={'date':facts['date'],'confirmedOnly':True,'completeLootCatalog':False,'verifiedInClient':False,
              'factsSHA256':manifest['factsSHA256'],'attRevision':facts['attRevision'],
              'npcCount':len(npcs),'instanceCount':len(facts['bosses'])}
@@ -65,7 +76,6 @@ def build():
         'PC.Data.GuideEvidenceCatalog='+lua_value(catalog)+'\n'
         'PC.Data.GuideNPCs='+lua_value(npcs)+'\n'
         'PC.Data.GuideBosses='+lua_value(facts['bosses'])+'\n'
-        'PC.Data.GuideInstances='+lua_value(facts.get('instances',{}))+'\n'
         'PC.Data.GuideExtraBosses='+lua_value(facts.get('extraBosses',{}))+'\n')
 
 

@@ -45,10 +45,12 @@ local S = {
     enableQuests = T("Enable quest features"), enableProfessions = T("Enable profession and trainer info"), enableDungeons = T("Enable dungeon overview"),
     questClickSelection = T("Use explicit quest-log selections"), observeSources = T("Remember visited vendor and trainer offers"),
     showDungeonBosses = T("Show boss markers"),
+    pulseRareBosses = T("Pulse the ring around visible rare bosses"),
+    showRareWindow = T("Show rare boss window"),
     showDungeonRoutes = T("Show dungeon routes"), showDungeonPlayer = T("Show own dungeon position where available"),
     dungeonFollowPlayer = T("Follow my dungeon floor"), dungeonMapButton = T("Dungeon maps"),
     dungeonPosition = T("Dungeon position"),
-    dungeonMarkerPosition = T("Estimate position from visible markers (test)"),
+    dungeonMarkerPosition = T("Use navigation for my position"),
     mapFilterButton = T("Show filters directly on the world map"),
     featureOff = T("This feature is disabled. You can enable it under Settings → General."),
     showVendorSources=T("Show recipe vendors"),showTrainerSources=T("Show trainers as sources"),showDropSources=T("Show drop sources"),
@@ -929,7 +931,7 @@ function UI:BuildSettings()
     panel:SetPoint("TOPLEFT", 18, -92)
     panel:SetSize(610, 355)
     self.settingsPanel, self.checks, self.categoryButtons = panel, {}, {}
-    local dungeonKeys={"showDungeonBosses","dungeonMapButton","showDungeonJournal"}
+    local dungeonKeys={"showDungeonBosses","pulseRareBosses","showRareWindow","dungeonMapButton","showDungeonJournal"}
     if PC.Dungeons and type(PC.Dungeons.GetConfirmedRouteCount)=="function" and PC.Dungeons:GetConfirmedRouteCount()>0 then
         table.insert(dungeonKeys,2,"showDungeonRoutes")
     end
@@ -958,7 +960,7 @@ function UI:BuildSettings()
         {id="dungeons",title=S.dungeons,keys=dungeonKeys,
             hint=T("Own position is displayed where the game client supports it. Missing map data stays clearly identified.")},
         {id="dungeonPosition",title=S.dungeonPosition,keys=positionKeys,
-            hint=T("Choose My position on the dungeon map. Estimation needs idle navigation and stops in combat or when you close the map.")},
+            hint=T("While the map is open, quest guidance pauses briefly. Waypoints take priority. Turn the camera if no marker appears.")},
         {id="fog",title=S.fog,keys={"revealFog"},sliders={"fogOpacity"},
             hint=T("Unexplored areas remain visible using their original textures. Darkness distinguishes them from explored areas.")},
     }

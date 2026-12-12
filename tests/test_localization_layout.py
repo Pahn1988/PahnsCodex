@@ -16,6 +16,8 @@ class LocalizationAndLayout(unittest.TestCase):
         for old,new in moves.items():
             self.assertFalse((ADDON/old).exists(),old)
             self.assertTrue((ADDON/new).is_file(),new)
+        for name in ('Journal', 'DungeonGuide', 'ForeverNPCs'):
+            self.assertFalse((ADDON/'Data'/f'{name}.lua').exists())
     def test_translation_reproduction(self):
         old={p.name:p.read_bytes() for p in (ADDON/'Locales').glob('*.lua')}
         compile_catalogs()

@@ -5,6 +5,7 @@ local function check(value, message) checks=checks+1; assert(value, message) end
 local SECRET = {}
 local s = {map=37,level=20,completed={},combat=false,inside=false,navigated=0,sets=0,events={},callbacks={}}
 local PC = {db={questCurrentZoneOnly=false},char={},Util={},Data={Quests={}}}
+assert(loadfile("tests/core_fixture.lua"))(PC)
 function PC.Util.IsPublic(v) return v~=SECRET end
 function PC.Util.IsNumber(v) return v~=SECRET and type(v)=="number" and v==v and math.abs(v)<math.huge end
 function PC:RegisterModule(_,module) self.Quests=module end
@@ -139,6 +140,10 @@ UnitRace=function()return "Skyborne","Skyborne",95 end
 UnitFactionGroup=function()return "Alliance"end
 PC.Quests.starterCatalog=nil;PC.Quests:Refresh()
 check(PC.Quests:GetAvailable(17)~=nil,"race IDs above the exact numeric bitmask range use a literal race list")
+UnitRace=function()return "Skyborne","Skyborne",SECRET end
+PC.Quests:Refresh()
+check(PC.Quests:GetAvailable(17)==nil,"a restricted race cannot qualify for a race-specific quest")
+UnitRace=function()return "Skyborne","Skyborne",95 end
 UnitFactionGroup=function()return "Horde"end;PC.Quests:Refresh()
 check(PC.Quests:GetAvailable(17)==nil,"published faction restriction cannot be bypassed by a race match")
 UnitFactionGroup=function()return "Alliance"end;UnitRace=function()return "Tauren","Tauren",6 end;PC.Quests:Refresh()

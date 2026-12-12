@@ -4,37 +4,50 @@
 
 [Install PahnsCodex on CurseForge](https://www.curseforge.com/wow/addons/pahnscodex)
 
-**PahnsCodex** is an in-game guide to quests, professions and dungeons for **WoW Forever.** Look up a recipe you’re missing, find a vendor and follow the arrow there. Or check whether your tailor can make Mooncloth again while you’re out questing on another character.
+**PahnsCodex** adds quest markers, profession information and dungeon maps to **WoW Forever**. Only want to see where to hand in your quests? You can leave the other features switched off and keep your saved destinations.
 
-**Every feature is optional.** In **Settings → General**, choose which parts of PahnsCodex to use. The filter at the bottom left of the world map lets you choose exactly which markers and zone details appear. Switching a feature off keeps your settings and saved destinations.
+Click the gold **P** on the minimap or type `/pcodex` to open the addon. Right-click the button for settings. Hold **Alt** and drag to move it.
 
-## What you can do
+## Dungeons and raids
 
-- **World map and minimap:** Choose which markers to show. On the world map, check player and cursor coordinates, hover over a zone for its level and fishing skill ranges, or reveal unexplored areas.
-- **Quests and navigation:** Show all active quests, only tracked quests or just your selection. Toggle available quests separately. Follow an objective or saved destination with the arrow and distance display, the in-world diamond or both.
-- **Professions and class training:** Find missing recipes and spells, check rank requirements and see where to learn them. Filter trainers and vendors by profession and skill. Preview a source on the map or navigate to it.
-- **Account-wide profession cooldowns:** Open **Recipes → Profession cooldowns** to check Mooncloth, alchemy transmutes and the Salt Shaker. See which characters are ready and how much time is left on each timer. Check **Show profession cooldown window** to keep a small, movable timer display on screen. Open the relevant profession window on each character to refresh learned recipes and recipe cooldowns.
-- **Dungeons and raids:** Browse instances by level, select a boss to check its loot and open the map for boss locations. **Back** takes you to the same boss.
+Press **M** inside a supported dungeon or raid to open its map. Switch floors, zoom in or click a boss portrait to check its loot. You can also browse instances by level in the **Dungeon Guide** and jump straight to a boss’s floor.
 
-Resize the map and its markers, adjust the arrow, dim or hide the backgrounds and move or hide the minimap button. For a quick look at the map with the extra markers hidden, toggle **Browse map**. Your filters stay as you left them.
+- **Defeated bosses** stay on the map with a grey portrait and a red cross. Their loot lists are still clickable.
+- **Rare bosses** get a green ring when you spot them. A small, movable window keeps track of sightings and kills during your run. *Not available* means you haven’t spotted that rare yet. It could still be there.
+- **Your position** appears on supported maps when WoW provides it. If the game only identifies your room, the map can highlight it in gold. You can also enable **Use navigation for my position** to estimate your location while the map is open. This may briefly interrupt quest guidance. Waypoints take priority.
 
-## Getting started
+## World map and minimap
 
-Click the **P** on the minimap or type `/pcodex`. Right-click the **P** for settings. Hold **Alt** and drag with the left mouse button to move it.
+Use the filter in the bottom left corner of the world map to choose what you see. Find inns and flight points for your faction, check player and cursor coordinates or hover over a zone to see its level range and fishing requirements.
 
-No other addon is required. The interface follows your client language, with English as a fallback. If you use a LibDataBroker display, choose **Quests** or **Profession cooldowns** under **Settings → Infotext**.
+You can resize each type of map symbol separately, reveal unexplored areas and adjust how dark they appear. On square minimaps you can hide the circular quest shading. **Browse map** temporarily hides the extra map markers. Your filters stay as you left them.
 
-## Good to know
+## Quests and waypoints
 
-PahnsCodex hides its own world map markers during combat. Some quest offers, recipe sources, boss locations and loot lists may be incomplete. In dungeons, WoW may only report the room or floor. Position estimates are experimental and off by default.
+Show objectives for all active quests, just the ones you track or a selection of your own. You can also show available quests and turn-ins on continent and world maps, so you can see where to head next without opening each zone.
 
-With dungeon position estimates enabled, opening a dungeon map starts measurement
-automatically. It resumes after combat when navigation is free. **My position**
-centres the view and can restart a measurement manually. A quest or waypoint you
-track takes priority.
+Preview a destination on the map or follow it with a direction arrow, a distance display and an in-world diamond. Save waypoints for later or let PahnsCodex move on to the next stop on your route when you arrive.
+
+## Recipes, trainers and class spells
+
+Open your profession window to update the list of recipes you know. Pick a missing recipe to see who sells or teaches it, where it drops or which quest rewards it. If a location is known, you can go straight to it from the recipe list.
+
+Filter trainers and vendors by profession and skill level. You can also check where to learn the next profession rank or which class spells you’re missing.
+
+## Profession cooldowns
+
+Check Mooncloth, alchemy transmutes and the Salt Shaker across your characters. The **Recipes** tab shows who’s ready and how much time is left. You can keep the timers in a small, movable window while you play.
+
+Open the relevant profession window on each character to refresh the recorded cooldowns. If you use a LibDataBroker display, you can show cooldowns or quest information there too.
+
+## A few things to keep in mind
+
+You can move and resize the world map, adjust the navigation arrow and dim or hide the window backgrounds.
+
+No other addon is required. PahnsCodex follows your client language and falls back to English. It hides its own world map markers during combat. Some quest locations, recipe sources, boss positions and loot lists are still incomplete.
 
 ## Credits and license
 
-PahnsCodex is an independent project by Pahn, distributed under GPL-3.0-only. The addon includes third-party credits, original license texts and details about the AI-generated backgrounds and arrow in `ThirdParty`. World of Warcraft and its in-game artwork belong to Blizzard Entertainment.
+PahnsCodex is an independent project by Pahn, distributed under GPL-3.0-only. See the [credits and licenses](PahnsCodex/ThirdParty/README.md) for data sources and artwork. World of Warcraft and its in-game artwork belong to Blizzard Entertainment.
 
-You can find the source code through the [Source](https://github.com/Pahn1988/PahnsCodex) link on this page.
+[Source code](https://github.com/Pahn1988/PahnsCodex) · [Player guide](PahnsCodex/README.md)

@@ -38,6 +38,14 @@ def apply_supplement(data, supplement_path):
         raise ValueError("Unsupported dungeon supplement schema")
     sources = supplement.get("sources", {})
     dungeons = {row["id"]: row for row in data["dungeons"]}
+    for entry in supplement.get("courtyards", []):
+        dungeon = dungeons[entry["dungeonID"]]
+        if entry["floorID"] not in dungeon["floorIDs"] or not entry["areas"]:
+            raise ValueError("Invalid courtyard floor or missing bounds")
+        for area in entry["areas"]:
+            if len(area) != 4 or not all(number(n) and 0 < n <= 1 for n in area):
+                raise ValueError("Invalid courtyard bounds")
+        dungeon["courtyard"] = dict(floorID=entry["floorID"], areas=entry["areas"])
     added = 0
     for entry in supplement.get("entrances", []):
         dungeon = dungeons.get(entry.get("dungeonID"))
@@ -100,6 +108,31 @@ def apply_supplement(data, supplement_path):
             "sourceKey": entry["sourceKey"], "transform": affine,
         }
         native_maps += 1
+    guide = json.loads((PROJECT / "tools/guide_supplement_facts.json").read_text())
+    for entry in supplement.get("raidMaps", []):
+        key, floor_id = entry["id"], entry["floorID"]
+        raid = guide["instances"][key]
+        if key in dungeons or floor_id in data["floors"] or raid["instanceID"] != entry["instanceID"]:
+            raise ValueError("Raid map does not match the guide")
+        tiles = entry["tiles"]
+        if not tiles or any(len(tile) != 14 or not all(map(number, tile)) for tile in tiles):
+            raise ValueError("Invalid raid minimap tile")
+        data["floors"][floor_id] = dict(id=floor_id, name=raid["name"], nameDE=raid["nameDE"],
+                                        artKind="minimap", tiles=tiles, world=entry["world"])
+        pins = {pin["id"]: pin for pin in entry["bosses"]}
+        stops = []
+        for boss in guide["extraBosses"][key]:
+            pin = pins.pop(boss["id"], None)
+            if pin:
+                stops.append(dict(boss, floorID=floor_id, x=pin["x"], y=pin["y"], encounterIDs=[pin["encounterID"]]))
+        if pins:
+            raise ValueError("Raid map contains an unknown boss")
+        raid.update(floorIDs=[floor_id], entrances=[entry["entrance"]],
+                    rooms=[dict(room, floorIDs=[floor_id]) for room in entry["rooms"]],
+                    routes=[dict(id="1", stops=stops, links=[], paths=[], notes=[], referenceOnly=True)])
+        if entry.get("outdoorsOnly"):
+            raid["outdoorsOnly"] = True
+        data["dungeons"].append(raid)
     data["source"]["researchedSupplement"] = {
         "file": supplement_path.name, "sha256": hashlib.sha256(raw).hexdigest(),
         "reviewedDate": supplement.get("reviewedDate"), "sources": sources,
@@ -126,6 +159,29 @@ def room_names(record):
     if "esES" in names:
         names["esMX"] = names["esES"]
     return names
+
+
+def room_areas(boxes, floor):
+    """Fit the rotated room sections to the same artwork as the boss pins."""
+    from dungeon_geometry import transform
+    calibration = floor.get("referenceCalibration", {}).get("transform")
+    areas = []
+    for box in boxes:
+        floor_id, x, y, width, height, angle = array(box)
+        if floor_id != floor["id"]:
+            continue
+        c, s = math.cos(angle), math.sin(angle)
+        corners = []
+        for dx in (-width / 2, width / 2):
+            for dy in (-height / 2, height / 2):
+                u, v = x + (dx*c - dy*s)/1002, y + (dx*s + dy*c)/668
+                corners.append(transform(calibration, u, v) if calibration else (u, v))
+        xs, ys = zip(*corners)
+        left, right = max(0, min(xs)), min(1, max(xs))
+        top, bottom = max(0, min(ys)), min(1, max(ys))
+        if right > left and bottom > top:
+            areas.append([round(n, 5) for n in ((left+right)/2, (top+bottom)/2, right-left, bottom-top)])
+    return areas
 
 
 def point(record):
@@ -178,6 +234,7 @@ def import_data(source, questdb, supplement_path=None):
 
     floors = {}
     dungeons = []
+    room_sections = []
     for dungeon in array(namespace.Dungeons):
         floor_ids = [int(floor_id) for floor_id in array(dungeon.floors)]
         for floor_id in floor_ids:
@@ -252,6 +309,8 @@ def import_data(source, questdb, supplement_path=None):
                                   if number(box[1]) and int(box[1]) in floor_ids})
             if room_floors:
                 rooms.append({"names": room_names(room), "floorIDs": room_floors})
+                if len(room_floors) == 1:
+                    room_sections.append((rooms[-1], array(room.boxes), floors[room_floors[0]]))
         dungeons.append(dict(id=dungeon.key, instanceID=int(dungeon.instanceID), **strings(dungeon),
                              levels=array(dungeon.levels), raid=dungeon.raid is True, floorIDs=floor_ids,
                              entrances=entrances, routes=routes, rooms=rooms))
@@ -284,6 +343,10 @@ def import_data(source, questdb, supplement_path=None):
                                                  "license": "MIT", "zoneSHA256": zone_hash}
     if supplement_path is not None:
         apply_supplement(data, supplement_path)
+    for room, boxes, floor in room_sections:
+        areas = room_areas(boxes, floor)
+        if areas:
+            room["areas"] = areas
     header = "-- Generated by tools/import_dungeon_data.py. Static geometry and localized floor facts.\n"
     header += "-- Retained Retail floor IDs are candidates only; the Forever client must validate every native map and its geometry.\n"
     header += "-- Projections consume ordinary public coordinates only; no position reconstruction code is included.\n"

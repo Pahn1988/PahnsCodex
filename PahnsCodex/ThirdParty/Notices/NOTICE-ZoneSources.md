@@ -3,8 +3,8 @@
 Only numeric identities, coordinates, proper names and structural prerequisite facts are retained. Upstream addon code is neither executed by the importer nor distributed as runtime code.
 
 - LibQuestDB / QuestDB, © 2026 Pimptasty, MIT. Official QuestDB-v0.2.3: https://mediafilez.forgecdn.net/files/10147/170/QuestDB-QuestDB-v0.2.3.zip ; archive SHA-256 `3d4cd6375cdac0820ac0eaad239814a141756ca9413a46db949fc0494e07510d`. Existing complete MIT license remains in `../Licenses/LibQuestDB-LICENSE.txt`. Its classic world-template facts originate from CMaNGOS classic-db, GPL-3.0; existing combined distribution license remains GPL-3.0-only.
-- AllTheThings, © its contributors, MIT. Reviewed exact Forever zone tables and class/race/map constants at https://github.com/DFortun81/AllTheThings/tree/b096ead001007447ea7ed005a765a0e10674da2d . Existing complete license remains in `../Licenses/AllTheThings-LICENSE.txt`.
-- Reviewed/retrieved 2026-12-11. Per-input SHA-256 values, source paths and identities are in `tools/zone_source_facts.json`; the manifest pins the facts hash. Every downloaded ATT file was also matched to its Git blob SHA at the pinned revision.
+- AllTheThings, © its contributors, MIT. Reviewed exact Forever zone tables and class/race/map constants at https://github.com/DFortun81/AllTheThings/tree/8cdb0290d2e3604b20ea9a686392b4167c319eae . Existing complete license remains in `../Licenses/AllTheThings-LICENSE.txt`.
+- Reviewed/retrieved 2026-12-12. Per-input SHA-256 values, source paths and identities are in `tools/zone_source_facts.json`; the manifest pins the facts hash. Every downloaded ATT file was also matched to its Git blob SHA at the pinned revision.
 
 Quest giver relationships require an explicit current Forever relationship. Borrowed Classic giver references alone are not promoted. Current ATT class/race/faction/prerequisite fields are read as literal facts, including race IDs 95/96; unresolved restrictions suppress static availability. Live public quest offers may independently establish an offer. Harvested QuestDB structure supplies native quest levels, not invented giver identities or unknown minimum levels. Captured objective progress keeps its exact native index and approximate location.
 
@@ -14,7 +14,13 @@ NPC coordinates prefer QuestDB's conversion using the current Forever client map
 
 `python3 tools/import_zone_sources.py --check` reproduces the release from reviewed facts without network access. `--review` additionally verifies the pinned local original snapshots and performs literal extraction. Shared runtime arrays are copied before patching. The Zonenprüfung is a local public-API fixture, not a new PahnsCodex live capture or proof of complete game-world coverage.
 
-## Shen'dralas follow-up quests in Beta 40
+## 12 December 2026
+
+The current Forever tables provide the Hyjal quest prerequisites and the two Invoker patterns sold by Borya and Elynna. For roaming quest givers the importer keeps a single known location per map. A previously confirmed coordinate is retained while it remains in the source.
+
+The [Felwood quest data](https://github.com/ATTWoWAddon/AllTheThings/commit/ac206ddca7151fffb313ee1480ffae7b3a942fa6) and matching Forever NPC records place the two Aeonas objectives in Felwood and Prince Halanox in Azshara. The two parts of Secret of the Barrow Deeps share Thera Duskwhisper in Winterspring. Field of Honor, week 6, requires an active offer from the game. Quest and NPC identifiers, coordinates and response hashes are recorded in the source snapshot.
+
+## Shen'dralas follow-up quests
 
 The generator adds numeric prerequisite relationships checked on 6 December 2026 against the [Shen'dralas quest sequence](https://www.ratchetreserve.com/quests/shendralas-agamaggans-blood), the [zone guide](https://playermanual.com/games/world-of-warcraft/forever/zones/shendralas/) and the entries for [Not on Squealing Terms](https://wowfwiki.com/wiki/Not_on_Squealing_Terms) and [Phantasmal Problems](https://wowfwiki.com/wiki/Phantasmal_Problems).
 

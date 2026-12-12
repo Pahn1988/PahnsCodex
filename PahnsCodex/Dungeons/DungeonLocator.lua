@@ -12,13 +12,10 @@ local FIX_LIFETIME = .6
 local MAX_SWEEP = .8
 local MAX_ANCHORS = 168
 
-local function Public(value) return U.IsPublic(value) end
-local function Number(value) return U.IsNumber(value) end
+local Public = U.IsPublic
+local Number = U.IsNumber
 local function ID(value) return Number(value) and value > 0 and value % 1 == 0 and value <= 2147483647 end
-local function Read(fn, ...)
-    if type(fn) ~= "function" then return false end
-    return pcall(fn, ...)
-end
+local Read = U.Read
 local function Enabled()
     if not PC.db or PC.db.enableDungeons==false or PC.db.showDungeonPlayer==false then return end
     if Public(PC.db.dungeonMarkerPosition) and PC.db.dungeonMarkerPosition==true then return "markers" end
@@ -70,16 +67,11 @@ function Locator:Owns(state)
         or false
 end
 
-function Locator:IsIdle(state)
-    if not state or state.anything or state.mapPin or state.highest ~= nil or state.kind ~= nil or state.nodeID ~= nil then return false end
-    if PC.Waypoints and type(PC.Waypoints.PeekActive) == "function" and PC.Waypoints:PeekActive() then return false end
-    -- The aggregate native state must agree with all available target getters.
-    for _, method in ipairs({"IsSuperTrackingQuest","IsSuperTrackingUserWaypoint","IsSuperTrackingContent","IsSuperTrackingCorpse"}) do
+local function NavigationFree(state)
+    if not state or state.mapPin or state.kind ~= nil or state.nodeID ~= nil then return false end
+    if PC.Waypoints and PC.Waypoints.PeekActive and PC.Waypoints:PeekActive() then return false end
+    for _, method in ipairs({"IsSuperTrackingUserWaypoint","IsSuperTrackingContent","IsSuperTrackingCorpse"}) do
         if type(C_SuperTrack[method]) == "function" and Bool(C_SuperTrack[method]) ~= false then return false end
-    end
-    if type(C_SuperTrack.GetSuperTrackedQuestID) == "function" then
-        local ok, questID = Read(C_SuperTrack.GetSuperTrackedQuestID)
-        if not ok or not Public(questID) or (questID ~= nil and (not Number(questID) or questID ~= 0)) then return false end
     end
     if type(C_SuperTrack.GetSuperTrackedVignette) == "function" then
         local ok, vignette = Read(C_SuperTrack.GetSuperTrackedVignette)
@@ -90,6 +82,32 @@ function Locator:IsIdle(state)
         if not ok or not Public(kind) or not Public(id) or kind ~= nil or id ~= nil then return false end
     end
     return true
+end
+
+function Locator:IsIdle(state)
+    if not state or state.anything or state.highest ~= nil or not NavigationFree(state) then return false end
+    if C_SuperTrack.IsSuperTrackingQuest and Bool(C_SuperTrack.IsSuperTrackingQuest) ~= false then return false end
+    if type(C_SuperTrack.GetSuperTrackedQuestID) == "function" then
+        local ok, questID = Read(C_SuperTrack.GetSuperTrackedQuestID)
+        if not ok or not Public(questID) or (questID ~= nil and (not Number(questID) or questID ~= 0)) then return false end
+    end
+    return true
+end
+
+-- Only an existing quest can share navigation. Waypoints, corpse runs and
+-- another addon's map pins always take precedence.
+local function TrackedQuest(state)
+    local types = Enum and Enum.SuperTrackingType
+    if not state or not types or not state.anything or state.highest ~= types.Quest
+        or type(C_SuperTrack.SetSuperTrackedQuestID) ~= "function" or not NavigationFree(state)
+        or Bool(C_SuperTrack.IsSuperTrackingQuest) ~= true then return end
+    local ok, id = Read(C_SuperTrack.GetSuperTrackedQuestID)
+    if ok and ID(id) then return id end
+end
+
+local function Available(self, state)
+    if self.questID then return TrackedQuest(state) == self.questID end
+    return self:IsIdle(state)
 end
 
 local function Unprotected(frame)
@@ -108,8 +126,18 @@ function Locator:DeferCleanup()
     return false
 end
 
+local function ConfirmRelease(self)
+    if not self.pendingCleanup then return end
+    self.ownedPin, self.pendingCleanup, self.cleanupBlocked = nil, nil, nil
+    if self.active and self.fix then self.status=T("Estimated position") end
+end
+
 function Locator:Cleanup(retry)
-    if not ID(self.ownedPin) then self.ownedPin=nil;self.pendingCleanup,self.cleanupBlocked=nil,nil;return true end
+    if not ID(self.ownedPin) then
+        self.ownedPin,self.pendingCleanup,self.cleanupBlocked=nil,nil,nil
+        if not self.active then self.questID=nil end
+        return true
+    end
     if InCombat() then
         self.pendingCleanup,self.cleanupBlocked=true,true
         return false
@@ -133,20 +161,31 @@ function Locator:Cleanup(retry)
         -- A setter may change state before raising an error. Its fresh public
         -- result, with external setter hooks still armed, determines ownership.
         if ID(self.ownedPin) and (not after or self:Owns(after)) then return self:DeferCleanup() end
+        -- Clearing the pin can restore the quest automatically. Only fill an
+        -- empty slot if nobody selected another target during the clear.
+        local quest = self.questID
+        if quest and ID(self.ownedPin) and self:IsIdle(after) and self.questID == quest and not InCombat() then
+            self.settingPin, self.mutatingMethod = true, "SetSuperTrackedQuestID"
+            Read(C_SuperTrack.SetSuperTrackedQuestID, quest)
+            self.settingPin, self.mutatingMethod = nil, nil
+        end
     end
     self.ownedPin, self.pendingCleanup, self.cleanupBlocked = nil, nil, nil
+    if not self.active then self.questID = nil end
     return true
 end
 
 function Locator:Stop(reason, preserveForeign)
     self.active, self.fix, self.current, self.instanceID = nil, nil, nil, nil
     self.checkingStart=nil
+    self.pauseUntil,self.stationary,self.stoppedAt=nil,nil,nil
     self.anchorCount=self.anchors and #self.anchors or self.anchorCount
     self.view,self.anchors,self.discovery,self.nextPin=nil,nil,nil,nil
     self.switchedFrames,self.authorized=nil,nil
     if Text(reason) then self.status = reason
     elseif not self.pendingCleanup then self.status=nil end
     if preserveForeign then
+        self.questID, self.manualTarget = nil, true
         self.ownedPin, self.pendingCleanup, self.cleanupBlocked = nil, nil, nil
         return true
     end
@@ -154,16 +193,38 @@ function Locator:Stop(reason, preserveForeign)
 end
 
 function Locator:Yield()
-    self:Stop(T("Navigation is in use. Choose My position to resume."), true)
+    self:Stop(T("Position estimate paused during navigation."), true)
 end
 
-function Locator:Resume()
+function Locator:Resume(automatic)
     if not Enabled() then return end
-    if self.blocked then return nil,T("WoW blocked an action. Marker test stopped.") end
+    if self.blocked then return nil,T("WoW blocked an action. Position tracking stopped.") end
     if InCombat() then return nil,T("Please try again after combat.") end
     if self.pendingCleanup and not self:Cleanup(true) then return nil,self.status end
+    if not self.active then
+        self.visibleCount,self.anchorCount=nil,nil
+        self.checkingStart=true
+        local state=self:ReadTracking()
+        local quest
+        if not automatic or not self.manualTarget then quest = TrackedQuest(state) end
+        local available = quest or self:IsIdle(state)
+        if not self.checkingStart then return nil,self.status end
+        self.checkingStart=nil
+        if not available then
+            local types=Enum and Enum.SuperTrackingType
+            self.authorized=nil
+            if not state then self.status=T("Navigation state is unavailable.")
+            elseif types and state.highest and state.highest==types.Quest then
+                self.status=T("Position estimate paused during quest navigation.")
+            elseif types and state.highest and state.highest==types.UserWaypoint then
+                self.status=T("Position estimate paused while tracking a waypoint.")
+            else self.status=T("Position estimate paused during navigation.") end
+            return nil,self.status
+        end
+        self.questID, self.manualTarget = quest, nil
+    end
+    if self.pauseUntil then self.pauseUntil=0;self.stationary=nil end
     self.authorized,self.status = true,nil
-    if not self.active then self.visibleCount,self.anchorCount=nil,nil end
     return true
 end
 
@@ -172,18 +233,11 @@ function Locator:TryAutoResume()
     if not Enabled() or self.active or self.authorized or self.blocked or self.pendingCleanup or InCombat()
         or not d or not d.frame or not d.frame:IsShown() or not d.estimateNeeded or not ID(d.positionInstanceID) then return end
     if type(UnitIsDeadOrGhost)=="function" and Bool(UnitIsDeadOrGhost,"player")~=false then return end
-    -- Check once on lifecycle events. Never compete with a quest or waypoint
-    -- and never restart a failed measurement from the per-frame update.
-    self.checkingStart=true
-    local state=self:ReadTracking()
-    local idle=self:IsIdle(state)
-    if not self.checkingStart then return end
-    self.checkingStart=nil
-    if idle then self:Resume() end
+    self:Resume(true)
 end
 
 function Locator:GetSummary()
-    if self.blocked then return T("WoW blocked an action. Marker test stopped.") end
+    if self.blocked then return T("WoW blocked an action. Position tracking stopped.") end
     return self.status or T("Choose My position in the map filter.")
 end
 
@@ -195,12 +249,12 @@ function Locator:GetFix(instanceID)
         or not ID(self.fix.instanceID) or self.fix.instanceID ~= instanceID or not Number(self.fix.time)
         or not Number(self.fix.north) or not Number(self.fix.west) or not Number(self.fix.error) then return end
     local age = self:Now()-self.fix.time
-    if not Number(age) or age < 0 or age > FIX_LIFETIME then self.fix=nil;return end
+    if not Number(age) or age < 0 or (age > FIX_LIFETIME and not self.stationary) then self.fix=nil;return end
     return self.fix
 end
 
 local function Table(value)
-    if Public(value) and type(value)=="table" and not (issecrettable and issecrettable(value)) then return value end
+    if Public(value) and type(value)=="table" then return value end
 end
 
 function Locator:SelectAnchors()
@@ -209,11 +263,21 @@ function Locator:SelectAnchors()
     local _,faction=Read(UnitFactionGroup,"player")
     faction=Text(faction)
     local anchors,seen={},{}
+    local d = PC.Dungeons
+    local preferred = self.preferred
+    if preferred and preferred.dungeon == d.selectedID and preferred.floor == d.floorIndex then
+        for _, anchor in ipairs(preferred) do
+            if not anchor.faction or anchor.faction == "Neutral" or anchor.faction == faction then
+                anchors[#anchors+1] = anchor
+                seen[anchor.nodeID] = true
+            end
+        end
+    end
     for _,a in ipairs(PC.Data.NavigationAnchors or {}) do
-        seen[a.nodeID]=true -- keep native nodes separate from landmark IDs
-        if not a.faction or a.faction=="Neutral" or a.faction==faction then
+        if not seen[a.nodeID] and (not a.faction or a.faction=="Neutral" or a.faction==faction) then
             anchors[#anchors+1]=a
         end
+        seen[a.nodeID]=true -- keep native nodes separate from landmark IDs
     end
     if #anchors<4 then return end
     self.fixedCount=#anchors
@@ -294,7 +358,7 @@ function Locator:Switch(index, now)
     elseif state then
         self.ownedPin,self.pinType=oldID,oldType
         if not self:Owns(state) then
-            local idle=self:IsIdle(state)
+            local idle=Available(self,state)
             if not self.active then return false end
             if not idle then self:Yield();return false end
             self.ownedPin=nil
@@ -321,7 +385,11 @@ function Locator:CheckForeign()
     if not self.active and not self.pendingCleanup then self:TryAutoResume();return end
     local state=self:ReadTracking()
     if not state then self:Stop(T("Navigation state is unavailable."));return end
-    if self.nextPin and not self.ownedPin and self:IsIdle(state) then return end
+    if (self.pauseUntil or self.nextPin or self.pendingCleanup) and (not self.ownedPin or self.pendingCleanup)
+        and Available(self,state) then
+        ConfirmRelease(self)
+        return
+    end
     if not self:Owns(state) then self:Yield() end
 end
 
@@ -338,6 +406,7 @@ function Locator:ObserveSetters()
                 if self.active or self.pendingCleanup or self.checkingStart then
                     local own=self.settingPin and self.mutatingMethod==method
                     if own and method=="SetSuperTrackedMapPin" then own=Public(kind) and Public(id) and kind==self.pinType and id==self.ownedPin end
+                    if own and method=="SetSuperTrackedQuestID" then own=Public(kind) and kind==self.questID end
                     if not own then self:Yield() end
                 end
             end)
@@ -416,7 +485,7 @@ local function VisibleSet(pool,seed)
     elseif #known>=7 then
         pool,heights,limit=known,#known,7
     else return end
-    local chosen,indices={},{}
+    local chosen,indices,previous={},{},{}
     for slot=1,math.min(limit,#pool) do
         local best,score
         for i,s in ipairs(pool) do
@@ -431,9 +500,9 @@ local function VisibleSet(pool,seed)
             end
         end
         local s=pool[best]
-        indices[#indices+1],chosen[s.index]=s.index,s
+        indices[slot],previous[slot],chosen[s.index]=s.index,s,s
     end
-    return indices
+    return indices, previous
 end
 
 -- Each pin is observed in a different frame. Interpolate two successive
@@ -486,9 +555,31 @@ function Locator:FitMarkers(v)
     elseif fix.time-trail.time>.35 then v.trail=fix
     else v.trail=trail end
     self.fix=fix
+    if v.savedOrder ~= v.order then
+        local d = PC.Dungeons
+        local preferred = {dungeon=d.selectedID, floor=d.floorIndex}
+        for _, index in ipairs(v.order) do
+            if index <= self.fixedCount then preferred[#preferred+1] = self.anchors[index] end
+        end
+        self.preferred, v.savedOrder = preferred, v.order
+    end
     v.seed.north,v.seed.west=fix.north,fix.west
     self.status=T("Estimated position")
     v.deadline=s.time+8
+    return true
+end
+
+local function PauseAfterFix(self, view, now)
+    if not self.fix or self.fix ~= view.candidate then return false end
+    local moving = Bool(IsPlayerMoving)
+    if not self.active then return true end
+    if moving == nil or (not moving and view.previous[1].time < (self.stoppedAt or 0)) then return false end
+    self.stationary = not moving
+    if self.stationary then self.fix.travel = nil end
+    self.pauseUntil = now + (moving and 1.25 or 30)
+    -- The client may confirm the clear on a later frame. Keep the verified
+    -- point while waiting and never select another target until it is idle.
+    self:Cleanup()
     return true
 end
 
@@ -524,11 +615,15 @@ function Locator:MeasureMarkers(now)
             v.pool[#v.pool+1]=point
         end
         nextIndex=self.current%#self.anchors+1
-        if self.current==self.fixedCount or nextIndex==1 or #v.pool>=12 then
-            self.visibleCount=#v.pool
-            v.order=VisibleSet(v.pool,v.seed)
+        local early = not v.triedEarly and #v.pool == 7
+        if early or self.current==self.fixedCount or nextIndex==1 or #v.pool>=12 then
+            self.visibleCount=math.max(self.visibleCount or 0, #v.pool)
+            -- The discovery pass already observed these pins. Reuse those
+            -- timestamps for the first synchronized pair of sweeps.
+            v.order,v.previous=VisibleSet(v.pool,v.seed)
             if v.order then
-                v.latest,v.previous,v.slot,v.errors={},{},1,0
+                if early then v.triedEarly=true end
+                v.latest,v.slot,v.errors={},1,0
                 v.resumeIndex=nextIndex
                 nextIndex=v.order[1]
                 self.status=T("Measuring position…")
@@ -544,7 +639,9 @@ function Locator:MeasureMarkers(now)
             v.slot=v.slot%#v.order+1
             if v.slot==1 then
                 if #v.previous>0 then
-                    if self:FitMarkers(v) then v.errors=0
+                    if self:FitMarkers(v) then
+                        v.errors=0
+                        if PauseAfterFix(self, v, now) then return end
                     else
                         self.fix,v.candidate,v.trail=nil,nil,nil
                         self.status=T("Hold the camera steady.")
@@ -566,7 +663,7 @@ end
 function Locator:Update(elapsed, instanceID)
     if not self.authorized then return end
     if not Enabled() then self:Stop();return end
-    if self.blocked then self:Stop(T("WoW blocked an action. Marker test stopped."));return end
+    if self.blocked then self:Stop(T("WoW blocked an action. Position tracking stopped."));return end
     if InCombat() then self:Stop(T("Please try again after combat."));return end
     if Number(elapsed) and elapsed>=0 then self.clock=(self.clock or 0)+math.min(elapsed,1) end
     if not ID(instanceID) then self:Stop(T("No instance selected."));return end
@@ -576,6 +673,29 @@ function Locator:Update(elapsed, instanceID)
     end
     local now=self:Now()
     if self.active and now<self.switchedAt then self:Stop(T("The measurement clock changed."));return end
+    if self.pauseUntil then
+        -- Release the measuring pin between fixes. Camera turns alone do not
+        -- change a stationary player's location. Periodically recheck it for
+        -- displacement by a transport or spell without a movement event.
+        local moving = Bool(IsPlayerMoving)
+        if now < self.pauseUntil and moving ~= nil and self.stationary == (not moving) then return end
+        self.pauseUntil,self.stationary=nil,nil
+        local state = self:ReadTracking()
+        if not self.active then return end
+        local idle = Available(self,state)
+        if not self.active then return end
+        if not idle then
+            if self.pendingCleanup and (not state or self:Owns(state)) then self:Stop(self.status)
+            else self:Yield() end
+            return
+        end
+        ConfirmRelease(self)
+        local v = self.view
+        v.candidate,v.trail,v.latest,v.previous,v.slot,v.errors=nil,nil,{},{},1,0
+        v.deadline=now+8
+        self:Switch(v.order[1], now)
+        return
+    end
     if self.active then
         -- Native screen coordinates may still belong to the previous target
         -- until the client has drawn the newly selected marker.
@@ -601,13 +721,13 @@ function Locator:Update(elapsed, instanceID)
         local state=self:ReadTracking()
         if not self.authorized then self.checkingStart=nil;return end
         if not state then self:Stop(T("Navigation state is unavailable."));return end
-        if not self:IsIdle(state) then self:Yield();return end
+        if not Available(self,state) then self:Yield();return end
         self.anchors=self:SelectAnchors()
         if not self.authorized then self.checkingStart=nil;return end
         if not self.anchors then self:Stop(T("No suitable measurement anchors are available."));return end
         self.visibleCount=0
         local fresh=self:ReadTracking()
-        local idle=self:IsIdle(fresh)
+        local idle=Available(self,fresh)
         self.checkingStart=nil
         if not self.authorized then return end
         if not idle then self:Yield();return end
@@ -625,8 +745,22 @@ function Locator:Update(elapsed, instanceID)
 end
 
 function Locator:Initialize()
+    PC:RegisterEvent("PLAYER_STARTED_MOVING", function()
+        if self.stationary then self.stationary=nil;self.pauseUntil=0 end
+    end)
+    PC:RegisterEvent("PLAYER_STOPPED_MOVING", function()
+        if self.authorized then
+            self.stoppedAt=self:Now()
+            if self.pauseUntil then self.pauseUntil=0 end
+        end
+    end)
     PC:RegisterEvent("SUPER_TRACKING_CHANGED",function()self:CheckForeign()end)
     PC:RegisterEvent("USER_WAYPOINT_UPDATED",function()self:CheckForeign()end)
+    PC:RegisterEvent("QUEST_REMOVED",function(_,id)
+        if ID(id) and id == self.questID then self.questID = nil end
+    end)
+    -- Native clear events can arrive before Waypoints releases its own target.
+    PC:RegisterCallback("WAYPOINTS_CHANGED",function()self:TryAutoResume()end)
     PC:RegisterEvent("PLAYER_ENTERING_WORLD",function()
         self:Stop(T("The instance changed. Choose My position again."))
     end)

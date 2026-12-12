@@ -59,6 +59,7 @@ local function setup(initialNativeSelection, initialSettings)
         GetSuperTrackedQuestID = function() return state.selected end,
     }
     local PC = { Util = {}, db = initialSettings or {questCurrentZoneOnly=false}, char = {} }
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic = function(value) return value ~= SECRET end
     PC.Util.IsNumber = function(value)
         return value ~= SECRET and type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge

@@ -10,10 +10,7 @@ local U = PC.Util
 local MAX_PLATES = 200
 local ICON = "Interface\\GossipFrame\\GossipGossipIcon"
 
-local function read(fn, ...)
-    if type(fn) ~= "function" then return false end
-    return pcall(fn, ...)
-end
+local read = PC.Util.Read
 
 local function public(value)
     return U.IsPublic(value)
@@ -25,14 +22,6 @@ end
 
 local function unitToken(value)
     return public(value) and type(value) == "string" and value:match("^nameplate%d+$") and value or nil
-end
-
-local function npcIDFromGUID(guid)
-    if not public(guid) or type(guid) ~= "string" then return nil end
-    local kind = guid:match("^([^-]+)")
-    if kind ~= "Creature" and kind ~= "Vehicle" then return nil end
-    local id = tonumber(guid:match("^[^-]+%-[^-]+%-[^-]+%-[^-]+%-[^-]+%-(%d+)%-"))
-    return number(id) and id > 0 and id % 1 == 0 and id or nil
 end
 
 local function usableFrame(frame)
@@ -191,7 +180,7 @@ function NPCs:UpdateUnit(unit)
     local playerOK, isPlayer = read(UnitIsPlayer, unit)
     if playerOK and (not public(isPlayer) or isPlayer ~= false) then self:RemoveUnit(unit); return end
     local guidOK, guid = read(UnitGUID, unit)
-    local npcID = guidOK and npcIDFromGUID(guid) or nil
+    local npcID = guidOK and U.NPCID(guid) or nil
     if not npcID then self:RemoveUnit(unit); return end
     local offers = self:GetOffers(npcID)
     if not offers then
@@ -211,8 +200,7 @@ function NPCs:UpdateUnit(unit)
     self.units[unit] = { plate = plate, npcID = npcID, badge = badge }
 end
 
-function NPCs:DiscoverVisibleUnits()
-    if self:IsBlocked() then return end
+function U.ForEachNameplate(visit)
     local ok, plates = read(C_NamePlate and C_NamePlate.GetNamePlates)
     if not ok or not public(plates) or type(plates) ~= "table" then return end
     local count = 0
@@ -223,9 +211,14 @@ function NPCs:DiscoverVisibleUnits()
             local got, unit = read(plate.GetUnit, plate)
             if not got then unit = plate.unitToken end
             unit = unitToken(unit)
-            if unit then self.units[unit] = self.units[unit] or {} end
+            if unit then visit(unit) end
         end
     end
+end
+
+function NPCs:DiscoverVisibleUnits()
+    if self:IsBlocked() then return end
+    U.ForEachNameplate(function(unit) self.units[unit] = self.units[unit] or {} end)
 end
 
 function NPCs:Refresh()

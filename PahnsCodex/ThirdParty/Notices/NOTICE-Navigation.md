@@ -33,11 +33,9 @@ map geometry, quest database, UI code or artwork is included by this import.
 The parser accepts only the reviewed flat numeric `IP.nodes` table and executes
 no upstream Lua. Runtime position and tracking behavior is implemented separately.
 The reference points alone do not establish which nodes the current client can
-track. During optional estimation Codex checks public marker placement and can
+track. During optional estimation PahnsCodex checks public marker placement and can
 add public taxi and area points from the running client. These points are held
-in memory only while the user-authorized session is active.
-Neither technical availability nor the upstream addon's publication constitutes
-an individual Blizzard policy approval.
+only for the duration of the measurement.
 
 ## Screen-edge projection
 
@@ -54,7 +52,7 @@ Pahn adapted this calculation to normalized screen coordinates and the existing
 bounded position fit in 2026. The original PahnsCodex perspective fit retains its
 MIT attribution; the combined file is distributed under GPL-3.0-only. The addon
 reads the current viewport, UI scale, marker size, field of view and camera zoom.
-The fit accepts at most seven samples and performs at most twelve iterations.
+The fit accepts at most seven samples and performs at most sixteen iterations.
 Clamped samples need recorded heights; height-free public map references remain
 available to the original perspective fit. An underdetermined measurement does
 not produce a position. No upstream locator, window, map image or ground mesh is

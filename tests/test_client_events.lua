@@ -100,6 +100,25 @@ check(#s.errors==0,s.errors[1])
 local q={}
 C_Map=nil
 assert(loadfile("PahnsCodex/Core/Core.lua"))("PahnsCodex",q)
+local restricted = setmetatable({}, {__index = function() error("restricted field read") end})
+local previousSecret, previousAccess = issecrettable, canaccesstable
+issecrettable = function(t) return t == restricted end
+check(not q.Util.IsPublic(restricted) and q.Util.IsPublic({}))
+check(not q:IsConfirmedRecord(restricted))
+issecrettable = nil
+canaccesstable = function(t) return t ~= restricted end
+check(not q.Util.IsPublic(restricted) and q.Util.IsPublic({}))
+issecrettable, canaccesstable = previousSecret, previousAccess
+local attempts = 0
+q.eventFrame.RegisterEvent = function()
+    attempts = attempts + 1
+    return attempts > 1
+end
+check(not q:RegisterEvent("ZONE_CHANGED", noop) and not q.events.ZONE_CHANGED)
+check(q:RegisterEvent("ZONE_CHANGED", noop) and #q.events.ZONE_CHANGED == 1 and attempts == 2)
+q.db = {enableProfessions=true, showObjectSources=false}
+check(not q:IsSourceEnabled("container") and not q:IsSourceEnabled("unknown"))
+check(q:IsSourceSetting("showObjectSources") and not q:IsSourceSetting("showInns"))
 check(q:GetMapName(888)=="Map 888")
 assert(loadfile("PahnsCodex/Core/Broker.lua"))("PahnsCodex",q)
 q.db={enableQuests=true};q.Broker.object={};q.Broker:UpdateText()

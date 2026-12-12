@@ -1,29 +1,9 @@
 # PahnsCodex class backgrounds
 
-The nine optional class backgrounds in `Media/Classes` were generated with
-OpenAI image_gen for PahnsCodex.
-They are original generated fantasy environment illustrations, not official
-Blizzard artwork, screenshots, extracts from other addons or downloaded web art.
-The druid, hunter, shaman and warlock scenes use the original designs.
-Beta 11 introduced new priest, paladin, warrior and rogue scenes and a
-restored mage library. The five entries in `selected-beta11.json` identify
-the final artwork for those classes.
-The preceding images remain in the stored Beta 10 source archive.
+The nine class backgrounds in `Media/Classes` were generated with OpenAI image generation for PahnsCodex. The source PNGs are in `artwork/class-backgrounds`. WoW loads the selected class texture as a 1024 × 1024 BLP2/DXT1 file.
 
-The production backgrounds contain no captions, borders or UI controls. Their
-full-resolution PNG sources, initial overview and scene descriptions
-are retained in `artwork/class-backgrounds` in the complete source archive.
-They are not installed or decoded by the addon. The runtime uses only the
-matching 1024x1024 opaque BLP2/DXT1 file, with a complete mip chain, and one
-shared main-window texture object for the active character's class. The same
-object displays neutral window art on the other pages. No image is preloaded
-at login.
-
-`tools/class_background_manifest.json` records the source and runtime hashes.
-`tools/class_background_assets.py --build` reproduces the offline encoding;
-running it without arguments validates the packaged assets. ImageMagick is
-an offline build dependency; neither ImageMagick nor Pillow is distributed or
-required in the game.
+`tools/class_background_manifest.json` records the source and texture hashes.
+Run `python3 tools/class_background_assets.py` to verify them or add `--build` to encode the textures with ImageMagick.
 
 These generated assets are supplied with the PahnsCodex distribution under its
 project license to the extent applicable. No exclusive copyright claim is

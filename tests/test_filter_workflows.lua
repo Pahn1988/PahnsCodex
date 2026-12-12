@@ -160,7 +160,7 @@ do
         check(not WorldMapFrame:IsShown(),"the returning Guide does not leave the world map over the details")
         check(not PC.Dungeons.frame:IsShown(),"closing native map never reveals a standalone window")
     end
-    eq(state.calls,calls,"all 41 map handoffs leave navigation unchanged")
+    eq(state.calls,calls,"all 43 map handoffs leave navigation unchanged")
     eq(#state.errors,0,"Guide/map handoffs generate no callback errors")
     scenarios=scenarios+1
 end

@@ -4,10 +4,7 @@ local Cooldowns = {}
 PC:RegisterModule("ProfessionCooldowns", Cooldowns)
 local U = PC.Util
 
-local function read(fn, ...)
-    if type(fn) ~= "function" then return false end
-    return pcall(fn, ...)
-end
+local read = PC.Util.Read
 local function text(value)
     return U.IsPublic(value) and type(value) == "string" and value or nil
 end
@@ -43,8 +40,7 @@ function Cooldowns:Store(key, professionID, name, readyAt, spellID, icon)
     PC:Fire("PROFESSION_COOLDOWNS_CHANGED")
 end
 
--- Called by the existing own-window recipe scan, with exact learned evidence.
--- No extra recipe scan is performed when the PahnsCodex tab changes.
+-- Reuse the recipe scan from the player's profession window.
 function Cooldowns:ObserveRecipe(record, info, professionID)
     if not enabled() or PC:IsCombat() or not self.store then return end
     local spellID = record.id

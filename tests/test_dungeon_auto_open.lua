@@ -6,8 +6,8 @@ local file=assert(io.open("tests/test_integration.lua"))
 local source=file:read("*a");file:close()
 local make=assert(loadstring(source:sub(1,assert(source:find("\ndo\n",1,true))-1).."\nreturn setup"))()
 
-local function setup()
-    local PC,state,event,flush=make()
+local function setup(locale)
+    local PC,state,event,flush=make(nil,nil,locale)
     state.inside,state.instanceID,state.mapID,state.allowDungeonPositionReads=true,429,1444,true
     state.worldPosition=nil
     C_Map.GetPlayerMapPosition=function()return nil end
@@ -35,6 +35,106 @@ local function setup()
     PC.DungeonMap:TryAttach(native)
     ToggleWorldMap=function()native:HandleUserActionToggleSelf()end
     return PC,state,event,flush,native
+end
+
+for _,locale in ipairs({"enUS","deDE"}) do
+    local PC,state,event,flush,native=setup(locale)
+    state.instanceID,state.mapID=189,nil
+    for _,id in ipairs({"sm_graveyard","sm_library","sm_armory","sm_cathedral"}) do
+        local dungeon=PC.Dungeons:Get(id)
+        local floor=PC.DungeonData.floors[dungeon.floorIDs[1]]
+        for _,name in ipairs({PC.Util.LocalizedName(floor),dungeon.rooms[1].names[locale]}) do
+            state.subZone=name
+            ToggleWorldMap();flush()
+            check(PC.DungeonMap:IsEmbedded() and not PC.DungeonMap.choosing,"an exact wing or room opens directly")
+            equal(PC.Dungeons.selectedID,id,"M identifies "..name)
+            equal(PC.Dungeons.positionRecord,nil,"the wing alone does not provide a player marker")
+            ToggleWorldMap();flush()
+        end
+    end
+    state.instanceID,state.subZone=2994,"Alcaz Prison"
+    equal(PC.DungeonPosition:Locate().floorID,nil,"a shared dungeon name cannot establish the first floor")
+end
+
+for _, locale in ipairs({"enUS", "deDE"}) do
+    local PC, state, event, flush = setup(locale)
+    local D, covered, raids, rooms = PC.Dungeons, 0, 0, 0
+    IsOutdoors = function() return true end
+    for _, dungeon in ipairs(D:List()) do
+        local any = false
+        for _, room in ipairs(dungeon.rooms) do
+            if room.areas then
+                state.instanceID = dungeon.instanceID
+                state.subZone = room.names[locale] or room.names.enUS
+                state.mapID = nil
+                if dungeon.instanceID == 429 then
+                    check(not PC.DungeonPosition:Locate().areas, "The Maul alone cannot identify the wing")
+                    state.mapID = room.floorIDs[1]
+                end
+                event("PLAYER_ENTERING_WORLD");flush()
+                ToggleWorldMap();flush()
+                equal(D.selectedID,dungeon.id,"room identifies the correct instance")
+                equal(dungeon.floorIDs[D.floorIndex],room.floorIDs[1],"shading stays on the reported floor")
+                check(D.roomAreas==room.areas and not D.positionRecord and not D.playerFrame:IsShown(),
+                      "room shading never supplies a player coordinate")
+                for i, texture in ipairs(D.roomShading) do
+                    equal(texture:IsShown(),i<=#room.areas,"no leftover shading from previous rooms")
+                end
+                ToggleWorldMap();flush()
+                check(not D.roomAreas,"closing the map releases the room")
+                any,rooms=true,rooms+1
+            end
+        end
+        if any then
+            if dungeon.raid then raids=raids+1 else covered=covered+1 end
+        end
+    end
+    equal(rooms,207,"room entries with usable bounds")
+    equal(covered,28,"dungeon and wing maps with room shading")
+    equal(raids,7,"raid maps with room shading")
+    IsOutdoors = function() return false end
+    state.instanceID,state.subZone=2981,"The Undergrove"
+    check(not PC.DungeonPosition:Locate(),"Hyjal interiors never use the outdoor projection")
+    IsOutdoors = nil
+    state.instanceID,state.subZone=2970,""
+    GetMinimapZoneText = function() return locale=="deDE" and "Versunkene Höhle" or "Sunken Hollow" end
+    ToggleWorldMap();flush()
+    check(D.roomAreas and #D.roomAreas==5,"minimap room name works without a quest or active waypoint")
+    local width = D.roomShading[3]:GetWidth()
+    D.zoom=2;D:Render()
+    equal(D.roomShading[3]:GetWidth(),width*2,"room highlight follows map zoom")
+    D:ChangeFloor(1)
+    check(not D.roomAreas,"browsing another floor hides the room")
+    D:FocusPlayer()
+    check(D.roomAreas,"My position returns to the current room")
+    local city = D:Get("drownedcity")
+    local zone = PC.Util.LocalizedName(city)
+    GetMinimapZoneText = function() return zone end
+    D:UpdatePlayer(0,true)
+    check(not PC.DungeonPosition:Locate().floorID and not D.positionRecord and not D.roomAreas,
+          "the instance name alone supplies neither a floor nor coordinates")
+    GetAreaText = function() return "Ataal'Byzal" end
+    equal(PC.DungeonPosition:Locate().floorID,city.floorIDs[2],"a more specific public area takes priority")
+    GetAreaText = nil
+    state.worldPosition={north=-13412,west=2607,instanceID=2970}
+    D:UpdatePlayer(0,true)
+    check(D.positionRecord and math.abs(D.positionRecord.x-.625)<.002 and math.abs(D.positionRecord.y-.614)<.002
+          and not D.roomAreas,"measured courtyard coordinates take priority where the lower map has blank margins")
+    state.worldPosition={north=-13422,west=2678,instanceID=2970}
+    D:UpdatePlayer(0,true)
+    check(not D.positionRecord,"overlapping temple rooms still need floor evidence")
+    state.worldPosition=nil
+    state.subZone="Unknown area"
+    D:UpdatePlayer(0,true)
+    check(not D.roomAreas and not D.positionRecord,"an unknown room is not a courtyard")
+    state.subZone=zone
+    D:UpdatePlayer(0,true)
+    check(not D.roomAreas,"the generic name never shades an assumed location")
+    PC:SetSetting("showDungeonPlayer",false);flush()
+    check(not D.roomAreas,"disabling position also disables room shading")
+    equal(state.calls,0,"room detection leaves native navigation alone")
+    equal(#state.errors+#PC.errors,0,"room detection has no callback errors")
+    GetMinimapZoneText = nil
 end
 
 do

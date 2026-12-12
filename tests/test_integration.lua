@@ -28,9 +28,13 @@ local function setup(saved,playerClass,clientLocale,playerGUID)
     function Methods:RegisterEvent(event) self.events[event] = true end
     function Methods:SetText(text) self.text = tostring(text or "") end
     function Methods:GetText() return self.text or "" end
+    function Methods:GetUnboundedStringWidthForText(text) return #text * 5.5 end
+    function Methods:GetUnboundedStringWidth() return self:GetUnboundedStringWidthForText(self:GetText()) end
+    function Methods:SetNonSpaceWrap(wrap) self.nonSpaceWrap = wrap end
     function Methods:GetStringHeight()
         local text=self.text or ""
         if text=="" then return 0 end
+        if self.nonSpaceWrap and self.width then return 10*math.ceil(self:GetUnboundedStringWidth()/self.width) end
         local _,lines=text:gsub("\n","")
         return (lines+1)*18
     end
@@ -92,9 +96,10 @@ local function setup(saved,playerClass,clientLocale,playerGUID)
         "EnableMouse","RegisterForDrag","StartMoving","StopMovingOrSizing","SetMinMaxValues","SetValueStep",
         "SetObeyStepOnDrag","SetMultiLine","SetFontObject","HighlightText","SetBackdrop","SetBackdropColor",
         "SetVertexColor","SetBlendMode","RegisterForClicks","EnableMouseWheel","SetJustifyV","SetDrawLayer","SetTexCoord",
-        "SetThickness","SetStartPoint","SetEndPoint","SetClipsChildren","SetHitRectInsets","SetShadowColor","SetShadowOffset"}) do
+        "SetThickness","SetStartPoint","SetEndPoint","SetClipsChildren","SetShadowColor","SetShadowOffset"}) do
         Methods[name] = function() end
     end
+    function Methods:SetHitRectInsets(...) self.hitInsets={...} end
     local function make()
         state.frames=state.frames+1
         local frame = setmetatable({scripts={},events={},shown=true}, {__index=Methods})
@@ -1041,12 +1046,12 @@ do
     local bounds=PC.DungeonData.floors[300].world
     state.survey={north=bounds[3]-.45*(bounds[3]-bounds[1]),west=bounds[4]-.4*(bounds[4]-bounds[2]),z=75}
     GetTime=function()return state.gpsTime end
-    Enum={SuperTrackingMapPinType={TaxiNode=2,AreaPOI=0},SuperTrackingType={MapPin=6}}
+    Enum={SuperTrackingMapPinType={TaxiNode=2,AreaPOI=0},SuperTrackingType={Quest=0,UserWaypoint=1,MapPin=6}}
     C_SuperTrack.IsSuperTrackingAnything=function()return state.gpsMode~="idle"end
     C_SuperTrack.IsSuperTrackingMapPin=function()return state.gpsMode=="taxi"end
     C_SuperTrack.GetHighestPrioritySuperTrackingType=function()
         if state.gpsMode=="idle"then return nil end
-        return state.gpsMode=="taxi"and 6 or 1
+        return state.gpsMode=="taxi" and 6 or state.gpsMode=="quest" and 0 or 1
     end
     C_SuperTrack.GetSuperTrackedMapPin=function()if state.gpsMode=="taxi"then return state.gpsType,state.gpsNode end end
     C_SuperTrack.IsSuperTrackingQuest=function()return state.gpsMode=="quest"end
@@ -1582,6 +1587,7 @@ do
     C_EncounterJournal=nil;EJ_GetEncounterInfo=nil
     PC.db.showDungeonBosses=true
     local D=PC.Dungeons
+    local guide=PC.DungeonGuide
     local floors,shown=0,0
     for _,instance in ipairs(D:List())do
         for index,floorID in ipairs(instance.floorIDs)do
@@ -1595,16 +1601,71 @@ do
                     check(art and art.displayID,"every placed boss uses its exact reviewed portrait")
                     equal(marker.Icon.displayID,art.displayID,"portrait is actually bound on the visible map marker")
                     check(marker.record.artworkPosition,"marker retains the coordinate space of its own artwork")
+                    for _,other in ipairs(D.markers) do
+                        if other~=marker and other:IsShown() then
+                            local dx=marker.point[4]-other.point[4]
+                            local dy=other.point[5]-marker.point[5]
+                            local l,r,t,b=unpack(other.hitInsets)
+                            check(dx<l-other.width/2 or dx>other.width/2-r or dy<t-other.height/2 or dy>other.height/2-b,
+                                "another button intercepts the center of "..marker.record.id)
+                        end
+                    end
+                    guide:Close()
+                    marker.scripts.OnClick(marker)
+                    check(guide.frame:IsShown() and guide.dungeonID==instance.id,"marker opens the correct Guide: "..marker.record.id)
+                    equal(guide.stop.mapStopID or guide.stop.id,marker.record.id,"selected boss matches the clicked pin")
+                    equal(guide.stop.mapFloorID or guide.stop.floorID,floorID,"selected boss keeps its floor")
                 end
             end
             equal(count,expected,"all known positions on this floor survive a missing native journal API")
             floors=floors+1;shown=shown+count
         end
     end
-    equal(floors,88,"all 88 supported dungeon and raid floors were drawn")
+    equal(floors,90,"all 90 supported dungeon and raid floors were drawn")
     check(shown>300,"the complete sourced boss-position catalog is visible")
     equal(state.calls,0,"restoring visual map markers never creates a waypoint")
     SetPortraitTextureFromCreatureDisplayID=previousRenderer
+    scenarios=scenarios+1
+end
+
+do
+    local PC,state,event,flush=setup()
+    local D,J=PC.Dungeons,PC.DungeonGuide
+    state.inside,state.instanceID,state.mapID,state.allowDungeonPositionReads=true,189,305,true
+    C_EncounterJournal={
+        GetInstanceForGameMap=function()return 1000 end,
+        GetEncountersOnMap=function()return {{encounterID=500,mapX=.48,mapY=.25}} end,
+        IsEncounterComplete=function()return true end,
+    }
+    EJ_GetEncounterInfoByIndex=function(index)if index==1 then return "Shared fight","",500 end end
+    EJ_GetEncounterInfo=function()return "Shared fight","",500,nil,nil,1000,450 end
+    check(D:Show("sm_cathedral",1))
+    equal(#J:GetBosses("sm_cathedral"),3,"the Cathedral includes both bosses in encounter 450")
+    for i,npc in ipairs({3976,3977}) do
+        local marker=D.markers[i]
+        check(marker.record.defeated and marker.Dead:IsShown(),"shared kill marks both portraits")
+        marker.scripts.OnClick(marker)
+        equal(J.details.reference.creatureID,npc,"native fight keeps individual identity")
+        equal(J.bossTitle.text,marker.record.name,"individual name survives the journal merge")
+        local loot={}
+        for _,item in ipairs(J.loot) do loot[item.itemID]=true end
+        equal(loot[7720]==true,npc==3977,"Whitemane keeps her own loot")
+        equal(loot[7724]==true,npc==3976,"Mograine keeps his own loot")
+    end
+    C_EncounterJournal,EJ_GetEncounterInfo,EJ_GetEncounterInfoByIndex=nil,nil,nil
+    state.inside,state.instanceID,state.mapID=false,nil,37
+    check(J:Open("lowerblackrock"))
+    for _,row in ipairs(J.bossRows) do
+        if row.boss and row.boss.mapStopID then
+            row.scripts.OnClick(row)
+            local id=J.stop.id
+            J.mapButton.scripts.OnClick();flush()
+            equal(D:Get(D.selectedID).floorIDs[D.floorIndex],252,"Guide opens the common pin's floor")
+            PC.DungeonMap.backButton.scripts.OnClick();flush()
+            equal(J.stop.id,id,"return restores the individual rare")
+        end
+    end
+    equal(#state.errors,0,"Guide handoffs remain error-free")
     scenarios=scenarios+1
 end
 

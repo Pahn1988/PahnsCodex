@@ -47,8 +47,8 @@ class ForeverNPCFacts(unittest.TestCase):
         self.assertIsNone(npc.parse_page(page().replace('addData(1, 16,','addData(1, 3,'),123,['Boss']))
 
     def test_shipped_records_retain_source_identity_and_selected_known_facts(self):
-        data=own_table(ROOT/'PahnsCodex/Data/ForeverNPCs.lua','PC.Data.ForeverNPCs')
-        catalog=own_table(ROOT/'PahnsCodex/Data/ForeverNPCs.lua','PC.Data.ForeverNPCCatalog')
+        data=own_table(ROOT/'tools/reference_forever_npcs.lua','PC.Data.ForeverNPCs')
+        catalog=own_table(ROOT/'tools/reference_forever_npcs.lua','PC.Data.ForeverNPCCatalog')
         self.assertEqual(data[258905]['displayID'],144475)
         self.assertEqual(data[247032]['displayID'],130235)
         self.assertEqual(catalog['dataEnvironment'],16)

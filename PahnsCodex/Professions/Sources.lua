@@ -27,7 +27,6 @@ local recipeProfessions = {
     [6] = 171, [7] = 129, [8] = 333, [9] = 356,
     [10] = 755, [11] = 773,
 }
-local professionIDs = { 164, 165, 171, 182, 185, 186, 197, 202, 333, 356, 393, 129, 755, 773 }
 -- Native client assets only. The character's own GetProfessionInfo icon wins
 -- when available; these stable classic icons cover clients with skill-line
 -- information but no profession-book enumeration.
@@ -61,11 +60,6 @@ local function enabled(key)
 end
 local function professionsEnabled() return enabled("enableProfessions") end
 local function observeEnabled() return professionsEnabled() and enabled("observeSources") end
-local sourceSettings={vendor="showVendorSources",trainer="showTrainerSources",drop="showDropSources",quest="showQuestSources",object="showObjectSources",container="showObjectSources"}
-local function sourceEnabled(kind)
-    if type(PC.IsSourceEnabled)=="function" then return PC:IsSourceEnabled(kind) end
-    return professionsEnabled() and sourceSettings[kind] and enabled(sourceSettings[kind]) or false
-end
 
 local function publicString(value)
     return U.IsPublic(value) and type(value) == "string" and value or nil
@@ -201,15 +195,6 @@ local function sanitizeStore(store)
     store.records, store.knownRecipes = records, knownRecipes
 end
 
-local function npcIDFromGUID(guid)
-    guid = publicString(guid)
-    if not guid then return nil end
-    local kind = guid:match("^([^-]+)")
-    if kind ~= "Creature" and kind ~= "Vehicle" then return nil end
-    local id = tonumber(guid:match("^[^-]+%-[^-]+%-[^-]+%-[^-]+%-[^-]+%-(%d+)%-"))
-    return id and id > 0 and id or nil
-end
-
 function Sources:IsBlocked()
     if not professionsEnabled() then return true end
     if PC:IsCombat() then return true end
@@ -237,7 +222,7 @@ function Sources:RefreshProfessions()
     else
         -- Standalone/older hosts without the character catalogue.
         if C_SkillInfo and type(C_SkillInfo.GetSkillLineInfoByID) == "function" then
-            for _, skillID in ipairs(professionIDs) do
+            for _, skillID in ipairs(PC.professionIDs) do
                 local info = publicTable(call(C_SkillInfo.GetSkillLineInfoByID, skillID))
                 if info and number(info.rank) and info.rank > 0 then
                     professions[skillID] = info.rank
@@ -290,7 +275,7 @@ function Sources:GetContext(kind)
     local mapID, x, y = PC:GetPlayerPosition()
     if not integer(mapID, 1) or not number(x) or not number(y)
         or x < 0 or x > 1 or y < 0 or y > 1 then return nil end
-    local npcID = npcIDFromGUID(call(UnitGUID, "npc"))
+    local npcID = U.NPCID(call(UnitGUID, "npc"))
     local name = publicString(call(UnitName, "npc"))
     if not npcID or not name then return nil end
     return {
@@ -356,10 +341,9 @@ function Sources:GetMerchantOffer(index)
     if C_MerchantFrame and type(C_MerchantFrame.GetItemInfo) == "function" then
         info = publicTable(call(C_MerchantFrame.GetItemInfo, index))
     elseif type(GetMerchantItemInfo) == "function" then
-        local oldName, texture, price, stackCount, numAvailable, isPurchasable, isUsable, extended = call(GetMerchantItemInfo, index)
+        local oldName, _, price, _, numAvailable, _, _, extended = call(GetMerchantItemInfo, index)
         if publicString(oldName) then
-            info = { price = price, numAvailable = numAvailable, stackCount = stackCount,
-                isPurchasable = isPurchasable, isUsable = isUsable, hasExtendedCost = extended }
+            info = {price = price, numAvailable = numAvailable, hasExtendedCost = extended}
         end
     end
     self:ReadRecipeEvidence(itemID, index)
@@ -532,16 +516,14 @@ function Sources:MatchesRecipeOffer(record,key,offer,professionID,forMap)
         end
         return false
     end
-    -- No item/spell identity means there is no recipe-level negative evidence.
-    -- An actually visible native trainer service is the narrow exception: its
-    -- unused state and documented requirements describe this service now.
+    -- Without a recipe ID, only the open trainer window can confirm an unused service.
     if PC.db and publicString(PC.db.recipeDisplayMode)=="all" then return true end
     return record.kind=="trainer" and self:IsLiveOffer(record,key,offer) and offer.serviceType~="used"
 end
 
 function Sources:RelevantOffers(record,forMap)
     local result = {}
-    if not professionsEnabled() or not sourceEnabled(record.kind) then return result end
+    if not professionsEnabled() or not PC:IsSourceEnabled(record.kind) then return result end
     for key, offer in pairs(record.offers or {}) do
         if record.kind == "trainer" then
             local catalog=PC.Professions
@@ -667,7 +649,7 @@ end
 -- Sources browser and never become a persistent "missing spell" badge.
 function Sources:GetLiveTrainerOffers(npcID)
     local offers = {}
-    if not observeEnabled() or not sourceEnabled("trainer") or self:IsBlocked() or not self.trainerOpen or self.currentTrainerID ~= npcID then return offers end
+    if not observeEnabled() or not PC:IsSourceEnabled("trainer") or self:IsBlocked() or not self.trainerOpen or self.currentTrainerID ~= npcID then return offers end
     local seen = {}
     for _, record in ipairs(self.liveTrainerRecord and {self.liveTrainerRecord} or {}) do
         if record.kind == "trainer" and record.npcID == npcID then
@@ -697,9 +679,9 @@ function Sources:OnUnitTooltip(tooltip, data)
     if not tooltip or type(tooltip.AddLine) ~= "function" then return end
     local _, unit = call(tooltip.GetUnit, tooltip)
     unit = publicString(unit)
-    local npcID = unit and npcIDFromGUID(call(UnitGUID, unit))
+    local npcID = unit and U.NPCID(call(UnitGUID, unit))
     data = publicTable(data)
-    if not npcID and data then npcID = npcIDFromGUID(data.guid) end
+    if not npcID and data then npcID = U.NPCID(data.guid) end
     if not npcID then return end
     if self.tooltipUnits[tooltip] == npcID then return end
     local lines = self:GetNPCLines(npcID)
@@ -763,8 +745,7 @@ function Sources:Initialize()
     end)
     PC:RegisterEvent("TRADE_SKILL_CLOSE",function() self.tradeOpen=false end)
     if type(PC.RegisterCallback)=="function" then PC:RegisterCallback("SETTINGS_CHANGED",function(key)
-        local sourceSetting=false
-        for _,setting in pairs(sourceSettings) do if key==setting then sourceSetting=true end end
+        local sourceSetting = PC:IsSourceSetting(key)
         if key and not sourceSetting and key~="enableProfessions" and key~="observeSources" and key~="recipeDisplayMode" then return end
         if sourceSetting or key=="recipeDisplayMode" then PC:Fire("SOURCES_CHANGED");return end
         if not observeEnabled() then

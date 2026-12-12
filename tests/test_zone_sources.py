@@ -33,7 +33,9 @@ class ZoneSources(unittest.TestCase):
         before=self.lua.globals().before
         for qid,quest in self.pc.Data.Quests.items():
             if str(qid)not in self.facts['quests']:
-                self.assertEqual(len(quest.starts),before[qid],qid)
+                additional=self.facts['wowhead']['questUpdates'].get(str(qid),{}).get('fields',{})
+                expected=len(additional['starts']) if 'starts' in additional else before[qid]
+                self.assertEqual(len(quest.starts),expected,qid)
             # This catches cross-quest pool mutation and duplicate source clouds.
             self.assertLess(len(quest.starts),25,qid)
 
@@ -46,6 +48,28 @@ class ZoneSources(unittest.TestCase):
                 self.assertIn(point.npcID,expected,qid)
                 self.assertTrue(point.confirmed)
                 self.assertTrue(0<=point.x<=1 and 0<=point.y<=1)
+
+    def test_quest_locations_and_unlocks(self):
+        quests=self.pc.Data.Quests
+        for qid, giver in [(92014,249234),(97009,267097),(91772,248415)]:
+            self.assertEqual(len(quests[qid].starts),1)
+            self.assertEqual(quests[qid].starts[1].npcID,giver)
+        self.assertEqual(quests[95316].preQuestSingle[1],95380)
+        self.assertEqual(set(quests[96435].preQuestGroup.values()),{95378,95379})
+        self.assertEqual(quests[96265].ends[1].npcID,268606)
+        self.assertEqual(quests[96266].starts[1].mapID,1452)
+        self.assertEqual(quests[96266].preQuestSingle[1],96265)
+        self.assertEqual(quests[96266].requiredFaction,"Alliance")
+        self.assertTrue(quests[96917].availabilityUnknown)
+        self.assertEqual(quests[96917].starts[1].npcID,267525)
+        for qid,idx,npc,mid in [(96476,1,221832,1448),(96476,2,221587,1448),(86814,1,235892,1447)]:
+            point=quests[qid].objectives[idx].points[1]
+            self.assertEqual((point.npcID,point.mapID),(npc,mid))
+
+    def test_invoker_patterns(self):
+        for spell,item in [(435841,215369),(435848,215370)]:
+            for npc in (3364,4168):
+                self.assertIn([spell,npc,item],self.facts['recipeRelations'])
 
     def test_map_starter_index_contains_each_quest_once_on_its_real_maps(self):
         for mid,ids in self.pc.Data.QuestStarterIndex.items():

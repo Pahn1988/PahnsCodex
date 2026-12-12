@@ -31,6 +31,7 @@ local function setup(saved,settings)
         sources={["npc:100"]={name="Mia",faction="Alliance",approximate=true,locations={{mapID=12,x=.2,y=.3},{mapID=13,x=.4,y=.5}}},
             ["npc:101"]={name="Teacher",locations={{mapID=12,x=.3,y=.4}}},["npc:102"]={name="Hostile",faction="Horde",locations={{mapID=12,x=.1,y=.1}}}},
         classTrainers={[201]={classID=8,name="Mage",faction="Alliance",locations={{mapID=12,x=.1,y=.2}}},[202]={classID=1,name="Warrior",locations={{mapID=12,x=.2,y=.3}}},[203]={classID=8,name="Enemy",faction="Horde",locations={{mapID=12,x=.2,y=.3}}}}}}
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     PC.Util.IsPublic=function(v) return v~=SECRET end
     PC.Util.IsNumber=function(v) return v~=SECRET and type(v)=="number" and v==v and math.abs(v)~=math.huge end
     PC.Util.IsInteger=function(v) return PC.Util.IsNumber(v) and v%1==0 end

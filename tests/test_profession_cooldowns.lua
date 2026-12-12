@@ -8,6 +8,7 @@ local function setup(account,guid,name,own)
     PahnsCodexDB=account or {characters={}}
     PahnsCodexDB.characters[guid]=PahnsCodexDB.characters[guid]or{}
     local PC={char=PahnsCodexDB.characters[guid],Util={},Professions={own=own or{[197]=300},tradeOpen=true},db={}}
+    assert(loadfile("tests/core_fixture.lua"))(PC)
     function PC.Util.IsPublic(v)return v~=SECRET end
     function PC.Util.IsNumber(v)return v~=SECRET and type(v)=='number'and v==v and math.abs(v)~=math.huge end
     function PC.Util.IsInteger(v)return PC.Util.IsNumber(v)and v%1==0 end

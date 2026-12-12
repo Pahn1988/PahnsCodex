@@ -11,7 +11,7 @@ from import_zone_sources import blocks,field,integer,mask_lua
 from import_quest_data import lua,read_packed_table,load_areas,parse_spawns,SEPARATOR
 ROOT=Path(__file__).resolve().parents[1]
 FACTS=ROOT/'tools/profession_rank_facts.json';MANIFEST=ROOT/'tools/profession_rank_manifest.json'
-REV='0c78f3f66eb873acfe827e05a23f17b5f17eb5f2'
+REV='8cdb0290d2e3604b20ea9a686392b4167c319eae'
 PROFS={129:('FIRST_AID','first aid','First Aid','Erste Hilfe'),164:('BLACKSMITHING','blacksmithing','Blacksmithing','Schmiedekunst'),165:('LEATHERWORKING','leatherworking','Leatherworking','Lederverarbeitung'),171:('ALCHEMY','alchemy','Alchemy','Alchemie'),182:('HERBALISM','herbalism','Herbalism','Kräuterkunde'),185:('COOKING','cooking','Cooking','Kochkunst'),186:('MINING','mining','Mining','Bergbau'),197:('TAILORING','tailoring','Tailoring','Schneiderei'),202:('ENGINEERING','engineering','Engineering','Ingenieurskunst'),333:('ENCHANTING','enchanting','Enchanting','Verzauberkunst'),356:('FISHING','fishing','Fishing','Angeln'),393:('SKINNING','skinning','Skinning','Kürschnerei')}
 RANKS=['APPRENTICE','JOURNEYMAN','EXPERT','ARTISAN']
 
@@ -141,7 +141,7 @@ def review(research):
     assert 'Annora' in annoraText and 'Artisan' in annoraText
     rank=professions[333]['ranks'][3];rank['abilitySkillBoundary']=rank['requiredSkill'];rank['requiredSkill']=225
     rank['requirementSource']='ForeverEnchantingGuide'
-    facts={'kind':'reviewed-forever-profession-ranks','date':'2026-12-05','revision':REV,
+    facts={'kind':'reviewed-forever-profession-ranks','date':'2026-12-12','revision':REV,
         'attInputSHA256':dict(sorted(inputs.items())),'guides':guideManifest,
         'professions':professions,'sources':sources,'teacherGroups':{PROFS[p][0]+'_'+RANKS[t-1]:e for (p,t),e in teacherEvidence.items()},
         'rules':['Exact rank spell inside the selected trainer group required; recipe group title alone is insufficient.',

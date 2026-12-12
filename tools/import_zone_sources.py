@@ -11,11 +11,11 @@ from collections import defaultdict, Counter
 from pathlib import Path
 from import_quest_data import read_packed_table, load_areas, parse_spawns, generated_catalog, SEPARATOR, lua
 ROOT=Path(__file__).resolve().parents[1]
-REV='b096ead001007447ea7ed005a765a0e10674da2d'
+REV='8cdb0290d2e3604b20ea9a686392b4167c319eae'
 QSHA='3d4cd6375cdac0820ac0eaad239814a141756ca9413a46db949fc0494e07510d'
 QVERSION='QuestDB-v0.2.3'
 QURL='https://mediafilez.forgecdn.net/files/10147/170/QuestDB-QuestDB-v0.2.3.zip'
-REVIEW_DATE='2026-12-11'
+REVIEW_DATE='2026-12-12'
 FACTS=ROOT/'tools/zone_source_facts.json'
 MANIFEST=ROOT/'tools/zone_source_manifest.json'
 RECIPE_ADDITIONS=ROOT/'tools/recipe_additions.json'
@@ -143,6 +143,14 @@ def review(research):
             qg=integer(field(body,'qg'));givers=[qg] if qg else int_array(field(body,'qgs'))
             if not givers:continue
             point=coord(field(body,'coord'))
+            if not point and len(givers)==1:
+                # A roaming giver can have several recorded locations. Keep a
+                # previously verified spot if it still appears in the list.
+                choices=[coord(v) for v in re.findall(r'\{[^{}]+\}',field(body,'coords') or '')]
+                choices=[v for v in choices if v]
+                if choices:
+                    prior=previous.get('questGivers',{}).get(str(givers[0]),{}).get('points',[])
+                    point=next((v for v in choices if v in prior),choices[0])
             data={'givers':givers,'minLevel':integer(field(body,'lvl')),'point':point,'sourceFile':path}
             # Current native captures override donor metadata. ATT's own exact
             # level/prerequisite fields fill gaps; no fabricated level 1.
@@ -364,6 +372,9 @@ def build():
             relation={'kind':'object','sourceID':identifier,'confirmed':True,'sourceVerified':True,'source':'ForeverZoneSources'}
             out.append('do local r=P.recipes['+str(spell)+'];if r and r.itemID=='+str(item)+' then r.sources=copy(r.sources);local found=false;for _,s in ipairs(r.sources)do if s.kind=="object" and s.sourceID=='+str(identifier)+' then found=true end end;if not found then r.sources[#r.sources+1]='+lua(relation)+';r.sourceTotals=copy(r.sourceTotals);r.sourceTotals.object=(r.sourceTotals.object or 0)+1 end end end')
     direct=facts.get('wowhead',{})
+    for qid,record in sorted(direct.get('questUpdates',{}).items()):
+        # Preserve any existing quest data when adding a verified turn-in.
+        out.append('do local q=copy(Q['+qid+']);for k,v in pairs('+lua(record['fields'])+') do q[k]=v end;Q['+qid+']=q end')
     for qid,npcs in sorted(direct.get('questCoordinates',{}).items(),key=lambda x:int(x[0])):
         if any(str(npc) not in facts['questGivers'] for npc in npcs):raise ValueError('Quest coordinate correction lacks an exact giver identity')
         wanted={npc:True for npc in npcs}

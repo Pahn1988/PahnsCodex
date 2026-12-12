@@ -24,7 +24,7 @@ The suite includes the zone audit. Run `python tools/audit_zone_layers.py` separ
 | Window, settings and minimap button | [Core](PahnsCodex/Core/) |
 | Map markers, filters and navigation | [Map](PahnsCodex/Map/) and [Navigation](PahnsCodex/Navigation/) |
 | Quest objectives, recipes, training and cooldowns | [Quests](PahnsCodex/Quests/) and [Professions](PahnsCodex/Professions/) |
-| Dungeon Guide, floor maps and player position | [Dungeons](PahnsCodex/Dungeons/) |
+| Dungeon Guide, floor maps, rare sightings and player position | [Dungeons](PahnsCodex/Dungeons/) |
 
 Use comments to explain implementation choices and test descriptions to state the expected behavior.
 

@@ -562,7 +562,7 @@ def main():
     add_npc_references(records, own["dungeons"], areas, names, spawns)
     stats = final_stats(records, own["dungeons"], stats)
     generated = render(records, stats)
-    target = ROOT / "PahnsCodex/Data/DungeonGuide.lua"
+    target = ROOT / "tools/reference_journal.lua"
     if args.check:
         if target.read_text(encoding="utf-8") != generated:
             raise SystemExit("Generated journal references are stale")

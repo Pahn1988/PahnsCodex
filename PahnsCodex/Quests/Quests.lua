@@ -11,7 +11,6 @@ PC.Quests = Quests
 
 local function featureEnabled(key)
     if type(PC.IsFeatureEnabled) == "function" then return PC:IsFeatureEnabled(key) end
-    -- Standalone test harnesses and older hosts may not provide the Core helper.
     return type(PC.db) == "table" and PC.db[key] ~= false
 end
 
@@ -45,12 +44,7 @@ local function disabledReason()
     return T("Quest features are disabled.")
 end
 
-local function read(func, ...)
-    if type(func) ~= "function" then
-        return false
-    end
-    return pcall(func, ...)
-end
+local read = PC.Util.Read
 
 local function outsideInstance()
     -- If the instance-state API itself is unavailable or protected, do not ask
@@ -174,11 +168,7 @@ function Quests:ObserveNPCName(unit)
     if not enabled() or (unit ~= "target" and unit ~= "mouseover") then return false end
     if PC:IsCombat() or not outsideInstance() then return false end
     local guidOK, guid = read(UnitGUID, unit)
-    guid = guidOK and text(guid) or nil
-    if not guid then return false end
-    local idText = guid:match("^Creature%-[^-]+%-[^-]+%-[^-]+%-[^-]+%-(%d+)%-")
-        or guid:match("^Vehicle%-[^-]+%-[^-]+%-[^-]+%-[^-]+%-(%d+)%-")
-    local npcID = idText and tonumber(idText)
+    local npcID = guidOK and PC.Util.NPCID(guid)
     if not validID(npcID) then return false end
     local nameOK, name = read(UnitName, unit)
     name = nameOK and text(name) or nil
@@ -672,6 +662,11 @@ function Quests:ReleaseNativeNavigation()
     end
 end
 
+local function pausedQuest(target)
+    local locator = PC.DungeonLocator
+    if target and locator and locator.ownedPin and locator.questID == target.id then return locator end
+end
+
 function Quests:InstallNavigationHooks()
     if not enabled() or PC:IsCombat() or type(hooksecurefunc) ~= "function" or not C_SuperTrack then return false end
     if self.navigationHookAPI ~= C_SuperTrack then
@@ -691,6 +686,8 @@ function Quests:InstallNavigationHooks()
                     mutation.observed = true
                     return
                 end
+                local locator = pausedQuest(self.nativeNavigation)
+                if locator and locator.settingPin and locator.mutatingMethod == method then return end
                 -- An external deliberate choice wins even if it repeats our ID.
                 -- This observer never writes to the game's navigation state.
                 if mutation then mutation.foreign = true end
@@ -704,7 +701,7 @@ function Quests:InstallNavigationHooks()
 end
 
 function Quests:GetNavigationTarget()
-    if not enabled() or not self.nativeNavigation or self.nativeNavigationMutation then return nil end
+    if not enabled() or not self.nativeNavigation or self.nativeNavigationMutation or pausedQuest(self.nativeNavigation) then return nil end
     local kind, questID = nativeQuestState()
     if kind == nil then return nil end
     if kind ~= "quest" or questID ~= self.nativeNavigation.id then
@@ -766,6 +763,12 @@ function Quests:StopNativeNavigation(allowDisabled)
     if not owned then return true end
     if PC:IsCombat() then
         return nil, T("Please try again after combat.")
+    end
+    local locator = pausedQuest(owned)
+    if locator then
+        locator.questID = nil
+        self:ReleaseNativeNavigation()
+        return true
     end
     local kind, questID = nativeQuestState()
     if kind == nil then return nil, navigationUnavailable() end
@@ -1189,10 +1192,10 @@ function Quests:ListAvailable(mapID,includeReferences)
     local cached=self.availableCache
     if cached and cached.mapID==mapID and cached.level==level and cached.showLowLevel==showLowLevel
         and cached.includeReferences==includeReferences and cached.nativeSerial==nativeSerial then return cached.entries end
-    local classOK, className, classToken, actualClassID = read(UnitClass, "player")
-    local classID = classOK and actualClassID or nil
-    local raceOK, raceName, raceToken, actualRaceID = read(UnitRace, "player")
-    local raceID = raceOK and actualRaceID or nil
+    local classOK, _, _, actualClassID = read(UnitClass, "player")
+    local classID = classOK and validID(actualClassID) and actualClassID or nil
+    local raceOK, _, _, actualRaceID = read(UnitRace, "player")
+    local raceID = raceOK and validID(actualRaceID) and actualRaceID or nil
     local factionOK,faction=read(UnitFactionGroup,"player")
     if not factionOK or not text(faction) then faction=nil end
     local function raceAllowed(quest)
@@ -1430,9 +1433,7 @@ function Quests:ShowOnMap(questID)
     local destination = self:ChooseDestination(questID)
     local hasPreview = PC.Map and type(PC.Map.ShowPoint) == "function"
     if destination and hasPreview then
-        -- Explicit inspection uses the same single-destination preview as
-        -- recipes, trainers and saved points, even with passive layers off.
-        -- A real preview failure must not be reported as a successful blank map.
+        -- Explicit previews also work when quest markers are hidden.
         return PC.Map:ShowPoint(destination)
     end
     -- Older hosts without the common preview may open a known map. Never
@@ -1567,7 +1568,7 @@ function Quests:GetSummary()
             watched = watched + 1
         end
     end
-    
+
     return string.format(T("%d quests · %d tracked"), #list, watched)
 end
 

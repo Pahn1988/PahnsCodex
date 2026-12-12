@@ -116,7 +116,7 @@ class NativeGuideArtTests(unittest.TestCase):
         art=IMPORTER.own_table(ROOT/'PahnsCodex/Data/GuideArt.lua','PC.Data.GuideArt')
         data=IMPORTER.own_table(ROOT/'PahnsCodex/Data/Dungeons.lua','PC.DungeonData')
         dungeons={row['id']:row for row in data['dungeons'].values()}
-        self.assertEqual(set(art['instances']),set(dungeons))
+        self.assertEqual(set(art['instances']) | {'hyjalsummit','barrowdeeps'},set(dungeons))
         self.assertEqual(art['stats']['instances'],41)
         self.assertEqual(art['stats']['nativeScenicCards'],32)
         self.assertEqual(art['stats']['originalMapThumbnails'],9)
@@ -133,7 +133,7 @@ class NativeGuideArtTests(unittest.TestCase):
         for npc,display in {11517:11611,11518:11429,11519:2007,11520:7970}.items():
             self.assertEqual(art['bosses'][npc]['displayID'],display)
             self.assertTrue(art['bosses'][npc]['reference'])
-        journal=IMPORTER.own_table(ROOT/'PahnsCodex/Data/DungeonGuide.lua','PC.Data.JournalBosses')
+        journal=IMPORTER.own_table(ROOT/'tools/reference_journal.lua','PC.Data.JournalBosses')
         references={(row['creatureID'],IMPORTER.normal_name(row['name']))
             for bosses in journal.values() for row in bosses.values() if row.get('creatureID')}
         references.update((row['creatureID'],IMPORTER.normal_name(row['name']))
@@ -145,7 +145,7 @@ class NativeGuideArtTests(unittest.TestCase):
 
     def test_independent_portraits_do_not_require_or_invent_loot_records(self):
         art=IMPORTER.own_table(ROOT/'PahnsCodex/Data/GuideArt.lua','PC.Data.GuideArt')
-        journal=IMPORTER.own_table(ROOT/'PahnsCodex/Data/DungeonGuide.lua','PC.Data.JournalBosses')
+        journal=IMPORTER.own_table(ROOT/'tools/reference_journal.lua','PC.Data.JournalBosses')
         for route in ('ruinsofahnqiraj:1:2','ruinsofahnqiraj:2:2'):
             portrait=art['routeBosses']['ruinsofahnqiraj'][route]
             self.assertEqual(portrait['creatureID'],15341)

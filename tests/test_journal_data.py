@@ -261,7 +261,7 @@ class JournalReferences(unittest.TestCase):
         self.assertEqual(original, {"creatureID": 888, "itemIDs": [1001], "reference": True})
 
     def test_generated_reference_ids_and_known_examples(self):
-        path = ROOT / "PahnsCodex/Data/DungeonGuide.lua"
+        path = ROOT / "tools/reference_journal.lua"
         records = journal.own_table(path, "PC.Data.JournalBosses")
         catalog = journal.own_table(path, "PC.Data.JournalCatalog")
         self.assertEqual(catalog["revision"], journal.REVISION)
