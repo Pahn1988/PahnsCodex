@@ -69,7 +69,12 @@ class LocalizationAndLayout(unittest.TestCase):
         for token in ['http','SetScript','hooksecurefunc','SendAddonMessage','SetLocale','SetCVar','collectgarbage']:
             self.assertNotIn(token,source)
     def test_copyright_files_still_present(self):
-        self.assertEqual(len(list((ADDON/'ThirdParty/Licenses').glob('*'))),8)
+        licenses=ADDON/'ThirdParty/Licenses'
+        for name in ('AllTheThings-LICENSE.txt','ClassicDB-LICENSE.txt','DonData-LICENSE.txt',
+                     'LibProfessionDB-LICENSE.txt','LibQuestDB-LICENSE.txt','MapUtils-LICENSE.txt',
+                     'PahnsCodex-Artwork.md','PahnsCodex-original-MIT.txt','WhatsTraining-LICENSE.txt'):
+            self.assertTrue((licenses/name).is_file(),name)
+            self.assertGreater((licenses/name).stat().st_size,0,name)
         self.assertTrue((ADDON/'ThirdParty/Notices/NOTICE-Fishing.txt').is_file())
         self.assertTrue((ADDON/'ThirdParty/Notices/NOTICE-Fog.txt').is_file())
 

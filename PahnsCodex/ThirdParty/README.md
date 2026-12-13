@@ -1,6 +1,6 @@
 # Third-party credits and licenses
 
-PahnsCodex is distributed under [GPL-3.0-only](../LICENSE). This directory includes [original license texts](Licenses/) and [source notices](Notices/). Keep both with the addon when redistributing it. The [MIT notice for the original PahnMaps code](Licenses/PahnsCodex-original-MIT.txt) is also preserved here.
+PahnsCodex is distributed under [GPL-3.0-only](../LICENSE). This directory includes [original license texts](Licenses/), [artwork credits and licensing](Licenses/PahnsCodex-Artwork.md) and [source notices](Notices/). Keep these files with the addon when redistributing it. The [MIT notice for the original PahnMaps code](Licenses/PahnsCodex-original-MIT.txt) is also preserved here.
 
 ## Game data
 
@@ -24,7 +24,3 @@ The notices describe which parts of each source PahnsCodex uses. None of the lis
 | Wowhead | [Quests and recipes](Notices/NOTICE-Wowhead.md), [profession ranks](Notices/NOTICE-ProfessionRanks.md), [fishing ranges](Notices/NOTICE-Fishing-Verified.md), [entrances](Notices/NOTICE-Dungeons.txt), [NPCs and loot](Notices/NOTICE-ForeverNPCs.md) |
 
 In 2026, Pahn adapted two MapUtils tables from commit `de260e55a6a80ce1d78345a44355ee4317d13526` to the PahnsCodex data format. Both [NavigationAnchors.lua](../Data/NavigationAnchors.lua) and [Zones.lua](../Data/Zones.lua) retain the source and copyright details.
-
-## Artwork
-
-World of Warcraft and its in-game artwork belong to Blizzard Entertainment. The [Dungeon Guide](Notices/NOTICE-GuideArt.md) uses artwork from the installed client. The [class backgrounds](Notices/NOTICE-ClassArt.md), [window backgrounds](Notices/NOTICE-WindowArt.md), [biome symbols](Notices/NOTICE-Biomes.md) and [direction arrow](Notices/NOTICE-NavigationArt.md) were generated with AI for PahnsCodex.
