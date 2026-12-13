@@ -7,7 +7,8 @@
 
 **Fixes:**
 
-\- The map now checks when you can turn in a quest. If the same spot also has an available quest, you can see both the question mark and the exclamation mark.  
+\- Added missing quest turn-in locations and fixed distant hand-ins merging on crowded maps. A shared location can show both a question mark and an exclamation mark.  
+\- Recipes earned from quests now use a scroll icon. You can hide them under Source types with Quests as sources.  
 \- The recipe list now shows only your faction’s version of Faction Banner.  
 \- Reduced repeated recipe checks, map lookups and loot updates.  
 \- Shared matching translations across professions and regions and reduced language checks.  

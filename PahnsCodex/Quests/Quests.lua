@@ -906,17 +906,9 @@ end
 
 -- Forever hand-in POIs only. No quest becomes available from this table.
 -- See ThirdParty/Notices/NOTICE-ZoneSources.md for the source records.
-local fairmoon={{mapID=1436,x=.52476,y=.52971}}
-local sprite={{mapID=1453,x=.61866,y=.30576}}
-local mineExit={{mapID=1436,x=.38676,y=.837}}
+local handIns=PC.Data and PC.Data.QuestTurnIns or {}
 local pix={{mapID=1434,x=.284,y=.758,npcID=227853}}
 local wizzik={{mapID=1446,x=.51902,y=.27217,npcID=267525}}
-local handIns={
-    [91564]={{mapID=2482,x=.15638,y=.49995}},
-    [92742]=fairmoon,[92744]=fairmoon,[92745]=fairmoon,[92747]=fairmoon,
-    [92748]=sprite,[92749]=sprite,[92750]={{mapID=1453,x=.80283,y=.70115}},
-    [92751]=sprite,[92752]=fairmoon,[92753]=mineExit,[92819]=mineExit,
-}
 local function referenceEnds(self,id)
     local catalog=self:GetCatalog(id)
     if catalog and catalog.referenceEnds and #catalog.referenceEnds>0 then return catalog.referenceEnds end
@@ -963,6 +955,10 @@ function Quests:GetNativeMapPoints(mapID,force,scan)
     local function append(questID,x,y,method)
         if not validID(questID) or not self.byID[questID] or not isNumber(x) or not isNumber(y)
             or x<0 or x>1 or y<0 or y>1 then return end
+        -- A POI left over in the starting zone must not outrank a known
+        -- Forever finisher. Keep live positions within the hand-in zone.
+        local finish=self.byID[questID].isComplete and handIns[questID]
+        if finish and finish[1].mapID~=mapID and not (scan and scan.direct) then return end
         local key=questID..":"..string.format("%.6f:%.6f",x,y)
         if seen[key] then return end
         seen[key]=true;signature[#signature+1]=key
@@ -1106,10 +1102,13 @@ local function nativeDestination(quest,point)
         details=quest.isComplete and {T("Turn in quest")} or quest.objectives,confirmed=true,reference=false}
 end
 
-local function eachReference(self,quest,mapID,add)
+local function eachReference(self,quest,mapID,add,zones)
+    local found=false
     for index,raw in ipairs(referenceEnds(self,quest.id) or {}) do
         local point=sourcePoint(raw)
         if validPoint(point) and (not mapID or point.mapID==mapID) then
+            found=true
+            if zones then zones[point.mapID]=true end
             local id="quest:"..quest.id..":turnin-reference:"..index
             add({id=id,destinationID=id,questID=quest.id,kind="quest",stage="turnin",label=quest.title,
                 mapID=point.mapID,x=point.x,y=point.y,npcID=point.npcID,isComplete=true,
@@ -1117,6 +1116,7 @@ local function eachReference(self,quest,mapID,add)
                 details={T("Turn in quest"),T("Reference location.")}})
         end
     end
+    return found
 end
 
 function Quests:GetDestinations(questID,mapID)
@@ -1138,7 +1138,7 @@ function Quests:GetDestinations(questID,mapID)
         result[#result+1]=record
     end
     local function referenceTurnins()
-        if #result==0 and quest.isComplete and (mapID or PC.db.showTurninOverview==true) then
+        if #result==0 and quest.isComplete and (mapID or handIns[questID] or PC.db.showTurninOverview==true) then
             eachReference(self,quest,mapID,add)
         end
     end
@@ -1170,8 +1170,7 @@ function Quests:GetDestinations(questID,mapID)
         end
     end
     if not needsNativeFallback(quest) or quest.isComplete and #result>0 then return result end
-    referenceTurnins()
-    if #result>0 and quest.isComplete then return result end
+    -- Overview visibility must not disable explicit "Show on map" actions.
     local nativeMapID,x,y
     if quest.isComplete then
         nativeMapID,x,y=handInWaypoint(self,quest)
@@ -1180,9 +1179,10 @@ function Quests:GetDestinations(questID,mapID)
         quest.nativePointRead=true
         quest.nativeMapID,quest.nativeX,quest.nativeY=nativeMapID,x,y
     end
-    if nativeMapID and (not mapID or mapID==nativeMapID) then
+    if nativeMapID and (not mapID or mapID==nativeMapID) and possibleHandInZone(self,quest,nativeMapID) then
         appendNative({mapID=nativeMapID,x=x,y=y,method="GetNextWaypoint"})
     end
+    referenceTurnins()
     return result
 end
 
@@ -1606,7 +1606,9 @@ function Quests:GetOverviewEntries(mapID,zones)
         return visibleOverview(self,cached)
     end
     local result,seen,completed={},{},{}
-    local scan={unresolved={}}
+    local scan={unresolved={},zones={}}
+    local offers=PC.db.showQuestOverview==true and PC.db.showAvailableQuests~=false
+    local scanAll=offers
     local turnins,visibleIDs={},{}
     local previousAvailable=self.availableCache
     self.overviewAvailableMaps=self.overviewAvailableMaps or {}
@@ -1651,7 +1653,9 @@ function Quests:GetOverviewEntries(mapID,zones)
                 if quest.catalogHasPoints then
                     for _,point in ipairs(quest.catalogDestinations) do collect(point) end
                 else
-                    eachReference(self,quest,nil,collect)
+                    -- When only turn-ins are enabled, known finishers need
+                    -- POI checks only in the zones that can contain them.
+                    if not eachReference(self,quest,nil,collect,scan.zones) then scanAll=true end
                     local zone,x,y=handInWaypoint(self,quest)
                     if zone and possibleHandInZone(self,quest,zone) then
                         collect(nativeDestination(quest,{mapID=zone,x=x,y=y,method="GetNextWaypoint"}))
@@ -1663,10 +1667,11 @@ function Quests:GetOverviewEntries(mapID,zones)
         end
     end
     local got,playerMap=read(C_Map and C_Map.GetBestMapForUnit,"player")
-    if got and validID(playerMap) then self:GetNativeMapPoints(playerMap) end
-    local offers=PC.db.showQuestOverview==true and PC.db.showAvailableQuests~=false
+    if got and validID(playerMap) and (scanAll or scan.zones[playerMap]) and (not only or current==playerMap) then
+        self:GetNativeMapPoints(playerMap)
+    end
     for _,zoneID in ipairs(zones)do
-        if (offers or #completed>0) and (not only or zoneID==current) then
+        if (scanAll or scan.zones[zoneID]) and (not only or zoneID==current) then
             local snapshot=self:GetNativeMapPoints(zoneID,false,scan)
             if offers then
                 for _,quest in ipairs(self:ListAvailable(zoneID,true,snapshot))do
@@ -1684,7 +1689,7 @@ function Quests:GetOverviewEntries(mapID,zones)
             end
             for id,points in pairs(snapshot and snapshot.points or {}) do
                 local quest=visibleIDs[id]
-                if quest and not quest.catalogHasPoints then
+                if quest and possibleHandInZone(self,quest,zoneID) then
                     for _,point in ipairs(points) do collect(nativeDestination(quest,point)) end
                 end
             end
@@ -1698,7 +1703,7 @@ function Quests:GetOverviewEntries(mapID,zones)
         end
         -- Some quests only expose a public POI on the overview itself.
         if not placed and not only then
-            direct=direct or self:GetNativeMapPoints(mapID,false,{unresolved={}})
+            direct=direct or self:GetNativeMapPoints(mapID,false,{unresolved={},direct=true})
             if direct and direct.points[quest.id] then
                 for _,point in ipairs(direct.points[quest.id]) do
                     if point.method=="GetQuestsOnMap" then append(nativeDestination(quest,point)) end

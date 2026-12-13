@@ -26,6 +26,7 @@ Data/Professions.lua
 Data/RecipeIcons.lua
 Data/Wowhead.lua
 Data/ZoneSources.lua
+Data/QuestTurnIns.lua
 Data/ProfessionRanks.lua
 Data/RecipeSources.lua
 Data/RecipeCategories.lua

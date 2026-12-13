@@ -34,7 +34,7 @@ local function EntryFeature(entry)
         return "enableQuests"
     end
     if entry.kind=="vendor"or entry.kind=="trainer"or entry.kind=="drop"or entry.kind=="object"
-        or entry.kind=="container"or entry.kind=="quest"then return "enableProfessions"end
+        or entry.kind=="container"or entry.kind=="questsource"or entry.kind=="quest"then return "enableProfessions"end
     if entry.kind=="boss"or entry.kind=="dungeon"or entry.kind=="entrance"then return "enableDungeons"end
     return "enableWaypoints"
 end
@@ -91,6 +91,7 @@ local function Metadata(value)
     value = U.IsPublic(value) and type(value) == "table" and value or {}
     return {
         kind = U.Text(value.kind, "custom"), questID = PositiveID(value.questID),
+        sourceID = PositiveID(value.sourceID),
         destinationID = PositiveID(value.destinationID) or (U.IsPublic(value.destinationID)
             and type(value.destinationID) == "string" and value.destinationID or nil),
         objectiveType = U.Text(value.objectiveType), objectiveID = PositiveID(value.objectiveID),
@@ -165,7 +166,7 @@ function W:NavigatePoint(mapID, x, y, label, metadata)
     if not Valid(mapID,x,y) then return nil, S.invalid end
     metadata = Metadata(metadata)
     local entry = {id=0,mapID=mapID,x=x,y=y,label=U.CleanLabel(label,S.label),
-        kind=U.Text(metadata.kind,"custom"),questID=metadata.questID,
+        kind=U.Text(metadata.kind,"custom"),questID=metadata.questID,sourceID=metadata.sourceID,
         destinationID=metadata.destinationID,objectiveType=metadata.objectiveType,
         objectiveID=metadata.objectiveID,stage=metadata.stage}
     return self:ActivateEntry(entry)

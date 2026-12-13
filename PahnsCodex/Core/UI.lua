@@ -170,7 +170,7 @@ function UI:NavigateDestination(entry)
         return PC.Quests:Navigate(entry.questID,entry)
     end
     if PC.Waypoints and type(PC.Waypoints.NavigatePoint)=="function" then
-        return PC.Waypoints:NavigatePoint(entry.mapID,entry.x,entry.y,entry.label or entry.name,{kind=entry.kind})
+        return PC.Waypoints:NavigatePoint(entry.mapID,entry.x,entry.y,entry.label or entry.name,{kind=entry.kind,sourceID=entry.sourceID})
     end
     return nil,S.noLocation
 end

@@ -55,6 +55,7 @@ local icons = {
     vendor = "Interface\\GossipFrame\\VendorGossipIcon",
     trainer = "Interface\\GossipFrame\\TrainerGossipIcon",
     quest = "Interface\\Icons\\INV_Misc_Note_01",
+    questsource = "Interface\\Icons\\INV_Misc_Note_01",
     entrance = "Interface\\TargetingFrame\\UI-TargetingFrame-Skull",
     dungeon = "Interface\\TargetingFrame\\UI-TargetingFrame-Skull",
     boss = "Interface\\TargetingFrame\\UI-TargetingFrame-Skull",
@@ -130,6 +131,7 @@ local function KindLabel(kind)
     if Map.travelLabels[kind] then return Map.travelLabels[kind] end
     if kind == "vendor" then return T("Recipe vendor") end
     if kind == "trainer" then return T("Trainer") end
+    if kind == "questsource" then return T("Recipes") end
     if kind == "quest" then return "Quest" end
     if kind == "entrance" or kind == "dungeon" then return T("Dungeon entrance") end
     if kind == "boss" then return "Boss" end
@@ -146,7 +148,7 @@ local function PinSize(record,scale)
     end
     if record.kind=="entrance" or record.kind=="dungeon" then return 32*scale end
     -- MapPins.xml insets the texture by two units on each side.
-    if record.kind=="trainer" or record.kind=="vendor" or Map.travelFilters[record.kind] then return (PC.professionIconSize or 14)*scale+4 end
+    if record.kind=="trainer" or record.kind=="vendor" or record.kind=="questsource" or Map.travelFilters[record.kind] then return (PC.professionIconSize or 14)*scale+4 end
     return 22*scale
 end
 
@@ -183,6 +185,9 @@ local function PinRecord(entry, mapID, waypoint)
     if not Number(entry.x) or not Number(entry.y) then return end
     if entry.x < 0 or entry.x > 1 or entry.y < 0 or entry.y > 1 then return end
     local kind = Text(entry.kind)
+    -- Recipe rewards carry a sourceID, not a quest-log state. Keep them
+    -- separate for the icon, filters, hit testing and navigation.
+    if kind=="quest" and not Number(entry.questID) and not Text(entry.stage) then kind="questsource" end
     if not icons[kind] then kind = "waypoint" end
     local travelFilter = Map.travelFilters[kind]
     if travelFilter and (PC.db[travelFilter] ~= true or PC.db.quietView or not Enabled("enableMapTools")) then return end
@@ -242,7 +247,7 @@ function Pin:OnAcquired(record)
     -- semantic pin levels so discovered AND revealed areas show our markers.
     local level="PIN_FRAME_LEVEL_TRACKED_CONTENT"
     if record.isPreview then level="PIN_FRAME_LEVEL_SUPER_TRACKED_QUEST"
-    elseif record.kind=="quest" or record.kind=="questsource" then
+    elseif record.kind=="quest" then
         level=record.stage=="available" and "PIN_FRAME_LEVEL_QUEST_OFFER"
             or record.isTracked and "PIN_FRAME_LEVEL_SUPER_TRACKED_QUEST" or "PIN_FRAME_LEVEL_ACTIVE_QUEST"
     elseif record.kind=="entrance" or record.kind=="dungeon" then level="PIN_FRAME_LEVEL_DUNGEON_ENTRANCE"
@@ -250,7 +255,7 @@ function Pin:OnAcquired(record)
     elseif record.kind=="flight" then level="PIN_FRAME_LEVEL_FLIGHT_POINT"
     elseif record.kind=="inn" then level="PIN_FRAME_LEVEL_GOSSIP"
     elseif record.kind=="trainer" or record.kind=="vendor" or record.kind=="drop"
-        or record.kind=="object" or record.kind=="container" then level="PIN_FRAME_LEVEL_GOSSIP" end
+        or record.kind=="object" or record.kind=="container" or record.kind=="questsource" then level="PIN_FRAME_LEVEL_GOSSIP" end
     self.levelType=level
     Map.pins[self] = true
     local scale,symbolScale=PinScale(record)
@@ -457,7 +462,7 @@ function Pin:OnMouseClickAction(button)
     elseif record.waypointID and PC.Waypoints then
         ok, reason = PC.Waypoints:Activate(record.waypointID)
     elseif PC.Waypoints and PC.Waypoints.NavigatePoint then
-        ok, reason = PC.Waypoints:NavigatePoint(record.mapID, record.x, record.y, record.label, {kind = record.kind})
+        ok, reason = PC.Waypoints:NavigatePoint(record.mapID, record.x, record.y, record.label, {kind=record.kind,sourceID=record.sourceID})
     elseif PC.Waypoints then
         local added
         added, reason = PC.Waypoints:Add(record.mapID, record.x, record.y, record.label, {
@@ -550,7 +555,7 @@ local function PreviewFeature(record)
     if Map.travelFilters[record.kind] then return Map.travelFilters[record.kind] end
     if record.kind == "quest" and record.questID then return "enableQuests" end
     if record.kind == "trainer" or record.kind == "vendor" or record.kind == "drop"
-        or record.kind == "object" or record.kind == "container" or record.kind == "quest" then
+        or record.kind == "object" or record.kind == "container" or record.kind == "questsource" or record.kind == "quest" then
         return "enableProfessions"
     end
     if record.kind == "entrance" or record.kind == "dungeon" or record.kind == "boss" then return "enableDungeons" end
@@ -710,6 +715,10 @@ function Map:IsOccupied(record, occupied, canvas)
             -- A previous objective or travel pin can still carry the same ID.
             if not handIn or ((pin.x-record.x)*width)^2+((pin.y-record.y)*height)^2<=36 then return true end
         end
+        -- A native pin at the reward location already owns its click target.
+        if record.kind=="questsource" and not record.isPreview
+            and (pin.questID or pin.template=="QuestPinTemplate" or pin.template=="QuestOfferPinTemplate")
+            and ((pin.x-record.x)*width)^2+((pin.y-record.y)*height)^2<=36 then return true end
         if record.kind=="flight" and record.nodeID and record.nodeID==pin.nodeID then return true end
         local nativeFlight=record.kind=="flight" and pin.template=="FlightPointPinTemplate" and (not pin.nodeID or not record.nodeID)
         local nativeQuest=record.kind=="quest" and not handIn and record.stage~="available" and not pin.questID
@@ -785,7 +794,8 @@ function Map:Cluster(entries, canvas, occupied)
     entries=self:QuestObjectivePins(entries)
     local limit = Number(PC.db.maxPins) and math.max(30, math.min(250, math.floor(PC.db.maxPins))) or 100
     local width=DisplaySize(canvas,occupied)
-    local grid=math.max(1,math.floor(width/(30*PinScale())))
+    local fullGrid=math.max(1,math.floor(width/(30*PinScale())))
+    local grid,keepTurnins=fullGrid,true
     local result
     local function Group(cells, detailed)
         local groups, ordered = {}, {}
@@ -793,19 +803,24 @@ function Map:Cluster(entries, canvas, occupied)
             local semantic = record.kind .. (record.isTracked and ":tracked" or "") .. (record.isSelected and ":selected" or "") .. (record.isActive and ":active" or "")
             if record.kind=="quest" and record.stage=="available"then semantic=semantic..":offer"end
             if record.kind=="quest" and record.stage=="turnin" then semantic=semantic..":turnin" end
-            if detailed and record.questID then semantic = semantic .. ":" .. record.questID .. ":" .. tostring(record.objectiveIndex or record.objectiveID or record.stage or "") end
+            if record.questID and (detailed or keepTurnins and record.stage=="turnin") then
+                semantic=semantic..":"..record.questID..":"..tostring(record.objectiveIndex or record.objectiveID or record.stage or "")
+            end
             if detailed and record.professionID and (record.kind=="trainer" or record.kind=="vendor") then
                 semantic=semantic..":"..record.professionID
             end
             -- A quest's repeated spawn references describe a source area. Give
             -- them more room than independent trainers/other destination pins.
-            local divisions=record.kind=="quest" and math.max(1,math.floor(cells/3)) or cells
+            local divisions=record.kind=="quest" and record.stage~="turnin" and math.max(1,math.floor(cells/3)) or cells
             local key = semantic .. ":" .. math.min(divisions-1, math.floor(record.x*divisions)) .. ":" .. math.min(divisions-1, math.floor(record.y*divisions))
             local group = groups[key]
             if not group then
                 group = {record}
                 groups[key] = group
                 ordered[#ordered+1] = group
+                -- Once over budget this pass cannot fit, even if all later
+                -- entries merge. Avoid allocating the remaining groups.
+                if #ordered>limit and (cells>1 or detailed or keepTurnins) then return ordered end
             else group[#group+1] = record end
         end
         return ordered
@@ -815,8 +830,11 @@ function Map:Cluster(entries, canvas, occupied)
         result = Group(grid, detailed)
         if #result <= limit then break end
         if grid > 1 then grid = math.max(1, math.floor(grid*.7))
-        elseif detailed then detailed = false
-        else break end -- At most two groups per supported kind remain.
+        -- Retry at full resolution when merging by area. Otherwise one
+        -- crowded zone collapses all hand-ins on a continent into one pin.
+        elseif detailed then detailed=false;grid=fullGrid
+        elseif keepTurnins then keepTurnins=false;grid=fullGrid
+        else break end
     end
     local pins = {}
     local expandedCount=#result
@@ -889,7 +907,7 @@ local function LabelGroup(pin)
         pin.mixed=sources>0
         pin.choiceCount=quests+sources
         pin.label=quests>1 and not pin.isSelected and not pin.isTracked and (T("Quests").." ("..quests..")") or pin.members[1].label
-    elseif pin.kind=="trainer" or pin.kind=="vendor" or Map.travelFilters[pin.kind] then
+    elseif pin.kind=="trainer" or pin.kind=="vendor" or pin.kind=="questsource" or Map.travelFilters[pin.kind] then
         pin.label=string.format(T("%d destinations"),sources)
     end
 end
@@ -902,7 +920,7 @@ local function LayoutPriority(p)
         if p.isSelected or p.isActive then return 2 end
         return p.stage=="turnin" and 3 or 4
     end
-    if p.kind=="trainer" or p.kind=="vendor" or Map.travelFilters[p.kind] then return 6 end
+    if p.kind=="trainer" or p.kind=="vendor" or p.kind=="questsource" or Map.travelFilters[p.kind] then return 6 end
     return 0
 end
 
@@ -960,7 +978,7 @@ function Map:LayoutPins(pins,occupied,canvas)
                 local x,y=pin.x*width,pin.y*height
                 local size=PinSize(pin,PinScale(pin))
                 local r=Footprint(pin,size)*pixels
-                local choice=pin.kind=="vendor" or pin.kind=="trainer" or Map.travelFilters[pin.kind] or pin.kind=="quest" and pin.questID
+                local choice=pin.kind=="vendor" or pin.kind=="trainer" or pin.kind=="questsource" or Map.travelFilters[pin.kind] or pin.kind=="quest" and pin.questID
                 local spot={x,y,x,y,pin=pin,radius=r,movable=priority>0,choice=choice}
                 spots[#spots+1]=spot
             end
@@ -1759,7 +1777,7 @@ function Map:Initialize()
         local source=preview and (feature=="enableProfessions" or preview.kind=="vendor" or preview.kind=="trainer"
             or preview.kind=="drop" or preview.kind=="object" or preview.kind=="container")
         local sourceKey=preview and ({vendor="showVendorSources",trainer="showTrainerSources",drop="showDropSources",
-            quest="showQuestSources",object="showObjectSources",container="showObjectSources"})[preview.kind]
+            quest="showQuestSources",questsource="showQuestSources",object="showObjectSources",container="showObjectSources"})[preview.kind]
         local hideSource=source and (key=="showSources" and PC.db.showSources==false or key=="recipeDisplayMode"
             or key=="mapProfessionFilters" and (preview.kind=="trainer" or preview.kind=="vendor")
             or key==sourceKey and PC.db[key]==false)
@@ -1775,7 +1793,7 @@ function Map:Initialize()
                 or key=="showInns" or key=="showFlightPoints" or key=="enableMapTools"
                 or key=="showVendorSources" or key=="showTrainerSources" or key=="showDropSources" or key=="showQuestSources" or key=="showObjectSources") and PC.db[key]==false
         if (dismiss or chooserFilter) and PC.UI and type(PC.UI.CloseMapChooser)=="function" then PC.UI:CloseMapChooser() end
-        if key=="mapProfessionFilters" or questFilter then self:RefreshPins();return end
+        if key=="mapProfessionFilters" or questFilter or key=="showQuestSources" then self:RefreshPins();return end
         if key=="showLevels" or key=="showFishing" or key=="enableMapTools" then
             for _,state in pairs(self.captionStates or {}) do state.captionCache=nil end
             if self.captionFallbackState then self.captionFallbackState.captionCache=nil end

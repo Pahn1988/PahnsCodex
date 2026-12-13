@@ -39,6 +39,8 @@ function Map:GetOverviewZones(mapID)
     end
     for _,id in ipairs(continentZones or {}) do add(id) end
     if mapType==1 then
+        -- Zephras Isle is a direct child of Azeroth, outside both continents.
+        if mapID==947 then add(2521) end
         for _,list in pairs(PC.Data.TravelZonesByContinent or {}) do for _,id in ipairs(list)do add(id)end end
     end
     table.sort(zones)
@@ -118,7 +120,8 @@ function Map:GetTravelEntries(mapID)
     end
     if zones then
         for _, zoneID in ipairs(zones) do
-            local bounds = ZoneBounds(zoneID, mapID)
+            -- Deadwind Pass has quest locations but no recorded travel services.
+            local bounds = data[zoneID] and ZoneBounds(zoneID, mapID)
             if bounds then AddZone(zoneID, bounds) end
         end
     else

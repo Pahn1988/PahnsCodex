@@ -105,6 +105,7 @@ local function normalizedPoint(entry, mapID, saved)
     if not saved and entry.confirmed~=true and (entry.reference==true or entry.confirmed==false) then return nil end
     -- Blizzard supplies these layers. Skip them before copying any metadata.
     local kind=text(entry.kind) or "waypoint"
+    if kind=="quest" and id(entry.sourceID) and not id(entry.questID) then kind="questsource" end
     if kind=="quest" or kind=="entrance" or kind=="dungeon" or id(entry.questID) then return nil end
     local point = {mapID = mapID, x = entry.x, y = entry.y,
         label = text(entry.label) or T("Destination"),

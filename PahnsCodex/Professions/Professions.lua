@@ -451,7 +451,10 @@ function Professions:SourceRows(record,mapID,kind,passive,owned,listed)
             for _,point in ipairs(locations) do
                 if ref.kind=="quest" and PC.GetQuestPoint then point=PC:GetQuestPoint(point) end
                 if not mapID or point and point.mapID==mapID and self:CanMarkOffer(ref.kind,professionID,record) then
-                    local details = {ref.sourceVerified and T("Published Forever source; not current stock.") or L.captured}
+                    local details = {}
+                    if ref.kind~="quest" then
+                        details[1]=ref.sourceVerified and T("Published Forever source; not current stock.") or L.captured
+                    end
                     local dungeon
                     if source and text(source.dungeonID) and PC.Dungeons and PC.Dungeons.GetName then
                         dungeon=PC.Dungeons:GetName(source.dungeonID)
@@ -463,13 +466,13 @@ function Professions:SourceRows(record,mapID,kind,passive,owned,listed)
                     if seasonal then details[#details+1]=seasonal end
                     if ref.cost then details[#details+1]=L.cost..": "..self:FormatCost(ref.cost) end
                     if source and source.approximate then details[#details+1] = L.approximate
-                    elseif point then
+                    elseif point and ref.kind~="quest" then
                         details[#details+1] = L.spawn
                     end
                     if record.requiredSkill and not (record.borrowed and record.borrowed.requiredSkill) and not (record.requiredSkillProvenance and record.requiredSkillProvenance.reference) then
                         local profID=professionID or record.professionID
                         details[#details+1]=L.requires:format(self.professionNames[profID] or tostring(profID),record.requiredSkill)
-                        details[#details+1]=L.skillOnly
+                        if ref.kind~="quest" then details[#details+1]=L.skillOnly end
                     end
                     local row = {id=record.id .. ":" .. ref.kind .. ":" .. ref.sourceID .. ":" .. (point and point.mapID or 0),
                         label=(L[ref.kind] or ref.kind) .. ": " .. clean(name, "#" .. ref.sourceID), name=clean(name,"#" .. ref.sourceID),
@@ -661,6 +664,7 @@ function Professions:GetEntries(mapID)
                     local entry=grouped[key]
                     if not entry then
                         entry={id="catalog:"..key,mapID=source.mapID,x=source.x,y=source.y,label=source.label,kind=source.kind,npcID=source.npcID,
+                            sourceID=source.kind=="quest" and source.sourceID or nil,
                             details={unpack(source.details)},reference=source.reference,approximate=source.approximate,recipeCount=0,
                             professionIDs={},serviceType=source.serviceType}
                         grouped[key]=entry;entries[#entries+1]=entry
