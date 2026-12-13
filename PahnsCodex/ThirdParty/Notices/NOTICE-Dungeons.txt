@@ -54,8 +54,8 @@ database export or site layout is included. Authors, modification dates and
 retrieved-page hashes are in the numerical supplement's provenance.
 The Riverglades guide gives the Krol'dok entrance at 37.5,37.5. Alcaz and
 Blackmaw use published approach points: the keep and tunnel respectively.
-Their actual portals are farther inside. Area IDs are mapped through the
-separately attributed LibQuestDB Forever crosswalk, not Retail/Era map guesses.
+Their actual portals are farther inside. Zone map IDs come from Blizzard’s Forever area
+and map tables. See NOTICE-Quests-Supplement.txt for the area mapping.
 
 All ten added map points remain labeled reference/approximate. Lordaeron's two
 map points describe the same doorway, not two physical portals. These references
@@ -68,7 +68,7 @@ without a verified original-client image remains explicitly unavailable.
 
 Entrance locations
 ------------------
-The 42 entrance and access points retain their source coordinates. The map can use a reviewed location from tools/dungeon_supplement.json when the client supplies none. Access points identify an approach to a dungeon and may be outside the portal.
+The 44 entrance and access points for 43 instances retain their source coordinates. The map can use a reviewed location from tools/dungeon_supplement.json when the client supplies none. Access points identify an approach to a dungeon and may be outside the portal.
 
 Public native GetDungeonEntrancesForMap results take precedence, with exact
 GetInstanceForGameMap identity binding. Existing native pins, click handlers,

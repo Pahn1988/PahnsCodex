@@ -8,7 +8,8 @@ from pathlib import Path
 import argparse,hashlib,json,re
 from collections import defaultdict
 from import_zone_sources import blocks,field,integer,mask_lua
-from import_quest_data import lua,read_packed_table,load_areas,parse_spawns,SEPARATOR
+from forever_tables import world_areas
+from import_quest_data import lua,read_packed_table,parse_spawns,SEPARATOR
 ROOT=Path(__file__).resolve().parents[1]
 FACTS=ROOT/'tools/profession_rank_facts.json';MANIFEST=ROOT/'tools/profession_rank_manifest.json'
 REV='8cdb0290d2e3604b20ea9a686392b4167c319eae'
@@ -23,7 +24,7 @@ def balanced(text,start):
     return text[start+1:end-1]
 
 
-def review(research):
+def review(research, client_tables):
     from bs4 import BeautifulSoup # extraction only, not a build/runtime dependency
     previous=research.parent/'beta25'
     tree={x['path']:x for x in json.loads((previous/'att-tree.json').read_text())['tree']}
@@ -112,7 +113,7 @@ def review(research):
         raw=(research/f"guide-{row['professionID']}.html").read_bytes();assert hashlib.sha256(raw).hexdigest()==row['sha256']
         pages[row['professionID']]=BeautifulSoup(raw,'html.parser')
         guideManifest.append({k:row[k]for k in('professionID','url','sha256')})
-    qroot=previous/'questdb/QuestDB';areas=load_areas(qroot);core=qroot/'Data/Forever/_core'
+    qroot=previous/'questdb/QuestDB';areas=world_areas(client_tables);core=qroot/'Data/Forever/_core'
     spawns=read_packed_table(core/'NPCSpawns.lua','LoadNPCSpawns');spawns.update(read_packed_table(core/'HarvestNPCs.lua','LoadNPCSpawns'))
     def special(prof,tier,npc,faction,quest=None):
         soup=pages[prof];links=[a for a in soup.select('a[href]')if re.search(r'/npc='+str(npc)+r'\b',a['href'])];assert links,(prof,npc)
@@ -174,8 +175,13 @@ def build():
         'local _,PC=...\nPC.Data=PC.Data or {}\nPC.Data.ProfessionRanks={catalog='+lua({k:v for k,v in manifest.items()if k!='factsSHA256'})+',professions='+lua(profs)+',sources='+lua(sources)+'}\n')
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--review',type=Path);p.add_argument('--check',action='store_true');args=p.parse_args()
-    if args.review:review(args.review)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--review',type=Path);p.add_argument('--check',action='store_true')
+    p.add_argument('--client-tables', type=Path, help='Forever CSV directory for --review')
+    args = p.parse_args()
+    if args.review:
+        if not args.client_tables:
+            p.error('--review requires --client-tables')
+        review(args.review, args.client_tables)
     result=build();target=ROOT/'PahnsCodex/Data/ProfessionRanks.lua'
     if args.check:
         if target.read_text()!=result:raise SystemExit('Profession ranks are stale')

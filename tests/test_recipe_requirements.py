@@ -1,48 +1,29 @@
-"""Verify the bounded ATT join, including identity and evidence preservation."""
+"""Verify the client joins, including identity and evidence preservation."""
 import copy
-import hashlib
-import importlib.util
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("profession_importer", ROOT / "tools/import_profession_data.py")
-IMPORTER = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(IMPORTER)
+sys.path.insert(0, str(ROOT / "tools"))
+import import_profession_data as IMPORTER
 
 
 class RequirementJoinTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
-        self.texts = {
-            "LICENSE": "MIT License\n",
-            IMPORTER.ATT_ENCHANTING: "\n".join(
-                f"i({item}, {spell});" for spell, (item, _) in IMPORTER.ATT_ITEM_REQUIREMENTS.items()),
-            IMPORTER.ATT_REQUIREMENTS: "\n".join(
-                f"\t[{spell}] = {rank}," for spell, (_, rank) in IMPORTER.ATT_ITEM_REQUIREMENTS.items()),
-        }
-        for name, text in self.texts.items():
-            target = self.root / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(text)
-        self.hashes = {name: hashlib.sha256(text.encode()).hexdigest() for name, text in self.texts.items()}
-        self.pin_patch = patch.object(IMPORTER, "ATT_HASHES", self.hashes)
-        self.pin_patch.start()
-        self.addCleanup(self.pin_patch.stop)
+        self.ranks = {item: (333, 300) for item in IMPORTER.ENCHANTS.values()}
         self.recipes = {spell: {"id": spell, "itemID": item, "professionID": 333, "requiredSkill": 320,
                                "borrowed": {"sources": "Vanilla"}, "known": False,
                                "sources": [{"kind": "vendor", "sourceID": 256732, "confirmed": True,
                                             "cost": [{"c": 3402, "n": 240}]}]}
-                        for spell, (item, _) in IMPORTER.ATT_ITEM_REQUIREMENTS.items()}
+                        for spell, item in IMPORTER.ENCHANTS.items()}
 
     def test_four_references_preserve_source_and_knowledge_evidence(self):
         before = copy.deepcopy(self.recipes)
-        self.recipes[999] = {"id": 999, "itemID": 100, "requiredSkill": 320}
-        supplement = IMPORTER.apply_att_requirements(self.recipes, self.root)
+        self.recipes[999] = {"id": 999, "requiredSkill": 320}
+        supplement = IMPORTER.apply_requirements(self.recipes, self.ranks)
         self.assertEqual(len(supplement["requirements"]), 4)
         for spell, original in before.items():
             row = self.recipes[spell]
@@ -52,42 +33,70 @@ class RequirementJoinTests(unittest.TestCase):
             self.assertIs(row["known"], False)
             self.assertEqual(row["requiredSkillProvenance"]["previousRequiredSkill"], 320)
             self.assertIs(row["requiredSkillProvenance"]["reference"], True)
-        self.assertEqual(self.recipes[999], {"id": 999, "itemID": 100, "requiredSkill": 320})
+        self.assertEqual(self.recipes[999], {"id": 999, "requiredSkill": 320})
         # Applying the same pinned snapshot is deterministic and idempotent.
         after = copy.deepcopy(self.recipes)
-        IMPORTER.apply_att_requirements(self.recipes, self.root)
+        IMPORTER.apply_requirements(self.recipes, self.ranks)
         self.assertEqual(self.recipes, after)
 
     def test_wrong_item_rejects_the_whole_join(self):
         self.recipes[1220624]["itemID"] = 999999
         before = copy.deepcopy(self.recipes)
         with self.assertRaisesRegex(ValueError, "identity"):
-            IMPORTER.apply_att_requirements(self.recipes, self.root)
+            IMPORTER.apply_requirements(self.recipes, self.ranks)
         self.assertEqual(self.recipes, before)
 
     def test_wrong_profession_rejects_the_whole_join(self):
         self.recipes[1219579]["professionID"] = 171
         with self.assertRaisesRegex(ValueError, "identity"):
-            IMPORTER.apply_att_requirements(self.recipes, self.root)
+            IMPORTER.apply_requirements(self.recipes, self.ranks)
 
     def test_a_different_current_requirement_requires_review(self):
         self.recipes[1219579]["requiredSkill"] = 275
         before = copy.deepcopy(self.recipes)
         with self.assertRaisesRegex(ValueError, "existing requirement"):
-            IMPORTER.apply_att_requirements(self.recipes, self.root)
+            IMPORTER.apply_requirements(self.recipes, self.ranks)
         self.assertEqual(self.recipes, before)
 
     def test_changed_source_bytes_are_rejected(self):
-        (self.root / IMPORTER.ATT_REQUIREMENTS).write_text("\t[1219579] = 1,")
-        with self.assertRaisesRegex(ValueError, "Unreviewed AllTheThings source"):
-            IMPORTER.apply_att_requirements(self.recipes, self.root)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            (path / "ItemSparse.csv").write_text("ID,RequiredSkill,RequiredSkillRank\n274393,333,1\n")
+            with self.assertRaisesRegex(ValueError, "Expected ItemSparse"):
+                list(IMPORTER.client_rows(path, "ItemSparse"))
 
-    def test_source_identity_must_agree_even_with_an_updated_hash(self):
-        path = self.root / IMPORTER.ATT_ENCHANTING
-        path.write_text(path.read_text().replace("274393", "274394"))
-        self.hashes[IMPORTER.ATT_ENCHANTING] = hashlib.sha256(path.read_bytes()).hexdigest()
-        with self.assertRaisesRegex(ValueError, "teaching item"):
-            IMPORTER.apply_att_requirements(self.recipes, self.root)
+    def test_wrong_item_pair_even_if_rank_matches(self):
+        self.recipes[1219579]["itemID"] = 274394
+        with self.assertRaisesRegex(ValueError, "identity"):
+            IMPORTER.apply_requirements(self.recipes, self.ranks)
+
+    def test_unreviewed_client_rank_rejects_all_changes(self):
+        self.ranks[274401] = (333, 299)
+        before = copy.deepcopy(self.recipes)
+        with self.assertRaisesRegex(ValueError, "rank"):
+            IMPORTER.apply_requirements(self.recipes, self.ranks)
+        self.assertEqual(self.recipes, before)
+
+    def test_books_scrolls_and_products_have_distinct_joins(self):
+        tables = {
+            "SpellEffect": [dict(DifficultyID="0", SpellID="7", Effect="24", EffectItemType="42"),
+                            dict(DifficultyID="0", SpellID="8", Effect="36", EffectTriggerSpell="9")],
+            "ItemEffect": [dict(ID="1", SpellID="7", TriggerType="6"),
+                           dict(ID="2", SpellID="8", TriggerType="0")],
+            "ItemXItemEffect": [dict(ItemID="10", ItemEffectID="1"), dict(ItemID="11", ItemEffectID="2")],
+            "ItemSparse": [dict(ID="10", RequiredSkill="333", RequiredSkillRank="75"),
+                           dict(ID="11", RequiredSkill="2942", RequiredSkillRank="125")],
+            "SkillLine": [dict(ID="2942", ParentSkillLineID="129")],
+        }
+        with patch.object(IMPORTER, "client_rows", lambda _, name: tables[name]):
+            items, ranks, products = IMPORTER.recipe_items(None, {7, 9})
+            self.assertEqual(items, {7: 10, 9: 11})
+            self.assertEqual(products, {7: {42}})
+            self.assertEqual(ranks, {10: (333, 75), 11: (129, 125)})
+            tables["ItemXItemEffect"].append(dict(ItemID="12", ItemEffectID="1"))
+            tables["ItemSparse"].append(dict(ID="12", RequiredSkill="333", RequiredSkillRank="75"))
+            with self.assertRaisesRegex(ValueError, "Review teaching items"):
+                IMPORTER.recipe_items(None, {7, 9})
 
 
 if __name__ == "__main__":

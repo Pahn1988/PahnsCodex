@@ -35,6 +35,35 @@ Keep `PahnMapsDB` in the migration code so older profiles still load. Use the cu
 - **Interface text.** Use the English string as the key. Add it to [`localization_keys.json`](tools/localization_keys.json) and edit [the translation table](tools/localization_translations.tsv). Use the [German and Russian supplement](tools/localization_de_ru.tsv) for keys missing from the main table. Each key should appear in only one table. Run `python tools/compile_locales.py` and commit the updated catalogs in [`Locales/`](PahnsCodex/Locales/).
 - **Game data.** Find the source and import instructions in the [third-party credits](PahnsCodex/ThirdParty/README.md). Update the inputs and rerun the matching importer in [`tools/`](tools/) to regenerate the affected files in [`Data/`](PahnsCodex/Data/).
 
+### Forever client exports
+
+Keep CSVs outside the repository. Download the raw [Wago Tools exports](https://wago.tools/db2/AreaTable/csv?build=1.60.1.71346) using `https://wago.tools/db2/<table>/csv?build=1.60.1.71346` and save them as `<table>.csv`. For `SpellName-deDE.csv` append `&locale=deDE` to the SpellName URL. The importers check the original bytes against [forever_tables.py](tools/forever_tables.py) and [recipe_additions.json](tools/recipe_additions.json). The addon makes no requests to Wago Tools.
+
+| Import | Required tables |
+| --- | --- |
+| Navigation | TaxiNodes |
+| Unexplored areas | UiMapXMapArt, WorldMapOverlay, WorldMapOverlayTile |
+| Fishing | AreaTable |
+| Biome names and groups | AreaTable, AreaGroupMember |
+| Area mapping | AreaTable, UiMap, UiMapAssignment |
+| Professions | Area mapping plus SkillLine, SkillLineAbility, TradeSkillCategory, SpellName (enUS and deDE), SpellEffect, ItemEffect, ItemXItemEffect, ItemSparse |
+
+Run these checks against the CSV directory. Omit `--check` to regenerate the respective fields. Fishing preserves the OneCast observations and biomes preserve the reviewed map and instance aliases.
+
+```sh
+python tools/import_navigation_anchors.py ../csv --check
+python tools/import_fog_data.py ../csv --check
+python tools/import_fishing_verified.py --client-tables ../csv --check
+python tools/import_biome_areas.py ../csv --check
+```
+
+The quest, profession and dungeon importers also take `--client-tables ../csv`. For zone sources and profession ranks only `--review` needs the exports. The normal offline tests use the checked-in snapshots. Use the versions in the [quest](PahnsCodex/ThirdParty/Notices/NOTICE-Quests-Supplement.txt) and [profession](PahnsCodex/ThirdParty/Notices/NOTICE-Data.md) notices when rebuilding the base catalogues.
+
+```sh
+python tools/import_quest_data.py --client-tables ../csv --archive ../QuestDB-QuestDB-v0.2.0.zip --dondata ../DonData
+python tools/import_profession_data.py --client-tables ../csv --profession-db ../ProfessionDB --quest-db ../QuestDB --whats-training ../WhatsTraining
+```
+
 ## Build packages
 
 Run `python tools/build.py --install-only` to create the player ZIP in `../deliverables/`. Omit `--install-only` to also create a source ZIP. Build from a clean checkout: the source archive includes untracked files. Both packages retain the license and third-party notices.

@@ -210,7 +210,7 @@ def lua_value(value, depth=0):
     raise TypeError(type(value).__name__)
 
 
-def import_data(source, questdb, supplement_path=None):
+def import_data(source, questdb, supplement_path=None, *, client_tables):
     from lupa.lua54 import LuaRuntime
 
     actual = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip()
@@ -317,12 +317,13 @@ def import_data(source, questdb, supplement_path=None):
                        "routePositions": "artwork-relative", "entrancePositions": "published-source"}, "dungeons": dungeons, "floors": floors}
     # The clean MIT LibQuestDB release supplies Naxxramas' outdoor doorway,
     # which is absent from the route catalog. Do not substitute old Era maps.
-    from import_quest_data import read_packed_table, load_areas, map_for_area, SOURCE_SHA256, RELEASE, RELEASE_URL
+    from forever_tables import world_areas
+    from import_quest_data import read_packed_table, map_for_area, SOURCE_SHA256, RELEASE, RELEASE_URL
     zone_path = questdb / "Data/Forever/_core/Zones.lua"
     zone_hash = hashlib.sha256(zone_path.read_bytes()).hexdigest()
     if zone_hash != SOURCE_SHA256["Data/Forever/_core/Zones.lua"]:
         raise SystemExit("LibQuestDB zone data differs from its reviewed release.")
-    area_data = load_areas(questdb)
+    area_data = world_areas(client_tables)
     supplementary = {}
     for value in read_packed_table(zone_path, "LoadDungeons").values():
         instance, _, packed = value.split(chr(31))
@@ -357,11 +358,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=PROJECT.parent / "research" / "ForeverDungeonRoutes")
     parser.add_argument("--output", type=Path, default=PROJECT / "PahnsCodex" / "Data" / "Dungeons.lua")
+    parser.add_argument("--client-tables", type=Path, required=True, help="Forever CSV directory")
     parser.add_argument("--questdb", type=Path, default=PROJECT.parent / "research" / "QuestDB-release" / "QuestDB")
     parser.add_argument("--supplement", type=Path, default=PROJECT / "tools" / "dungeon_supplement.json")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    output, data = import_data(args.source, args.questdb, args.supplement)
+    output, data = import_data(args.source, args.questdb, args.supplement, client_tables=args.client_tables)
     if args.check:
         if not args.output.exists() or args.output.read_text() != output:
             raise SystemExit("Generated dungeon data differs from the checked-in file.")

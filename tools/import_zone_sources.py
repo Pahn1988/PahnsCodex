@@ -9,7 +9,8 @@ from __future__ import annotations
 import argparse, hashlib, json, re, zipfile
 from collections import defaultdict, Counter
 from pathlib import Path
-from import_quest_data import read_packed_table, load_areas, parse_spawns, generated_catalog, SEPARATOR, lua
+from forever_tables import world_areas
+from import_quest_data import read_packed_table, parse_spawns, generated_catalog, SEPARATOR, lua
 ROOT=Path(__file__).resolve().parents[1]
 REV='8cdb0290d2e3604b20ea9a686392b4167c319eae'
 QSHA='3d4cd6375cdac0820ac0eaad239814a141756ca9413a46db949fc0494e07510d'
@@ -69,7 +70,7 @@ def int_array(value):
     return sorted(set(map(int,re.findall(r'\d+',value))))
 
 
-def review(research):
+def review(research, client_tables):
     # Direct Wowhead checks are a separately reviewed snapshot. Re-extracting
     # QuestDB/ATT must not discard those independent corrections.
     previous=json.loads(FACTS.read_text()) if FACTS.exists() else {}
@@ -79,7 +80,7 @@ def review(research):
     if hashlib.sha256(archive.read_bytes()).hexdigest()!=QSHA:raise ValueError('Unreviewed QuestDB archive')
     qroot=research/'questdb/QuestDB';core=qroot/'Data/Forever/_core';loc=qroot/'Data/Forever/enUS'
     if 'Copyright (c) 2026 Pimptasty' not in (qroot/'LICENSE').read_text():raise ValueError('Missing MIT attribution')
-    areas=load_areas(qroot)
+    areas=world_areas(client_tables)
     native=read_packed_table(core/'Harvest.lua','LoadQuests')
     templates=read_packed_table(core/'Quests.lua','LoadQuests')
     texts=read_packed_table(loc/'Text.lua','LoadText');texts.update(read_packed_table(loc/'HarvestText.lua','LoadText'))
@@ -118,7 +119,7 @@ def review(research):
     def inactive(body):
         timeline=field(body,'timeline') or ''
         return bool(field(body,'u')) or 'REMOVED' in timeline or 'UNOBTAINABLE' in timeline or 'NOT_IMPLEMENTED' in timeline
-    # Only current-Forever constants whose exact UiMapID exists in QuestDB's
+    # Only current-Forever constants whose exact UiMapID exists in the
     # current-client outdoor mapping can supply a fallback coordinate.
     outdoor={v[1] for v in areas.values() if v[1] and v[2] in (0,1)}
     # Zephras is an outdoor zone on its own world MapID, not Kalimdor/Kingdoms.
@@ -404,8 +405,13 @@ def build():
     return '\n'.join(out)+'\n'
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--review',type=Path);parser.add_argument('--check',action='store_true');args=parser.parse_args()
-    if args.review:review(args.review)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--review',type=Path);parser.add_argument('--check',action='store_true')
+    parser.add_argument('--client-tables', type=Path, help='Forever CSV directory for --review')
+    args = parser.parse_args()
+    if args.review:
+        if not args.client_tables:
+            parser.error('--review requires --client-tables')
+        review(args.review, args.client_tables)
     result=build();target=ROOT/'PahnsCodex/Data/ZoneSources.lua'
     if args.check:
         if target.read_text()!=result:raise SystemExit('Zone-source catalogue stale')

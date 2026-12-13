@@ -11,6 +11,20 @@ in a zone. Separate ranges remain separate; gaps are not filled or averaged.
 Cities and maps absent from this catalog do not receive invented ranges.
 Fishing thresholds are a separate collection and are not imported here.
 
+## Where the fallback ranges come from
+
+MapUtils originally [matched Wowhead Classic](https://github.com/d4kir92/MapUtils/commit/48d29c9965879140def8a60064276239235f3ee8).
+The author later [grouped quest levels up to 60](https://github.com/d4kir92/MapUtils/commit/9055082416c1ba3acd195c6535bed5876a4e43e9)
+and [added level 60 for the Blackrock Mountain raids](https://github.com/d4kir92/MapUtils/commit/f073b4262fbc7f1924ca219d3a77ae0f3720388c).
+The latter changes do not identify a quest database.
+
+All 44 fallback records match [MapUtils v1.10.45](https://github.com/d4kir92/MapUtils/blob/v1.10.45/zonelevels.lua)
+as checked on 13 December 2026. Ten maps have multiple ranges. In Blizzard’s
+Forever 1.60.1.71346 UiMap export all 44 have ContentTuningID zero. Grouping
+the positive levels of visible catalogue quests by mapped start, capping at
+60 and keeping gaps reproduces only five records exactly. Searing Gorge
+needs both 45–52 and 60. The published fallback retains both.
+
 ## Pinned source
 
 - Repository: <https://github.com/d4kir92/MapUtils>

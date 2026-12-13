@@ -18,8 +18,8 @@ The twelve primary guide URLs and original page hashes are recorded in the sourc
 
 The native ability export says 200 for the Artisan spell. That is not by itself proof of a particular trainer's or quest's prerequisite. Annora's documented trainer gate of 225 is retained separately from the native ability boundary. The three secondary Artisan quests require 225. The fishing book has an explicit native item level of 20; the cooking/first-aid books do not receive an invented level requirement.
 
-Static book/quest NPC coordinates use the already attributed QuestDB-v0.2.1 world positions on the exact Forever map rectangles. Existing LibQuestDB MIT and CMaNGOS/GPL provenance notices remain intact. General teacher points come from explicit current-Forever map constants and coordinate literals. Annora has a known Uldaman identity but no reviewed NPC coordinate, so only the dungeon can be browsed.
+Book and quest NPC coordinates use QuestDB v0.2.1 positions with [Blizzard’s Forever area mapping](NOTICE-Quests-Supplement.txt). Existing LibQuestDB MIT and CMaNGOS/GPL provenance notices remain intact. General teacher points come from explicit current-Forever map constants and coordinate literals. Annora has a known Uldaman identity but no reviewed NPC coordinate, so only the dungeon can be browsed.
 
 The rank directory contains 48 ranks for twelve professions and 543 unique rank/NPC relationships at 302 known learning-source NPCs, including current new-zone trainers. It is not a completeness claim about every server NPC or additional character condition. No purchases, training, quest acceptance/completion, movement or communications are automated.
 
-Run `python3 tools/import_profession_ranks.py --check` to validate the catalogue offline. Extracting the data from the original snapshots requires Beautiful Soup.
+Run `python3 tools/import_profession_ranks.py --check` to validate the catalogue offline. Extracting the data from the original snapshots requires Beautiful Soup and `--client-tables <csv-directory>` for the area mapping.

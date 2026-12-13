@@ -1,3 +1,17 @@
+Unexplored map areas
+
+The current table uses Blizzard client exports for WoW Forever 1.60.1.71346.
+https://wago.tools/db2/UiMapXMapArt?build=1.60.1.71346
+https://wago.tools/db2/WorldMapOverlay?build=1.60.1.71346
+https://wago.tools/db2/WorldMapOverlayTile?build=1.60.1.71346
+
+tools/import_fog_data.py selects active map art, reads the bounds and joins
+tile file IDs in row and column order. Four hit areas have no texture.
+The 45 map art records, 572 rectangles and 972 tile references match the
+previous data. The importer requires only the three CSV exports.
+
+Historical attribution
+
 Fog reveal numeric metadata adapted from https://github.com/xIGBClutchIx/ForeverPlusPlus
 Upstream revision: 6b98426f7b8132bf0dfb3e8620484ae9621e0054
 Client build: 1.60.1.71139

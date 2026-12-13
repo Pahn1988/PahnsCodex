@@ -1,12 +1,19 @@
 # Navigation reference points
 
-`Data/NavigationAnchors.lua` contains a reformatted collection of 44 normal
-flight-node coordinates from **MapUtils**, Copyright (c) 2026 D4KiR.
-The collection is distributed under **GPL-3.0-only**. The exact source license,
-including the complete GPL version 3 text, is in `../Licenses/MapUtils-LICENSE.txt`.
-PahnsCodex's data layout and reproducible import were prepared by Pahn in 2026.
+`Data/NavigationAnchors.lua` uses [Blizzard TaxiNodes for Forever 1.60.1.71346](https://wago.tools/db2/TaxiNodes/csv?build=1.60.1.71346).
+The three position fields give north, west and height, rounded to two decimal
+places. The low two flag bits select Alliance (20), Horde (18) or both (6).
+The addon omits the faction field for neutral points.
 
-## Pinned source
+The 44 node IDs preserve the selection adapted by Pahn in 2026 from
+**MapUtils**, Copyright (c) 2026 D4KiR, **GPL-3.0-only**. The original license
+is in [MapUtils-LICENSE.txt](../Licenses/MapUtils-LICENSE.txt). Navigation
+includes nodes 84, 85 and 87 even though they are absent from the flight
+service list. All 44 records match the original coordinates and faction.
+MapUtils later [expanded the list using TaxiNodes and AreaPOI](https://github.com/d4kir92/MapUtils/commit/4a1e67b3ba2465e78403ddfacad2170c686742dc)
+from build 1.60.1.71309. The extra candidates are outside this selection.
+
+## Original node selection
 
 - Official repository: <https://github.com/d4kir92/MapUtils>
 - Reviewed release: `v1.8.2`.
@@ -22,20 +29,16 @@ PahnsCodex's data layout and reproducible import were prepared by Pahn in 2026.
   `BuildAnchorOrder()` in the same release's `instance_pos.lua`, SHA-256
   `407b5f9ec3e50394f4efb29e3da941b282f04586fd70cddd2f09876498088222`.
 
-The copied facts are flight-node ID, world north/west coordinates, height and
-faction. Source flags are MapUtils-specific: `1` means Alliance, `2` Horde and
-`3` neutral. PahnsCodex stores the faction as `Alliance`/`Horde`; neutral rows omit
-it. There are 20 Alliance, 18 Horde and six neutral rows. They are not current
-player positions, player information or saved gameplay observations.
+PahnsCodex checks marker placement at runtime. Public taxi and area points
+from the current client are held only during a position measurement.
+No MapUtils locator, scanner, solver, tracking code or artwork is included.
 
-No MapUtils locator/scanner, solver, tracking logic, instance anchor ordering,
-map geometry, quest database, UI code or artwork is included by this import.
-The parser accepts only the reviewed flat numeric `IP.nodes` table and executes
-no upstream Lua. Runtime position and tracking behavior is implemented separately.
-The reference points alone do not establish which nodes the current client can
-track. During optional estimation PahnsCodex checks public marker placement and can
-add public taxi and area points from the running client. These points are held
-only for the duration of the measurement.
+## Reproduce
+
+Save the linked export as `TaxiNodes.csv`. Run
+`python tools/import_navigation_anchors.py <csv-directory> --check` to verify
+the export hash and compare the selected records with the packaged table.
+Omit `--check` to regenerate the file. No MapUtils checkout is needed.
 
 ## Screen-edge projection
 
@@ -57,33 +60,6 @@ Clamped samples need recorded heights; height-free public map references remain
 available to the original perspective fit. An underdetermined measurement does
 not produce a position. No upstream locator, window, map image or ground mesh is
 included by this adaptation.
-
-## Distribution and README guidance
-
-A PahnsCodex distribution including this GPL-derived table must retain its GPL
-license and attribution and provide corresponding readable source. The combined
-distribution is to use GPL version 3, while existing MIT notices for the original
-code and other compatible data remain included. Do not describe every bundled
-dataset as MIT-only. This licensing choice is separate from Blizzard's addon rules.
-
-The project README should identify the MapUtils release and commit above, link
-this notice and `../Licenses/MapUtils-LICENSE.txt`, mention the GPL-3.0 distribution terms,
-and retain the existing third-party MIT notices. No source-file contents need to
-be hidden or minified, and no external addon dependency is introduced.
-
-## Reproduce
-
-Use the two files from the pinned commit:
-
-```sh
-python3 tools/import_navigation_anchors.py \
-  --source /path/to/MapUtils/shared/InstanceMap/instance_pos_data.lua \
-  --license-source /path/to/MapUtils/LICENSE
-python3 tools/import_navigation_anchors.py \
-  --source /path/to/MapUtils --check
-```
-
-The importer verifies both pinned hashes and refuses unreviewed changes.
 
 ## Native arrow presentation
 

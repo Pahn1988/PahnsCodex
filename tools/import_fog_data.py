@@ -1,96 +1,70 @@
 #!/usr/bin/env python3
-"""Import numeric Forever exploration rectangles; never execute upstream Lua."""
-from __future__ import annotations
-
+"""Build unexplored map rectangles from the Forever client tables."""
 import argparse
-import math
+from collections import defaultdict
 from pathlib import Path
-import re
-import subprocess
+from forever_tables import BUILD, rows
 
 ROOT = Path(__file__).resolve().parents[1]
-RELATIVE = Path('ForeverPlusPlus/Modules/Map/WorldMap/UnexploredAreas/Data.lua')
-URL = 'https://github.com/xIGBClutchIx/ForeverPlusPlus'
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('repository', type=Path, help='local ForeverPlusPlus checkout')
-    parser.add_argument('--output', type=Path, default=ROOT / 'PahnsCodex/Data/Fog.lua')
-    args = parser.parse_args()
-    source = (args.repository / RELATIVE).read_text(encoding='utf-8')
-    license_text = (args.repository / 'LICENSE').read_text(encoding='utf-8')
-    if 'MIT License' not in license_text or 'Copyright (c) 2026 Cameron Weaver' not in license_text:
-        raise SystemExit('Expected upstream MIT license was not found; review before importing.')
-    revision = subprocess.check_output(['git', '-C', str(args.repository), 'rev-parse', 'HEAD'], text=True).strip()
-    build_match = re.search(r'build (\d+\.\d+\.\d+\.\d+)', source)
-    if not build_match:
-        raise SystemExit('Upstream data has no client build provenance.')
-    # Accept only this generated subset: art-ID keys, integer arrays and braces.
-    payload = source.partition('ns.modules.WorldMap.internal.unexploredAreas.overlays = {')[2]
-    if not payload:
-        raise SystemExit('Expected generated overlay table not found.')
-    data: dict[int, list[list[int]]] = {}
-    current: int | None = None
-    for line in payload.splitlines():
-        body = line.split('--', 1)[0].strip()
-        if not body or body == '}':
+def build(tables):
+    active = {int(r["UiMapArtID"]) for r in rows(tables, "UiMapXMapArt")}
+    tiles = defaultdict(dict)
+    for r in rows(tables, "WorldMapOverlayTile"):
+        overlay = int(r["WorldMapOverlayID"])
+        pos = int(r["RowIndex"]), int(r["ColIndex"])
+        file_id = int(r["FileDataID"])
+        if pos in tiles[overlay] or int(r["LayerIndex"]) != 0 or file_id <= 0:
+            raise ValueError(f"Unexpected tile for overlay {overlay}")
+        tiles[overlay][pos] = file_id
+
+    data = defaultdict(list)
+    for r in rows(tables, "WorldMapOverlay"):
+        art, overlay = int(r["UiMapArtID"]), int(r["ID"])
+        if art not in active:
             continue
-        art = re.fullmatch(r'\[(\d+)\] = \{', body)
-        if art:
-            current = int(art[1])
-            if current in data:
-                raise SystemExit(f'Duplicate map art ID {current}')
-            data[current] = []
+        w, h, x, y = (int(r[k]) for k in ("TextureWidth", "TextureHeight", "OffsetX", "OffsetY"))
+        # Four active hit rectangles have no image.
+        if int(r["Flags"]) == 4 and not tiles[overlay]:
             continue
-        if body == '},':
-            current = None
-            continue
-        area = re.fullmatch(r'\{\s*([\d,\s]+)\s*\},', body)
-        if not area or current is None:
-            raise SystemExit(f'Unexpected upstream Lua syntax: {body[:100]}')
-        values = [int(part.strip()) for part in area[1].split(',') if part.strip()]
-        if len(values) < 5:
-            raise SystemExit(f'Missing overlay file IDs for map art {current}')
-        width, height, x, y = values[:4]
-        if not (0 < width <= 4096 and 0 < height <= 4096 and 0 <= x <= 8192 and 0 <= y <= 8192):
-            raise SystemExit(f'Invalid overlay bounds for map art {current}')
-        if len(values) - 4 != math.ceil(width / 256) * math.ceil(height / 256) or min(values[4:]) < 1:
-            raise SystemExit(f'Unexpected tile layout for map art {current}')
-        data[current].append(values)
-    if not data or any(not areas for areas in data.values()):
-        raise SystemExit('Expected nonempty generated map data.')
+        if not (0 < w <= 4096 and 0 < h <= 4096 and 0 <= x <= 8192 and 0 <= y <= 8192):
+            raise ValueError(f"Invalid bounds for overlay {overlay}")
+        grid = [(i, j) for i in range((h + 255) // 256) for j in range((w + 255) // 256)]
+        if set(grid) != tiles[overlay].keys():
+            raise ValueError(f"Incomplete tile grid for overlay {overlay}")
+        data[art].append([w, h, x, y] + [tiles[overlay][p] for p in grid])
+
+    if (len(data), sum(map(len, data.values())), sum(len(p)-4 for v in data.values() for p in v)) != (45, 572, 972):
+        raise ValueError("Unexpected Forever overlay coverage")
     out = [
         'local addonName, PC = ...', '',
-        '-- Numeric metadata adapted from ForeverPlusPlus (MIT), Cameron Weaver.',
-        '-- Blizzard client art is referenced by file ID, never redistributed.',
-        '-- Reproduce with tools/import_fog_data.py and the recorded upstream revision.',
+        '-- Generated by tools/import_fog_data.py from Blizzard map art and overlay tables.',
+        '-- The client supplies the textures. See ThirdParty/Notices/NOTICE-Fog.txt.',
         'PC.Data = PC.Data or {}',
         'PC.Data.Fog = {',
-        f'    build = "{build_match[1]}",',
-        f'    revision = "{revision}",',
-        f'    source = "{URL}",',
-        '    license = "MIT",',
+        f'    build = "{BUILD}",',
+        '    source = "Blizzard WorldMapOverlay",',
         '    tileWidth = 256, tileHeight = 256,',
         '    overlays = {',
     ]
-    for art_id in sorted(data):
-        out.append(f'        [{art_id}] = {{')
-        for area in data[art_id]:
+    for art, areas in sorted(data.items()):
+        out.append(f'        [{art}] = {{')
+        for area in sorted(areas, key=lambda a: (a[3], a[2])):
             out.append('            {' + ', '.join(map(str, area)) + '},')
         out.append('        },')
-    out.extend(['    },', '}', ''])
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text('\n'.join(out), encoding='utf-8')
-    notice = ROOT / 'PahnsCodex/ThirdParty/Notices/NOTICE-Fog.txt'
-    notice.write_text(
-        f'Fog reveal numeric metadata adapted from {URL}\n'
-        f'Upstream revision: {revision}\nClient build: {build_match[1]}\n'
-        f'Source file: {RELATIVE.as_posix()}\n'
-        'No Blizzard textures or images are included. IDs reference installed client art.\n\n'
-        + license_text, encoding='utf-8')
-    print(f'Imported {sum(map(len, data.values()))} overlay rectangles across {len(data)} map-art IDs.')
+    return '\n'.join(out + ['    },', '}', ''])
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('tables', type=Path, help='Forever CSV directory')
+    parser.add_argument('--output', type=Path, default=ROOT / 'PahnsCodex/Data/Fog.lua')
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    result = build(args.tables)
+    if args.check:
+        if result != args.output.read_text(encoding='utf-8'):
+            raise SystemExit('Map overlays are stale')
+    else:
+        args.output.write_text(result, encoding='utf-8')

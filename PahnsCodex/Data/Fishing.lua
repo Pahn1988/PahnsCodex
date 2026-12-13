@@ -1,15 +1,13 @@
--- Classic fishing reference, adapted from ForeverFishingUtilities (MIT).
--- Copyright (c) 2026 Erick Ihrig; see ThirdParty/Notices/NOTICE-Fishing.txt for license and provenance.
--- These thresholds are not verified Forever requirements. Unknown zones stay unknown.
--- Separate Forever player observations below are bounded recommendations, never
--- exact minimum/full thresholds. Attribution and sample limits: ThirdParty/Notices/NOTICE-Fishing.txt.
+-- Areas from Blizzard AreaTable and ranges from the reviewed Forever guides.
+-- tools/import_fishing_verified.py generates the area index and preserves the observations below.
+-- OneCast samples and historical credits are in ThirdParty/Notices/NOTICE-Fishing.txt.
 local _, PC = ...
 PC.Data = PC.Data or {}
 PC.Data.Fishing = {
-    source="ForeverFishingUtilities",
-    sourceURL="https://github.com/erick-ihrig/ForeverFishingUtilities",
-    sourceRevision="af4993d52181432be889262b0f84b73764101f02",
-    sourceSHA256="81cfad22f418d5c03d7de354d23715a485943357578b3c94d773ba89d2557471",
+    source="Blizzard AreaTable",
+    sourceURL="https://wago.tools/db2/AreaTable/csv?build=1.60.1.71346",
+    sourceRevision="1.60.1.71346",
+    sourceSHA256="9aac5960ef4b8f3c01d9f46f399628ce7bb633ff865709d59fb59d9ce4cb43df",
     isReference=true, verifiedForever=false,
     zones={
         [1]={name="Dun Morogh",min=1,full=25},

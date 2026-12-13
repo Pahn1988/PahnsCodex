@@ -8,7 +8,7 @@
 - Scope: six numeric requirement rows mapped to 59 exact area identities, including the named subzone exceptions and Zephras Isle.
 - Only factual numbers and identities are retained; no guide text, HTML, website code or images are distributed.
 
-`tools/fishing_verified_facts.json` preserves the reviewed numeric facts and `tools/fishing_verified_manifest.json` protects that snapshot. Reproduce with `python3 tools/import_fishing_verified.py`; `--check` compares the checked-in output.
+`tools/fishing_verified_facts.json` preserves the reviewed numeric facts and `tools/fishing_verified_manifest.json` protects that snapshot. Run `python3 tools/import_fishing_verified.py --client-tables <csv-directory> --check` with AreaTable.csv to check both fishing files. Omit `--check` to regenerate them. The guide-only check also works without the CSV.
 
 Source verification does not mean a new PahnsCodex live capture or a guarantee about every water body. The separately attributed OneCast observations retain their samples, explicit scope and approximation. The compact map caption now uses only complete published ranges. Observations remain separate data and do not replace a range or add a coast name to the caption. Unrelated or unknown areas do not receive invented ranges. Existing MIT source attributions remain intact.
 

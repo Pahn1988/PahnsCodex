@@ -10,9 +10,9 @@ Quest giver relationships require an explicit current Forever relationship. Borr
 
 Vendor relationships require an explicit numeric item in a Forever vendor block and an exact match to the native Forever recipe teaching-item identity. Drop tables, quest rewards, dynamic selectors and inactive item rows are not treated as vendor stock. Historical unconfirmed cost assumptions are not promoted. Published vendor data does not establish current stock or this character's recipe knowledge.
 
-NPC coordinates prefer QuestDB's conversion using the current Forever client map rectangles. Missing positions may use a literal coordinate tied to an exact current Forever zone-map constant; unknown maps are omitted. Zephras is an outdoor zone on its own world MapID, not an instance merely because its MapID differs from 0/1. No Era coordinate-frame substitution or averaged navigation destination is used. There is one source sample per NPC/map, rather than spawn clouds.
+NPC coordinates prefer QuestDB’s recorded zone positions. The [Forever area tables](NOTICE-Quests-Supplement.txt) map each area to its zone. Missing positions may use a literal coordinate tied to an exact current Forever zone-map constant; unknown maps are omitted. Zephras is an outdoor zone on its own world MapID, not an instance merely because its MapID differs from 0/1. No Era coordinate-frame substitution or averaged navigation destination is used. There is one source sample per NPC/map, rather than spawn clouds.
 
-`python3 tools/import_zone_sources.py --check` reproduces the release from reviewed facts without network access. `--review` additionally verifies the pinned local original snapshots and performs literal extraction. Shared runtime arrays are copied before patching. The Zonenprüfung is a local public-API fixture, not a new PahnsCodex live capture or proof of complete game-world coverage.
+`python3 tools/import_zone_sources.py --check` reproduces the release from reviewed facts without network access. `--review <snapshot-directory> --client-tables <csv-directory>` additionally verifies the pinned local original snapshots and performs literal extraction. Shared runtime arrays are copied before patching. The Zonenprüfung is a local public-API fixture, not a new PahnsCodex live capture or proof of complete game-world coverage.
 
 ## 12 December 2026
 

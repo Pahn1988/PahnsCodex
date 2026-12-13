@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-05",
-  "sourceURL": "https://github.com/d4kir92/MapUtils/blob/d8ea49880389cbbaa1967e9e95d9a0f3f92607a0/zonelevels.lua",
-  "sourceSHA256": "9cbfb4d9e006a10f5682d626d1b57d57afe8669628e25f1bfa604748d962e103",
+  "date": "2026-12-13",
+  "sourceURL": "https://github.com/d4kir92/MapUtils/blob/v1.10.45/zonelevels.lua",
+  "sourceSHA256": "e0d0ad8b8e3bdc2fefd47d5a85b4aebbadb108b8992f026e1d1f7acfc4074a57",
   "parsedForeverRangesEqualPinnedCatalog": true,
   "mapCount": 44,
-  "verificationMeaning": "Current published Forever ranges; not a new PahnMaps player capture."
+  "verificationMeaning": "All 44 published Forever ranges match the pinned MapUtils v1.8.2 fallback, including gaps."
 }

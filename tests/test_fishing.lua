@@ -284,11 +284,17 @@ do
     PC.Data.Fishing.zones[14].min=1
     local count,subzones=0,0
     for areaID,record in pairs(PC.Data.Fishing.zones) do
+        local verified=PC.Data.FishingGuideZones[areaID]
+        equal(record.min,verified.min,"minimum matches reviewed guide")
+        equal(record.full,verified.full,"full skill matches reviewed guide")
         count=count+1
         check(type(areaID)=="number" and areaID>0,"factual numeric area IDs")
         check(record.min>=1 and record.full>=record.min,"reference thresholds ordered")
     end
-    for _,record in pairs(PC.Data.Fishing.subzones) do
+    for areaID,record in pairs(PC.Data.Fishing.subzones) do
+        local verified=PC.Data.FishingGuideZones[areaID]
+        equal(record.min,verified.min,"minimum matches reviewed guide")
+        equal(record.full,verified.full,"full skill matches reviewed guide")
         subzones=subzones+1
         check(PC.Data.Fishing.zones[record.parentAreaID],"exception belongs to a documented parent zone")
     end

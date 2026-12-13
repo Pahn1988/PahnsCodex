@@ -329,15 +329,16 @@ do
     eq(confirmed,318,"pinned verified Forever vendor offers")
     local requirementItems={[1219579]=274393,[1219580]=274394,[1219587]=274399,[1220624]=274401}
     local supplement=PC.ProfessionData.supplements.recipeRequirements
-    eq(supplement.revision,"0c78f3f66eb873acfe827e05a23f17b5f17eb5f2","bounded ATT source revision")
-    eq(supplement.clientBuild,"1.60.1.71091","supplement does not relabel base snapshot")
+    eq(supplement.name,"Blizzard ItemSparse","client teaching item ranks")
+    eq(supplement.sha256.ItemSparse,"ee39b661e1d932df33a8833bb4fb515ebd393e1672e6881fca7bdb6b0ac024e7","pinned client table")
+    eq(supplement.clientBuild,"1.60.1.71346","supplement does not relabel base snapshot")
     eq(PC.ProfessionData.build,"1.60.1.70938","base snapshot remains separately identified")
     eq(#supplement.requirements,4,"four requirement references, no recipe count inflation")
     for spell,item in pairs(requirementItems) do
         local row=PC.ProfessionData.recipes[spell]
         eq(row.itemID,item,"exact teaching item identity")
         eq(row.professionID,333,"Enchanting identity")
-        eq(row.requiredSkill,300,"newer ATT item-learning requirement reference")
+        eq(row.requiredSkill,300,"client item-learning requirement")
         eq(row.requiredSkillProvenance.previousRequiredSkill,320,"previous differing value retained")
         eq(row.requiredSkillProvenance.reference,true,"static requirement is not live learnability")
         eq(row.learnable,nil,"requirements do not invent learnability")

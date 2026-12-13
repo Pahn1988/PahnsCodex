@@ -225,18 +225,21 @@ end
 do
     local PC = {Data = {}}
     assert(loadfile("PahnsCodex/Data/Fog.lua"))("PahnsCodex", PC)
-    local maps, rectangles = 0, 0
+    local maps, rectangles, tiles = 0, 0, 0
     for artID, areas in pairs(PC.Data.Fog.overlays) do
         check(type(artID) == "number" and artID > 0, "generated native art identity")
         maps = maps + 1
         for _, area in ipairs(areas) do
             equal(#area - 4, math.ceil(area[1] / 256) * math.ceil(area[2] / 256), "generated file tile count matches rectangle")
             rectangles = rectangles + 1
+            tiles = tiles + #area - 4
         end
     end
     equal(maps, 45, "recorded data revision map coverage")
     equal(rectangles, 572, "recorded data revision overlay coverage")
-    equal(PC.Data.Fog.build, "1.60.1.71139", "client build provenance retained")
+    equal(tiles, 972, "complete client texture references")
+    equal(PC.Data.Fog.source, "Blizzard WorldMapOverlay", "client overlay source")
+    equal(PC.Data.Fog.build, "1.60.1.71346", "client build provenance retained")
     tests = tests + 1
 end
 

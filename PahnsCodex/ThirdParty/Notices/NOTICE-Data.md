@@ -9,6 +9,21 @@ required or loaded by PahnsCodex.
 
 `Data/RecipeIcons.lua` records client texture IDs for the recipe list. Products use their item icon or the icon of their default appearance. Recipes without a product use their spell or teaching item icon. To regenerate the table, run `python tools/import_recipe_icons.py <csv-directory>` with the four 1.60.1.71346 exports. [Item](https://wago.tools/db2/Item?build=1.60.1.71346) · [ItemModifiedAppearance](https://wago.tools/db2/ItemModifiedAppearance?build=1.60.1.71346) · [ItemAppearance](https://wago.tools/db2/ItemAppearance?build=1.60.1.71346) · [SpellMisc](https://wago.tools/db2/SpellMisc?build=1.60.1.71346)
 
+## Forever recipe names, products and teaching items
+
+The base import uses Blizzard’s Forever 1.60.1.71346 tables via Wago Tools.
+[SpellName](https://wago.tools/db2/SpellName?build=1.60.1.71346) supplies enUS and deDE names for all 1,979 retained spells.
+[SpellEffect](https://wago.tools/db2/SpellEffect?build=1.60.1.71346) identifies 1,824 crafted products by create-item effect.
+[ItemXItemEffect](https://wago.tools/db2/ItemXItemEffect?build=1.60.1.71346) and [ItemEffect](https://wago.tools/db2/ItemEffect?build=1.60.1.71346)
+identify the scrolls and books that teach spells. A rank book can trigger a second spell that teaches the ability.
+[ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71346) supplies all 1,500 base teaching-item requirements.
+[SkillLine](https://wago.tools/db2/SkillLine?build=1.60.1.71346) links the Forever First Aid skill to its parent.
+
+Where several items teach the same spell, the importer preserves the LibProfessionDB selection.
+Item 2554 stays outside the base and the Wowhead supplement supplies item 7994.
+The importer checks item requirements independently of trainer offers, vendor stock and character knowledge.
+A disagreement with a recorded rank requires review. The four documented Enchanting corrections below keep their earlier values for comparison.
+
 ## LibProfessionDB 1.10.1
 
 - Author: Pimptasty. MIT, copyright 2026.
@@ -16,13 +31,14 @@ required or loaded by PahnsCodex.
 - Archive: `ProfessionDB-ProfessionDB-v1.10.1.zip`, SHA-256
   `fa3add2bf667b1499cdac7f9c0abe323571620536ec72ee26c6dec26d3ae98d6`.
 - Download: <https://mediafilez.forgecdn.net/files/9653/856/ProfessionDB-ProfessionDB-v1.10.1.zip>
-- Imported: Forever `_core` recipe records, real teaching item links,
-  acquisition methods, source IDs/names, vendor costs/factions, borrowed-field
-  markers, and enUS/deDE recipe names.
+- The import uses Forever `_core` recipe identities, specialization and trainer
+  requirements, acquisition methods, source IDs and names, vendor costs and
+  factions, and borrowed-field markers. It no longer reads the recipe name
+  files or `RecipeItems.lua`.
 - The snapshot contains 2,516 distinct craft spell IDs. Of the 2,226 matching
   the Forever profession trees and rank books, 1,979 have a confirmed learning
   method. Two further client recipes bring the total to 1,981.
-- Recipe facts come from the Forever client, build `1.60.1.70938`, exported by
+- The original recipe snapshot used the Forever client, build `1.60.1.70938`, exported by
   the upstream author through wago.tools. These are a pinned snapshot, not an
   assertion that no later hotfix or newly discovered recipe exists.
 - Upstream has 134 captured Forever trainer skill requirements. Other required
@@ -46,7 +62,7 @@ required or loaded by PahnsCodex.
 - The upstream historical never-implemented list is not used to hide Forever
   recipes. A Vanilla exclusion alone does not prove a Forever recipe unavailable.
 
-## AllTheThings 5.4.19 recipe requirement references
+## Historical AllTheThings 5.4.19 recipe requirement references
 
 - Project: <https://github.com/ATTWoWAddon/AllTheThings>.
 - Release: <https://github.com/ATTWoWAddon/AllTheThings/releases/tag/5.4.19>,
@@ -54,23 +70,23 @@ required or loaded by PahnsCodex.
 - MIT, copyright 2026 AllTheThings WoW Addon. Exact upstream text is in
   `../Licenses/AllTheThings-LICENSE.txt` (SHA-256
   `955281b9174e0f66b08c8e83d31e0f38b2fcaa247ca3af92d1723d81a13cddfb`).
-- The importer reads only the pinned Forever teaching-item/spell pairs in
+- The original comparison used the Forever teaching item and spell pairs in
   `.contrib/.db/forever/profession db/enchanting.lua` (SHA-256
   `e404fcb9ebfd038d9ba52a8643d1e66a2eb728bcd7bc711148fd952ce286688a`)
   and `.contrib/.db/forever/.config/exports/Skill Level Requirements.lua`
   (SHA-256 `df72b8a7eb4d5b4ab00f560eb8a40e0be8194694c90670c519182a4e06d77cbb`).
   No upstream addon or parser code is executed or redistributed.
-- The release's Forever client-data snapshot is `1.60.1.71091`. Only four
-  already cataloged Enchanting recipes are supplemented: craft spells
+- The release's Forever client-data snapshot is `1.60.1.71091`. Four
+  Enchanting recipes received corrections for craft spells
   `1219579`, `1219580`, `1219587`, `1220624`, taught by items `274393`, `274394`,
   `274399`, `274401` respectively. Exact spell, item and profession identities
   must match before any row changes.
 - These item-learning requirement references say skill **300**. The previous
-  LibProfessionDB snapshot says **320**; that previous value and its build
-  remain in each row's `requiredSkillProvenance`. The current ATT reference is
-  used for the displayed requirement. This is not an independently observed
-  server learnability result, does not change craft difficulty thresholds, and
-  does not prove availability or a character's knowledge.
+  LibProfessionDB snapshot says **320**. That previous value and its build
+  remain in each row's `requiredSkillProvenance`. Blizzard’s ItemSparse export
+  independently confirms **300** for all four and supplies the displayed
+  value. The importer no longer requires this ATT release. Actual learnability
+  still depends on the character and the server.
 - The bounded comparison found no other requirement gap among the 1,436
   exact teaching-item/spell pairs checked. ATT's own release-note correction
   counts are not counts of new PahnsCodex records. Trainer-only requirements,
@@ -86,15 +102,15 @@ required or loaded by PahnsCodex.
 - Archive: `QuestDB-QuestDB-v0.2.0.zip`, SHA-256
   `f61039d23b5cee0e25c5fda9cc104528c313e91106cb1d36d2e364ad11681622`.
 - Download: <https://mediafilez.forgecdn.net/files/9768/606/QuestDB-QuestDB-v0.2.0.zip>
-- Profession-data compilation imports only source-relevant NPC names/spawns,
-  area-to-map geometry, faction/trainer roles and harvested NPC positions.
-  Parent PahnsCodex quest tables additionally supply quest reward/start points.
+- The profession import uses NPC and object names, spawns, faction and trainer
+  roles and harvested NPC positions. [Blizzard’s area and map tables](NOTICE-Quests-Supplement.txt)
+  supply the area hierarchy and zone map IDs. Quest records supply reward and start points.
 - Historical NPC roles/spawns are independently generated factual records from
   CMaNGOS `classic-db` (upstream GPL-3.0 source acknowledged by the MIT release),
   mapped through the actual Forever client's area/map rectangles. They remain
   labeled Classic references, not exact verified Forever locations or offers.
   No original SQL, Questie code or Questie data is redistributed.
-- The source entity dictionary contains 882 entities and 250 class-trainer role
+- The base source dictionary contains 850 entities and 250 class-trainer role
   references. A class role does not establish that this NPC teaches every spell.
 - Thirty Forever-native NPC records in the upstream harvested layer come from
   the author's TOGTools player-target captures, including the trade hub. Their
@@ -153,7 +169,7 @@ The teaching items for 46 recipes with a direct source on only one faction were 
 
 ## Forever recipe selection
 
-The profession importer uses the [SkillLineAbility](https://wago.tools/db2/SkillLineAbility?build=1.60.1.71346) and [TradeSkillCategory](https://wago.tools/db2/TradeSkillCategory?build=1.60.1.71346) exports for build 1.60.1.71346. Pass the directory containing both CSVs with `--client-tables`. The reviewed export hashes are in `tools/recipe_additions.json`. Each recipe must belong to its own profession under one of the twelve regular roots (2424–2435). Three uncategorized rank books remain linked to the rank guide. The two Dragonling item uses and the uncategorized obsidian smelt have no matching recipe category. The actual Dragonling crafts use spells 3969 and 19830.
+The profession importer uses the [SkillLineAbility](https://wago.tools/db2/SkillLineAbility?build=1.60.1.71346) and [TradeSkillCategory](https://wago.tools/db2/TradeSkillCategory?build=1.60.1.71346) exports for build 1.60.1.71346. Pass the directory containing the client exports with `--client-tables`. The export hashes are in `tools/forever_tables.py` and `tools/recipe_additions.json`. Each recipe must belong to its own profession under one of the twelve regular roots (2424–2435). Three uncategorized rank books remain linked to the rank guide. The two Dragonling item uses and the uncategorized obsidian smelt have no matching recipe category. The actual Dragonling crafts use spells 3969 and 19830.
 
 Two other spells sit under regular categories but lack a current Forever counterpart. The [Shredder Autosalvage Unit](https://www.wowhead.com/forever/spell=424641/shredder-autosalvage-unit) has only a seasonal record and [Dense Runecloth Bandage](https://www.wowhead.com/forever/spell=470349/dense-runecloth-bandage) is flagged out of game. Both are excluded. The importer applies the Forever source supplements before selecting recipes. It retains a recipe with a confirmed source for either faction, a verified drop or fishing area, automatic learning, or a confirmed craft that produces its teaching item. A client category, a teaching item or a historical source alone is insufficient. This excludes 247 records from the current snapshot without classifying them as permanently unavailable.
 
