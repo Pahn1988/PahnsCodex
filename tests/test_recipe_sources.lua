@@ -10,16 +10,29 @@ local all={}
 for _,side in ipairs({"Alliance","Horde"}) do
     p.faction=side
     local total,known,mapped=0,0,0
+    local tradable,bound=0,0
     for id,record in pairs(p.data.recipes) do
         total=total+1
         local rows=p:GetRecipeSources(id)
         local seen,position={},false
         if #rows>0 then
-            assert(not rows.hint,id)
+            assert(not rows.hint and not rows.origin,id)
             all[id]=true
             known=known+1
         else
             assert(rows.otherFaction and rows.hint and rows.hint~="" and not rows.filtered,id)
+            if not record.requiredFaction then
+                local method,label,icon=p:RecipeMethod(id)
+                local sideLabel=side=="Horde" and "Alliance only" or "Horde only"
+                assert(not method and rows.origin and rows.origin:find(sideLabel,1,true) and not rows.origin:find("#%d+"),id)
+                if label=="Neutral AH" then
+                    assert(icon=="auction" and p.data.factionItems[record.itemID]==true and rows.hint:find("Booty Bay"),id)
+                    tradable=tradable+1
+                else
+                    assert(label==sideLabel and not icon and not rows.hint:find("auction") and p.data.factionItems[record.itemID]==false,id)
+                    bound=bound+1
+                end
+            end
         end
         for _,row in ipairs(rows) do
             assert(row.confirmed and not row.reference and row.label~="" and row.name~="" and not row.name:match("^#"),id)
@@ -42,14 +55,52 @@ for _,side in ipairs({"Alliance","Horde"}) do
         end
         if position then mapped=mapped+1 end
     end
-    assert(total==1981 and known==(side=="Horde" and 1957 or 1958) and mapped>=1363)
-    print("Recipe sources",side,total,known,mapped)
+    assert(total==1981 and known==(side=="Horde" and 1957 or 1958) and mapped>=(side=='Horde' and 1392 or 1398))
+    assert(tradable==(side=="Horde" and 22 or 13) and bound==(side=="Horde" and 2 or 9))
+    print("Recipe sources",side,total,known,mapped,"neutral AH",tradable,"bound",bound)
     local trader=p:GetRecipeSources(1251749)
     assert(#trader==1 and trader[1].sourceID==(side=="Horde" and 248196 or 256729))
     local quest=p:GetRecipeSources(3399)
-    if side=="Horde" then assert(#quest==0 and quest.otherFaction and quest.hint:find("faction"))
-    else assert(quest[1].sourceID==564) end
+    local pins=0
+    for _,pin in ipairs(p:GetEntries(1438)) do
+        if pin.sourceID==4161 then
+            assert(pin.kind=="quest" and pin.x==.5712 and pin.y==.613 and pin.recipeCount==1)
+            pins=pins+1
+        end
+    end
+    assert(pins==(side=="Horde" and 0 or 1))
+    local kabob=p:GetRecipeSources(6412)
+    if side=="Horde" then
+        assert(#quest==0 and quest.otherFaction and quest.origin:find("Costly Menace"))
+        assert(#kabob==0 and kabob.origin=="Quest reward: Recipe of the Kaldorei (Alliance only)")
+        assert(kabob.hint:find("neutral auction house") and not p:RecipeMethod(6412))
+        assert(#p:SourceRows(p.data.recipes[6412],1438,nil,true)==0)
+        PC.db.showQuestSources=false
+        local hidden=p:GetRecipeSources(6412)
+        assert(hidden.filtered and not hidden.origin and hidden.hint=="Sources hidden by filters.")
+        assert(select(2,p:RecipeMethod(6412))=="—")
+        local mixed=p:GetRecipeSources(2542)
+        assert(mixed.origin=="Vendor: Kendor Kabonka (Alliance only)" and mixed.hint:find("Booty Bay"))
+        PC.db.showQuestSources=true
+        assert(not p:GetRecipeSources(3869).hint:find("auction"))
+    else
+        assert(quest[1].sourceID==564)
+        assert(#kabob==1 and kabob[1].sourceID==4161 and kabob[1].mapID and not kabob.origin)
+        assert(p:RecipeMethod(6412)=="quest" and not p:GetRecipeSources(1301528).hint:find("auction"))
+    end
 end
+-- An old source record cannot suppress a verified quest giver or supply
+-- a Classic coordinate when the Forever quest has no positions.
+local old=p.data.sources["quest:4161"]
+local quest=PC.Data.Quests[4161]
+local starts,locations=quest.starts,old.locations
+assert(old.locationReference=="ClassicReference")
+quest.starts={}
+old.locations={{mapID=1438,x=.9,y=.9}}
+p.faction="Alliance"
+assert(not p:GetRecipeSources(6412)[1].mapID)
+quest.starts,old.locations=starts,locations
+p.faction="Horde"
 local known=0
 for id in pairs(all) do known=known+1 end
 assert(known==1981)
@@ -134,6 +185,23 @@ records[visit.id]=nil
 
 PC:Open();PC.UI:SetTab("recipes");flush()
 local ui=PC.UI
+p.faction="Horde"
+ui.search:SetText("Kaldorei Spider Kabob");ui:Refresh()
+assert(ui.rows[1].entry.id==6412 and ui.rows[1].method:GetText()=="Neutral AH" and ui.rows[1].methodIcon:IsShown())
+ui.selection=6412;ui:Refresh()
+assert(ui.status:GetText():find("Booty Bay") and not ui.show:IsEnabled() and not ui.navigate:IsEnabled())
+state.tooltipLines={}
+ui:ShowEntryTooltip({entry=ui:Selected()})
+local tooltip=table.concat(state.tooltipLines," ")
+assert(tooltip:find("Recipe of the Kaldorei") and tooltip:find("Alliance only") and tooltip:find("neutral auction house"))
+assert(not tooltip:find("No known source"))
+ui:Act("show");ui:Act("navigate")
+assert(ui.tab=="recipes" and state.calls==0)
+p.faction="Alliance";ui:Refresh()
+assert(ui.show:IsEnabled() and not ui.status:GetText():find("Booty Bay"))
+assert(ui.rows[1].method:GetText()=="Quest")
+ui.search:SetText("")
+p.faction="Horde"
 ui.selection=1293088;ui:Refresh()
 assert(ui.status:GetText():find("Gnomeregan",1,true) and not ui.show:IsEnabled())
 ui:ShowEntryTooltip({entry=ui:Selected()})
@@ -157,3 +225,7 @@ local german=setup(nil,{id=11,token="DRUID"},"deDE")
 assert(german.Professions:GetRecipeSources(11447)[1].label=="Angeln: Zone 2482")
 assert(#german.Professions:GetRecipeSources(12068)==0)
 assert(german.Professions:GetRecipeSources(3275)[1].label=="Mit dem Beruf erlernt")
+
+german.Professions.faction="Horde"
+assert(select(2,german.Professions:RecipeMethod(6412))=="Neutrales AH")
+assert(german.Professions:GetRecipeSources(6412).hint:find("Beutebucht"))

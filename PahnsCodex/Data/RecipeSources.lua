@@ -1225,3 +1225,17 @@ P.recipes[11458].dropAreas={1425,1434}
 P.recipes[19060].dropAreas={"sunkentemple"}
 P.recipes[1306522].dropAreas={"barrowdeeps","hyjalsummit"}
 P.recipes[1306542].dropAreas={"barrowdeeps","hyjalsummit"}
+
+-- Teaching items with direct sources on one side only. Forever ItemSparse
+-- build 71346: true = unbound, false = binds on pickup. Never infer trade
+-- from the item crafted by the recipe or from the faction of a trainer.
+P.factionItems={
+    [728]=true,[2697]=true,[2699]=true,[2701]=true,[2889]=true,[3678]=true,
+    [3679]=true,[3680]=true,[3681]=true,[3683]=true,[3736]=true,[5083]=true,
+    [5482]=true,[5484]=true,[5485]=true,[5487]=true,[5488]=true,[5528]=true,
+    [6329]=true,[6710]=true,[6735]=true,[7290]=true,[7361]=true,[7978]=true,
+    [7979]=true,[7980]=true,[7981]=true,[7982]=true,[9367]=true,[12226]=true,
+    [13287]=true,[13288]=true,[18647]=true,[18649]=true,[20075]=true,
+    [7994]=false,[14627]=false,[241651]=false,[276976]=false,[276977]=false,[276978]=false,
+    [276979]=false,[276980]=false,[276981]=false,[276982]=false,[276983]=false,
+}

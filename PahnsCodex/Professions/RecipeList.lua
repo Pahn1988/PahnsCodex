@@ -5,7 +5,7 @@ PC.RecipeList=List
 local icons={
     trainer="INV_Misc_Book_09",vendor="INV_Misc_Coin_01",drop="INV_Misc_Bone_HumanSkull_01",
     quest="INV_Misc_Note_01",fishing="Trade_Fishing",container="INV_Misc_Bag_10",object="INV_Misc_Gear_01",
-    crafted="Trade_BlackSmithing",automatic="INV_Misc_Book_11",
+    crafted="Trade_BlackSmithing",automatic="INV_Misc_Book_11",auction="INV_Misc_Coin_02",
 }
 local function label(parent,width,style)
     local f=parent:CreateFontString(nil,"OVERLAY",style or "GameFontHighlight")
@@ -172,8 +172,9 @@ function List:Bind(row,entry,index,ui)
         row.icon:SetSize(21,21)
         entry.texture=entry.texture or ui:GetRecipeTexture(entry)
         row.icon:SetTexture(entry.texture);row.icon:SetShown(entry.texture~=nil)
-        local kind,method=PC.Professions:RecipeMethod(entry.id)
+        local kind,method,hintIcon=PC.Professions:RecipeMethod(entry.id)
         row.method:SetText(method or "—")
-        if icons[kind] then row.methodIcon:SetTexture("Interface\\Icons\\"..icons[kind]);row.methodIcon:Show() end
+        local icon=icons[kind or hintIcon]
+        if icon then row.methodIcon:SetTexture("Interface\\Icons\\"..icon);row.methodIcon:Show() end
     end
 end

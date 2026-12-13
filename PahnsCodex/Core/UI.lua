@@ -535,6 +535,7 @@ function UI:ShowEntryTooltip(row)
                 local key=U.Text(source.kind)..":"..tostring(source.sourceID or source.id)
                 if not seen[key]then unique[#unique+1]=source;seen[key]=true end
             end
+            if sources.origin then GameTooltip:AddLine(U.Text(sources.origin),1,1,1,true) end
             if sources.item then GameTooltip:AddLine(U.Text(sources.item),1,1,1,true) end
             if sources.hint then GameTooltip:AddLine(U.Text(sources.hint),1,.82,0,true) end
             if #unique>0 then GameTooltip:AddLine(S.sources.." ("..#unique..")",1,.82,0,true)end

@@ -7,10 +7,10 @@
 
 **Changes:**
 
-\- Restored missing turn-ins and fixed overlapping quest markers.  
-\- Recipe rewards use a scroll icon. Find Quests as sources under Source types.  
+\- Restored quest turn-ins and recipe pins. Fixed overlapping markers.  
+\- Recipe rewards use a scroll. See Quests as sources under Source types.  
 \- Choose source lists all known sources, even without coordinates.  
-\- Added missing sources for both factions and removed unconfirmed recipes.  
+\- Added sources and neutral AH tips for tradable faction recipes. Removed unconfirmed recipes.  
 \- Reduced repeated map, recipe and loot checks.  
 
 **PahnsCodex 1.0.5**

@@ -419,6 +419,20 @@ local function sourceInfo(self,ref)
     return source,quest,faction and self.faction and faction~=self.faction
 end
 
+-- A legacy flag belongs to the source record only. Quest starts and ends
+-- have their own Forever evidence. Never use referenceStarts/referenceEnds.
+local function sourceLocations(source,quest)
+    if quest then
+        if quest.ends and #quest.ends>0 then return quest.ends end
+        if quest.starts and #quest.starts>0 then return quest.starts end
+    end
+    if source and source.locationReference~="ClassicReference" then return source.locations end
+end
+
+local function factionLabel(self)
+    return self.faction=="Horde" and T("Alliance only") or T("Horde only")
+end
+
 function Professions:SourceRows(record,mapID,kind,passive,owned,listed)
     local rows = {}
     if not self:IsEnabled() then return rows end
@@ -431,14 +445,24 @@ function Professions:SourceRows(record,mapID,kind,passive,owned,listed)
         if match then source,quest,otherFaction=sourceInfo(self,ref) end
         if otherFaction then
             rows.otherFaction=true
+            -- Only expand a reviewed teaching item for a tooltip or selection.
+            -- These details must never become map pins or navigation choices.
+            if not passive and not kind and not mapID and self.data.factionItems
+                and self.data.factionItems[record.itemID]~=nil then
+                if PC:IsSourceEnabled(ref.kind) then
+                    local name=quest and (quest.title or quest.name) or source and source.name
+                    local origin=L[ref.kind]..": "..clean(name,"#"..ref.sourceID).." ("..factionLabel(self)..")"
+                    rows.origin=rows.origin and rows.origin.."\n"..origin or origin
+                else
+                    rows.filtered=true
+                end
+            end
         elseif match and not PC:IsSourceEnabled(ref.kind) then
             rows.filtered=true
         elseif match and (not passive or quest or source and source.locations and #source.locations>0) then
             local name = source and source.name
-            local locations = source and source.locations or {}
             if ref.kind=="quest" then
                 name=C_QuestLog and text(call(C_QuestLog.GetTitleForQuestID,ref.sourceID)) or quest and (quest.title or quest.name) or name
-                if quest then locations=#(quest.ends or {})>0 and quest.ends or quest.starts or locations end
             elseif ref.kind=="container" then
                 name=C_Item and text(call(C_Item.GetItemNameByID,ref.sourceID)) or name
             end
@@ -446,8 +470,8 @@ function Professions:SourceRows(record,mapID,kind,passive,owned,listed)
             local availability=PC.Availability
             local available=not availability or availability:IsAvailable(npcID)
             local seasonal=availability and availability:Reason(npcID,available)
-            if not available or source and source.locationReference=="ClassicReference" then locations={} end
-            if #locations == 0 then locations = {false} end
+            local locations=available and sourceLocations(source,quest)
+            if not locations or #locations==0 then locations={false} end
             for _,point in ipairs(locations) do
                 if ref.kind=="quest" and PC.GetQuestPoint then point=PC:GetQuestPoint(point) end
                 if not mapID or point and point.mapID==mapID and self:CanMarkOffer(ref.kind,professionID,record) then
@@ -526,13 +550,12 @@ end
 function Professions:RecipeMethod(spell)
     local record=self.data.recipes[spell]
     if not record then return end
-    local first,other
+    local first,other,opposite
     for _,ref in ipairs(record.sources or {}) do
         if ref.confirmed and PC:IsSourceEnabled(ref.kind) then
             local _,_,excluded=sourceInfo(self,ref)
-            if not excluded then
-                if first and first~=ref.kind then other=true else first=ref.kind end
-            end
+            if excluded then opposite=true
+            elseif first and first~=ref.kind then other=true else first=ref.kind end
         end
     end
     if not first and record.itemID and PC:IsSourceEnabled("vendor") and addVisitedVendors(self,record,nil,true) then first="vendor" end
@@ -540,6 +563,12 @@ function Professions:RecipeMethod(spell)
         or (record.worldDrop or record.dropAreas) and PC:IsSourceEnabled("drop") and (record.fished and "fishing" or "drop")
     if special and first and first~=special then other=true end
     local kind=first or special or nil
+    -- Keep the method nil for hints. There is no confirmed local offer.
+    if not kind and opposite and self.data.factionItems then
+        local tradeable=self.data.factionItems[record.itemID]
+        if tradeable then return nil,T("Neutral AH"),"auction" end
+        if tradeable==false then return nil,factionLabel(self) end
+    end
     local label=kind=="quest" and T("Quest") or kind=="automatic" and T("Automatic")
         or kind=="crafted" and T("Crafted") or kind=="fishing" and T("Fishing") or L[kind]
     return kind, label and (other and label.." +" or label) or "—"
@@ -575,15 +604,19 @@ function Professions:GetRecipeSources(spell)
             rows.filtered=true
         end
     end
-    if #rows==0 then
-        if rows.filtered then rows.hint=T("Sources hidden by filters.")
-        elseif rows.otherFaction then rows.hint=T("No known source for your faction.")
-        else
-            rows.hint=T("No confirmed Forever source.")
-            if record.itemID then
-                local item=TeachingItemName(record.itemID)
-                rows.item=item~="" and item or T("Item #")..record.itemID
-            end
+    if #rows>0 then
+        rows.origin=nil
+    elseif rows.origin and self.data.factionItems[record.itemID] then
+        rows.hint=T("Players may sell this recipe at the neutral auction house in Booty Bay.")
+    elseif rows.filtered and not rows.origin then
+        rows.hint=T("Sources hidden by filters.")
+    elseif rows.otherFaction then
+        rows.hint=T("No known source for your faction.")
+    else
+        rows.hint=T("No confirmed Forever source.")
+        if record.itemID then
+            local item=TeachingItemName(record.itemID)
+            rows.item=item~="" and item or T("Item #")..record.itemID
         end
     end
     return rows
@@ -629,9 +662,8 @@ function Professions:RecipesOnMap(mapID)
             for _,ref in ipairs(record.sources or {}) do
                 if ref.confirmed and not (ref.kind=="trainer" and ref.sourceVerified) then
                     local source,quest=sourceInfo(self,ref)
-                    local points=source and source.locations
-                    if quest then points=#(quest.ends or {})>0 and quest.ends or quest.starts or points end
-                    if points and not (source and source.locationReference=="ClassicReference") then
+                    local points=sourceLocations(source,quest)
+                    if points then
                         for _,point in ipairs(points) do
                             if ref.kind=="quest" and PC.GetQuestPoint then point=PC:GetQuestPoint(point) end
                             local id=point and point.mapID

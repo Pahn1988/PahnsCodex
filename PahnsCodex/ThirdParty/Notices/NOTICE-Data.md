@@ -147,6 +147,10 @@ A valid Forever recipe record remains visible before this character's learned st
 
 Class training rows can show the documented base copper cost from the pinned Forever What's Training tables, explicitly before reputation discount. An exact native live trainer spell/rank price replaces that base while the matching trainer is open. An unknown price, another rank or a secret value is never substituted as a current price. Mere spell existence establishes no specific trainer offer.
 
+## Faction-specific recipe sources
+
+The teaching items for 46 recipes with a direct source on only one faction were checked against [ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71346) from the Forever client. Of these, 35 are unbound with unrestricted race masks and 11 bind on pickup. The neutral auction house hint applies only to the 35 reviewed item IDs on the opposite faction. It indicates a possible player listing. The addon neither queries auctions nor assumes availability. Quest and vendor positions remain faction-specific.
+
 ## Forever recipe selection
 
 The profession importer uses the [SkillLineAbility](https://wago.tools/db2/SkillLineAbility?build=1.60.1.71346) and [TradeSkillCategory](https://wago.tools/db2/TradeSkillCategory?build=1.60.1.71346) exports for build 1.60.1.71346. Pass the directory containing both CSVs with `--client-tables`. The reviewed export hashes are in `tools/recipe_additions.json`. Each recipe must belong to its own profession under one of the twelve regular roots (2424–2435). Three uncategorized rank books remain linked to the rank guide. The two Dragonling item uses and the uncategorized obsidian smelt have no matching recipe category. The actual Dragonling crafts use spells 3969 and 19830.

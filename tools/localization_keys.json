@@ -3090,19 +3090,43 @@
   "No confirmed Forever source.": [
     {
       "file": "PahnsCodex/Professions/Professions.lua",
-      "line": 557
+      "line": 608
     }
   ],
   "Sources hidden by filters.": [
     {
       "file": "PahnsCodex/Professions/Professions.lua",
-      "line": 554
+      "line": 604
+    }
+  ],
+  "Neutral AH": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 561
+    }
+  ],
+  "Alliance only": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 423
+    }
+  ],
+  "Horde only": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 423
+    }
+  ],
+  "Players may sell this recipe at the neutral auction house in Booty Bay.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 602
     }
   ],
   "No known source for your faction.": [
     {
       "file": "PahnsCodex/Professions/Professions.lua",
-      "line": 555
+      "line": 606
     }
   ],
   "Recipe": [
