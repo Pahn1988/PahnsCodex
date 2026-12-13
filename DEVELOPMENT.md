@@ -32,7 +32,7 @@ Keep `PahnMapsDB` in the migration code so older profiles still load. Use the cu
 
 ## Change text or data
 
-- **Interface text.** Use the English string as the key. Add it to [`localization_keys.json`](tools/localization_keys.json) and edit [the translation table](tools/localization_translations.tsv). [German and Russian overrides](tools/localization_de_ru.tsv) take precedence. Run `python tools/compile_locales.py` and commit the updated catalogs in [`Locales/`](PahnsCodex/Locales/).
+- **Interface text.** Use the English string as the key. Add it to [`localization_keys.json`](tools/localization_keys.json) and edit [the translation table](tools/localization_translations.tsv). Use the [German and Russian supplement](tools/localization_de_ru.tsv) for keys missing from the main table. Each key should appear in only one table. Run `python tools/compile_locales.py` and commit the updated catalogs in [`Locales/`](PahnsCodex/Locales/).
 - **Game data.** Find the source and import instructions in the [third-party credits](PahnsCodex/ThirdParty/README.md). Update the inputs and rerun the matching importer in [`tools/`](tools/) to regenerate the affected files in [`Data/`](PahnsCodex/Data/).
 
 ## Build packages

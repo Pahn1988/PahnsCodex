@@ -9,8 +9,8 @@ ADDON=ROOT/'PahnsCodex'
 FORMATS=re.compile(r'%(?:\d+\$)?[-+#0 ]*\d*(?:\.\d+)?[cdeEfgGiouxXqs%]')
 
 class LocalizationAndLayout(unittest.TestCase):
-    def test_root_only_contains_entrypoint_and_documents(self):
-        self.assertEqual({p.name for p in ADDON.iterdir() if p.is_file()}, {'PahnsCodex.toc','README.md','LICENSE'})
+    def test_install_root_only_contains_entrypoint_and_license(self):
+        self.assertEqual({p.name for p in ADDON.iterdir() if p.is_file()}, {'PahnsCodex.toc','LICENSE'})
     def test_no_old_runtime_copies(self):
         moves=json.loads((ROOT/'tools/file_layout.json').read_text())
         for old,new in moves.items():
