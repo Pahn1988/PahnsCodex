@@ -32,7 +32,7 @@ local function setup(saved,playerClass,clientLocale,playerGUID)
         -- Inline textures take up their rendered width, independent of path length.
         local pixels=0
         local plain=text:gsub("|T[^:]-:%d+:(%d+).-|t",function(width)
-            pixels=pixels+tonumber(width);return ""
+            pixels=pixels+(width=="0" and 18 or tonumber(width));return ""
         end)
         return #plain*5.5+pixels
     end

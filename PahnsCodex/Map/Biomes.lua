@@ -21,7 +21,7 @@ local atlas="Interface\\AddOns\\"..addonName.."\\Media\\BiomeIcons.blp"
 for id,biome in ipairs(B.types) do
     local x,y=(id-1)%5*48,math.floor((id-1)/5)*48
     biome.x,biome.y=x,y
-    biome.crop=":0:0:256:128:"..x..":"..(x+48)..":"..y..":"..(y+48).."|t"
+    biome.crop=":256:128:"..x..":"..(x+48)..":"..y..":"..(y+48).."|t"
 end
 
 function B:SetIcon(icon,value)
@@ -52,8 +52,11 @@ local function readText(fn,...)
     if ok and U.IsPublic(s) and type(s)=="string" and s~="" then return s end
 end
 local function texture(file,size)
-    if type(file)=="table" then return "|T"..atlas..":"..size..":"..size..file.crop end
-    return "|T"..file..":"..size..":"..size.."|t"
+    -- Zero dimensions follow the caption font. Lift the inline icon slightly
+    -- to centre it on the Fishing digits above the font's descender space.
+    local dimensions=size==0 and ":0:0:0:1" or ":"..size..":"..size..":0:0"
+    if type(file)=="table" then return "|T"..atlas..dimensions..file.crop end
+    return "|T"..file..dimensions.."|t"
 end
 local function color(hex,text) return "|cff"..hex..text.."|r" end
 local function includes(row,id)
@@ -183,7 +186,7 @@ function B:Caption(area,biomes,gear,size,showName,compact)
 end
 
 function B:WorldCaption(mapID)
-    return self:Caption(D.maps[mapID],PC.db.showBiomes,PC.db.showBiomeItems,24)
+    return self:Caption(D.maps[mapID],PC.db.showBiomes,PC.db.showBiomeItems,0)
 end
 
 function B:ShowTooltip(frame)

@@ -44,16 +44,17 @@ eq(#s.errors,0,s.errors[1] or "zone change")
 eq(B.current.name,"Riverglades","zone on entry")
 eq(B.strip:GetWidth(),40,"two terrain icons without gear")
 local atlas="Interface\\AddOns\\PahnsCodex\\Media\\BiomeIcons.blp"
-local function inline(size,rect)
-    return "|T"..atlas..":"..size..":"..size..":0:0:256:128:"..rect.."|t"
+local function inline(size,rect,y)
+    return "|T"..atlas..":"..size..":"..size..":0:"..(y or 0)..":256:128:"..rect.."|t"
 end
 local world=B:WorldCaption(2548)
-eq(world,inline(24,"0:48:0:48").." "..inline(24,"48:96:0:48"),"leaf and reeds on the world map")
+eq(world,inline(0,"0:48:0:48",1).." "..inline(0,"48:96:0:48",1),"leaf and reeds follow the map font")
 eq(#B.types,10,"ten distinct biome icons")
 for i,biome in ipairs(B.types) do
     local left,top=(i-1)%5*48,math.floor((i-1)/5)*48
     local expected=table.concat({left,left+48,top,top+48},":")
     eq(B:Caption({i},true,false,18),inline(18,expected),"matching inline symbol "..i)
+    eq(B:Caption({i},true,false,0),inline(0,expected,1),"same map baseline for symbol "..i)
     local sample=B.strip:CreateTexture()
     B:SetIcon(sample,biome)
     eq(sample.texture,atlas,"shared texture "..i)
@@ -101,11 +102,21 @@ C_Map.GetMapInfoAtPosition=function()return {name="Riverglades",mapType=3,mapID=
 local fishing=PC.Map.GetFishingCaption
 PC.Map.GetFishingCaption=function()return "Fishing 126–225" end
 PC.db.showFishing=true
-check(has(PC.Map:CaptionPayload({},"Riverglades").fishing,"Fishing 126–225  |cffffce60|||r  "..world),"separator before terrain")
+local fishingRow="Fishing 126–225 |cffffd21a|||r "
+local bonus="|T134413:0:0:0:1|t|cff8bf56c×2|r"
+local function riverglades() return PC.Map:CaptionPayload({},"Riverglades").fishing end
+eq(riverglades(),fishingRow..world.." "..bonus,"one line with leaf, reeds and equipped bonus")
+PC.db.showBiomeItems=false
+eq(riverglades(),fishingRow..world,"no placeholder for disabled bonus")
+PC.db.showBiomes=false
+eq(riverglades(),"Fishing 126–225","no dangling separator when both options are off")
+PC.db.showBiomeItems=true
+eq(riverglades(),fishingRow..bonus,"equipment alone follows text height")
+PC.db.showBiomes=true
 PC.Map.GetFishingCaption=fishing
 PC.db.showFishing,PC.db.showLevels=false,false
 local cache={}
-check(has(PC.Map:CaptionPayload(cache,"Riverglades").fishing,"×2"),"biomes work without fishing or level range")
+eq(PC.Map:CaptionPayload(cache,"Riverglades").fishing,world.." "..bonus,"no leading separator without fishing")
 PC.Map.frame=old
 before=reads
 P.sliders.biomeIconSize.slider:SetValue(21);P.sliders.biomeGap.slider:SetValue(9);flush()
