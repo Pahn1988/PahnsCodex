@@ -1234,6 +1234,7 @@ end
 
 function Map:RestoreCaption(state)
     if not state or not MutationsAllowed() then return end
+    if state.biomeRow then state.biomeRow:Hide() end
     local label=state.label
     for _,entry in ipairs({{label.Name,"appliedName","nativeName"},{label.Description,"appliedDescription","nativeDescription"}}) do
         local font,applied,native=entry[1],entry[2],entry[3]
@@ -1248,6 +1249,15 @@ end
 function Map:RestoreCaptions()
     for _,state in pairs(self.captionStates or {}) do self:RestoreCaption(state) end
     if self.captionFallback then self.captionFallback:Hide() end
+end
+
+local function FormatBiomeCaption(cache)
+    if not cache.biomeMapID then return end
+    local icons=PC.Biomes:WorldCaption(cache.biomeMapID)
+    local payload,subtitle=cache.payload,cache.subtitle
+    payload.icons=icons
+    payload.prefix=icons and subtitle and (subtitle.." |cffffd21a|||r ") or nil
+    payload.fishing=payload.prefix and payload.prefix..icons or icons or subtitle
 end
 
 function Map:CaptionPayload(state, sourceName)
@@ -1296,9 +1306,11 @@ function Map:CaptionPayload(state, sourceName)
         end
     end
     local subtitle=fishing and self:GetFishingCaption(info.mapID) or nil
-    local icons=biomes and PC.Biomes:WorldCaption(info.mapID)
-    if icons then subtitle=subtitle and (subtitle.." |cffffd21a|||r "..icons) or icons end
     cache.payload={name=name,fishing=subtitle}
+    if biomes then
+        cache.biomeMapID,cache.subtitle=info.mapID,subtitle
+        FormatBiomeCaption(cache)
+    end
     return cache.payload
 end
 
@@ -1314,6 +1326,7 @@ function Map:UpdateAreaCaption(label)
     if not Public(info) or type(info)~="table" or not ok or not Public(highest) or highest~=info or not Text(info.name) then
         -- Native EvaluateLabels just chose a POI/banner or cleared its text.
         -- Never restore an old area caption over that higher-priority result.
+        if state.biomeRow then state.biomeRow:Hide() end
         state.appliedName,state.appliedDescription=nil,nil
         return
     end
@@ -1335,6 +1348,7 @@ function Map:UpdateAreaCaption(label)
     local payload=self:CaptionPayload(state,info.name)
     if not payload then self:RestoreCaption(state);return end
     local description=payload.fishing
+    if PC.Biomes then description=PC.Biomes:PositionCaption(state,payload) end
     if Text(nativeDescription) and nativeDescription~="" then
         if description and(nativeDescription==description or nativeDescription:sub(1,#description+1)==description.."\n")then description=nativeDescription
         else description=(description and description.."\n" or "")..nativeDescription end
@@ -1395,11 +1409,16 @@ function Map:RefreshCaptions()
         frame.Description=frame:CreateFontString(nil,"OVERLAY",SubZoneTextFont and "SubZoneTextFont" or "GameFontHighlight")
         frame.Description:SetPoint("TOP",frame.Name,"BOTTOM",0,-10)
         frame.Description:SetWidth(900);frame.Description:SetWordWrap(true)
-        self.captionFallback,self.captionFallbackState=frame,{}
+        self.captionFallback,self.captionFallbackState=frame,{label=frame}
     end
     local payload=self:CaptionPayload(self.captionFallbackState,nil)
     self.captionFallback:SetShown(payload~=nil)
-    if payload then self.captionFallback.Name:SetText(payload.name);self.captionFallback.Description:SetText(payload.fishing or "") end
+    if payload then
+        local description=payload.fishing
+        if PC.Biomes then description=PC.Biomes:PositionCaption(self.captionFallbackState,payload) end
+        self.captionFallback.Name:SetText(payload.name)
+        self.captionFallback.Description:SetText(description or "")
+    end
     return true
 end
 
@@ -1645,6 +1664,14 @@ function Map:Initialize()
         local contextOnly=event=="ZONE_CHANGED" or event=="ZONE_CHANGED_INDOORS"
         PC:RegisterEvent(event, function()self:OnPlayerAreaChanged(contextOnly)end)
     end
+    PC:RegisterCallback("BIOME_LAYOUT_CHANGED",function(key,_,world)
+        if not world then return end
+        local state=self.captionLabel and self.captionStates[self.captionLabel] or self.captionFallbackState
+        if state and state.captionCache and (key=="worldBiomeIconSize" or key=="worldBiomeGap") then
+            FormatBiomeCaption(state.captionCache)
+        end
+        self:RefreshCaptions()
+    end)
     PC:RegisterCallback("SETTINGS_CHANGED", function(key)
         -- An explicit display change also dismisses the inspected point. A
         -- later ShowPoint action may still deliberately show one new preview.
@@ -1654,7 +1681,7 @@ function Map:Initialize()
             self:RefreshCaptions()
             return
         end
-        if key=="biomeTooltip" or key=="biomeIconSize" or key=="biomeGap"
+        if key=="biomeTooltip"
             or key=="showMinimapBiomes" or key=="showMinimapBiomeItems" then return end
         local browse=key=="quietView" and PC.db.quietView
         local preview=self.preview or self.pendingPreview and self.pendingPreview.record

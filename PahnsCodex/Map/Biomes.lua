@@ -51,12 +51,18 @@ local function readText(fn,...)
     local ok,s=U.Read(fn,...)
     if ok and U.IsPublic(s) and type(s)=="string" and s~="" then return s end
 end
-local function texture(file,size)
+local function texture(file,size,world)
     -- Zero dimensions follow the caption font. Lift the inline icon slightly
     -- to centre it on the Fishing digits above the font's descender space.
-    local dimensions=size==0 and ":0:0:0:1" or ":"..size..":"..size..":0:0"
+    local dimensions=":"..size..":"..size..(world and ":0:1" or ":0:0")
     if type(file)=="table" then return "|T"..atlas..dimensions..file.crop end
     return "|T"..file..dimensions.."|t"
+end
+-- Unused transparent rows below the atlas cells reserve an exact width
+-- inside a FontString without relying on the font's space character.
+local function space(width)
+    if width<=0 then return "" end
+    return "|T"..atlas..":8:"..width..":0:0:256:128:120:128:108:116|t"
 end
 local function color(hex,text) return "|cff"..hex..text.."|r" end
 local function includes(row,id)
@@ -167,26 +173,63 @@ function B:Enabled()
     return PC:IsFeatureEnabled("enableMapTools") and (PC.db.showBiomes or PC.db.showBiomeItems)
 end
 
-function B:Caption(area,biomes,gear,size,showName,compact)
+function B:Caption(area,biomes,gear,size,showName,compact,gap)
     if not area then return end
     local parts={}
+    local world=gap~=nil or size==0
     if biomes then
-        for _,key in ipairs(area) do parts[#parts+1]=texture(self.types[key],size) end
+        for _,key in ipairs(area) do parts[#parts+1]=texture(self.types[key],size,world) end
     end
     if showName then parts[#parts+1]=self:AreaName(area) end
     if gear then
         for _,item in ipairs(self.equipped) do
             if self:Matches(area,item) then
                 local label=showName and not compact and " "..color("76c6ff",self:ItemName(item)).." " or ""
-                parts[#parts+1]=texture(item.icon,size)..label..color("8bf56c",self:Bonus(item))
+                parts[#parts+1]=texture(item.icon,size,world)..label..color("8bf56c",self:Bonus(item))
             end
         end
     end
-    if #parts>0 then return table.concat(parts," ") end
+    if #parts>0 then return table.concat(parts,gap and space(gap) or " ") end
 end
 
 function B:WorldCaption(mapID)
-    return self:Caption(D.maps[mapID],PC.db.showBiomes,PC.db.showBiomeItems,0)
+    local db=PC.db
+    return self:Caption(D.maps[mapID],db.showBiomes,db.showBiomeItems,db.worldBiomeIconSize,nil,nil,db.worldBiomeGap)
+end
+
+-- A moved row needs its own anchor so the bonus text moves with the item.
+-- Leave the native Fishing line in place and reserve the row's original width.
+function B:PositionCaption(state,payload)
+    local row=state.biomeRow
+    local x,y=PC.db.worldBiomeX,PC.db.worldBiomeY
+    if not payload or not payload.icons or (x==0 and y==0) then
+        if row then row:Hide() end
+        return payload and payload.fishing
+    end
+    local label=state.label
+    if not row then
+        row=label:CreateFontString(nil,"OVERLAY",SubZoneTextFont and "SubZoneTextFont" or "GameFontHighlight")
+        row:SetWordWrap(false)
+        state.biomeRow=row
+    end
+    if state.iconText~=payload.icons or state.prefix~=payload.prefix then
+        local face,height,flags=label.Description:GetFont()
+        if face and U.IsNumber(height) then row:SetFont(face,height,flags) end
+        row:SetText(payload.prefix or "")
+        state.rowCenterX=row:GetUnboundedStringWidth()/2
+        state.rowCenterY=-(height or row:GetStringHeight())/2
+        row:SetText(payload.icons)
+        state.iconText,state.prefix=payload.icons,payload.prefix
+        state.reserved=(payload.prefix or "")..space(math.ceil(row:GetUnboundedStringWidth()))
+        state.rowX=nil
+    end
+    if state.rowX~=x or state.rowY~=y then
+        row:ClearAllPoints()
+        row:SetPoint("CENTER",label.Description,"TOP",state.rowCenterX+x,state.rowCenterY+y)
+        state.rowX,state.rowY=x,y
+    end
+    if not row:IsShown() then row:Show() end
+    return state.reserved
 end
 
 function B:ShowTooltip(frame)
@@ -238,19 +281,17 @@ function B:Draw()
     local frame=self.strip
     if n==0 then if frame then frame:Hide() end;return end
     if not frame then frame=makeStrip();self.strip=frame;frame.textures={} end
-    local width=Minimap:GetWidth()
-    local size=math.floor(db.biomeIconSize+.5)
-    if U.IsNumber(width) and width>0 then size=math.min(size,math.max(1,math.floor((width+4)/n)-4)) end
-    frame:SetSize(n*(size+4)-4,size)
+    local size,gap=db.biomeIconSize,db.biomeGap
+    frame:SetSize(n*size+(n-1)*gap,size)
     frame:ClearAllPoints()
-    frame:SetPoint("TOP",Minimap,"BOTTOM",0,-math.floor(db.biomeGap+.5))
+    frame:SetPoint("TOP",Minimap,"BOTTOM",db.biomeX,db.biomeY)
     frame:EnableMouse(db.biomeTooltip)
     if frame.SetMouseClickEnabled then frame:SetMouseClickEnabled(false) end
     for i=1,n do
         local icon=frame.textures[i]
         if not icon then icon=frame:CreateTexture(nil,"ARTWORK");frame.textures[i]=icon end
         icon:SetSize(size,size);icon:ClearAllPoints()
-        icon:SetPoint("LEFT",frame,"LEFT",(i-1)*(size+4),0)
+        icon:SetPoint("LEFT",frame,"LEFT",(i-1)*(size+gap),0)
         self:SetIcon(icon,self.icons[i]);icon:Show()
     end
     for i=n+1,#frame.textures do frame.textures[i]:Hide() end
@@ -280,9 +321,12 @@ function B:Initialize()
     end)
     PC:RegisterEvent("PLAYER_REGEN_DISABLED",function() if self.strip then self.strip:Hide() end end)
     PC:RegisterEvent("PLAYER_REGEN_ENABLED",function() self:Refresh(self.retry and self:UpdateEquipment()) end)
+    PC:RegisterCallback("BIOME_LAYOUT_CHANGED",function(_,_,world)
+        if not world then self:Draw() end
+    end)
     PC:RegisterCallback("SETTINGS_CHANGED",function(key)
         if not key or key=="enableMapTools" or key=="showMinimapBiomes" or key=="showMinimapBiomeItems"
-            or key=="showBiomeItems" or key=="biomeTooltip" or key=="biomeIconSize" or key=="biomeGap" then
+            or key=="showBiomeItems" or key=="biomeTooltip" then
             if not self.scanned and self:NeedsEquipment() then self:UpdateEquipment() end
             self:Draw()
         end

@@ -47,8 +47,12 @@ local atlas="Interface\\AddOns\\PahnsCodex\\Media\\BiomeIcons.blp"
 local function inline(size,rect,y)
     return "|T"..atlas..":"..size..":"..size..":0:"..(y or 0)..":256:128:"..rect.."|t"
 end
+local function gap(px)
+    if px==0 then return "" end
+    return "|T"..atlas..":8:"..px..":0:0:256:128:120:128:108:116|t"
+end
 local world=B:WorldCaption(2548)
-eq(world,inline(0,"0:48:0:48",1).." "..inline(0,"48:96:0:48",1),"leaf and reeds follow the map font")
+eq(world,inline(0,"0:48:0:48",1)..gap(4)..inline(0,"48:96:0:48",1),"leaf and reeds follow the map font")
 eq(#B.types,10,"ten distinct biome icons")
 for i,biome in ipairs(B.types) do
     local left,top=(i-1)%5*48,math.floor((i-1)/5)*48
@@ -105,7 +109,7 @@ PC.db.showFishing=true
 local fishingRow="Fishing 126–225 |cffffd21a|||r "
 local bonus="|T134413:0:0:0:1|t|cff8bf56c×2|r"
 local function riverglades() return PC.Map:CaptionPayload({},"Riverglades").fishing end
-eq(riverglades(),fishingRow..world.." "..bonus,"one line with leaf, reeds and equipped bonus")
+eq(riverglades(),fishingRow..world..gap(4)..bonus,"one line with leaf, reeds and equipped bonus")
 PC.db.showBiomeItems=false
 eq(riverglades(),fishingRow..world,"no placeholder for disabled bonus")
 PC.db.showBiomes=false
@@ -116,15 +120,81 @@ PC.db.showBiomes=true
 PC.Map.GetFishingCaption=fishing
 PC.db.showFishing,PC.db.showLevels=false,false
 local cache={}
-eq(PC.Map:CaptionPayload(cache,"Riverglades").fishing,world.." "..bonus,"no leading separator without fishing")
+eq(PC.Map:CaptionPayload(cache,"Riverglades").fishing,world..gap(4)..bonus,"no leading separator without fishing")
 PC.Map.frame=old
 before=reads
+local unrelated=0
+PC:RegisterCallback("SETTINGS_CHANGED",function()unrelated=unrelated+1 end)
 P.sliders.biomeIconSize.slider:SetValue(21);P.sliders.biomeGap.slider:SetValue(9);flush()
 eq(B.strip:GetHeight(),21,"size applied")
-eq(B.strip.point[5],-9,"gap applied")
+eq(B.strip:GetWidth(),81,"two nine-pixel gaps between three icons")
+eq(B.strip.textures[2].point[4],30,"gap after the first symbol")
+eq(B.strip.textures[3].point[4],60,"same gap before equipment")
+eq(B.strip.point[5],-4,"gap never moves the row down")
+P.sliders.biomeX.slider:SetValue(-87);P.sliders.biomeY.slider:SetValue(113)
+eq(B.strip.point[4],-87,"minimap row left")
+eq(B.strip.point[5],113,"minimap row up")
+local sy=P.sliders.biomeY.slider
+sy.scripts.OnMouseWheel(sy,-1)
+eq(B.strip.point[5],112,"one pixel wheel adjustment")
+P.sliders.biomeGap.slider:SetValue(0)
+eq(B.strip:GetWidth(),63,"zero gap keeps all three icons adjacent")
+P.sliders.biomeIconSize.slider:SetValue(48)
+P.sliders.biomeGap.slider:SetValue(160)
+eq(B.strip:GetWidth(),464,"large gaps do not shrink icons")
+eq(B.strip:GetHeight(),48,"larger minimap size")
+eq(P.sliders.worldBiomeIconSize.label:GetText(),"Auto","map follows caption by default")
+P.sliders.worldBiomeIconSize.slider:SetValue(35)
+P.sliders.worldBiomeGap.slider:SetValue(12)
+local custom=inline(35,"0:48:0:48",1)..gap(12)..inline(35,"48:96:0:48",1)..gap(12).."|T134413:35:35:0:1|t|cff8bf56c×2|r"
+eq(B:WorldCaption(2548),custom,"world icon size and gap independent of minimap")
+eq(B.strip:GetWidth(),464,"world settings do not move minimap icons")
 P.reset.scripts.OnClick();flush()
 eq(B.strip:GetHeight(),18,"size restored")
-eq(B.strip.point[5],-4,"gap restored")
+eq(B.strip.point[5],-4,"default vertical position restored")
+eq(B.strip.point[4],0,"centred under the minimap")
+eq(B.strip:GetWidth(),62,"default gap restored")
+eq(B:WorldCaption(2548),custom,"minimap reset preserves world settings")
+do
+    local label=CreateFrame("Frame",nil,UIParent)
+    label.Description=label:CreateFontString()
+    label.Description.GetFont=function()return "map.ttf",20,"OUTLINE" end
+    local make=label.CreateFontString
+    label.CreateFontString=function(self)
+        local row=make(self)
+        row.SetFont=function(_,_,height)eq(height,20,"row matches the map font")end
+        return row
+    end
+    local state={label=label}
+    local payload={icons=custom,prefix=fishingRow,fishing=fishingRow..custom}
+    local native=B:PositionCaption(state,payload)
+    eq(native,payload.fishing,"default position stays inline")
+    P.sliders.worldBiomeX.slider:SetValue(60)
+    P.sliders.worldBiomeY.slider:SetValue(-25)
+    local moved=B:PositionCaption(state,payload)
+    local row=state.biomeRow
+    check(has(moved,fishingRow) and not has(moved,"×2"),"native fishing text stays in place")
+    eq(row:GetText(),custom,"item and multiplier move with terrain")
+    local x,y=row.point[4],row.point[5]
+    P.sliders.worldBiomeY.slider:SetValue(30)
+    P.sliders.worldBiomeX.slider:SetValue(-60)
+    eq(B:PositionCaption(state,payload),moved,"moving row leaves fishing line unchanged")
+    eq(row.point[4],x-120,"world icons move left")
+    eq(row.point[5],y+55,"world icons move up")
+    eq(state.biomeRow,row,"reuse the row")
+    eq(B:PositionCaption(state,{fishing="Fishing"}),"Fishing","no stale row for areas without icons")
+    check(not row:IsShown(),"unused row hidden")
+    B:PositionCaption(state,payload)
+    check(row:IsShown(),"reused row visible")
+    P.sliders.worldBiomeGap.slider:SetValue(0)
+    eq(B:WorldCaption(2548),custom:gsub("|T[^|]+:8:12:0:0:256:128:120:128:108:116|t",""),"no gap before, between or after icons")
+    P.worldReset.scripts.OnClick()
+    eq(B:WorldCaption(2548),world..gap(4)..bonus,"world reset restores auto size and gap")
+    eq(B:PositionCaption(state,payload),payload.fishing,"back to inline with no overlay")
+    check(not row:IsShown(),"reset hides moved copy")
+    eq(B.strip:GetWidth(),62,"world reset preserves minimap")
+end
+eq(unrelated,0,"dragging layout controls avoids unrelated setting callbacks")
 PC:SetSetting("showMinimapBiomeItems",false);flush()
 eq(B.strip:GetWidth(),40,"hide minimap equipment independently")
 check(has(B:WorldCaption(2548),"×2"),"world map still shows gear")
@@ -167,6 +237,8 @@ P.rows[2].scripts.OnEnter(P.rows[2])
 eq(shownItem,nil,"set tooltip never exposes a missing piece")
 s.combat=true;event("PLAYER_REGEN_DISABLED");flush()
 check(not B.strip:IsShown() and not P.reset:IsEnabled(),"combat hides overlay and locks controls")
+check(not P.worldReset:IsEnabled(),"combat locks the world reset too")
+for key,entry in pairs(P.sliders) do check(not entry.slider:IsEnabled(),"combat locks "..key) end
 equip(5,nil)
 s.combat=false;event("PLAYER_REGEN_ENABLED");flush()
 eq(#B.equipped,1,"equipment resynced after combat")
@@ -189,6 +261,12 @@ PC:SetSetting("showMinimapBiomeItems",true);flush()
 equip(13,12930)
 check(has(B:WorldCaption(2548),"×2"),"main character has an equipped marsh bonus")
 local saved=PahnsCodexDB
+saved.settings.biomeY=nil
+saved.settings.biomeGap=36
+saved.settings.worldBiomeIconSize=99
+saved.settings.worldBiomeGap=27
+saved.settings.worldBiomeY=-91
+saved.settings.worldBiomeX=65
 gear,bank,bag={},{},{}
 local alt,state,send,drain=setup(saved,nil,"deDE","Player-2-Other")
 state.mapID=2548
@@ -196,6 +274,16 @@ send("PLAYER_ENTERING_WORLD");drain()
 alt:Open();alt.UI:SetTab("biomes");drain();alt.BiomePanel:Select(2)
 eq(alt.BiomePanel.equipment:GetText(),"Ausrüstung (0)","main's gear does not appear on an alt")
 eq(alt.Biomes.strip:GetWidth(),40,"alt minimap has terrain only")
+eq(alt.Biomes.strip.point[5],-36,"earlier minimap gap migrates to vertical position")
+eq(alt.db.biomeGap,4,"existing users retain original spacing")
+eq(alt.db.worldBiomeIconSize,48,"stored sizes are bounded")
+eq(alt.db.worldBiomeY,-91,"stored world Y retained")
+eq(alt.db.worldBiomeX,65,"stored world X retained")
+eq(alt.db.worldBiomeGap,27,"stored world gap retained")
+alt:SetSetting("biomeGap",14)
+alt:InitializeDatabase()
+eq(alt.db.biomeY,-36,"migration does not run twice")
+eq(alt.db.biomeGap,14,"new spacing persists")
 check(not has(alt.Biomes:WorldCaption(2548),"×2"),"no shared equipment on world map")
 check(alt.BiomePanel.empty:IsShown(),"unavailable inventory counts never produce item suggestions")
 C_Item={GetItemCount=function(id)if id==278250 then return 1 end return 0 end}

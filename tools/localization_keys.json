@@ -667,6 +667,10 @@
     {
       "file": "PahnsCodex/Dungeons/DungeonMap.lua",
       "line": 381
+    },
+    {
+      "file": "PahnsCodex/Core/BiomePanel.lua",
+      "line": 65
     }
   ],
   "Markers": [
@@ -3140,64 +3144,46 @@
   "Minimap": [
     {
       "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 88
-    }
-  ],
-  "Minimap icons": [
-    {
-      "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 89
+      "line": 65
     }
   ],
   "Show biomes": [
     {
       "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 94
-    },
-    {
-      "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 94
+      "line": 68
     }
   ],
   "Item bonuses": [
     {
       "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 95
-    },
-    {
-      "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 95
+      "line": 69
     }
   ],
   "Show tooltip": [
     {
       "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 96
+      "line": 66
     }
   ],
   "Size": [
     {
       "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 97
+      "line": 70
     }
   ],
   "Gap": [
     {
       "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 98
+      "line": 71
     }
   ],
   "Reset": [
     {
       "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 100
+      "line": 75
     }
   ],
   "Biomes": [
-    {
-      "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 110
-    },
     {
       "file": "PahnsCodex/Core/UI.lua",
       "line": 9
@@ -3205,34 +3191,38 @@
     {
       "file": "PahnsCodex/Map/MapFilters.lua",
       "line": 49
+    },
+    {
+      "file": "PahnsCodex/Core/BiomePanel.lua",
+      "line": 131
     }
   ],
   "No confirmed area yet.": [
     {
       "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 133
+      "line": 154
     },
     {
       "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 250
+      "line": 269
     }
   ],
   "Equipment": [
     {
       "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 192
+      "line": 213
     }
   ],
   "No matching items owned.": [
     {
       "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 194
+      "line": 215
     }
   ],
   "Areas": [
     {
       "file": "PahnsCodex/Core/BiomePanel.lua",
-      "line": 209
+      "line": 230
     }
   ],
   "Forest and Grassland": [
@@ -3298,127 +3288,145 @@
   "Effect doubled": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 20
+      "line": 40
     }
   ],
   "Effect tripled": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 20
+      "line": 40
     }
   ],
   "Double trigger chance": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 20
+      "line": 40
     }
   ],
   "Half as many hits": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 21
+      "line": 41
     }
   ],
   "4 pieces · Double mana": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 21
+      "line": 41
     }
   ],
   "Movement speed": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 22
+      "line": 42
     }
   ],
   "Mana regeneration": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 22
+      "line": 42
     }
   ],
   "Spirit": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 22
+      "line": 42
     }
   ],
   "Stamina": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 23
+      "line": 43
     }
   ],
   "Spell penetration": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 23
+      "line": 43
     }
   ],
   "Resistances": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 23
+      "line": 43
     }
   ],
   "Stealth": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 24
+      "line": 44
     }
   ],
   "Health regeneration": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 24
+      "line": 44
     }
   ],
   "Longer food buffs": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 24
+      "line": 44
     }
   ],
   "Mount speed": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 25
+      "line": 45
     }
   ],
   "Speed and invisibility": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 25
+      "line": 45
     }
   ],
   "Stronger slow": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 25
+      "line": 45
     }
   ],
   "Spell damage and healing": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 26
+      "line": 46
     }
   ],
   "Extra fire damage": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 26
+      "line": 46
     }
   ],
   "Attack power": [
     {
       "file": "PahnsCodex/Map/Biomes.lua",
-      "line": 26
+      "line": 46
     }
   ],
   "Biome item bonuses": [
     {
       "file": "PahnsCodex/Map/MapFilters.lua",
       "line": 50
+    }
+  ],
+  "Auto": [
+    {
+      "file": "PahnsCodex/Core/BiomePanel.lua",
+      "line": 37
+    }
+  ],
+  "Left / Right": [
+    {
+      "file": "PahnsCodex/Core/BiomePanel.lua",
+      "line": 72
+    }
+  ],
+  "Down / Up": [
+    {
+      "file": "PahnsCodex/Core/BiomePanel.lua",
+      "line": 73
     }
   ]
 }

@@ -16,32 +16,69 @@ local function rule(parent,x,y,w,h)
     line:SetPoint("TOPLEFT",x,-y);line:SetSize(w,h or 1)
     line:SetColorTexture(.93,.68,.26,.56)
 end
-local function checkbox(frame,key,text,x,y)
+local function checkbox(frame,key,text,x,y,width)
     local c=CreateFrame("CheckButton",nil,frame,"UICheckButtonTemplate")
     c:SetSize(22,22);c:SetPoint("TOPLEFT",x,-y)
-    c:SetHitRectInsets(0,-143,0,0)
-    label(c,text,25,5,142,"GameFontHighlightSmall")
+    c:SetHitRectInsets(0,22-width,0,0)
+    label(c,text,24,5,width-24,"GameFontHighlightSmall")
     c:SetScript("OnClick",function(f)
         PC:SetSetting(key,f:GetChecked() and true or false)
         f:SetChecked(PC.db[key])
     end)
     panel.checks[key]=c
 end
-local function slider(frame,key,name,y,low,high)
-    label(frame,name,408,y,52,"GameFontHighlightSmall")
+local function updateSlider(key,value)
+    local control=panel.sliders[key]
+    local range=PC.biomeLayout[key]
+    local automatic=range.auto and value==0
+    local position=automatic and range[1]-1 or value
+    panel.updating=true
+    if control.slider:GetValue()~=position then control.slider:SetValue(position) end
+    control.label:SetText(automatic and T("Auto") or value.." px")
+    panel.updating=nil
+end
+
+local function slider(frame,key,name,x,y)
+    local range=PC.biomeLayout[key]
+    local low,high=range[1]-(range.auto and 1 or 0),range[2]
+    label(frame,name,x,y,93,"GameFontHighlightSmall")
     local s=CreateFrame("Slider",nil,frame,"OptionsSliderTemplate")
-    s:SetPoint("TOPLEFT",462,-y);s:SetSize(112,14);s:SetMinMaxValues(low,high);s:SetValueStep(1)
+    s:SetPoint("TOPLEFT",x+94,-y);s:SetSize(143,14);s:SetMinMaxValues(low,high);s:SetValueStep(1)
     if s.SetObeyStepOnDrag then s:SetObeyStepOnDrag(true) end
     if s.Low then s.Low:SetText("") end
     if s.High then s.High:SetText("") end
-    local value=label(frame,"",580,y,48,"GameFontHighlightSmall")
+    local value=label(frame,"",x+239,y,51,"GameFontHighlightSmall")
+    value:SetJustifyH("RIGHT")
     s:SetScript("OnValueChanged",function(_,v)
-        if not panel.updating and U.IsNumber(v) then
-            PC:SetSetting(key,math.floor(v+.5))
-            value:SetText(PC.db[key].." px")
-        end
+        if not panel.updating and U.IsNumber(v) then PC:SetSetting(key,math.floor(v+.5)) end
+    end)
+    s:EnableMouseWheel(true)
+    s:SetScript("OnMouseWheel",function(self,delta)
+        if self:IsEnabled() then self:SetValue(U.Clamp(self:GetValue()+delta,low,high)) end
     end)
     panel.sliders[key]={slider=s,label=value}
+end
+
+local function controls(frame,x,world)
+    local keys=world and {"worldBiomeIconSize","worldBiomeGap","worldBiomeX","worldBiomeY"}
+        or {"biomeIconSize","biomeGap","biomeX","biomeY"}
+    label(frame,world and T("World map") or T("Minimap"),x,4,world and 190 or 74,"GameFontNormal")
+    if not world then checkbox(frame,"biomeTooltip",T("Show tooltip"),x+74,0,131) end
+    rule(frame,x,21,290)
+    checkbox(frame,world and "showBiomes" or "showMinimapBiomes",T("Show biomes"),x,22,137)
+    checkbox(frame,world and "showBiomeItems" or "showMinimapBiomeItems",T("Item bonuses"),x+137,22,153)
+    slider(frame,keys[1],T("Size"),x,46)
+    slider(frame,keys[2],T("Gap"),x,65)
+    slider(frame,keys[3],T("Left / Right"),x,84)
+    slider(frame,keys[4],T("Down / Up"),x,103)
+    local reset=CreateFrame("Button",nil,frame,"UIPanelButtonTemplate")
+    reset:SetPoint("TOPLEFT",x+206,1);reset:SetSize(85,20);reset:SetText(T("Reset"))
+    local resetText=reset.GetFontString and reset:GetFontString()
+    if resetText and resetText:GetUnboundedStringWidth()>75 then resetText:SetFontObject("GameFontNormalSmall") end
+    reset:SetScript("OnClick",function()
+        for _,key in ipairs(keys) do PC:SetSetting(key,PC.biomeLayout[key].default) end
+    end)
+    return reset
 end
 local function highlight(parent)
     local t=parent:CreateTexture(nil,"BACKGROUND")
@@ -84,44 +121,28 @@ function panel:Build(ui)
     local frame=CreateFrame("Frame",nil,ui.frame)
     self.frame=frame
     frame:SetPoint("TOPLEFT",0,-64);frame:SetSize(650,389)
-    label(frame,T("World map"),29,4,162,"GameFontNormal")
-    label(frame,T("Minimap"),222,4,165,"GameFontNormal")
-    label(frame,T("Minimap icons"),408,4,137,"GameFontNormal")
-    rule(frame,28,21,171);rule(frame,220,21,166);rule(frame,407,21,214)
-    rule(frame,209,2,1,84);rule(frame,395,2,1,84)
-    checkbox(frame,"showBiomes",T("Show biomes"),29,24)
-    checkbox(frame,"showBiomeItems",T("Item bonuses"),29,45)
-    checkbox(frame,"showMinimapBiomes",T("Show biomes"),220,24)
-    checkbox(frame,"showMinimapBiomeItems",T("Item bonuses"),220,45)
-    checkbox(frame,"biomeTooltip",T("Show tooltip"),220,66)
-    slider(frame,"biomeIconSize",T("Size"),34,12,26)
-    slider(frame,"biomeGap",T("Gap"),59,0,60)
-    local reset=CreateFrame("Button",nil,frame,"UIPanelButtonTemplate")
-    reset:SetPoint("TOPRIGHT",-23,1);reset:SetSize(77,20);reset:SetText(T("Reset"))
-    local resetText=reset.GetFontString and reset:GetFontString()
-    if resetText and resetText:GetUnboundedStringWidth()>67 then resetText:SetFontObject("GameFontNormalSmall") end
-    reset:SetScript("OnClick",function()
-        PC:SetSetting("biomeIconSize",18);PC:SetSetting("biomeGap",4)
-    end)
-    self.reset=reset
-    rule(frame,23,94,604);rule(frame,23,121,604)
-    self.zone=label(frame,"",24,98,602);self.zone:SetJustifyH("CENTER")
-    rule(frame,301,130,1,250)
-    label(frame,T("Biomes"),34,132,253,"GameFontNormal")
-    rule(frame,30,150,252)
+    self.worldReset=controls(frame,24,true)
+    self.reset=controls(frame,336,false)
+    PC:RegisterCallback("BIOME_LAYOUT_CHANGED",updateSlider)
+    rule(frame,325,2,1,118)
+    rule(frame,23,123,604);rule(frame,23,148,604)
+    self.zone=label(frame,"",24,126,602);self.zone:SetJustifyH("CENTER")
+    rule(frame,301,152,1,232)
+    label(frame,T("Biomes"),34,155,253,"GameFontNormal")
+    rule(frame,30,171,252)
     for i,biome in ipairs(B.types) do
         local b=CreateFrame("Button",nil,frame)
-        b:SetPoint("TOPLEFT",32,-154-(i-1)*23);b:SetSize(255,22)
+        b:SetPoint("TOPLEFT",32,-175-(i-1)*21);b:SetSize(255,21)
         b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight","ADD")
         b.selected=highlight(b)
         local icon=b:CreateTexture(nil,"ARTWORK")
-        icon:SetPoint("LEFT",4,0);icon:SetSize(21,21);B:SetIcon(icon,biome)
+        icon:SetPoint("LEFT",4,0);icon:SetSize(20,20);B:SetIcon(icon,biome)
         b.title=label(b,"|cff"..biome.color..biome.name.."|r",31,5,222)
         b:SetScript("OnClick",function() panel:Select(i) end)
         self.buttons[i]=b
     end
     local scroll=CreateFrame("ScrollFrame",nil,frame,"UIPanelScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT",320,-129);scroll:SetSize(286,250)
+    scroll:SetPoint("TOPLEFT",320,-152);scroll:SetSize(286,232)
     local child=CreateFrame("Frame",nil,scroll)
     child:SetSize(286,1);scroll:SetScrollChild(child)
     self.scroll,self.child=scroll,child
@@ -213,7 +234,7 @@ function panel:Fill()
     end
     for i=n+count+1,#self.rows do self.rows[i].item=nil;self.rows[i]:Hide() end
     self.child:SetHeight(y)
-    if self.scroll:GetVerticalScroll()>math.max(y-250,0) then self.scroll:SetVerticalScroll(math.max(y-250,0)) end
+    if self.scroll:GetVerticalScroll()>math.max(y-self.scroll:GetHeight(),0) then self.scroll:SetVerticalScroll(math.max(y-self.scroll:GetHeight(),0)) end
     self.lastArea,self.lastGear,self.dirty=B.current,B.gearVersion,nil
 end
 
@@ -225,15 +246,13 @@ function panel:Layout(ui,active,combat)
     if not self.frame then self:Build(ui);self.dirty=true end
     if not B.scanned and not combat then B:UpdateEquipment() end
     self.frame:Show()
-    self.updating=true
     for key,c in pairs(self.checks) do c:SetChecked(PC.db[key]);c:SetEnabled(not combat) end
     for key,control in pairs(self.sliders) do
-        local value=math.floor(PC.db[key]+.5)
-        control.slider:SetEnabled(not combat);control.slider:SetValue(value)
-        control.label:SetText(value.." px")
+        control.slider:SetEnabled(not combat)
+        updateSlider(key,PC.db[key])
     end
-    self.updating=nil
     self.reset:SetEnabled(not combat)
+    self.worldReset:SetEnabled(not combat)
     for _,button in ipairs(self.buttons) do button:SetEnabled(not combat) end
     if self.lastGear~=B.gearVersion then self.owned=nil end
     if self.dirty or self.lastArea~=B.current or self.lastGear~=B.gearVersion then

@@ -257,8 +257,6 @@ local defaults = {
     showMinimapBiomes = true,
     showMinimapBiomeItems = true,
     biomeTooltip = true,
-    biomeIconSize = 18,
-    biomeGap = 4,
     showPins = true,
     showInns = true,
     showFlightPoints = true,
@@ -306,11 +304,31 @@ local defaults = {
 }
 
 local ranges = {
-    biomeIconSize={12,26}, biomeGap={0,60},
     mapScale={.65,1.5}, navigationScale={.65,1.5}, pinScale={.65,1.75},
     maxPins={30,250}, fogOpacity={0,.8}, trainerBackgroundBrightness={.35,1},
     windowBackgroundBrightness={.35,1}, backgroundSaturation={0,1}, backgroundOpacity={0,1},
 }
+-- Shared limits for profile loading, live sliders and per-map resets.
+PC.biomeLayout = {
+    biomeIconSize      = {8,48,default=18},
+    biomeGap           = {0,160,default=4},
+    biomeX             = {-320,320,default=0},
+    biomeY             = {-320,320,default=-4},
+    worldBiomeIconSize = {8,48,default=0,world=true,auto=true},
+    worldBiomeGap      = {0,160,default=4,world=true},
+    worldBiomeX        = {-320,320,default=0,world=true},
+    worldBiomeY        = {-320,320,default=0,world=true},
+}
+for key,range in pairs(PC.biomeLayout) do
+    defaults[key],ranges[key]=range.default,range
+end
+local function settingValue(key,value,range)
+    if PC.biomeLayout[key] then
+        value=math.floor(value+.5)
+        if range.auto and value<range[1] then return 0 end
+    end
+    return U.Clamp(value,range[1],range[2])
+end
 for _,key in ipairs({"questAvailablePinScale","questTurninPinScale","questObjectivePinScale",
     "innPinScale","flightPinScale","trainerPinScale","vendorPinScale","dropPinScale",
     "objectPinScale","waypointPinScale","entrancePinScale","bossPinScale"}) do
@@ -336,6 +354,12 @@ function PC:InitializeDatabase()
     if type(saved.characters) ~= "table" then saved.characters = {} end
     -- Older profiles used a single flag for all versions.
     if type(saved.commandHintPrinted) ~= "table" then saved.commandHintPrinted = {} end
+    -- The original minimap gap measured distance below the map. Preserve
+    -- that position once, then use gap exclusively between adjacent icons.
+    if saved.settings.biomeY==nil and U.IsNumber(saved.settings.biomeGap) then
+        saved.settings.biomeY=-saved.settings.biomeGap
+        saved.settings.biomeGap=nil
+    end
     MergeDefaults(saved.settings, defaults)
     if saved.backgroundPresentationVersion~=1 then
         -- Reduce the former defaults once; keep deliberately adjusted values.
@@ -387,7 +411,7 @@ function PC:InitializeDatabase()
     end
     for key, range in pairs(ranges) do
         if not U.IsNumber(saved.settings[key]) then saved.settings[key] = defaults[key] end
-        saved.settings[key] = U.Clamp(saved.settings[key],range[1],range[2])
+        saved.settings[key] = settingValue(key,saved.settings[key],range)
     end
     if saved.settings.infotextDisplay ~= "quests" and saved.settings.infotextDisplay ~= "cooldowns" then saved.settings.infotextDisplay="quests" end
     if saved.settings.questDisplayMode ~= "active" and saved.settings.questDisplayMode ~= "watched"
@@ -467,11 +491,14 @@ function PC:SetSetting(key, value)
     end
     if ranges[key] then
         if not U.IsNumber(value) then return false end
-        value = U.Clamp(value,ranges[key][1],ranges[key][2])
+        value = settingValue(key,value,ranges[key])
     end
     if self.db[key]==value then return true end
     self.db[key] = value
-    self:Fire("SETTINGS_CHANGED", key, value)
+    -- Slider drags only affect one display. Skip unrelated map and quest work.
+    local layout=self.biomeLayout[key]
+    if layout then self:Fire("BIOME_LAYOUT_CHANGED",key,value,layout.world)
+    else self:Fire("SETTINGS_CHANGED", key, value) end
     return true
 end
 
