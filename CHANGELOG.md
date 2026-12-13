@@ -3,9 +3,11 @@
 \- Browse recipes by profession and expand or collapse categories. The list shows the skill requirement and source type.  
 \- Added optional minimap panning outdoors. Hold Ctrl and drag to look around at your current zoom level. Release Ctrl, start moving or finish the third drag to return.  
 \- Added a Biomes tab for gear you own. The world map and minimap show where your equipped items get a bonus. You can adjust icon size, spacing and position separately for each map.  
+\- Filter normal, repeatable, daily and weekly quests separately on the map and in the quest list. Blue markers show recurring quests. A purple W marks weeklies.  
 
 **Fixes:**
 
+\- The map now checks when you can turn in a quest. If the same spot also has an available quest, you can see both the question mark and the exclamation mark.  
 \- The recipe list now shows only your faction’s version of Faction Banner.  
 \- Reduced repeated recipe checks, map lookups and loot updates.  
 \- Shared matching translations across professions and regions and reduced language checks.  

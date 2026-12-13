@@ -38,16 +38,34 @@ function Map:GetOverviewZones(mapID)
         end
     end
     for _,id in ipairs(continentZones or {}) do add(id) end
-    if mapType==1 and #zones==0 then
+    if mapType==1 then
         for _,list in pairs(PC.Data.TravelZonesByContinent or {}) do for _,id in ipairs(list)do add(id)end end
     end
     table.sort(zones)
-    if #zones>0 then overviewZones[mapID]={api=childAPI,zones=zones} end
+    if #zones>0 then overviewZones[mapID]={api=childAPI,zones=zones,world=mapType==1} end
     return zones
 end
 
 function Map:ProjectZonePoint(point,mapID)
     local bounds=ZoneBounds(point.mapID,mapID)
+    -- Some world maps expose only the two parent rectangles. Compose them
+    -- without changing the source zone or its navigation coordinates.
+    if not bounds and overviewZones[mapID] and overviewZones[mapID].world then
+        for continent,zones in pairs(PC.Data.TravelZonesByContinent or {}) do
+            for _,zone in ipairs(zones) do
+                if zone==point.mapID then
+                    local inner,outer=ZoneBounds(zone,continent),ZoneBounds(continent,mapID)
+                    if inner and outer then
+                        bounds={left=outer.left+inner.left*outer.width,top=outer.top+inner.top*outer.height,
+                            width=inner.width*outer.width,height=inner.height*outer.height}
+                        zoneBounds[zone..":"..mapID]=bounds
+                    end
+                    break
+                end
+            end
+            if bounds then break end
+        end
+    end
     if not bounds or not U.IsNumber(point.x) or not U.IsNumber(point.y) then return end
     local x,y=bounds.left+point.x*bounds.width,bounds.top+point.y*bounds.height
     if x<0 or x>1 or y<0 or y>1 then return end

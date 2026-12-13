@@ -170,7 +170,7 @@ do
     check(not ui:SetTab("dungeons"),"combat blocks guide transition")
     equal(s.guideCalls,calls,"combat does not call guide API")
     s.combat=false;ui:SetTab("settings");flush()
-    equal(#ui.settingsCategories,13,"existing settings categories retained with symbol size controls")
+    equal(#ui.settingsCategories,14,"existing settings categories retained with quest filters")
     check(ui.checks.trainerClassBackground,"class background is optional")
     ui.settingsCategory="appearance";ui:Refresh()
     check(ui.sliders.trainerBackgroundBrightness.slider:IsShown(),"background brightness is reachable beside the existing optional artwork setting")

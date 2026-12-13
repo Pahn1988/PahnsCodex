@@ -98,13 +98,17 @@ local function SetPinIcon(icon, record)
     elseif record.kind == "waypoint" then
         atlas = record.isActive and "Waypoint-MapPin-Tracked" or "Waypoint-MapPin-Untracked"
     elseif record.kind == "quest" then
-        atlas = record.stage == "available" and "QuestNormal" or record.stage == "turnin" and "QuestTurnin"
+        local recurring=record.recurrence or record.groupRecurrence
+        atlas = record.stage == "available" and (recurring and "QuestDaily" or "QuestNormal")
+            or record.stage == "turnin" and (recurring and "QuestRepeatableTurnin" or "QuestTurnin")
             or record.questID and (record.isTracked and "Quest-In-Progress-Icon-Brown" or "Quest-In-Progress-Icon-yellow") or "QuestNormal"
     end
     if atlas then
         local drawn,info=ApplyAtlas(icon,atlas)
         if not drawn and record.kind=="quest" then
-            local fallback=record.stage=="turnin" and "UI-QuestIcon-TurnIn-Normal" or record.isTracked and "Quest-In-Progress-Icon-yellow"
+            local fallback=record.stage=="turnin" and ((record.recurrence or record.groupRecurrence)
+                and "UI-QuestIcon-TurnIn-Daily" or "UI-QuestIcon-TurnIn-Normal")
+                or record.stage=="available" and "QuestNormal" or record.isTracked and "Quest-In-Progress-Icon-yellow"
             if fallback then drawn,info=ApplyAtlas(icon,fallback) end
         end
         if drawn then return nil,info end
@@ -172,7 +176,8 @@ local function PinRecord(entry, mapID, waypoint)
     local overviewSource=Text(entry.kind)=="quest" and Number(entry.questID) and entry.questID>0
         and Public(entry.overviewSource) and entry.overviewSource==true and Enabled("enableQuests")
         and (Text(entry.stage)=="available" and PC.db.showQuestOverview==true
-            or Text(entry.stage)=="turnin" and PC.db.showTurninOverview==true)
+            or Text(entry.stage)=="turnin" and Public(entry.isComplete) and entry.isComplete==true
+                and Public(entry.isOverview) and (not entry.isOverview or PC.db.showTurninOverview==true))
     if not waypoint and not overviewSource and entry.confirmed~=true and (entry.reference==true or entry.confirmed==false) then return end
     if not Number(entry.mapID) or entry.mapID ~= mapID then return end
     if not Number(entry.x) or not Number(entry.y) then return end
@@ -198,7 +203,7 @@ local function PinRecord(entry, mapID, waypoint)
         if Number(entry.nodeID) then result.nodeID = entry.nodeID end
         if Public(entry.zoneDestination) and type(entry.zoneDestination) == "table" then result.zoneDestination = entry.zoneDestination end
     end
-    for _, key in ipairs({"destinationID", "objectiveType", "stage", "dungeonID", "targetLabel", "nativeMethod", "rankID"}) do
+    for _, key in ipairs({"destinationID", "objectiveType", "stage", "recurrence", "dungeonID", "targetLabel", "nativeMethod", "rankID"}) do
         local value = Text(entry[key])
         if value then result[key] = value end
     end
@@ -253,6 +258,32 @@ function Pin:OnAcquired(record)
     local symbolInset=(record.kind=="trainer" or record.kind=="vendor" or Map.travelFilters[record.kind]) and 2 or 2*symbolScale
     local _,glyph=SetPinIcon(self.Icon,record)
     local objective=record.kind=="quest" and record.stage~="available" and record.stage~="turnin"
+    -- A selected objective keeps its position when it shares a click target.
+    -- Show the hand-in first, then any available offer to its right.
+    local badge=record.turninBadge or record.offerBadge
+    if badge and self.CreateTexture then
+        self.QuestBadge=self.QuestBadge or self:CreateTexture(nil,"OVERLAY")
+        self.QuestBadge:ClearAllPoints()
+        self.QuestBadge:SetPoint("RIGHT",self,"RIGHT",size*.16,0)
+        self.QuestBadge:SetSize(size*.62,size*.62)
+        SetPinIcon(self.QuestBadge,badge)
+        self.QuestBadge:Show()
+    elseif self.QuestBadge then self.QuestBadge:Hide() end
+    local weekly=record.recurrence=="weekly" or record.groupRecurrence=="weekly"
+        or record.offerBadge and record.offerBadge.recurrence=="weekly"
+        or record.turninBadge and record.turninBadge.recurrence=="weekly"
+    if weekly and self.CreateFontString then
+        if not self.WeeklyBadge then
+            self.WeeklyBadge=self:CreateFontString(nil,"OVERLAY","GameFontNormalSmall")
+            self.WeeklyBadge:SetPoint("RIGHT",self,"CENTER",-3,0)
+            self.WeeklyBadge:SetTextColor(.87,.60,1)
+            self.WeeklyBadge:SetText("W")
+        end
+        if self.WeeklyBadge.SetFont and STANDARD_TEXT_FONT then
+            self.WeeklyBadge:SetFont(STANDARD_TEXT_FONT,math.max(8,math.floor(10*scale+.5)),"THICKOUTLINE")
+        end
+        self.WeeklyBadge:Show()
+    elseif self.WeeklyBadge then self.WeeklyBadge:Hide() end
     local ring
     if self.QuestBackground then
         local drawn
@@ -320,7 +351,15 @@ end
 function Pin:OnReleased()
     Map.pins[self] = nil
     self.record = nil
+    if self.QuestBadge then self.QuestBadge:Hide() end
+    if self.WeeklyBadge then self.WeeklyBadge:Hide() end
     if GameTooltip and GameTooltip:IsOwned(self) then GameTooltip:Hide() end
+end
+
+local function QuestLabel(point)
+    if point.recurrence and PC.Quests and PC.Quests.RecurrenceLabel then
+        return PC.Quests:RecurrenceLabel(point.recurrence)
+    end
 end
 
 function Pin:OnMouseEnter()
@@ -333,18 +372,29 @@ function Pin:OnMouseEnter()
     GameTooltip:AddLine(record.isTracked and T("Tracked quest") or record.isPreview and T("Selected destination")
         or record.isSelected and T("Selected quest") or Text(record.serviceLabel)
         or (SourcePresentation(record) or {}).label or KindLabel(record.kind), .75, .75, .75)
-    for _, line in ipairs(record.details) do GameTooltip:AddLine(line, 1, 1, 1, true) end
+    if not record.questCount or record.questCount==1 or record.isSelected or record.isTracked then
+        local category=QuestLabel(record)
+        if category then GameTooltip:AddLine(category,.77,.82,1) end
+        for _, line in ipairs(record.details) do GameTooltip:AddLine(line, 1, 1, 1, true) end
+    end
     if record.members and not record.questArea and (record.mixed or record.questCount~=1) then
         if not record.questCount then
             GameTooltip:AddLine(string.format(T("%d destinations in this area."), #record.members), 1, 1, 1, true)
         end
         local seen = {[record.label]=true}
+        if record.questID and (record.isTracked or record.isSelected) then seen[record.questID]=true end
         local shown = 0
         for _, member in ipairs(record.members) do
-            if not seen[member.label] then
-                seen[member.label] = true
+            local key=member.questID or member.label
+            if not seen[key] and (record.label~=member.label or record.questCount and record.questCount>1) then
+                seen[key] = true
                 shown = shown + 1
                 local label=member.serviceLabel and (member.label.." · "..member.serviceLabel) or member.label
+                if member.questID then
+                    local category=QuestLabel(member)
+                    local mark=member.stage=="turnin" and "? " or member.stage=="available" and "! " or ""
+                    label=mark..label..(category and " · "..category or "")
+                end
                 GameTooltip:AddLine(label, .85, .85, .85, true)
                 if shown == 5 then break end
             end
@@ -655,13 +705,17 @@ function Map:IsOccupied(record, occupied, canvas)
     for _, pin in ipairs(occupied) do
         -- Native quest markers represent the quest, not every individual spawn
         -- sample. Their public ID is used only for display deduplication.
-        if record.kind=="quest" and record.questID and pin.questID==record.questID then return true end
+        local handIn=record.kind=="quest" and record.stage=="turnin"
+        if record.kind=="quest" and record.questID and pin.questID==record.questID then
+            -- A previous objective or travel pin can still carry the same ID.
+            if not handIn or ((pin.x-record.x)*width)^2+((pin.y-record.y)*height)^2<=36 then return true end
+        end
         if record.kind=="flight" and record.nodeID and record.nodeID==pin.nodeID then return true end
         local nativeFlight=record.kind=="flight" and pin.template=="FlightPointPinTemplate" and (not pin.nodeID or not record.nodeID)
-        local nativeQuest=record.kind=="quest" and record.stage~="available" and not pin.questID
+        local nativeQuest=record.kind=="quest" and not handIn and record.stage~="available" and not pin.questID
             and (pin.template=="QuestPinTemplate" or pin.template=="QuestPOIPinTemplate")
         local nativeEntrance=entrance and (pin.isEntrance or pin.template and pin.template:find("Entrance",1,true))
-        if nativeEntrance or nativeQuest or nativeFlight or not entrance and pin.template == "WaypointLocationPinTemplate" then
+        if nativeEntrance or nativeQuest or nativeFlight or not entrance and not handIn and pin.template == "WaypointLocationPinTemplate" then
             local dx,dy=(pin.x-record.x)*width,(pin.y-record.y)*height
             -- With no readable quest ID, keep our button off the native
             -- click target even when the two providers round differently.
@@ -682,7 +736,9 @@ end
 function Map:QuestObjectivePins(entries)
     local native,groups,ordered={},{},{}
     for _,record in ipairs(entries) do
-        if record.kind=="quest" and record.questID and record.nativeMethod then native[record.questID]=true end
+        if record.kind=="quest" and record.questID and record.nativeMethod and record.stage~="turnin" then
+            native[record.questID]=true
+        end
     end
     for _,record in ipairs(entries) do
         local quest=record.kind=="quest" and record.questID
@@ -814,6 +870,12 @@ local function LabelGroup(pin)
     for _,p in ipairs(pin.members) do
         if p.kind=="quest" and p.questID then
             if not seen[p.questID] then seen[p.questID]=true;quests=quests+1 end
+            if p.stage==pin.stage and p.recurrence and pin.groupRecurrence~="weekly" then
+                pin.groupRecurrence=p.recurrence
+            elseif pin.kind=="quest" and p.stage~=pin.stage and (p.stage=="turnin" or p.stage=="available") then
+                local key=p.stage=="turnin" and "turninBadge" or "offerBadge"
+                if not pin[key] or p.recurrence and pin[key].recurrence~="weekly" then pin[key]=p end
+            end
         else
             sources=sources+1
             if pin.kind=="quest" and not pin.secondary and p.professionID
@@ -835,11 +897,12 @@ end
 local function LayoutPriority(p)
     if p.isPreview then return 0 end
     if p.kind=="quest" and p.questID then
-        if p.stage=="available" then return 4 end
+        if p.stage=="available" then return 5 end
         if p.isTracked then return 1 end
-        return (p.isSelected or p.isActive) and 2 or 3
+        if p.isSelected or p.isActive then return 2 end
+        return p.stage=="turnin" and 3 or 4
     end
-    if p.kind=="trainer" or p.kind=="vendor" or Map.travelFilters[p.kind] then return 5 end
+    if p.kind=="trainer" or p.kind=="vendor" or Map.travelFilters[p.kind] then return 6 end
     return 0
 end
 
@@ -891,7 +954,7 @@ function Map:LayoutPins(pins,occupied,canvas)
         end
     end
     local fixed=#spots
-    for priority=0,5 do
+    for priority=0,6 do
         for _,pin in ipairs(pins) do
             if LayoutPriority(pin)==priority then
                 local x,y=pin.x*width,pin.y*height
@@ -1687,7 +1750,10 @@ function Map:Initialize()
         local preview=self.preview or self.pendingPreview and self.pendingPreview.record
         local feature=self.previewFeature or self.pendingPreview and self.pendingPreview.feature
         local quest=preview and preview.kind=="quest" and feature~="enableProfessions"
-        local hideQuest=quest and (key=="questDisplayMode" or key=="questCurrentZoneOnly"
+        local questFilter=key=="questDisplayMode" or key=="questCurrentZoneOnly" or key=="showNormalQuests"
+            or key=="showRepeatableQuests" or key=="showWeeklyQuests" or key=="showDailyQuests"
+            or key=="showQuestOverview" or key=="showTurninOverview"
+        local hideQuest=quest and (questFilter
             or key=="showQuests" and PC.db.showQuests==false and preview.stage~="available"
             or key=="showAvailableQuests" and PC.db.showAvailableQuests==false and preview.stage=="available")
         local source=preview and (feature=="enableProfessions" or preview.kind=="vendor" or preview.kind=="trainer"
@@ -1704,12 +1770,12 @@ function Map:Initialize()
         if dismiss then
             self.preview,self.previewFeature,self.pendingPreview=nil,nil,nil
         end
-        local chooserFilter=key=="questDisplayMode" or key=="questCurrentZoneOnly" or key=="recipeDisplayMode" or key=="mapProfessionFilters"
+        local chooserFilter=questFilter or key=="recipeDisplayMode" or key=="mapProfessionFilters"
             or (key=="showQuests" or key=="showAvailableQuests" or key=="showSources" or key=="showPins" or key=="showDungeonBosses"
                 or key=="showInns" or key=="showFlightPoints" or key=="enableMapTools"
                 or key=="showVendorSources" or key=="showTrainerSources" or key=="showDropSources" or key=="showQuestSources" or key=="showObjectSources") and PC.db[key]==false
         if (dismiss or chooserFilter) and PC.UI and type(PC.UI.CloseMapChooser)=="function" then PC.UI:CloseMapChooser() end
-        if key=="mapProfessionFilters" then self:RefreshPins();return end
+        if key=="mapProfessionFilters" or questFilter then self:RefreshPins();return end
         if key=="showLevels" or key=="showFishing" or key=="enableMapTools" then
             for _,state in pairs(self.captionStates or {}) do state.captionCache=nil end
             if self.captionFallbackState then self.captionFallbackState.captionCache=nil end

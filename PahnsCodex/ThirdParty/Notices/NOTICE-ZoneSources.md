@@ -60,3 +60,11 @@ Current item statistics, reagent costs and actual stock remain client data.
 Response URLs, retrieval date, factual identities and SHA-256 values are in the
 existing zone-source facts. No Wowhead page code, tooltip HTML, commentary,
 guide text or images are distributed.
+
+## Forever quest turn-ins and weekly tasks
+
+The hand-in references use Blizzard's Forever build 1.60.1.71346. The single-point records with objective index -1 and flags 0 in [QuestPOIBlob](https://wago.tools/db2/QuestPOIBlob?build=1.60.1.71346) are joined to [QuestPOIPoint](https://wago.tools/db2/QuestPOIPoint?build=1.60.1.71346) and projected with [UiMapAssignment](https://wago.tools/db2/UiMapAssignment?build=1.60.1.71346). This covers quest lines 5963, 6026 and 6293. Quest 92750 uses the Stormwind rectangle for Jasper Fel. These positions are references for accepted quests only.
+
+[QuestLineXQuest](https://wago.tools/db2/QuestLineXQuest?build=1.60.1.71346) identifies the ten steps in the [PvP Season Journey](https://worldofwarcraft.blizzard.com/en-us/news/24303316). Each step unlocks weekly and has its own completion record. The [Forever data in AllTheThings](https://github.com/ATTWoWAddon/AllTheThings/tree/04c4527d3300b894cf1c71bce1e5c0d4c9b07c57/.contrib/.db/forever) identifies Master Angler and the four In Demand quests as weekly. The [MIT license](../Licenses/AllTheThings-LICENSE.txt) is included.
+
+Pix Xizzix in Booty Bay is the hand-in NPC for [Blackrock Legal Records](https://www.wowhead.com/forever/quest=96075), [Ancient Elven Curiosities](https://www.wowhead.com/forever/quest=96076), [Plague Records](https://www.wowhead.com/forever/quest=96087) and [Titan Relics](https://www.wowhead.com/forever/quest=96088). The game must report an active offer before these weekly tasks appear as available.

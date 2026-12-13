@@ -8,7 +8,7 @@ end
 local function equal(actual,expected,message)
     check(actual==expected,(message or "mismatch")..": "..tostring(actual).." ~= "..tostring(expected))
 end
-local display={"quietView","showQuests","showAvailableQuests","showPins","showInns","showFlightPoints","showPinCounts","showSources","showDungeonBosses","showMinimapPins","showLevels","showFishing","showBiomes","showBiomeItems","revealFog","questCurrentZoneOnly","showQuestOverview","showTurninOverview"}
+local display={"quietView","showQuests","showAvailableQuests","showPins","showInns","showFlightPoints","showPinCounts","showSources","showDungeonBosses","showMinimapPins","showLevels","showFishing","showBiomes","showBiomeItems","revealFog","questCurrentZoneOnly","showQuestOverview","showTurninOverview","showNormalQuests","showRepeatableQuests","showDailyQuests","showWeeklyQuests"}
 local sources={"showVendorSources","showTrainerSources","showDropSources","showQuestSources","showObjectSources"}
 
 local function setup(settings,options)
@@ -405,6 +405,14 @@ do
     check(find(recipe,"Skill fits")==nil,"normal recipe choices do not hide unknown or above-skill recipes")
     find(find(menu.root,"Quest display"),"Tracked quests").callback()
     equal(PC.db.questDisplayMode,"watched","native quest mode is independent")
+    for _,pair in ipairs({{"Normal","showNormalQuests"},{"Repeatable","showRepeatableQuests"},
+        {"Daily","showDailyQuests"},{"Weekly","showWeeklyQuests"}}) do
+        local option=find(find(menu.root,"Quest display"),pair[1].." quests")
+        check(option.selected(),"each quest type starts visible")
+        option.callback()
+        check(not option.selected() and PC.db[pair[2]]==false,"native menu toggles only the matching type")
+        equal(PC.db.questDisplayMode,"watched","type filters preserve tracking mode")
+    end
     find(find(menu.root,"Source types"),"Recipe vendors").callback()
     equal(PC.db.showVendorSources,false,"native source checkbox updates shared filter")
     check(not PC.db.enableQuests and not PC.db.enableProfessions,"native choices do not enable parent features")

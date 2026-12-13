@@ -3428,5 +3428,75 @@
       "file": "PahnsCodex/Core/BiomePanel.lua",
       "line": 73
     }
+  ],
+  "Weekly quest": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 256
+    }
+  ],
+  "Daily quest": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 257
+    }
+  ],
+  "Repeatable quest": [
+    {
+      "file": "PahnsCodex/Quests/Quests.lua",
+      "line": 258
+    }
+  ],
+  "Normal quests": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 27
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 104
+    }
+  ],
+  "Repeatable quests": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 27
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 105
+    }
+  ],
+  "Daily quests": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 28
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 106
+    }
+  ],
+  "Weekly quests": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 28
+    },
+    {
+      "file": "PahnsCodex/Map/MapFilters.lua",
+      "line": 107
+    }
+  ],
+  "Quest types": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 1038
+    }
+  ],
+  "These filters apply to the map and quest list. Normal quests have yellow markers. Repeatable and daily quests have blue markers. Weekly quests also show a purple W.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 1039
+    }
   ]
 }

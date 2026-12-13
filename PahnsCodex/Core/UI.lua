@@ -24,6 +24,8 @@ local S = {
     currentZone = T("Passive quest targets only in the current zone"),
     questHint = T("Quest objectives stay visible while browsing other areas. Available quests for your level appear in your current zone when their requirements are known."),
     showAvailableQuests = T("Show available quests on the viewed map"), availableQuest = T("available"),
+    showNormalQuests=T("Normal quests"), showRepeatableQuests=T("Repeatable quests"),
+    showDailyQuests=T("Daily quests"), showWeeklyQuests=T("Weekly quests"),
     showQuestOverview=T("Available quests on overview maps"), showTurninOverview=T("Quest turn-ins on overview maps"),
     nativeHint = T("Mouse wheel: zoom · Drag: pan · Nearby markers are grouped."),
     watched = T("tracked"), complete = T("ready to turn in"),
@@ -388,6 +390,7 @@ function UI:RefreshMapChooser()
             local coordinate=U.IsNumber(entry.x) and U.IsNumber(entry.y) and string.format(" · %.1f, %.1f",entry.x*100,entry.y*100) or ""
             local category=quest and (entry.stage=="available" and S.availableQuest or entry.stage=="turnin" and S.complete or S.quests)
                 or entry.serviceLabel or PC:GetMapName(entry.mapID)
+            if quest and entry.recurrence then category=category.." · "..PC.Quests:RecurrenceLabel(entry.recurrence) end
             row.sub:SetText(category..coordinate..suffix)
         end
     end
@@ -664,6 +667,7 @@ function UI:BindRow(row,entry)
     if self.tab=="quests" then
         local parts={}
         if U.IsNumber(entry.level)then parts[#parts+1]=T("Level ")..entry.level end
+        if entry.recurrence then parts[#parts+1]=PC.Quests:RecurrenceLabel(entry.recurrence) end
         if entry.isComplete then parts[#parts+1]=S.complete end
         if entry.isWatched then parts[#parts+1]=S.watched end
         if entry.isAvailable then parts[#parts+1]=S.availableQuest end
@@ -1031,6 +1035,8 @@ function UI:BuildSettings()
         {id="symbolSizes",title=T("Symbol sizes"),keys={},sliders=symbolKeys,sliderColumns=2,
             hint=T("Adjust each symbol type independently. These sizes multiply the Marker size setting.")},
         {id="quests",title=S.quests,keys={"questCurrentZoneOnly","questClickSelection","showAvailableQuests","showQuestOverview","showTurninOverview","hideSquareQuestAreas"},modes=true,hint=S.questHint},
+        {id="questTypes",title=T("Quest types"),keys={"showNormalQuests","showRepeatableQuests","showDailyQuests","showWeeklyQuests"},
+            hint=T("These filters apply to the map and quest list. Normal quests have yellow markers. Repeatable and daily quests have blue markers. Weekly quests also show a purple W.")},
         {id="appearance",title=S.appearance,keys={"windowBackgrounds","trainerClassBackground"},sliders={"backgroundOpacity","windowBackgroundBrightness","trainerBackgroundBrightness","backgroundSaturation"},
             hint=T("Opacity makes only the images transparent. Text and controls remain fully visible.")},
         {id="professions",title=S.recipes.." / "..S.trainers,keys={"observeSources","showSourceTooltips","showNPCIcons"},recipeModes=true,
@@ -1056,7 +1062,7 @@ function UI:BuildSettings()
     for index,category in ipairs(self.settingsCategories)do
         local id=category.id
         local button=Button(panel,category.title,138,function()UI.settingsCategory=id;UI:Refresh()end)
-        button:SetPoint("TOPLEFT",0,-(index-1)*30);self.categoryButtons[id]=button
+        button:SetPoint("TOPLEFT",0,-(index-1)*28);self.categoryButtons[id]=button
         for _,key in ipairs(category.keys)do
             if not self.checks[key]then
                 local check=CreateFrame("CheckButton",nil,self.settingsContent,"UICheckButtonTemplate")

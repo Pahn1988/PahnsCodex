@@ -705,7 +705,7 @@ do
     local PC,state,_,flush=setup()
     PC:Open();PC.UI:SetTab("settings");flush()
     local ui=PC.UI
-    equal(#ui.settingsCategories,13,"settings retain existing controls and add symbol sizes")
+    equal(#ui.settingsCategories,14,"settings retain existing controls and add quest filters")
     local reached,reachedSliders={},{}
     local calls=state.calls
     for _,category in ipairs(ui.settingsCategories)do

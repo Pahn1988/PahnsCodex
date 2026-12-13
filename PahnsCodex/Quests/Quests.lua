@@ -229,6 +229,42 @@ function Quests:GetCatalog(questID)
     return type(record) == "table" and record or nil
 end
 
+-- Quest-log frequency is available after acceptance. Map offers normally
+-- only identify dailies, so keep the Forever weeklies explicit here.
+local inDemand = { [96075]=true, [96076]=true, [96087]=true, [96088]=true }
+local function seasonTask(id)
+    return id>=96912 and id<=96921 -- PvP Season Journey, QuestLine 6293
+end
+
+local function recurrence(id, info, catalog, live)
+    local f=info and info.frequency
+    local frequencies=Enum and Enum.QuestFrequency
+    if inDemand[id] or id==8193 or seasonTask(id) or isNumber(f) and f==(frequencies and frequencies.Weekly or 2)
+        or info and publicBoolean(info.isWeekly) then return "weekly" end
+    if isNumber(f) and f==(frequencies and frequencies.Daily or 1)
+        or info and publicBoolean(info.isDaily) then return "daily" end
+    if info and publicBoolean(info.isRepeatable)
+        or isNumber(f) and f==(frequencies and frequencies.ResetByScheduler or 3)
+        or catalog and isNumber(catalog.specialFlags) and catalog.specialFlags%2==1 then return "repeatable" end
+    if live then
+        local ok,value=read(C_QuestLog and C_QuestLog.IsRepeatableQuest,id)
+        if ok and publicBoolean(value) then return "repeatable" end
+    end
+end
+
+function Quests:RecurrenceLabel(kind)
+    if kind=="weekly" then return T("Weekly quest") end
+    if kind=="daily" then return T("Daily quest") end
+    if kind=="repeatable" then return T("Repeatable quest") end
+end
+
+local function readyForTurnIn(id)
+    local ok,ready=read(C_QuestLog.ReadyForTurnIn,id)
+    if ok and isPublic(ready) and type(ready)=="boolean" then return ready end
+    local got,complete=read(C_QuestLog.IsComplete,id)
+    return got and publicBoolean(complete) or false
+end
+
 function Quests:InvalidateOverview()
     self.overviewCache,self.overviewAvailableMaps=nil,nil
 end
@@ -360,7 +396,7 @@ function Quests:BuildCatalogDestinations(quest)
             objectiveID = validID(sourceID) and sourceID or nil,
             objectiveIndex = state and state.index or nil,
             npcID = validID(point.npcID) and point.npcID or nil,
-            isComplete = quest.isComplete,
+            isComplete = quest.isComplete, recurrence = quest.recurrence,
             details = details,
             catalogSource = text(point.source) or text(catalog.source),
             catalogCoverage = text(catalog.coverage),
@@ -414,7 +450,7 @@ end
 
 local function sameQuestState(a,b)
     if not a or a.id~=b.id or a.title~=b.title or a.level~=b.level
-        or a.isComplete~=b.isComplete or a.isWatched~=b.isWatched then return false end
+        or a.isComplete~=b.isComplete or a.recurrence~=b.recurrence or a.isWatched~=b.isWatched then return false end
     local left,right=a.objectiveStates or {},b.objectiveStates or {}
     if #left~=#right then return false end
     for index,state in ipairs(left) do
@@ -453,13 +489,13 @@ function Quests:Refresh(checkOnly)
                     if not title or title == "" then
                         title = T(("Quest ")) .. questID
                     end
-                    local completeOK, isComplete = read(C_QuestLog.IsComplete, questID)
                     local objectiveTexts, objectiveStates = self:ReadObjectives(questID)
                     local entry = {
                         id = questID,
                         title = title,
                         level = isNumber(info.level) and info.level or nil,
-                        isComplete = completeOK and publicBoolean(isComplete) or false,
+                        isComplete = readyForTurnIn(questID),
+                        recurrence = recurrence(questID,info,self:GetCatalog(questID),true),
                         isWatched = self:ReadWatched(questID),
                         objectives = objectiveTexts,
                         objectiveStates = objectiveStates,
@@ -868,18 +904,60 @@ local function copyDestination(record)
     return copy
 end
 
+-- Forever hand-in POIs only. No quest becomes available from this table.
+-- See ThirdParty/Notices/NOTICE-ZoneSources.md for the source records.
+local fairmoon={{mapID=1436,x=.52476,y=.52971}}
+local sprite={{mapID=1453,x=.61866,y=.30576}}
+local mineExit={{mapID=1436,x=.38676,y=.837}}
+local pix={{mapID=1434,x=.284,y=.758,npcID=227853}}
+local wizzik={{mapID=1446,x=.51902,y=.27217,npcID=267525}}
+local handIns={
+    [91564]={{mapID=2482,x=.15638,y=.49995}},
+    [92742]=fairmoon,[92744]=fairmoon,[92745]=fairmoon,[92747]=fairmoon,
+    [92748]=sprite,[92749]=sprite,[92750]={{mapID=1453,x=.80283,y=.70115}},
+    [92751]=sprite,[92752]=fairmoon,[92753]=mineExit,[92819]=mineExit,
+}
+local function referenceEnds(self,id)
+    local catalog=self:GetCatalog(id)
+    if catalog and catalog.referenceEnds and #catalog.referenceEnds>0 then return catalog.referenceEnds end
+    return handIns[id] or inDemand[id] and pix or seasonTask(id) and wizzik or nil
+end
+
+local function possibleHandInZone(self,quest,mapID)
+    if not quest.isComplete then return true end
+    if quest.catalogHasPoints then return false end
+    local ends=referenceEnds(self,quest.id)
+    if not ends then return true end
+    for _,raw in ipairs(ends) do
+        local point=sourcePoint(raw)
+        if validPoint(point) and point.mapID==mapID then return true end
+    end
+    return false
+end
+
+local function handInWaypoint(self,quest)
+    local api=C_QuestLog and C_QuestLog.GetNextWaypoint
+    if not quest.nativePointRead or quest.nativePointAPI~=api then
+        quest.nativePointAPI=api
+        quest.nativeMapID,quest.nativeX,quest.nativeY=self:GetPublicWaypoint(quest.id)
+        quest.nativePointRead=true
+    end
+    return quest.nativeMapID,quest.nativeX,quest.nativeY
+end
+
 -- Map POIs and per-map waypoints are separate public APIs from the generic
 -- next waypoint. Read them for every accepted quest, including untracked ones.
 -- A small map cache avoids repeating this work for map/minimap refreshes.
-function Quests:GetNativeMapPoints(mapID,force)
+function Quests:GetNativeMapPoints(mapID,force,scan)
     if not enabled() or PC:IsCombat() or not validID(mapID) or not outsideInstance() then return nil end
     self.nativeMapPoints=self.nativeMapPoints or {}
     local cache=self.nativeMapPoints[mapID]
     local poiAPI=C_QuestLog and C_QuestLog.GetQuestsOnMap
-    local lineAPI=PC.db.showAvailableQuests~=false and C_QuestLine and C_QuestLine.GetAvailableQuestLines
+    local lineAPI=PC.db.showAvailableQuests~=false and (not scan or PC.db.showQuestOverview==true)
+        and C_QuestLine and C_QuestLine.GetAvailableQuestLines
     local mapAPI=C_QuestLog and C_QuestLog.GetNextWaypointForMap
     local waypointAPI=C_QuestLog and C_QuestLog.GetNextWaypoint
-    if cache and not force and cache.poiAPI==poiAPI and cache.lineAPI==lineAPI
+    if cache and not force and cache.poiAPI==poiAPI and (cache.lineAPI==lineAPI or scan and not lineAPI)
         and cache.mapAPI==mapAPI and cache.waypointAPI==waypointAPI then return cache end
     local rows,offers,seen,signature={},{},{},{}
     local function append(questID,x,y,method)
@@ -896,8 +974,9 @@ function Quests:GetNativeMapPoints(mapID,force)
             or poi.x<0 or poi.x>1 or poi.y<0 or poi.y>1 then return end
         local key="offer:"..poi.questID..":"..string.format("%.6f:%.6f",poi.x,poi.y)
         if seen[key] then return end
-        seen[key]=true;signature[#signature+1]=key
-        offers[#offers+1]={questID=poi.questID,mapID=mapID,x=poi.x,y=poi.y,method=method}
+        local kind=recurrence(poi.questID,poi,self:GetCatalog(poi.questID),true)
+        seen[key]=true;signature[#signature+1]=key..":"..(kind or "")
+        offers[#offers+1]={questID=poi.questID,mapID=mapID,x=poi.x,y=poi.y,method=method,recurrence=kind}
     end
     local ok,pois=read(poiAPI,mapID)
     if ok and isPublic(pois) and type(pois)=="table" then
@@ -905,7 +984,8 @@ function Quests:GetNativeMapPoints(mapID,force)
             local poi=pois[index]
             if isPublic(poi) and type(poi)=="table" and isPublic(poi.mapID) and (poi.mapID==nil or poi.mapID==mapID)
                 and isPublic(poi.isQuestStart) then
-                if poi.isQuestStart==true then offer(poi,"GetQuestsOnMap")
+                if poi.isQuestStart==true then
+                    if isPublic(poi.inProgress) and poi.inProgress~=true then offer(poi,"GetQuestsOnMap") end
                 else append(poi.questID,poi.x,poi.y,"GetQuestsOnMap") end
             end
         end
@@ -921,15 +1001,23 @@ function Quests:GetNativeMapPoints(mapID,force)
                 and isPublic(line.inProgress) and line.inProgress==false then offer(line,"GetAvailableQuestLines") end
         end
     end
-    for _,quest in ipairs(self.entries) do
-        if not rows[quest.id] then
-            if C_QuestLog and type(C_QuestLog.GetNextWaypointForMap)=="function" then
+    -- Only unresolved hand-ins need routing lookups during an overview scan.
+    -- A route through another zone must never replace a known finisher.
+    for _,quest in ipairs(scan and scan.unresolved or self.entries) do
+        if not rows[quest.id] and possibleHandInZone(self,quest,mapID) then
+            local routedElsewhere=false
+            if quest.isComplete and not scan then
+                local zone,x,y=handInWaypoint(self,quest)
+                if zone==mapID then append(quest.id,x,y,"GetNextWaypoint")
+                elseif zone and not referenceEnds(self,quest.id) then routedElsewhere=true end
+            end
+            if not routedElsewhere and not rows[quest.id] and type(mapAPI)=="function" then
                 local got,x,y=read(C_QuestLog.GetNextWaypointForMap,quest.id,mapID)
                 if got then append(quest.id,x,y,"GetNextWaypointForMap") end
             end
             -- A recorded spawn list must not suppress the client's main quest
             -- target. Cache this third independent source with the map snapshot.
-            if not rows[quest.id] then
+            if not rows[quest.id] and not quest.isComplete and not scan then
                 local nativeMap,x,y=self:GetPublicWaypoint(quest.id)
                 if nativeMap==mapID then append(quest.id,x,y,"GetNextWaypoint") end
             end
@@ -939,6 +1027,9 @@ function Quests:GetNativeMapPoints(mapID,force)
     self.nativeMapSerial=(self.nativeMapSerial or 0)+1
     cache={points=rows,offers=offers,signature=table.concat(signature,";"),serial=self.nativeMapSerial,
         poiAPI=poiAPI,lineAPI=lineAPI,mapAPI=mapAPI,waypointAPI=waypointAPI}
+    -- An overview snapshot omits unrelated objectives. Never store it as a
+    -- complete zone snapshot or evict the player's current zone.
+    if scan then return cache end
     local count,oldest,serial=0
     for id,entry in pairs(self.nativeMapPoints) do
         if id~=mapID then
@@ -1003,6 +1094,31 @@ local function needsNativeFallback(quest)
     return false
 end
 
+local function pointKey(point)
+    return point.mapID..":"..string.format("%.6f:%.6f",point.x,point.y)
+end
+
+local function nativeDestination(quest,point)
+    local id="quest:"..quest.id..":native:"..pointKey(point)
+    return {id=id,destinationID=id,questID=quest.id,mapID=point.mapID,x=point.x,y=point.y,
+        label=quest.title,kind="quest",stage=quest.isComplete and "turnin" or "native",
+        isComplete=quest.isComplete,recurrence=quest.recurrence,nativeMethod=point.method,
+        details=quest.isComplete and {T("Turn in quest")} or quest.objectives,confirmed=true,reference=false}
+end
+
+local function eachReference(self,quest,mapID,add)
+    for index,raw in ipairs(referenceEnds(self,quest.id) or {}) do
+        local point=sourcePoint(raw)
+        if validPoint(point) and (not mapID or point.mapID==mapID) then
+            local id="quest:"..quest.id..":turnin-reference:"..index
+            add({id=id,destinationID=id,questID=quest.id,kind="quest",stage="turnin",label=quest.title,
+                mapID=point.mapID,x=point.x,y=point.y,npcID=point.npcID,isComplete=true,
+                reference=true,confirmed=false,overviewSource=true,recurrence=quest.recurrence,
+                details={T("Turn in quest"),T("Reference location.")}})
+        end
+    end
+end
+
 function Quests:GetDestinations(questID,mapID)
     if not enabled() then return {} end
     local quest = self:Get(questID)
@@ -1015,41 +1131,35 @@ function Quests:GetDestinations(questID,mapID)
         return result
     end
     local result,seen = {},{}
+    local function add(record)
+        local key=pointKey(record)
+        if seen[key] then return end
+        seen[key]=true
+        result[#result+1]=record
+    end
     local function referenceTurnins()
-        if #result>0 or not quest.isComplete or PC.db.showTurninOverview~=true then return end
-        local catalog=self:GetCatalog(questID)
-        for index,raw in ipairs(catalog and catalog.referenceEnds or {})do
-            local point=sourcePoint(raw)
-            if validPoint(point)and(not mapID or point.mapID==mapID)then
-                local id="quest:"..questID..":turnin-reference:"..index
-                result[#result+1]={id=id,destinationID=id,questID=questID,kind="quest",stage="turnin",label=quest.title,
-                    mapID=point.mapID,x=point.x,y=point.y,npcID=point.npcID,isComplete=true,
-                    reference=true,confirmed=false,overviewSource=true,
-                    details={T("Turn in quest"),T("Reference location.")}}
-            end
+        if #result==0 and quest.isComplete and (mapID or PC.db.showTurninOverview==true) then
+            eachReference(self,quest,mapID,add)
         end
     end
-    local function pointKey(point) return point.mapID..":"..string.format("%.6f:%.6f",point.x,point.y) end
     for _, record in ipairs(quest.catalogDestinations or {}) do
         if not mapID or record.mapID==mapID then
-            result[#result + 1] = copyDestination(record);seen[pointKey(record)]=true
+            add(copyDestination(record))
         end
     end
+    if quest.isComplete and quest.catalogHasPoints then return result end
     -- Never revive a completed objective through a stale generic waypoint.
     if not quest.isComplete and allObjectivesFinished(quest) then return {} end
     local function appendNative(point)
-        local key=pointKey(point)
-        if seen[key] then return end
-        seen[key]=true
-        local id="quest:"..questID..":native:"..key
-        result[#result+1]={id=id,destinationID=id,questID=questID,mapID=point.mapID,x=point.x,y=point.y,
-            label=quest.title,kind="quest",stage=quest.isComplete and "turnin" or "native",
-            isComplete=quest.isComplete,details=quest.objectives,confirmed=true,reference=false,nativeMethod=point.method}
+        add(nativeDestination(quest,point))
     end
-    local mapNative=false
     if mapID then
         local cache=self:GetNativeMapPoints(mapID)
-        for _,point in ipairs(cache and cache.points[questID] or {}) do mapNative=true;appendNative(point) end
+        if cache then
+            for _,point in ipairs(cache.points[questID] or {}) do appendNative(point) end
+            referenceTurnins()
+            return result
+        end
     elseif outsideInstance() then
         -- Reuse known map-specific points for explicit quest selection without
         -- changing native quest selection, tracking, filters or map state.
@@ -1059,14 +1169,20 @@ function Quests:GetDestinations(questID,mapID)
             end
         end
     end
-    if mapNative or not needsNativeFallback(quest) then referenceTurnins();return result end
-    local nativeMapID, x, y = self:GetPublicWaypoint(questID)
-    quest.nativePointRead=true
-    quest.nativeMapID,quest.nativeX,quest.nativeY=nativeMapID,x,y
+    if not needsNativeFallback(quest) or quest.isComplete and #result>0 then return result end
+    referenceTurnins()
+    if #result>0 and quest.isComplete then return result end
+    local nativeMapID,x,y
+    if quest.isComplete then
+        nativeMapID,x,y=handInWaypoint(self,quest)
+    else
+        nativeMapID,x,y=self:GetPublicWaypoint(questID)
+        quest.nativePointRead=true
+        quest.nativeMapID,quest.nativeX,quest.nativeY=nativeMapID,x,y
+    end
     if nativeMapID and (not mapID or mapID==nativeMapID) then
         appendNative({mapID=nativeMapID,x=x,y=y,method="GetNextWaypoint"})
     end
-    referenceTurnins()
     return result
 end
 
@@ -1171,7 +1287,7 @@ function Quests:GetStarterIndex(includeReferences)
     return index
 end
 
-function Quests:ListAvailable(mapID,includeReferences)
+function Quests:ListAvailable(mapID,includeReferences,snapshot)
     if not enabled() or PC.db and PC.db.showAvailableQuests == false or PC:IsCombat() or not outsideInstance() then return {} end
     includeReferences=includeReferences==true and PC.db.showQuestOverview==true
     if self.dirty then self:List() end
@@ -1187,7 +1303,7 @@ function Quests:ListAvailable(mapID,includeReferences)
     local filterOK, filtered = false, nil
     if isNumber(filter) and filter>=0 then filterOK, filtered=read(C_Minimap and C_Minimap.IsFilteredOut, filter) end
     local showLowLevel = filter ~= nil and filterOK and isPublic(filtered) and filtered == false
-    local native=self:GetNativeMapPoints(mapID)
+    local native=snapshot or self:GetNativeMapPoints(mapID)
     local nativeSerial=native and native.serial
     local cached=self.availableCache
     if cached and cached.mapID==mapID and cached.level==level and cached.showLowLevel==showLowLevel
@@ -1253,8 +1369,11 @@ function Quests:ListAvailable(mapID,includeReferences)
         if type(quest.startItems) == "table" and #quest.startItems > 0 then return false end
         return true
     end
-    local function eligible(questID,quest,nativeOffer)
+    local function eligible(questID,quest,nativeOffer,kind)
         if self.byID[questID] or quest.hidden then return false end
+        -- A recorded location cannot determine the current weekly rotation.
+        if kind=="weekly" and not nativeOffer then return false end
+        if (inDemand[questID] or seasonTask(questID)) and level<60 then return false end
         if validID(quest.minLevel) then
             if level<quest.minLevel then return false end
         elseif not nativeOffer then return false end
@@ -1268,8 +1387,9 @@ function Quests:ListAvailable(mapID,includeReferences)
                     or quest.preQuestActive and #quest.preQuestActive>0) then return false end
         end
         if not matchesMask(quest.requiredClasses,classID) or not raceAllowed(quest)
-            or not appropriate(questID,quest,nativeOffer) or done(questID)~=false
-            or not prerequisites(quest) then return false end
+            or not appropriate(questID,quest,nativeOffer) or not prerequisites(quest) then return false end
+        -- A past completion can coexist with an explicit new repeatable offer.
+        if not (nativeOffer and kind and not seasonTask(questID)) and done(questID)~=false then return false end
         if C_QuestLog and type(C_QuestLog.IsQuestDisabledForSession)=="function" then
             local ok,disabled=read(C_QuestLog.IsQuestDisabledForSession,questID)
             if not ok or not isPublic(disabled) or disabled~=false then return false end
@@ -1280,24 +1400,23 @@ function Quests:ListAvailable(mapID,includeReferences)
     for _,point in ipairs(native and native.offers or {}) do
         local questID=point.questID
         local quest=self:GetCatalog(questID) or {}
-        -- A map start can supply a location even without catalogue data,
-        -- but cannot bypass a known requirement or a completed quest.
-        if not nativeIDs[questID] and eligible(questID,quest,true) then
+        if not nativeIDs[questID] and eligible(questID,quest,true,point.recurrence) then
             local _,title=read(C_QuestLog and C_QuestLog.GetTitleForQuestID,questID)
             title=text(title) or text(quest.name) or (T("Quest ")..questID)
             local destID="quest:"..questID..":native-offer:"..mapID
             local destination={id=destID,destinationID=destID,questID=questID,kind="quest",stage="available",
                 mapID=mapID,x=point.x,y=point.y,label=title,confirmed=true,nativeMethod=point.method,
-                details={T("Available quest")}}
-            entries[#entries+1]={id=questID,title=title,level=quest.level,isAvailable=true,isWatched=false,destinations={destination}}
+                recurrence=point.recurrence,details={T("Available quest")}}
+            entries[#entries+1]={id=questID,title=title,level=quest.level,recurrence=point.recurrence,isAvailable=true,isWatched=false,destinations={destination}}
             nativeIDs[questID]=true
         end
     end
     for _, questID in ipairs(self:GetStarterIndex(includeReferences)[mapID] or {}) do
         local quest = self:GetCatalog(questID)
-        if quest and not nativeIDs[questID] and eligible(questID,quest,false) then
+        local kind=recurrence(questID,nil,quest,false)
+        if quest and not nativeIDs[questID] and eligible(questID,quest,false,kind) then
             local entry = {id = questID, title = text(quest.name) or (T("Quest ") .. questID), level = quest.level,
-                isAvailable = true, isWatched = false, destinations = {}}
+                isAvailable = true, isWatched = false, recurrence = kind, destinations = {}}
             for _,field in ipairs(includeReferences and {"starts","referenceStarts"} or {"starts"}) do
                 for position, point in ipairs(quest[field] or {}) do
                     point=sourcePoint(point)
@@ -1309,7 +1428,7 @@ function Quests:ListAvailable(mapID,includeReferences)
                         if reference then details[#details+1]=T("Reference location.") end
                         entry.destinations[#entry.destinations + 1] = {
                             id = destinationID, destinationID = destinationID, questID = questID, kind = "quest", stage = "available",
-                            mapID = mapID, x = point.x, y = point.y, npcID = point.npcID, label = entry.title,
+                            mapID = mapID, x = point.x, y = point.y, npcID = point.npcID, label = entry.title, recurrence = kind,
                             reference = reference and true or false,confirmed=not reference,overviewSource=reference and true or false,
                             details = details,
                         }
@@ -1360,13 +1479,20 @@ local function displayZone()
     return true,ok and validID(mapID) and mapID or nil
 end
 
-local function acceptedForDisplay(quest,mode,selectedID)
-    return mode=="active" or mode=="watched" and quest.isWatched==true
-        or mode=="selected" and quest.id==selectedID
+local typeFilter={normal="showNormalQuests",repeatable="showRepeatableQuests",
+    daily="showDailyQuests",weekly="showWeeklyQuests"}
+
+local function typeVisible(quest)
+    return PC.db[typeFilter[quest.recurrence or "normal"]]~=false
 end
 
-local function offerForDisplay(quest,mode,selectedID)
-    return mode~="selected" or quest.id==selectedID
+local function acceptedForDisplay(quest,mode,selectedID,allTypes)
+    return (allTypes or typeVisible(quest)) and (mode=="active" or mode=="watched" and quest.isWatched==true
+        or mode=="selected" and quest.id==selectedID)
+end
+
+local function offerForDisplay(quest,mode,selectedID,allTypes)
+    return (allTypes or typeVisible(quest)) and (mode~="selected" or quest.id==selectedID)
 end
 
 -- Shared by retained quest destinations, so a saved/active target cannot
@@ -1454,6 +1580,20 @@ function Quests:ShowOnMap(questID)
     return nil, T("Open the map to view the selected quest.")
 end
 
+-- Switching a type only filters the already projected markers. Keep the
+-- full selection and navigation records even when their markers are hidden.
+local function visibleOverview(self,cache)
+    if not cache.visible then
+        local visible={}
+        for _,point in ipairs(cache.entries) do
+            if typeVisible(point) then visible[#visible+1]=point end
+        end
+        cache.visible=visible
+    end
+    for _,point in ipairs(cache.visible) do point.isSelected=point.questID==self.explicitQuestID end
+    return cache.visible
+end
+
 function Quests:GetOverviewEntries(mapID,zones)
     self:List()
     local only,current=displayZone()
@@ -1463,16 +1603,40 @@ function Quests:GetOverviewEntries(mapID,zones)
     local cached=self.overviewCache
     if cached and cached.mapID==mapID and cached.only==only and cached.current==current
         and cached.mode==mode and cached.selection==selection and cached.api==api then
-        for _,point in ipairs(cached.entries)do point.isSelected=point.questID==self.explicitQuestID end
-        return cached.entries
+        return visibleOverview(self,cached)
     end
     local result,seen,completed={},{},{}
+    local scan={unresolved={}}
+    local turnins,visibleIDs={},{}
     local previousAvailable=self.availableCache
     self.overviewAvailableMaps=self.overviewAvailableMaps or {}
-    local function append(point)
-        local projected=PC.Map:ProjectZonePoint(point,mapID)
+    local function project(point)
+        local projected
+        if point.mapID==mapID then
+            projected=copyDestination(point)
+            projected.isOverview=true
+        else
+            projected=PC.Map:ProjectZonePoint(point,mapID)
+        end
+        return projected
+    end
+    local function collect(point)
+        if only and point.mapID~=current then return end
+        -- Only a point that actually projects onto this map can replace the
+        -- fallback. Ignore travel steps outside the recorded finisher zone.
+        local rank=point.reference and 1 or point.nativeMethod=="GetNextWaypointForMap" and 2
+            or point.nativeMethod=="GetNextWaypoint" and 3 or point.nativeMethod and 4 or 5
+        local group=turnins[point.questID]
+        if group and group.rank>rank then return end
+        local projected=project(point)
+        if not projected then return end
+        if not group or group.rank<rank then group={rank=rank};turnins[point.questID]=group end
+        group[#group+1]=projected
+    end
+    local function append(point,projected)
+        projected=projected or project(point)
         if not projected then return false end
-        local key=point.questID..":"..point.stage..":"..point.mapID..":"..string.format("%.6f:%.6f",point.x,point.y)
+        local key=point.questID..":"..point.stage..":"..pointKey(point)
         if not seen[key] then
             seen[key]=true;projected.isSelected=point.questID==self.explicitQuestID
             result[#result+1]=projected
@@ -1481,14 +1645,32 @@ function Quests:GetOverviewEntries(mapID,zones)
     end
     if PC.db.showTurninOverview==true and PC.db.showQuests~=false then
         for _,quest in ipairs(self.entries)do
-            if quest.isComplete and acceptedForDisplay(quest,mode,self.explicitQuestID)then completed[#completed+1]=quest end
+            if quest.isComplete and acceptedForDisplay(quest,mode,self.explicitQuestID,true) then
+                completed[#completed+1]=quest
+                visibleIDs[quest.id]=quest
+                if quest.catalogHasPoints then
+                    for _,point in ipairs(quest.catalogDestinations) do collect(point) end
+                else
+                    eachReference(self,quest,nil,collect)
+                    local zone,x,y=handInWaypoint(self,quest)
+                    if zone and possibleHandInZone(self,quest,zone) then
+                        collect(nativeDestination(quest,{mapID=zone,x=x,y=y,method="GetNextWaypoint"}))
+                    else
+                        scan.unresolved[#scan.unresolved+1]=quest
+                    end
+                end
+            end
         end
     end
+    local got,playerMap=read(C_Map and C_Map.GetBestMapForUnit,"player")
+    if got and validID(playerMap) then self:GetNativeMapPoints(playerMap) end
+    local offers=PC.db.showQuestOverview==true and PC.db.showAvailableQuests~=false
     for _,zoneID in ipairs(zones)do
-        if not only or zoneID==current then
-            if PC.db.showQuestOverview==true and PC.db.showAvailableQuests~=false then
-                for _,quest in ipairs(self:ListAvailable(zoneID,true))do
-                    if offerForDisplay(quest,mode,self.explicitQuestID)then
+        if (offers or #completed>0) and (not only or zoneID==current) then
+            local snapshot=self:GetNativeMapPoints(zoneID,false,scan)
+            if offers then
+                for _,quest in ipairs(self:ListAvailable(zoneID,true,snapshot))do
+                    if offerForDisplay(quest,mode,self.explicitQuestID,true)then
                         local visible=false
                         for _,point in ipairs(quest.destinations)do if append(point)then visible=true end end
                         if visible then
@@ -1500,20 +1682,33 @@ function Quests:GetOverviewEntries(mapID,zones)
                     end
                 end
             end
-            for _,quest in ipairs(completed)do
-                for _,point in ipairs(self:GetDestinations(quest.id,zoneID))do
-                    append(point)
+            for id,points in pairs(snapshot and snapshot.points or {}) do
+                local quest=visibleIDs[id]
+                if quest and not quest.catalogHasPoints then
+                    for _,point in ipairs(points) do collect(nativeDestination(quest,point)) end
                 end
             end
         end
     end
-    -- Keep native changes around the player observable without retaining every
-    -- zone snapshot. Overview records are reused until quest state changes.
-    local got,playerMap=read(C_Map and C_Map.GetBestMapForUnit,"player")
-    if got and validID(playerMap)then self:GetNativeMapPoints(playerMap)end
+    local direct
+    for _,quest in ipairs(completed) do
+        local placed=false
+        for _,projected in ipairs(turnins[quest.id] or {}) do
+            if append(projected.zoneDestination or projected,projected) then placed=true end
+        end
+        -- Some quests only expose a public POI on the overview itself.
+        if not placed and not only then
+            direct=direct or self:GetNativeMapPoints(mapID,false,{unresolved={}})
+            if direct and direct.points[quest.id] then
+                for _,point in ipairs(direct.points[quest.id]) do
+                    if point.method=="GetQuestsOnMap" then append(nativeDestination(quest,point)) end
+                end
+            end
+        end
+    end
     self.availableCache=previousAvailable
     self.overviewCache={mapID=mapID,only=only,current=current,mode=mode,selection=selection,api=api,entries=result}
-    return result
+    return visibleOverview(self,self.overviewCache)
 end
 
 function Quests:GetEntries(mapID)
@@ -1523,6 +1718,9 @@ function Quests:GetEntries(mapID)
         and PC.Map and PC.Map.GetOverviewZones and PC.Map.ProjectZonePoint then
         local zones=PC.Map:GetOverviewZones(mapID)
         if zones then return self:GetOverviewEntries(mapID,zones)end
+    elseif PC.Map and PC.Map.GetCaptionMapType then
+        local mapType=PC.Map:GetCaptionMapType(mapID)
+        if mapType==1 or mapType==2 then return result end
     end
     local only,current=displayZone()
     if only and current~=mapID then return result end
@@ -1675,7 +1873,10 @@ end
 function Quests:Initialize()
     self.featureEnabledState = enabled()
     if self.featureEnabledState then self:InitializeNameCache() end
-    PC:RegisterEvent("QUEST_POI_UPDATE",function()self:RefreshNativeMapPoints()end)
+    PC:RegisterEvent("QUEST_POI_UPDATE",function()
+        self:RefreshNativeMapPoints()
+        if #self.entries>0 and C_QuestLog and C_QuestLog.ReadyForTurnIn then self:ScheduleRefresh(true) end
+    end)
     PC:RegisterEvent("WORLD_MAP_OPEN",function()self:InvalidateOverview()end)
     PC:RegisterEvent("QUEST_DATA_LOAD_RESULT",function(_,questID,success)
         if enabled() and validID(questID) and self.byID[questID] and isPublic(success) and success==true then
@@ -1683,12 +1884,12 @@ function Quests:Initialize()
         end
     end)
     for _, event in ipairs({
-        "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUESTLINE_UPDATE",
+        "QUEST_LOG_UPDATE", "QUEST_WATCH_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUESTLINE_UPDATE",
         "QUEST_WATCH_LIST_CHANGED", "QUEST_TURNED_IN", "SUPER_TRACKING_CHANGED",
         "ZONE_CHANGED", "ZONE_CHANGED_NEW_AREA", "ZONE_CHANGED_INDOORS", "PLAYER_LEVEL_UP", "PLAYER_ENTERING_WORLD",
         "UPDATE_FACTION", "SKILL_LINES_CHANGED", "MINIMAP_UPDATE_TRACKING",
     }) do
-        local stateCheck=event=="QUEST_LOG_UPDATE" or event=="SUPER_TRACKING_CHANGED"
+        local stateCheck=event=="QUEST_LOG_UPDATE" or event=="QUEST_WATCH_UPDATE" or event=="SUPER_TRACKING_CHANGED"
             or event=="ZONE_CHANGED" or event=="ZONE_CHANGED_INDOORS"
         PC:RegisterEvent(event,function() self:ScheduleRefresh(stateCheck) end)
     end
@@ -1704,6 +1905,12 @@ function Quests:Initialize()
         end
     end)
     PC:RegisterCallback("SETTINGS_CHANGED", function(key)
+        for _,option in pairs(typeFilter) do
+            if key==option then
+                if self.overviewCache then self.overviewCache.visible=nil end
+                return
+            end
+        end
         self.availableCache = nil
         self:InvalidateOverview()
         -- Only lifecycle changes invalidate accepted quests and their recorded
