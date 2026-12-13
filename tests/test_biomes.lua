@@ -131,7 +131,48 @@ eq(B.strip:GetWidth(),81,"two nine-pixel gaps between three icons")
 eq(B.strip.textures[2].point[4],30,"gap after the first symbol")
 eq(B.strip.textures[3].point[4],60,"same gap before equipment")
 eq(B.strip.point[5],-4,"gap never moves the row down")
-P.sliders.biomeX.slider:SetValue(-87);P.sliders.biomeY.slider:SetValue(113)
+-- Exercise the controls, including template hit boxes and initial thumb state.
+for _,group in ipairs({{"biomeIconSize","biomeGap","biomeX","biomeY"},
+        {"worldBiomeIconSize","worldBiomeGap","worldBiomeX","worldBiomeY"}}) do
+    local last
+    for _,key in ipairs(group) do
+        local bar=P.sliders[key].slider
+        check(bar:GetThumbTexture():IsShown(),"visible thumb on first open "..key)
+        local top=-bar.point[3]+bar.hitInsets[3]
+        check(not last or top>last,"no overlap with previous slider "..key)
+        last=-bar.point[3]+bar:GetHeight()-bar.hitInsets[4]
+    end
+    local x,y=P.sliders[group[3]].slider,P.sliders[group[4]].slider
+    local originalY=PC.db[group[4]]
+    local mid=(x.lo+x.hi)/2
+    eq(x:GetValue(),mid,"zero initialises the centre thumb")
+    x.scripts.OnMouseDown(x,"LeftButton")
+    for step=-24,24 do
+        x:SetValue(mid+step)
+        eq(PC.db[group[3]],step,"one pixel near centre")
+        eq(PC.db[group[4]],originalY,"horizontal drag preserves vertical offset")
+    end
+    y.scripts.OnMouseWheel(y,1)
+    y:SetValue(y.hi)
+    eq(PC.db[group[4]],originalY,"no adjacent wheel or drag writes")
+    eq(y:GetValue(),mid+originalY,"adjacent thumb stays at the stored position")
+    x.scripts.OnMouseUp(x,"LeftButton")
+    x:SetValue(x.lo)
+    eq(PC.db[group[3]],-320,"far left")
+    x:SetValue(x.hi)
+    eq(PC.db[group[3]],320,"far right")
+    x.scripts.OnMouseWheel(x,-1)
+    eq(PC.db[group[3]],319,"wheel stays precise at a distant offset")
+    y:SetValue(y.hi)
+    eq(PC.db[group[4]],320,"far up")
+    y:SetValue(y.lo)
+    eq(PC.db[group[4]],-320,"far down")
+    y.scripts.OnMouseWheel(y,1)
+    eq(PC.db[group[4]],-319,"negative fine adjustment")
+    x:SetValue(mid)
+    y:SetValue(mid+originalY)
+end
+PC:SetSetting("biomeX",-87);PC:SetSetting("biomeY",113)
 eq(B.strip.point[4],-87,"minimap row left")
 eq(B.strip.point[5],113,"minimap row up")
 local sy=P.sliders.biomeY.slider
@@ -168,16 +209,23 @@ do
     local state={label=label}
     local payload={icons=custom,prefix=fishingRow,fishing=fishingRow..custom}
     local native=B:PositionCaption(state,payload)
-    eq(native,payload.fishing,"default position stays inline")
-    P.sliders.worldBiomeX.slider:SetValue(60)
-    P.sliders.worldBiomeY.slider:SetValue(-25)
+    local anchored=state.biomeRow
+    local baseX,baseY=anchored.point[4],anchored.point[5]
+    for i=-2,2 do
+        P.sliders.worldBiomeX.slider:SetValue(60+i)
+        eq(B:PositionCaption(state,payload),native,"no native caption change across zero")
+        eq(anchored.point[4],baseX+i,"exact horizontal movement across zero")
+        eq(anchored.point[5],baseY,"no vertical jump across zero")
+    end
+    PC:SetSetting("worldBiomeX",60)
+    PC:SetSetting("worldBiomeY",-25)
     local moved=B:PositionCaption(state,payload)
     local row=state.biomeRow
     check(has(moved,fishingRow) and not has(moved,"×2"),"native fishing text stays in place")
     eq(row:GetText(),custom,"item and multiplier move with terrain")
     local x,y=row.point[4],row.point[5]
-    P.sliders.worldBiomeY.slider:SetValue(30)
-    P.sliders.worldBiomeX.slider:SetValue(-60)
+    PC:SetSetting("worldBiomeY",30)
+    PC:SetSetting("worldBiomeX",-60)
     eq(B:PositionCaption(state,payload),moved,"moving row leaves fishing line unchanged")
     eq(row.point[4],x-120,"world icons move left")
     eq(row.point[5],y+55,"world icons move up")
@@ -190,8 +238,10 @@ do
     eq(B:WorldCaption(2548),custom:gsub("|T[^|]+:8:12:0:0:256:128:120:128:108:116|t",""),"no gap before, between or after icons")
     P.worldReset.scripts.OnClick()
     eq(B:WorldCaption(2548),world..gap(4)..bonus,"world reset restores auto size and gap")
-    eq(B:PositionCaption(state,payload),payload.fishing,"back to inline with no overlay")
-    check(not row:IsShown(),"reset hides moved copy")
+    eq(B:PositionCaption(state,payload),native,"reset keeps the same layout")
+    check(row==anchored and row:IsShown(),"same anchor at zero")
+    eq(row.point[4],baseX,"reset returns to initial horizontal position")
+    eq(row.point[5],baseY,"reset returns to initial vertical position")
     eq(B.strip:GetWidth(),62,"world reset preserves minimap")
 end
 eq(unrelated,0,"dragging layout controls avoids unrelated setting callbacks")

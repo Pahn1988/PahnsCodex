@@ -121,7 +121,15 @@ local function setup(saved,playerClass,clientLocale,playerGUID)
             frame.SetPassThroughButtons=function()error("no shared passthrough processing")end
         end
         if template == "BasicFrameTemplateWithInset" then frame.TitleText=make() end
-        if template == "OptionsSliderTemplate" then frame.Low=make();frame.High=make() end
+        if template == "OptionsSliderTemplate" then
+            frame.Low=make();frame.High=make()
+            frame.thumb=make();frame.thumb:Hide()
+            frame.GetThumbTexture=function(self)return self.thumb end
+            frame.SetMinMaxValues=function(self,lo,hi)
+                self.lo,self.hi,self.value=lo,hi,math.max(lo,0)
+            end
+            frame:SetHitRectInsets(0,0,-10,-10)
+        end
         if name then _G[name]=frame end
         return frame
     end

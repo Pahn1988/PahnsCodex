@@ -197,16 +197,17 @@ function B:WorldCaption(mapID)
     return self:Caption(D.maps[mapID],db.showBiomes,db.showBiomeItems,db.worldBiomeIconSize,nil,nil,db.worldBiomeGap)
 end
 
--- A moved row needs its own anchor so the bonus text moves with the item.
--- Leave the native Fishing line in place and reserve the row's original width.
+-- Use one anchor even at (0,0). Switching from inline text to an overlay
+-- halfway through a drag changes the baseline on the other axis.
 function B:PositionCaption(state,payload)
     local row=state.biomeRow
     local x,y=PC.db.worldBiomeX,PC.db.worldBiomeY
-    if not payload or not payload.icons or (x==0 and y==0) then
-        if row then row:Hide() end
+    if not payload or not payload.icons then
+        if row and row:IsShown() then row:Hide() end
         return payload and payload.fishing
     end
     local label=state.label
+    if not label.CreateFontString or not label.Description.GetFont then return payload.fishing end
     if not row then
         row=label:CreateFontString(nil,"OVERLAY",SubZoneTextFont and "SubZoneTextFont" or "GameFontHighlight")
         row:SetWordWrap(false)
@@ -214,7 +215,7 @@ function B:PositionCaption(state,payload)
     end
     if state.iconText~=payload.icons or state.prefix~=payload.prefix then
         local face,height,flags=label.Description:GetFont()
-        if face and U.IsNumber(height) then row:SetFont(face,height,flags) end
+        if face and U.IsNumber(height) then row:SetFont(face,height,flags or "") end
         row:SetText(payload.prefix or "")
         state.rowCenterX=row:GetUnboundedStringWidth()/2
         state.rowCenterY=-(height or row:GetStringHeight())/2

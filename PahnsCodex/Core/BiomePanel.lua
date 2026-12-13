@@ -27,36 +27,78 @@ local function checkbox(frame,key,text,x,y,width)
     end)
     panel.checks[key]=c
 end
+-- Keep a full step per pixel near the default position. The ends of the
+-- track still reach the full offset range. Wheel steps use saved pixels.
+local centre,fine=60,24
+local function axisScale(n,from,to)
+    local magnitude=math.abs(n)
+    if magnitude<=fine then return n end
+    local offset=fine+(magnitude-fine)*(to-fine)/(from-fine)
+    return n<0 and -offset or offset
+end
+
 local function updateSlider(key,value)
     local control=panel.sliders[key]
     local range=PC.biomeLayout[key]
     local automatic=range.auto and value==0
     local position=automatic and range[1]-1 or value
-    panel.updating=true
-    if control.slider:GetValue()~=position then control.slider:SetValue(position) end
+    if control.axis then position=centre+axisScale(value,range[2],centre) end
+    local s=control.slider
+    if not control.ready or (panel.dragging~=s and math.abs(s:GetValue()-position)>.001) then
+        control.syncing=true
+        s:SetValue(position)
+        control.syncing=nil
+        control.ready=true
+    end
     control.label:SetText(automatic and T("Auto") or value.." px")
-    panel.updating=nil
 end
 
 local function slider(frame,key,name,x,y)
     local range=PC.biomeLayout[key]
+    local axis=range[1]<0
     local low,high=range[1]-(range.auto and 1 or 0),range[2]
     label(frame,name,x,y,93,"GameFontHighlightSmall")
     local s=CreateFrame("Slider",nil,frame,"OptionsSliderTemplate")
-    s:SetPoint("TOPLEFT",x+94,-y);s:SetSize(143,14);s:SetMinMaxValues(low,high);s:SetValueStep(1)
-    if s.SetObeyStepOnDrag then s:SetObeyStepOnDrag(true) end
+    s:SetPoint("TOPLEFT",x+94,-y);s:SetSize(144,14)
+    -- Template hit boxes can extend into the next row, 19 units away.
+    s:SetHitRectInsets(0,0,-1,-1)
+    s:SetMinMaxValues(axis and 0 or low,axis and 2*centre or high)
+    if not axis then s:SetValueStep(1) end
+    if s.SetObeyStepOnDrag then s:SetObeyStepOnDrag(not axis) end
     if s.Low then s.Low:SetText("") end
     if s.High then s.High:SetText("") end
+    local thumb=s:GetThumbTexture()
+    if thumb then thumb:SetSize(24,24);thumb:Show() end
     local value=label(frame,"",x+239,y,51,"GameFontHighlightSmall")
     value:SetJustifyH("RIGHT")
-    s:SetScript("OnValueChanged",function(_,v)
-        if not panel.updating and U.IsNumber(v) then PC:SetSetting(key,math.floor(v+.5)) end
+    local control={slider=s,label=value,axis=axis}
+    panel.sliders[key]=control
+    -- Initialise even a zero-valued control before connecting the write path.
+    updateSlider(key,PC.db[key])
+    s:SetScript("OnValueChanged",function(self,v)
+        if control.syncing or not U.IsNumber(v) then return end
+        if panel.dragging and panel.dragging~=self then
+            updateSlider(key,PC.db[key])
+            return
+        end
+        if axis then v=axisScale(v-centre,centre,high) end
+        PC:SetSetting(key,math.floor(v+.5))
     end)
+    s:HookScript("OnMouseDown",function(self,button)
+        if button=="LeftButton" and self:IsEnabled() and not panel.dragging then panel.dragging=self end
+    end)
+    local function release(self)
+        if panel.dragging==self then panel.dragging=nil end
+    end
+    s:HookScript("OnMouseUp",release)
+    s:HookScript("OnHide",release)
     s:EnableMouseWheel(true)
     s:SetScript("OnMouseWheel",function(self,delta)
-        if self:IsEnabled() then self:SetValue(U.Clamp(self:GetValue()+delta,low,high)) end
+        if panel.dragging or not self:IsEnabled() or delta==0 then return end
+        local current=PC.db[key]
+        if range.auto and current==0 then current=low end
+        PC:SetSetting(key,U.Clamp(current+(delta>0 and 1 or -1),low,high))
     end)
-    panel.sliders[key]={slider=s,label=value}
 end
 
 local function controls(frame,x,world)
@@ -239,6 +281,7 @@ function panel:Fill()
 end
 
 function panel:Layout(ui,active,combat)
+    if combat or not active then self.dragging=nil end
     if not active then
         if self.frame and self.frame:IsShown() then self.frame:Hide();self.owned=nil;self.dirty=true end
         return
