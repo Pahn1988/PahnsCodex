@@ -19,6 +19,14 @@ In **Settings**, open **World map** and enable **Pan zone map on minimap (Ctrl +
 
 Release **Ctrl**, finish your third drag or start moving to return to the live minimap. **Alt** and drag still moves the gold **P** button.
 
+## Check biome bonuses
+
+Open **Biomes** and select a biome to see its areas and the matching gear your current character owns. The list includes equipped items, bags and personal bank contents available to the client. A green bonus means the item is equipped. A grey bonus means you own it but need to equip it. For the Rotmender set, you need four different pieces.
+
+Hover over a zone on the continent map to see which of your equipped items get a bonus there. The icons under the minimap show your current area. Hover over them to see biome names and bonus details. The icons disappear during combat.
+
+In **Biomes**, switch terrain icons and item bonuses on or off separately for each map. You can also toggle the minimap tooltip, adjust icon size and change the distance below the minimap. **Reset** restores just the icon size and distance.
+
 ## Follow a quest
 
 Select a quest under **Quests**, then choose **Show on map** to preview it or **Navigate** to follow it. The highlighted marker is your current target. In the navigation settings, you can choose the direction arrow with distance, the in-world diamond or both. The diamond needs a position from WoW to appear.

@@ -22,6 +22,8 @@ Use the filter in the bottom left corner of the world map to choose what you see
 
 You can resize each type of map symbol separately, reveal unexplored areas and adjust how dark they appear. On square minimaps you can hide the circular quest shading. **Browse map** temporarily hides the extra map markers. Your filters stay as you left them.
 
+Open **Biomes** to see where your gear gets a bonus. The list only shows items your character owns. The world map and minimap show bonuses for equipped items. Hover over the icons below the minimap for details.
+
 ## Quests and waypoints
 
 Show objectives for all active quests, just the ones you track or a selection of your own. You can also show available quests and turn-ins on continent and world maps, so you can see where to head next without opening each zone.

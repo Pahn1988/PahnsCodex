@@ -46,6 +46,8 @@ local display={
     {"showMinimapPins",T("Extra minimap markers")},
     {"showLevels",T("Zone level range")},
     {"showFishing",T("Fishing skill")},
+    {"showBiomes",T("Biomes")},
+    {"showBiomeItems",T("Biome item bonuses")},
     {"revealFog",T("Unexplored map areas")},
     {"quietView",T("Browse map")},
 }

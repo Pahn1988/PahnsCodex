@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Encode and validate the three approved class-neutral window backgrounds."""
+"""Encode and validate the class-neutral window backgrounds."""
 from __future__ import annotations
 
 import argparse
@@ -12,14 +12,14 @@ from class_background_assets import ROOT, check_blp, encode_texture, sha256
 MANIFEST = Path('tools/window_background_manifest.json')
 SOURCE = Path('artwork/window-backgrounds')
 RUNTIME = Path('PahnsCodex/Media/Windows')
-WINDOWS = {'quests': 'Quests', 'recipes': 'Recipes', 'settings': 'Settings'}
+WINDOWS = {'quests': 'Quests', 'recipes': 'Recipes', 'settings': 'Settings', 'biomes': 'Biomes'}
 
 
 def validate_assets(root: Path = ROOT) -> tuple[dict, set[Path]]:
     manifest = json.loads((root / MANIFEST).read_text(encoding='utf-8'))
     assets = manifest.get('assets', [])
     if manifest.get('kind') != 'original-ai-generated-window-backgrounds' or len(assets) != len(WINDOWS):
-        raise ValueError('Expected the three approved window backgrounds')
+        raise ValueError('Expected the registered window backgrounds')
     pages = [entry['page'] for entry in assets]
     if len(set(pages)) != len(WINDOWS) or set(pages) != set(WINDOWS):
         raise ValueError('Duplicate, missing or unsupported window artwork')
@@ -61,7 +61,7 @@ def build_assets() -> None:
                            'texture': info})
             print(f'{page}: {info["file_bytes"]:,} bytes, {info["mip_levels"]} mip levels', flush=True)
     manifest = {'schema_version': 1, 'kind': 'original-ai-generated-window-backgrounds',
-                'generator': 'built-in image_gen', 'approval_date': '2026-11-29',
+                'generator': 'built-in image_gen', 'original_set_date': '2026-11-29',
                 'prompts': (SOURCE / 'prompts.json').as_posix(),
                 'runtime_format': 'BLP2-DXT1', 'assets': assets}
     (ROOT / MANIFEST).write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')

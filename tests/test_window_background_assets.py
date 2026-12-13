@@ -17,9 +17,9 @@ class WindowBackgroundAssets(unittest.TestCase):
     def setUpClass(cls):
         cls.manifest, cls.allowed = art.validate_assets()
 
-    def test_exactly_three_approved_sources_and_runtime_files(self):
-        self.assertEqual(len(self.allowed), 6)
-        self.assertEqual({entry['page'] for entry in self.manifest['assets']}, {'quests', 'recipes', 'settings'})
+    def test_exactly_four_window_sources_and_runtime_files(self):
+        self.assertEqual(len(self.allowed), 8)
+        self.assertEqual({entry['page'] for entry in self.manifest['assets']}, {'quests', 'recipes', 'settings', 'biomes'})
         for entry in self.manifest['assets']:
             source = ROOT / entry['source']
             self.assertFalse(source.is_relative_to(ROOT / 'PahnsCodex'))
@@ -49,7 +49,7 @@ class WindowBackgroundAssets(unittest.TestCase):
                     diff = ImageChops.difference(reference, texture.convert('RGB'))
                     self.assertLess(math.sqrt(sum(v*v for v in ImageStat.Stat(diff).rms) / 3), 8)
 
-    def test_runtime_mappings_only_name_the_three_shipped_files(self):
+    def test_runtime_mappings_only_name_the_four_shipped_files(self):
         lua = (ROOT / 'PahnsCodex/Core/Backgrounds.lua').read_text()
         table = re.search(r'local WINDOW_BACKGROUNDS=\{(.*?)\}', lua, re.S).group(1)
         self.assertEqual(dict(re.findall(r'(\w+)="(\w+)"', table)), art.WINDOWS)

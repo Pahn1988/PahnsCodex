@@ -1,6 +1,6 @@
 -- Reproductions from the complete Beta 33 review. Reuse the actual module/UI
 -- fixtures; assertions describe user-visible behavior and native API limits.
-local checks,scenarios=0,0
+local checks,scenarios,changes=0,0,0
 local function check(value,message)checks=checks+1;assert(value,message)end
 local function eq(actual,expected,message)check(actual==expected,(message or "mismatch")..": "..tostring(actual).." / "..tostring(expected))end
 local function fixture(path,exports)
@@ -220,9 +220,9 @@ do
     local maps={}
     for id in pairs(PC.Data.QuestStarterIndex)do maps[id]=true end
     for id in pairs(PC.Data.ZoneLevels)do maps[id]=true end
-    local count,changes,offers=0,0,0
+    local count,offers=0,0
     local keys={"showQuests","showAvailableQuests","showPins","showPinCounts","showSources","showDungeonBosses",
-        "showMinimapPins","showLevels","showFishing","revealFog","quietView"}
+        "showMinimapPins","showLevels","showFishing","showBiomes","showBiomeItems","revealFog","quietView"}
     click(F,"quietView",false);click(F,"questCurrentZoneOnly",false)
     for id in pairs(maps)do
         count=count+1;state.mapID=id;state.mapCanvas.mapID=id;PC.Quests.availableCache=nil
@@ -247,7 +247,7 @@ do
         end
     end
     eq(count,50,"all supported zones and cities are covered through the actual filter widgets")
-    eq(changes,550,"all eleven layer choices are switched off and restored in every zone")
+    eq(changes,650,"all thirteen layer choices are switched off and restored in every zone")
     check(offers>0,"the sweep includes real eligible quest offers")
     eq(state.calls,0,"all zone/filter changes preserve native navigation")
     eq(#state.errors,0,"all zone/filter callbacks complete without errors")
@@ -353,4 +353,4 @@ do
     scenarios=scenarios+1
 end
 
-print(string.format("Full review: %d scenarios, 550 zone/filter changes, 43 mapped instances / 90 floors, %d assertions passed",scenarios,checks))
+print(string.format("Full review: %d scenarios, %d zone/filter changes, 43 mapped instances / 90 floors, %d assertions passed",scenarios,changes,checks))

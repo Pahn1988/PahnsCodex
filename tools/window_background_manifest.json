@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "original-ai-generated-window-backgrounds",
   "generator": "built-in image_gen",
-  "approval_date": "2026-11-29",
+  "original_set_date": "2026-11-29",
   "prompts": "artwork/window-backgrounds/prompts.json",
   "runtime_format": "BLP2-DXT1",
   "assets": [
@@ -40,6 +40,20 @@
       "source_sha256": "ff7e015ec2c4134a3b1d6afb4357f77e67d26cf4f752758ecb918d4b450cfea6",
       "runtime": "PahnsCodex/Media/Windows/Settings.blp",
       "runtime_sha256": "8992f9183a703be3aa75550a2d52afd4e163a32b5d5871c6726175513ffb1820",
+      "texture": {
+        "width": 1024,
+        "height": 1024,
+        "mip_levels": 11,
+        "texture_bytes": 699064,
+        "file_bytes": 700236
+      }
+    },
+    {
+      "page": "biomes",
+      "source": "artwork/window-backgrounds/Biomes.png",
+      "source_sha256": "b20d630f75ff155e63238d57fa87af86add89210a5b89829dbbf6d5bd1671a28",
+      "runtime": "PahnsCodex/Media/Windows/Biomes.blp",
+      "runtime_sha256": "338153c19646db20fad141d13929b7337f84daeebde3c5451ba866614014b72b",
       "texture": {
         "width": 1024,
         "height": 1024,

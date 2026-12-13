@@ -138,9 +138,9 @@ do
     local ui=PC.UI
     equal(ui.tab,"quests","main window starts on quests")
     local count=0
-    for _,tab in ipairs({"quests","recipes","trainers","dungeons","settings"})do check(ui.tabButtons[tab],"required tab available");count=count+1 end
+    for _,tab in ipairs({"quests","recipes","trainers","dungeons","biomes","settings"})do check(ui.tabButtons[tab],"required tab available");count=count+1 end
     local actual=0;for _ in pairs(ui.tabButtons)do actual=actual+1 end
-    equal(actual,count,"exactly five visible main tabs")
+    equal(actual,count,"exactly six visible main tabs")
     equal(ui.tabButtons.waypoints,nil,"targets tab removed")
     equal(ui.tabButtons.sources,nil,"sources tab removed")
     equal(ui.form,nil,"custom coordinate form not constructed")

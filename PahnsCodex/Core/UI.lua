@@ -6,7 +6,7 @@ PC:RegisterModule("UI", UI)
 
 local S = {
     professionRanks = T("Profession ranks"), professionCooldowns=T("Profession cooldowns"), rankDungeonMap=T("Open dungeon map"),
-    quests = T("Quests"), sources = T("Sources"), recipes = T("Recipes"), trainers = T("Trainers"), dungeons = T("Dungeons"), settings = T("Settings"),
+    biomes = T("Biomes"), quests = T("Quests"), sources = T("Sources"), recipes = T("Recipes"), trainers = T("Trainers"), dungeons = T("Dungeons"), settings = T("Settings"),
     quiet = T("Browse map"), quietHint = T("Temporarily hide PahnsCodex markers. Your selections stay saved."),
     quietNote = T("PahnsCodex markers are hidden."),
     map = T("Open map"),
@@ -80,7 +80,7 @@ local symbolSliders={
 }
 for _,option in ipairs(symbolSliders)do S[option[1]]=option[2]end
 
-local MAIN_TABS={quests=true,recipes=true,trainers=true,dungeons=true,settings=true}
+local MAIN_TABS={quests=true,recipes=true,trainers=true,dungeons=true,biomes=true,settings=true}
 local function ReturnTab(tab)
     return MAIN_TABS[tab] and tab~="dungeons" and tab or "quests"
 end
@@ -764,9 +764,14 @@ function UI:Refresh()
     self.quiet:SetChecked(PC.db.quietView)
     self.quiet:SetEnabled(not combat)
     for name, tab in pairs(self.tabButtons) do tab:SetEnabled(not combat and self.tab ~= name) end
+    local biomes=self.tab=="biomes"
+    local listView=not biomes and self.tab~="settings"
+    if PC.BiomePanel then PC.BiomePanel:Layout(self,biomes,combat) end
+    self.quiet:SetShown(not biomes)
+    self.mapButton:SetShown(not biomes)
     self.settingsPanel:SetShown(self.tab == "settings")
-    self.scroll:SetShown(self.tab ~= "settings")
-    self.actions:SetShown(self.tab ~= "settings" and not cooldownView)
+    self.scroll:SetShown(listView)
+    self.actions:SetShown(listView and not cooldownView)
     self.cooldownWindowCheck:SetShown(cooldownView == true)
     if cooldownView then
         self.cooldownWindowCheck:SetChecked(PC.db.showCooldownWindow)
@@ -774,12 +779,18 @@ function UI:Refresh()
     end
     self.modePanel:SetShown(self.tab == "quests")
     self.summary:SetShown(self.tab=="points" or self.tab=="recipes" or self.tab=="trainers")
-    self.search:SetShown(self.tab~="settings")
+    self.search:SetShown(listView)
     self.recipePanel:SetShown(self.tab=="recipes")
     self.trainerPanel:SetShown(self.tab=="trainers")
     local tableView=PC.RecipeList and self.tab=="recipes" and not rankView and not cooldownView
     if PC.RecipeList then PC.RecipeList:Layout(self,tableView) end
     self:UpdateBackground()
+    if biomes then
+        self.entries=nil
+        self.activeLabel:Hide();self.stop:Hide()
+        self.refreshing=nil
+        return
+    end
     local active
     local waypoints=PC.Waypoints
     local peek=waypoints and type(waypoints.PeekActive)=="function"and waypoints:PeekActive()
@@ -1173,10 +1184,16 @@ function UI:Build()
     end
     if type(UISpecialFrames) == "table" then table.insert(UISpecialFrames, "PahnsCodexWindow") end
     self.tabButtons = {}
-    local tabs = {"quests", "recipes", "trainers", "dungeons", "settings"}
+    local tabs = {"quests", "recipes", "trainers", "dungeons", "biomes", "settings"}
     for index, tab in ipairs(tabs) do
-        local button = Button(frame, S[tab], 117, function() UI:SetTab(tab) end)
-        button:SetPoint("TOPLEFT", 18 + (index - 1) * 124, -35)
+        local button = Button(frame, S[tab], 98, function() UI:SetTab(tab) end)
+        button:SetPoint("TOPLEFT", 19 + (index - 1) * 103, -35)
+        if button.GetFontString then
+            local font=button:GetFontString()
+            if font and font.GetUnboundedStringWidth and font:GetUnboundedStringWidth()>88 then
+                font:SetFontObject("GameFontNormalSmall")
+            end
+        end
         self.tabButtons[tab] = button
     end
     self.quiet = CreateFrame("CheckButton", nil, frame, "UICheckButtonTemplate")
@@ -1196,6 +1213,7 @@ function UI:Build()
         local open = C_Map and C_Map.OpenWorldMap or OpenWorldMap or ToggleWorldMap
         if not PC:IsCombat() and type(open) == "function" then open() end
     end)
+    self.mapButton=mapButton
     mapButton:SetPoint("TOPRIGHT", -18, -65)
     self.modePanel = CreateFrame("Frame", nil, frame)
     self.modePanel:SetPoint("TOPLEFT", 20, -103)

@@ -1,0 +1,168 @@
+-- Use the full event dispatcher and real window controls with a simulated character.
+local f=assert(io.open("tests/test_integration.lua"))
+local src=f:read("*a");f:close()
+local setup=assert(loadstring(src:sub(1,assert(src:find("\ndo\n",1,true))-1).."\nreturn setup"))()
+local PC,s,event,flush=setup(nil,nil,"enUS")
+local B,ui,P=PC.Biomes,PC.UI,PC.BiomePanel
+local gear,bag,bank={},{},{}
+local slots,reads,checks=0,0,0
+local function check(x,message)
+    checks=checks+1;assert(x,message)
+end
+local function eq(actual,expected,message)
+    check(actual==expected,message.." ("..tostring(actual).." vs "..tostring(expected)..")")
+end
+local function has(str,part) return str and str:find(part,1,true) end
+GetInventoryItemID=function(who,i)
+    eq(who,"player","only current character inspected")
+    slots=slots+1;return gear[i]
+end
+C_Item={GetItemCount=function(id,personalBank,uses,reagents,accountBank)
+    if id==15846 then return 0 end
+    check(personalBank and uses==false and reagents==false and accountBank==false,"personal storage only")
+    reads=reads+1
+    for _,v in pairs(gear) do if id==v then return 1 end end
+    return bag[id] or bank[id] or 0
+end}
+local function equip(i,id)
+    gear[i]=id;event("PLAYER_EQUIPMENT_CHANGED",i,id~=nil);flush()
+end
+local ids,names={},{}
+for _,a in ipairs(B.catalog.areas) do
+    check(not names[a.name] and not ids[a.id] and #a>0,"one entry per named area")
+    names[a.name]=true;ids[a.id]=true
+    if a.map then eq(B.catalog.maps[a.map],a,"lookup by map") end
+    if a.instance then eq(B.catalog.instances[a.instance],a,"lookup by instance") end
+end
+for _,item in ipairs(B.catalog.gear) do
+    eq(B.catalog.items[item.id],item,"one entry per item")
+    check(item.icon>0 and B:Effect(item) and #item>0,"item has icon, effect and region")
+    for _,id in ipairs(item) do check(B.types[id],"valid biome") end
+end
+s.mapID=2548;event("PLAYER_ENTERING_WORLD");flush()
+eq(#s.errors,0,s.errors[1] or "zone change")
+eq(B.current.name,"Riverglades","zone on entry")
+eq(B.strip:GetWidth(),40,"two terrain icons without gear")
+eq(slots,17,"read each relevant slot once")
+eq(reads,0,"no bag checks on login")
+PC:Open();ui:SetTab("biomes");flush()
+check(P.frame:IsShown() and not ui.scroll:IsShown() and not ui.search:IsShown(),"dedicated panel")
+P.buttons[2].scripts.OnClick()
+eq(P.areas:GetText(),"Areas (13)","area list remains available without items")
+eq(P.equipment:GetText(),"Equipment (0)","no collectibles from database displayed")
+check(P.empty:IsShown() and not P.rows[1].item,"placeholder in place of unknown equipment")
+local before=reads
+P:Select(2);ui:Refresh();event("ZONE_CHANGED");flush()
+eq(reads,before,"unchanged list reuses counts")
+eq(slots,17,"no gear queries on area change")
+bag[12930]=2;event("BAG_UPDATE_DELAYED");flush()
+eq(reads,before+2,"only two marsh candidates checked")
+eq(P.equipment:GetText(),"Equipment (1)","duplicate items in bags count once")
+eq(P.rows[1].item.id,12930,"owned trinket")
+check(not has(B:WorldCaption(2548),"×2") and not has(P.zone:GetText(),"Reed"),"bag item inactive")
+eq(B.strip:GetWidth(),40,"no trinket below minimap while in bag")
+bank[278250]=1;event("PLAYERBANKSLOTS_CHANGED");flush()
+eq(P.equipment:GetText(),"Equipment (2)","personal bank item visible")
+check(not has(B:WorldCaption(2548),"132611"),"bank item never active")
+bag[12930]=nil;equip(13,12930)
+eq(slots,18,"only changed slot checked")
+eq(B.strip:GetWidth(),62,"one equipped bonus")
+check(has(B:WorldCaption(2548),"×2") and not has(B:WorldCaption(1429),"×2"),"matching zones only")
+check(has(P.zone:GetText(),"Briarwood Reed"),"active trinket named in guide")
+B.strip.scripts.OnEnter(B.strip)
+local lines=table.concat(s.tooltipLines," ")
+check(has(lines,"Forest and Grassland") and has(lines,"Marsh and Swamp") and has(lines,"Briarwood Reed") and not has(lines,"Sporebloom"),"tooltip shows active bonus only")
+local old=PC.Map.frame
+Enum={UIMapType={Continent=2,Zone=3}}
+PC.Map.frame={GetMapID=function()return 1415 end,IsCanvasMouseFocus=function()return true end,
+    GetNormalizedCursorPosition=function()return .5,.5 end}
+C_Map.GetMapInfo=function(id)return {mapID=id,mapType=2}end
+C_Map.GetMapInfoAtPosition=function()return {name="Riverglades",mapType=3,mapID=2548}end
+PC.db.showFishing,PC.db.showLevels=false,false
+local cache={}
+check(has(PC.Map:CaptionPayload(cache,"Riverglades").fishing,"×2"),"biomes work without fishing or level range")
+PC.Map.frame=old
+before=reads
+P.sliders.biomeIconSize.slider:SetValue(21);P.sliders.biomeGap.slider:SetValue(9);flush()
+eq(B.strip:GetHeight(),21,"size applied")
+eq(B.strip.point[5],-9,"gap applied")
+P.reset.scripts.OnClick();flush()
+eq(B.strip:GetHeight(),18,"size restored")
+eq(B.strip.point[5],-4,"gap restored")
+PC:SetSetting("showMinimapBiomeItems",false);flush()
+eq(B.strip:GetWidth(),40,"hide minimap equipment independently")
+check(has(B:WorldCaption(2548),"×2"),"world map still shows gear")
+PC:SetSetting("showMinimapBiomes",false);flush()
+check(not B.strip:IsShown(),"no empty strip")
+PC:SetSetting("showMinimapBiomeItems",true);flush()
+eq(B.strip:GetWidth(),18,"can show just the trinket")
+PC:SetSetting("showMinimapBiomes",true);flush()
+eq(slots,18,"display settings and hover reuse equipment")
+eq(reads,before,"no bag queries on settings changes")
+PC:Open();flush()
+bank[278250]=nil;event("BAG_UPDATE_DELAYED");event("BANKFRAME_CLOSED");flush()
+eq(reads,before,"closed tab does not query bags")
+PC:Open();flush()
+eq(P.equipment:GetText(),"Equipment (1)","bank changes while hidden clear stale rows")
+equip(13,nil)
+eq(P.equipment:GetText(),"Equipment (0)","last copy removed")
+check(not P.rows[1].item and not P.rows[1].icon:IsShown(),"recycled row has no item")
+eq(B.strip:GetWidth(),40,"removed item disappears from map")
+check(not B.strip.textures[3]:IsShown(),"pooled texture hidden")
+s.mapID=1458;event("ZONE_CHANGED_NEW_AREA");flush();equip(13,11302);equip(14,11302)
+eq(#B.equipped,1,"multiple slots do not duplicate one item")
+eq(B.strip:GetWidth(),106,"four biomes plus one item matching two")
+P:Select(7)
+eq(P.equipment:GetText(),"Equipment (1)","no other matching gear")
+local set=B.catalog.items[286978]
+for i=2,4 do equip(i+4,set.pieces[i]) end
+eq(#B.equipped,1,"three pieces insufficient")
+bank[set.pieces[5]]=1;event("BANKFRAME_OPENED");flush()
+eq(P.equipment:GetText(),"Equipment (2)","four owned pieces unlock list entry")
+eq(#B.equipped,1,"bank piece does not activate set")
+bank[set.pieces[5]]=nil;equip(5,set.pieces[5])
+eq(#B.equipped,2,"four equipped pieces grant one bonus")
+local shownItem
+GameTooltip.SetItemByID=function(_,id)shownItem=id end
+P.rows[2].scripts.OnEnter(P.rows[2])
+eq(shownItem,nil,"set tooltip never exposes a missing piece")
+s.combat=true;event("PLAYER_REGEN_DISABLED");flush()
+check(not B.strip:IsShown() and not P.reset:IsEnabled(),"combat hides overlay and locks controls")
+equip(5,nil)
+s.combat=false;event("PLAYER_REGEN_ENABLED");flush()
+eq(#B.equipped,1,"equipment resynced after combat")
+s.inside=true;s.instanceID=2970;event("ZONE_CHANGED_NEW_AREA");flush()
+eq(B.current.name,"The Drowned City","instance takes priority over outdoor map")
+s.instanceID=99999;event("ZONE_CHANGED_NEW_AREA");flush()
+check(not B.current and not B.strip:IsShown(),"unsupported instance has no inferred biome")
+ui:SetTab("recipes");flush()
+PC:SetSetting("showMinimapBiomeItems",false);PC:SetSetting("showBiomeItems",false);flush()
+local oldSlots=slots
+equip(13,nil);equip(14,nil)
+eq(slots,oldSlots,"disabled gear displays do not query equipment")
+PC:SetSetting("showBiomeItems",true);flush()
+eq(#B.equipped,0,"no stale matches after reenabling")
+check(not P.frame:IsShown() and ui.scroll:IsShown(),"normal view restored")
+eq(#s.errors,0,s.errors[1] or "no callback errors")
+-- The next character uses the same saved settings but an empty inventory.
+s.inside=false;s.mapID=2548;event("ZONE_CHANGED_NEW_AREA");flush()
+PC:SetSetting("showMinimapBiomeItems",true);flush()
+equip(13,12930)
+check(has(B:WorldCaption(2548),"×2"),"main character has an equipped marsh bonus")
+local saved=PahnsCodexDB
+gear,bank,bag={},{},{}
+local alt,state,send,drain=setup(saved,nil,"deDE","Player-2-Other")
+state.mapID=2548
+send("PLAYER_ENTERING_WORLD");drain()
+alt:Open();alt.UI:SetTab("biomes");drain();alt.BiomePanel:Select(2)
+eq(alt.BiomePanel.equipment:GetText(),"Ausrüstung (0)","main's gear does not appear on an alt")
+eq(alt.Biomes.strip:GetWidth(),40,"alt minimap has terrain only")
+check(not has(alt.Biomes:WorldCaption(2548),"×2"),"no shared equipment on world map")
+check(alt.BiomePanel.empty:IsShown(),"unavailable inventory counts never produce item suggestions")
+C_Item={GetItemCount=function(id)if id==278250 then return 1 end return 0 end}
+send("BAG_UPDATE_DELAYED");drain()
+eq(alt.BiomePanel.equipment:GetText(),"Ausrüstung (1)","only alt's new item shown")
+eq(alt.BiomePanel.rows[1].item.id,278250,"alt's own bracers")
+check(not has(alt.BiomePanel.zone:GetText(),"Briarwood"),"no stale trinket in zone summary")
+eq(#state.errors,0,state.errors[1] or "no errors on second character")
+print(("Biomes: %d named areas, %d equipment entries, %d assertions passed"):format(#B.catalog.areas,#B.catalog.gear,checks))

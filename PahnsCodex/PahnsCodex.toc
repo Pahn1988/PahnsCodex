@@ -37,6 +37,7 @@ Data/GuideSupplement.lua
 Data/Fishing.lua
 Data/FishingVerified.lua
 Data/Zones.lua
+Data/Biomes.lua
 Data/TravelServices.lua
 Data/NavigationAnchors.lua
 Data/NavigationArt.lua
@@ -56,6 +57,7 @@ Dungeons/DungeonPosition.lua
 Dungeons/Dungeons.lua
 Dungeons/Rares.lua
 Dungeons/DungeonGuide.lua
+Map/Biomes.lua
 Map/Map.lua
 Map/Travel.lua
 Dungeons/DungeonMap.lua
@@ -66,6 +68,7 @@ Map/Fishing.lua
 Map/Minimap.lua
 Map/MinimapPreview.lua
 Professions/NPCs.lua
+Core/BiomePanel.lua
 Core/UI.lua
 Core/Launcher.lua
 Core/Broker.lua

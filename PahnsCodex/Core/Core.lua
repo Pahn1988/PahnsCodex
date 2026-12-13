@@ -252,6 +252,13 @@ local defaults = {
     mapUnlocked = false,
     showCoordinates = true,
     showLevels = true,
+    showBiomes = true,
+    showBiomeItems = true,
+    showMinimapBiomes = true,
+    showMinimapBiomeItems = true,
+    biomeTooltip = true,
+    biomeIconSize = 18,
+    biomeGap = 4,
     showPins = true,
     showInns = true,
     showFlightPoints = true,
@@ -299,6 +306,7 @@ local defaults = {
 }
 
 local ranges = {
+    biomeIconSize={12,26}, biomeGap={0,60},
     mapScale={.65,1.5}, navigationScale={.65,1.5}, pinScale={.65,1.75},
     maxPins={30,250}, fogOpacity={0,.8}, trainerBackgroundBrightness={.35,1},
     windowBackgroundBrightness={.35,1}, backgroundSaturation={0,1}, backgroundOpacity={0,1},

@@ -7,7 +7,7 @@ local CLASS_BACKGROUNDS={
     DRUID="Druid",WARRIOR="Warrior",PALADIN="Paladin",HUNTER="Hunter",
     ROGUE="Rogue",PRIEST="Priest",SHAMAN="Shaman",MAGE="Mage",WARLOCK="Warlock",
 }
-local WINDOW_BACKGROUNDS={quests="Quests",recipes="Recipes",settings="Settings"}
+local WINDOW_BACKGROUNDS={quests="Quests",recipes="Recipes",settings="Settings",biomes="Biomes"}
 
 function Backgrounds:Initialize()
     -- No startup texture loads, timers or event polling.

@@ -1256,17 +1256,19 @@ function Map:CaptionPayload(state, sourceName)
     local clockOK,clock=Read(GetTime)
     if not clockOK or not Number(clock) then clock=self.captionClock or 0 end
     local levels,fishing=PC.db.showLevels==true,PC.db.showFishing==true
+    local biomes=PC.Biomes and PC.Biomes:Enabled()
+    local revision=biomes and PC.db.showBiomeItems and PC.Biomes.gearVersion
     local cache=state.captionCache
     if cache and cache.mapID==mapID and cache.sourceName==sourceName and cache.levels==levels and cache.fishing==fishing
-        and clock<cache.nextRead then return cache.payload or nil end
+        and cache.revision==revision and clock<cache.nextRead then return cache.payload or nil end
     if cache and cache.sourceName~=sourceName then self.levelMapID=nil end
-    cache={mapID=mapID,sourceName=sourceName,levels=levels,fishing=fishing,nextRead=clock+.3}
+    cache={mapID=mapID,sourceName=sourceName,levels=levels,fishing=fishing,revision=revision,nextRead=clock+.3}
     state.captionCache=cache
     local types=Enum and Enum.UIMapType
     local continent=Public(types) and type(types)=="table" and types.Continent
     local zone=Public(types) and type(types)=="table" and types.Zone
     local overview=Number(continent) and Number(zone) and self:GetCaptionMapType(mapID)==continent
-    if not overview or not levels and not fishing then
+    if not overview or not levels and not fishing and not biomes then
         if sourceName then cache.payload={name=PlainAreaName(sourceName)} end
         return cache.payload
     end
@@ -1293,7 +1295,10 @@ function Map:CaptionPayload(state, sourceName)
             name=name.." ("..range..")"
         end
     end
-    cache.payload={name=name,fishing=fishing and self:GetFishingCaption(info.mapID) or nil}
+    local subtitle=fishing and self:GetFishingCaption(info.mapID) or nil
+    local icons=biomes and PC.Biomes:WorldCaption(info.mapID)
+    if icons then subtitle=subtitle and (subtitle.."  |cffffce60·|r  "..icons) or icons end
+    cache.payload={name=name,fishing=subtitle}
     return cache.payload
 end
 
@@ -1374,7 +1379,7 @@ function Map:RefreshCaptions()
     for provider,included in pairs(self.frame.dataProviders or {}) do
         if included and self:BindCaptionProvider(provider) then return self:RefreshCaptions() end
     end
-    if not self:CaptionActive() or (not PC.db.showLevels and not PC.db.showFishing) then
+    if not self:CaptionActive() or (not PC.db.showLevels and not PC.db.showFishing and not (PC.Biomes and PC.Biomes:Enabled())) then
         if self.captionFallback then self.captionFallback:Hide() end
         return false
     end
@@ -1592,6 +1597,7 @@ end
 function Map:OnPlayerAreaChanged(contextOnly)
     local got,playerMapID=Read(C_Map and C_Map.GetBestMapForUnit,"player")
     playerMapID=got and Number(playerMapID) and playerMapID>0 and playerMapID or nil
+    if PC.Biomes then PC.Biomes:OnAreaChanged(playerMapID) end
     -- An inn/subzone change can alter minimap geometry without changing the
     -- zone or any destination. Keep current pins; ordinary quest events still
     -- refresh them when progress or their public target actually changes.
@@ -1642,6 +1648,14 @@ function Map:Initialize()
     PC:RegisterCallback("SETTINGS_CHANGED", function(key)
         -- An explicit display change also dismisses the inspected point. A
         -- later ShowPoint action may still deliberately show one new preview.
+        if key=="showBiomes" or key=="showBiomeItems" then
+            for _,state in pairs(self.captionStates or {}) do state.captionCache=nil end
+            if self.captionFallbackState then self.captionFallbackState.captionCache=nil end
+            self:RefreshCaptions()
+            return
+        end
+        if key=="biomeTooltip" or key=="biomeIconSize" or key=="biomeGap"
+            or key=="showMinimapBiomes" or key=="showMinimapBiomeItems" then return end
         local browse=key=="quietView" and PC.db.quietView
         local preview=self.preview or self.pendingPreview and self.pendingPreview.record
         local feature=self.previewFeature or self.pendingPreview and self.pendingPreview.feature

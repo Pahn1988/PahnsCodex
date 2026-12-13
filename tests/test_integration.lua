@@ -727,6 +727,15 @@ do
     PC.MapFilters:Close()
     ui:SetTab("recipes");ui:ShowProfessionCooldowns();flush()
     reached.showCooldownWindow=ui.cooldownWindowCheck:IsShown()
+    ui:SetTab("biomes");flush()
+    for key,control in pairs(PC.BiomePanel.checks) do
+        reached[key]=control:IsShown()
+        local previous=PC.db[key]
+        control:SetChecked(not previous);control.scripts.OnClick(control);flush()
+        equal(PC.db[key],not previous,"biome control updates "..key)
+        control:SetChecked(previous);control.scripts.OnClick(control);flush()
+        equal(PC.db[key],previous,"biome control restores "..key)
+    end
     ui:SetTab("settings");flush()
     for key,value in pairs(PC.db)do
         if type(value)=="boolean"then
