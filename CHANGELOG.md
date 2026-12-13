@@ -1,17 +1,17 @@
 **PahnsCodex 1.0.6**
 
-\- Open Recipes to browse professions and expand recipe categories.  
-\- Open Biomes to check gear bonuses and adjust world map and minimap icons separately.  
-\- In Settings, open World map to enable minimap panning with Ctrl + drag.  
-\- Filter normal, repeatable, daily and weekly quests under Quest types in Settings or Quest display in the map filter.  
+\- Pick a profession and expand categories in Recipes.  
+\- Check gear bonuses and adjust map icons in Biomes.  
+\- Enable minimap panning (Ctrl + drag) under World map in Settings.  
+\- Filter quests under Quest types in Settings or Quest display on the map.  
 
-**Fixes:**
+**Changes:**
 
-\- Added missing quest turn-ins and fixed distant markers merging on crowded maps.  
-\- Recipe rewards now use a scroll icon. Toggle Quests as sources under Source types in the map filter.  
-\- Choose source now lists all known sources, including those without map coordinates.  
-\- Added missing recipe sources for both factions and removed duplicate effects and unconfirmed recipes.  
-\- Reduced repeated map lookups, recipe checks and loot updates.  
+\- Restored missing turn-ins and fixed overlapping quest markers.  
+\- Recipe rewards use a scroll icon. Find Quests as sources under Source types.  
+\- Choose source lists all known sources, even without coordinates.  
+\- Added missing sources for both factions and removed unconfirmed recipes.  
+\- Reduced repeated map, recipe and loot checks.  
 
 **PahnsCodex 1.0.5**
 
