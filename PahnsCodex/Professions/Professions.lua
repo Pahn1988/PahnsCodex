@@ -544,7 +544,8 @@ function Professions:GetRecipeSources(spell)
             end
             for _,area in ipairs(record.dropAreas or {}) do
                 local name=integer(area) and PC:GetMapName(area) or PC.Dungeons:GetName(area)
-                addMethod(rows,"drop","area:"..area,L.drop..": "..name)
+                local label=record.fished and T("Fishing") or L.drop
+                addMethod(rows,"drop","area:"..area,label..": "..name)
             end
         else
             rows.filtered=true
@@ -555,9 +556,6 @@ function Professions:GetRecipeSources(spell)
         elseif rows.otherFaction then rows.hint=T("No known source for your faction.")
         else
             rows.hint=T("No confirmed Forever source.")
-            if record.seasonOfDiscovery then
-                rows.hint="Season of Discovery · "..rows.hint
-            end
             if record.itemID then
                 local item=TeachingItemName(record.itemID)
                 local saved=self.data.recipeItems and self.data.recipeItems[record.itemID]

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "clientBuild": "1.60.1.71346",
   "clientInputs": {
     "Item": {
@@ -25,6 +25,22 @@
     "SpellName-deDE": {
       "url": "https://wago.tools/db2/SpellName/csv?build=1.60.1.71346&locale=deDE",
       "sha256": "94f96e3a544de19941454ea1383c1e5a6db819b07eca07eac851f7c32dd44650"
+    },
+    "TradeSkillCategory": {
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71346",
+      "sha256": "96d291070c6e099a16e5251fcf511cdfe0fef700a7dc1d691d8839c8633699c8"
+    },
+    "ItemEffect": {
+      "url": "https://wago.tools/db2/ItemEffect/csv?build=1.60.1.71346",
+      "sha256": "91cb8d9389de3088660965501c1ca720050abd48655e3369efb55565dcee5b99"
+    },
+    "ItemXItemEffect": {
+      "url": "https://wago.tools/db2/ItemXItemEffect/csv?build=1.60.1.71346",
+      "sha256": "34545365043a710f0fc9a312fc547dec0162ac5b9ee97d5c58be1ff918bb7fd8"
+    },
+    "UiMap": {
+      "url": "https://wago.tools/db2/UiMap/csv?build=1.60.1.71346",
+      "sha256": "1f4aac70eaac015b1d2d0ea0faf6e3d7fb2cf7afdf45e5bb6772d9b80a72346b"
     }
   },
   "attRevision": "9addf7127c986e446e483145724ad8b095d518c4",
@@ -50,10 +66,43 @@
       "sources": [],
       "sourceTotals": {},
       "autoTaught": false
+    },
+    "11447": {
+      "id": 11447,
+      "professionID": 171,
+      "professionIDs": [
+        171
+      ],
+      "names": {
+        "enUS": "Draught of Water Walking",
+        "deDE": "Trunk des Wasserwandelns"
+      },
+      "requiredSkill": 180,
+      "itemID": 288206,
+      "craftedItemID": 8827,
+      "sources": [],
+      "sourceTotals": {},
+      "autoTaught": false,
+      "fished": true,
+      "dropAreas": [
+        2482,
+        1430,
+        1444,
+        1446,
+        1434,
+        1452,
+        1447,
+        1423,
+        1450
+      ]
     }
   },
   "verifiedIcons": {
-    "1294289": 132539
+    "1294289": 132539,
+    "11447": 134776
   },
-  "meaning": "Current client skill-line membership, named create-item effect and teaching-item requirement, matched to an explicit current Forever teaching item/spell pair. Vendor relationships are read separately from the current Forever zone data."
+  "meaning": "Each recipe has a Forever skill-line entry, a named create-item effect and an identified teaching item. Vendor stock and fishing areas are checked separately.",
+  "reviewedSources": {
+    "11447": "https://www.wowhead.com/forever/item=288206/recipe-draught-of-water-walking"
+  }
 }

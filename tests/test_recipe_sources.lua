@@ -45,7 +45,7 @@ for _,side in ipairs({"Alliance","Horde"}) do
         end
         if position then mapped=mapped+1 end
     end
-    assert(total>=2517 and known>=1956 and mapped>=1363)
+    assert(total==2228 and known>=(side=="Horde" and 1957 or 1958) and mapped>=1363)
     print("Recipe sources",side,total,known,mapped)
     local trader=p:GetRecipeSources(1251749)
     assert(#trader==1 and trader[1].sourceID==(side=="Horde" and 248196 or 256729))
@@ -53,15 +53,35 @@ for _,side in ipairs({"Alliance","Horde"}) do
     if side=="Horde" then assert(#quest==0 and quest.otherFaction and quest.hint:find("faction"))
     else assert(quest[1].sourceID==564) end
 end
-local known,sod=0,0
-for id,record in pairs(p.data.recipes) do
-    if all[id] then known=known+1 end
-    if record.seasonOfDiscovery then
-        sod=sod+1
-        if not all[id] then assert(p:GetRecipeSources(id).hint:find("Season of Discovery",1,true)) end
-    end
+local known=0
+for id in pairs(all) do known=known+1 end
+assert(known>=1981)
+for id in pairs(p.data.recipeIcons) do assert(p.data.recipes[id],id) end
+-- Reject seasonal recipes across professions, both uses of the same seasonal
+-- suit, two item-use spells and two recipes outside the seasonal tree.
+for _,spell in ipairs({426607,439120,439134,461692,1213548,1232172,1213638,4073,19804,424641,470349}) do
+    assert(not p.data.recipes[spell] and not p.data.recipeIcons[spell],spell)
+    assert(#p:GetRecipeSources(spell)==0,spell)
 end
-assert(known>=1980 and sod==285)
+assert(#p:GetRecipesForItem(210178)==0 and #p:GetRecipesForItem(232434)==0)
+-- The two actual Dragonling crafts and current Forever versions stay available.
+for _,spell in ipairs({3969,19830,428424,435841,435848,1219579,1294289}) do
+    assert(p.data.recipes[spell] and p.data.recipeIcons[spell],spell)
+end
+-- Old account snapshots cannot put a removed recipe back in the cooldown list.
+local previous={[461692]={name="Old recipe",professionID=197,readyAt=1},
+                [18560]={name="Mooncloth",professionID=197,readyAt=1}}
+PahnsCodexDB.characters.Old={professionCooldowns={name="Old",recipes=previous}}
+local timers=PC.ProfessionCooldowns:List()
+assert(#timers==1 and timers[1].name=="Mooncloth" and previous[461692])
+PahnsCodexDB.characters.Old=nil
+local water=p:GetRecipesForItem(288206)[1]
+assert(water.id==11447 and water.craftedItemID==8827 and water.requiredSkill==180)
+local fishing=p:GetRecipeSources(11447)
+assert(#fishing==9 and fishing[1].label=="Fishing: Zone 2482" and not fishing[1].mapID)
+PC.db.showDropSources=false
+assert(#p:GetRecipeSources(11447)==0 and p:GetRecipeSources(11447).filtered)
+PC.db.showDropSources=true
 assert(p:GetRecipesForItem(18160)[1].id==9513 and p:GetRecipesForItem(7678)[1].id==9513)
 assert(p:GetRecipeSources(3275)[1].kind=="automatic")
 assert(p:GetRecipeSources(11456)[1].label:find("Goblin Rocket Fuel Recipe",1,true))
@@ -119,5 +139,6 @@ assert(state.calls==0 and #state.errors==0)
 ui:Act("remove")
 assert(ui.tab=="recipes")
 local german=setup(nil,{id=11,token="DRUID"},"deDE")
+assert(german.Professions:GetRecipeSources(11447)[1].label=="Angeln: Zone 2482")
 assert(german.Professions:GetRecipeSources(12068).item=="Muster: Sturmstoffweste")
 assert(german.Professions:GetRecipeSources(3275)[1].label=="Mit dem Beruf erlernt")

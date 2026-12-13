@@ -324,8 +324,8 @@ do
         check(id==row.id and row.names.enUS and row.names.deDE,"complete recipe identities/locales")
         for _,source in ipairs(row.sources) do if source.confirmed then confirmed=confirmed+1 else eq(source.borrowed,"Vanilla","historical source provenance") end end
     end
-    eq(count,2516,"pinned unique craft spells")
-    eq(memberships,2517,"shared recipe belongs to both professions")
+    eq(count,2226,"base recipes in the verified Forever profession trees and rank books")
+    eq(memberships,2226,"no duplicate seasonal membership")
     eq(confirmed,318,"pinned verified Forever vendor offers")
     local requirementItems={[1219579]=274393,[1219580]=274394,[1219587]=274399,[1220624]=274401}
     local supplement=PC.ProfessionData.supplements.recipeRequirements

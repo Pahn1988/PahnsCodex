@@ -1,7 +1,7 @@
 {
   "kind": "reviewed-wowhead-forever-gap-supplement",
   "retrievedDate": "2026-11-29",
-  "factsSHA256": "7c867684d43699589fa1b27d3bffc1f9b77b6a373c73b073bbaee8a1838813cc",
+  "factsSHA256": "65d3b67c28dcfee8d3bca0e212e1cbce1f0b6c3dbf84fea3e4963c79400467f8",
   "approvedQuestFrames": {
     "33": 1434,
     "405": 1443,
@@ -124,26 +124,6 @@
     "quest-95982": {
       "sha256": "07550cef1f3cf3ef3b9bfd172da1db4c21046f477702e83a1953c35ae9e8d915",
       "url": "https://www.wowhead.com/forever/quest=95982"
-    },
-    "spell-1213513": {
-      "sha256": "74f20e84266628cc9954dabc56fb8cce71435615c0c3d115bf1990deaebdd6db",
-      "url": "https://www.wowhead.com/forever/spell=1213513"
-    },
-    "spell-1213519": {
-      "sha256": "cfd26ae4ed6ab42910017d356394d830c94df2e93f876182c8fbe0bb4a6ce2ab",
-      "url": "https://www.wowhead.com/forever/spell=1213519"
-    },
-    "spell-1213521": {
-      "sha256": "8dca894cb04df9441ea182e330f94c08551aae00df64575c1266a5276a4e5b07",
-      "url": "https://www.wowhead.com/forever/spell=1213521"
-    },
-    "spell-1213523": {
-      "sha256": "17744b66e4868ebd71588c8d421af6d7354999da35df08da297180259341ee98",
-      "url": "https://www.wowhead.com/forever/spell=1213523"
-    },
-    "spell-1213525": {
-      "sha256": "aa5b977d9d32cc5cbc0eee3d4cd9abc952b9744c2251485dca97a1665e21a191",
-      "url": "https://www.wowhead.com/forever/spell=1213525"
     },
     "spell-1219579": {
       "sha256": "6390521abb6ae880fb5ea63cdd924bb400e159b2384a137a6a08325059f8210d",

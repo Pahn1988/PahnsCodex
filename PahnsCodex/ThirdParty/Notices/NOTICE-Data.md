@@ -21,8 +21,8 @@ The 27 catalog entries with empty spell names use their original teaching items 
 - Imported: Forever `_core` recipe records, real teaching item links,
   acquisition methods, source IDs/names, vendor costs/factions, borrowed-field
   markers, and enUS/deDE recipe names.
-- Catalog: 2,516 distinct craft spell IDs and 2,517 profession memberships across
-  12 professions. Spell 461692 belongs to both Tailoring and Leatherworking.
+- The raw snapshot contains 2,516 distinct craft spell IDs. The packaged
+  catalog retains 2,226 of them after checking Forever profession membership.
 - Recipe facts come from the Forever client, build `1.60.1.70938`, exported by
   the upstream author through wago.tools. These are a pinned snapshot, not an
   assertion that no later hotfix or newly discovered recipe exists.
@@ -77,9 +77,8 @@ The 27 catalog entries with empty spell names use their original teaching items 
   counts are not counts of new PahnsCodex records. Trainer-only requirements,
   uncataloged recipes and other client fields are not imported by this supplement.
 - All recipe source confirmations, borrowed source flags, vendor captures and
-  character knowledge retain their existing meaning. The base catalog remains
-  2,516 craft spells from build `1.60.1.70938`; it has not become a complete
-  `1.60.1.71091` catalog.
+  character knowledge retain their existing meaning. The requirement join
+  uses the original spell identities from build `1.60.1.70938`.
 
 ## LibQuestDB 0.2.0 positions and roles
 
@@ -149,7 +148,15 @@ A valid Forever recipe record remains visible before this character's learned st
 
 Class training rows can show the documented base copper cost from the pinned Forever What's Training tables, explicitly before reputation discount. An exact native live trainer spell/rank price replaces that base while the matching trainer is open. An unknown price, another rank or a secret value is never substituted as a current price. Mere spell existence establishes no specific trainer offer.
 
-## Current-client recipe addition
+## Forever recipe selection
+
+The profession importer uses the [SkillLineAbility](https://wago.tools/db2/SkillLineAbility?build=1.60.1.71346) and [TradeSkillCategory](https://wago.tools/db2/TradeSkillCategory?build=1.60.1.71346) exports for build 1.60.1.71346. Pass the directory containing both CSVs with `--client-tables`. The reviewed export hashes are in `tools/recipe_additions.json`. Each recipe must belong to its own profession under one of the twelve regular roots (2424–2435). Three uncategorized rank books remain linked to the rank guide. The two Dragonling item uses and the uncategorized obsidian smelt have no matching recipe category. The actual Dragonling crafts use spells 3969 and 19830.
+
+Two other spells sit under regular categories but lack a current Forever counterpart. The [Shredder Autosalvage Unit](https://www.wowhead.com/forever/spell=424641/shredder-autosalvage-unit) has only a seasonal record and [Dense Runecloth Bandage](https://www.wowhead.com/forever/spell=470349/dense-runecloth-bandage) is flagged out of game. Both are excluded. The catalog retains recipes with an unknown acquisition method if they otherwise match the Forever profession data.
+
+## Current-client recipe additions
+
+[Recipe: Draught of Water Walking](https://www.wowhead.com/forever/item=288206/recipe-draught-of-water-walking) requires Alchemy 180. Item 288206 teaches spell 11447 through ItemEffect 238912. The create-item effect produces 8827. The fishing source records nine named areas matched against the client’s UiMap table. No coordinates are inferred.
 
 `tools/recipe_additions.json` records Centaur Hoofwarmers (spell 1294289), taught by item 274491 and creating item 274490. Skill-line membership, English/German names, the create-item effect, the teaching-item skill requirement (Leatherworking 165) and product icon 132539 were checked against build 1.60.1.71346. Exact CSV URLs and hashes are retained. The item/spell pair and Gorhak/Molkar vendor identities are independently matched to current MIT-licensed ATT Forever facts. This adds one recipe to the base catalogue; it does not turn every uncatalogued client ability into an obtainable recipe.
 
@@ -163,4 +170,4 @@ The [EG Link Forever data](https://github.com/JIVESCORP/eg-link-output-wowf/tree
 
 The [AllTheThings Forever data](https://github.com/ATTWoWAddon/AllTheThings/tree/04c4527d3300b894cf1c71bce1e5c0d4c9b07c57/.contrib/.db/forever) supplies facts about trainer groups, professions, vendors, events, quests, objects, containers and drops. See the [MIT license](../Licenses/AllTheThings-LICENSE.txt). Inactive raid lists, commented stock and speculative event rewards were excluded. Sources for a whole region or instance have no artificial waypoint.
 
-Blizzard client data from [Wago Tools](https://wago.tools/db2/SkillLineAbility?build=1.60.1.71346), build 1.60.1.71346, was checked by spell and skill line. SkillLineAbility and TradeSkillCategory identify automatic learning and the Season of Discovery category. ItemXItemEffect, ItemEffect and SpellEffect distinguish teaching items from crafted products. ItemSparse supplies English and German fallback names. A teaching item alone does not establish a location. The same applies to historical references without independent Forever evidence.
+Blizzard client data from [Wago Tools](https://wago.tools/db2/SkillLineAbility?build=1.60.1.71346), build 1.60.1.71346, was checked by spell and skill line. SkillLineAbility and TradeSkillCategory identify automatic learning and regular profession membership. ItemXItemEffect, ItemEffect and SpellEffect distinguish teaching items from crafted products. ItemSparse supplies English and German fallback names. A teaching item alone does not establish a location. The same applies to historical references without independent Forever evidence.

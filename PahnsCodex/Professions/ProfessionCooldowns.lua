@@ -123,12 +123,14 @@ end
 function Cooldowns:List()
     local rows = {}
     if not enabled() then return rows end
+    local catalog=PC.ProfessionData and PC.ProfessionData.recipes
     for guid, character in pairs(PahnsCodexDB and PahnsCodexDB.characters or {}) do
         local store = type(character) == "table" and character.professionCooldowns
         if type(store) == "table" and text(store.name) and type(store.recipes) == "table" then
             local characterName = store.name .. (text(store.realm) and store.realm ~= "" and "-" .. store.realm or "")
             for key, saved in pairs(store.recipes) do
-                if (U.IsInteger(key) and key>0 or key=="salt") and type(saved) == "table" and text(saved.name)
+                if (key=="salt" or U.IsInteger(key) and key>0 and (not catalog or catalog[key]))
+                    and type(saved) == "table" and text(saved.name)
                     and U.IsInteger(saved.professionID) and U.IsNumber(saved.readyAt) and saved.readyAt >= 0 then
                     rows[#rows+1] = {id=guid .. ":cooldown:" .. key, kind="professionCooldown", name=saved.name,
                         label=characterName .. " · " .. saved.name, characterName=characterName,

@@ -5,6 +5,7 @@ local Q=PC.Data.Quests
 local P=PC.ProfessionData
 local N={}
 local function copy(t)local out={};for k,v in pairs(t or {}) do out[k]=v end;return out end
+if not P.recipes[11447] then P.recipes[11447]={id=11447,professionID=171,professionIDs={171},names={enUS="Draught of Water Walking",deDE="Trunk des Wasserwandelns"},requiredSkill=180,itemID=288206,craftedItemID=8827,sources={},sourceTotals={},autoTaught=false,fished=true,dropAreas={2482,1430,1444,1446,1434,1452,1447,1423,1450}} end
 if not P.recipes[1294289] then P.recipes[1294289]={id=1294289,professionID=165,professionIDs={165},names={enUS="Centaur Hoofwarmers",deDE="Zentaurenhufwärmer"},requiredSkill=165,itemID=274491,craftedItemID=274490,sources={},sourceTotals={},autoTaught=false} end
 N[167]={{mapID=1432,x=0.3402,y=0.4654,npcID=167,label="Morhan Coppertongue",confirmed=true,sourceVerified=true,source="ForeverZoneSources"}}
 N[196]={{mapID=1429,x=0.4894,y=0.4016,npcID=196,label="Eagan Peltskinner",confirmed=true,sourceVerified=true,source="ForeverZoneSources"}}

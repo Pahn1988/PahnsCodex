@@ -2,6 +2,8 @@
 
 **Fixes:**
 
+\- Removed Season of Discovery recipes and duplicate item effects from the Forever recipe list.  
+\- Added Draught of Water Walking and the zones where you can fish up the recipe.  
 \- Added missing recipe trainers, vendors, quests and drops for both factions.  
 \- Recipe tooltips now show world drops, dungeon sources and recipes learned with a profession, even without map coordinates.  
 \- Choose source now lists all known sources when a recipe has several. Map actions are available for locations with coordinates.  
