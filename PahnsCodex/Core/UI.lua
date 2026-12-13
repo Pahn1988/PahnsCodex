@@ -36,7 +36,7 @@ local S = {
     showNavigation = T("Enable destination displays"), showWorldMarker = T("In-world destination diamond"), showDirectionArrow = T("Separate direction arrow"), navigationLocked = T("Lock direction arrow"), autoAdvance = T("Advance saved route on arrival"),
     showDungeonJournal = T("Use Dungeon Guide"), trainerClassBackground = T("Show class background for trainers"), trainerBackgroundBrightness = T("Class background brightness"), fog = T("Unexplored areas"), fogOpacity = T("Unexplored area darkness"),
     hideSquareQuestAreas = T("Hide quest areas on square minimaps (/reload)"),
-    minimapPreview = T("Pan zone map on minimap (Ctrl + drag)"),
+    minimapPreview = T("Enable minimap panning (Ctrl + drag)"),
     showMinimapButton = T("Show minimap button"), showMinimapPins = T("Extra minimap markers"), showNPCIcons = T("Hint above matching NPCs"),
     revealFog = T("Reveal unexplored map areas"), showFishing = T("Show fishing requirements"),
     navigationScale = T("Navigation size"), pinScale = T("Marker size"), maxPins = T("Maximum markers"),

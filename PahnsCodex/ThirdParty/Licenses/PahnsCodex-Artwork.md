@@ -10,4 +10,6 @@ The minimap button uses `Media/MinimapButton.blp`, built from `artwork/launcher/
 
 ## In-game artwork
 
-World of Warcraft and its in-game artwork belong to Blizzard Entertainment. PahnsCodex loads [Dungeon Guide artwork](../Notices/NOTICE-GuideArt.md), item icons and spell icons from the installed game client. The project license does not cover these graphics.
+World of Warcraft and its in-game artwork belong to Blizzard Entertainment. PahnsCodex loads [Dungeon Guide artwork](../Notices/NOTICE-GuideArt.md), item icons, spell icons and minimap terrain from the installed game client. The project license does not cover these graphics.
+
+The outdoor tile index in `Data/MinimapTiles.lua` contains numeric references to the Eastern Kingdoms and Kalimdor minimap textures. It uses the last field of each 32-byte MAID entry in the [Eastern Kingdoms](https://wago.tools/api/casc/775971?build=1.60.1.71346) and [Kalimdor](https://wago.tools/api/casc/782779?build=1.60.1.71346) WDT files listed in the [Forever Map table](https://wago.tools/db2/Map?build=1.60.1.71346). No terrain images are bundled.

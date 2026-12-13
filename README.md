@@ -4,7 +4,7 @@
 
 **PahnsCodex** is a map and profession guide for **WoW Forever**.
 
-- **Quests and maps** · Find objectives and turn-ins, follow waypoints and preview the surrounding area on your minimap.
+- **Quests and maps** · Find objectives and turn-ins, follow waypoints and pan the minimap outdoors with Ctrl + drag.
 - **Professions** · Browse missing recipes by profession and category, check their sources and track cooldowns across characters.
 - **Dungeons and raids** · Press **M** in a supported instance to see boss locations, check loot and track rare sightings and kills.
 - **Biomes** · Check where your gear gets a bonus. Adjust icon size, spacing and position separately for the world map and minimap.

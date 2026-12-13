@@ -37,6 +37,7 @@ Data/Fishing.lua
 Data/FishingVerified.lua
 Data/Zones.lua
 Data/Biomes.lua
+Data/MinimapTiles.lua
 Data/TravelServices.lua
 Data/NavigationAnchors.lua
 Data/NavigationArt.lua

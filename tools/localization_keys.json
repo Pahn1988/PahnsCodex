@@ -3135,7 +3135,7 @@
       "line": 556
     }
   ],
-  "Pan zone map on minimap (Ctrl + drag)": [
+  "Enable minimap panning (Ctrl + drag)": [
     {
       "file": "PahnsCodex/Core/UI.lua",
       "line": 39

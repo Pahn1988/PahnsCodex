@@ -1,7 +1,7 @@
 **PahnsCodex 1.0.6**
 
 \- Browse recipes by profession and expand or collapse categories. The list shows the skill requirement and source type.  
-\- Added an optional zone map preview on the minimap. Hold Ctrl and drag to look around. Release Ctrl or finish the third drag to return.  
+\- Added optional minimap panning outdoors. Hold Ctrl and drag to look around at your current zoom level. Release Ctrl, start moving or finish the third drag to return.  
 \- Added a Biomes tab for gear you own. The world map and minimap show where your equipped items get a bonus. You can adjust icon size, spacing and position separately for each map.  
 
 **Fixes:**

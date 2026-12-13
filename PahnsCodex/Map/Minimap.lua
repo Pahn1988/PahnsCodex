@@ -381,15 +381,16 @@ local function updateIcon(button,point)
     local service=point.kind=="trainer" or point.kind=="vendor"
     local size=service and PC.professionIconSize or ICON_SIZE
     button:SetSize(size,size)
+    local icon=button.Icon or button
     local presentation
     if renderer then
-        presentation=renderer(PC.Map,button.Icon,point)
+        presentation=renderer(PC.Map,icon,point)
     else
-        if type(button.Icon.SetTexCoord)=="function" then button.Icon:SetTexCoord(0,1,0,1) end
+        if type(icon.SetTexCoord)=="function" then icon:SetTexCoord(0,1,0,1) end
         if service and sourceRenderer then presentation=sourceRenderer(PC.Sources,point) end
-        button.Icon:SetTexture(presentation and presentation.texture or ICONS[point.kind] or ICONS.waypoint)
-        if presentation and presentation.texCoord and button.Icon.SetTexCoord then
-            button.Icon:SetTexCoord(unpack(presentation.texCoord))
+        icon:SetTexture(presentation and presentation.texture or ICONS[point.kind] or ICONS.waypoint)
+        if presentation and presentation.texCoord and icon.SetTexCoord then
+            icon:SetTexCoord(unpack(presentation.texCoord))
         end
     end
     if presentation and text(presentation.label) then point.serviceLabel=presentation.label end
@@ -397,8 +398,36 @@ local function updateIcon(button,point)
         questID=point.questID,stage=point.stage}
 end
 
+-- Query the existing spatial index once per drag. These passive icons move
+-- with the terrain and never intercept a click or trigger navigation.
+function Mini:DrawPanPins(frame,g)
+    local used=0
+    if self:IsEnabled() and self.mapID==g.map and self.candidateCount>0 then
+        local dx,dy=frame.x/g.width*2*g.radius,frame.y/g.height*2*g.radius
+        local x=g.x+(dy*g.sin-dx*g.cos)/g.zoneWidth
+        local y=g.y+(dx*g.sin+dy*g.cos)/g.zoneHeight
+        local region={radius=g.radius*3,width=g.width*3,height=g.height*3,
+            zoneWidth=g.zoneWidth,zoneHeight=g.zoneHeight,facing=g.facing,square=true}
+        for i,entry in ipairs(self:GetVisible(x,y,region)) do
+            local pin=frame.pins[i]
+            if not pin then
+                pin=frame.canvas:CreateTexture(nil,"ARTWORK")
+                if frame.mask then pin:AddMaskTexture(frame.mask) end
+                frame.pins[i]=pin
+            end
+            updateIcon(pin,entry.point)
+            pin:ClearAllPoints()
+            pin:SetPoint("CENTER",frame.canvas,"CENTER",entry.x-frame.x,entry.y-frame.y)
+            pin:Show()
+            used=i
+        end
+    end
+    for i=used+1,#frame.pins do frame.pins[i]:Hide() end
+end
+
 function Mini:Update(currentMapID)
     if not self:IsEnabled() or not self:IsSurfaceVisible() or self:IsBlocked() then self:HideAll(); return end
+    if self.preview and self.preview.view and not self.dirty then return end
     local mapID, x, y = PC:GetPlayerPosition(currentMapID)
     if not id(mapID) or not number(x) or not number(y) or x < 0 or x > 1 or y < 0 or y > 1 then self:HideAll(); return end
     if self.dirty or self.mapID ~= mapID then self:RefreshCandidates(mapID) end
