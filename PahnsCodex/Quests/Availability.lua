@@ -13,7 +13,7 @@ local winterVendors = {[13420]=true,[13429]=true,[13432]=true,[13433]=true,[1343
 local eventNames={enUS="Feast of Winter Veil",deDE="Winterhauchfest",frFR="Voile d'hiver",
     esES="El festín del Festival de Invierno",ptBR="Festa do Véu de Inverno",ruRU="Зимний Покров",
     koKR="겨울맞이 축제",zhCN="冬幕节",zhTW="冬幕節"}
-local eventName=eventNames[PC.locale=="esMX" and "esES" or PC.locale] or eventNames.enUS
+local eventName=eventNames[PC.catalogLocale] or eventNames.enUS
 local names={}
 for _,name in pairs(eventNames)do names[name]=true end
 

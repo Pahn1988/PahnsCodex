@@ -155,10 +155,7 @@ def strings(record, field="name"):
 def room_names(record):
     fields = {"enUS": "name", "deDE": "nameDE", "frFR": "nameFR", "esES": "nameES", "ptBR": "namePT",
               "ruRU": "nameRU", "koKR": "nameKO", "zhCN": "nameCN", "zhTW": "nameTW"}
-    names = {locale: record[field] for locale, field in fields.items() if isinstance(record[field], str)}
-    if "esES" in names:
-        names["esMX"] = names["esES"]
-    return names
+    return {locale: record[field] for locale, field in fields.items() if isinstance(record[field], str)}
 
 
 def room_areas(boxes, floor):

@@ -1,5 +1,5 @@
 local _, PC = ...
-if PC.locale ~= "zhCN" then return end
+if PC.catalogLocale ~= "zhCN" then return end
 local L = PC.LocaleStrings
 
 L[" · Skill "] = " · 技能 "

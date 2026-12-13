@@ -130,7 +130,7 @@ local MAX_NPC_NAMES = 512
 
 function Quests:InitializeNameCache()
     if not enabled() then return end
-    local locale = type(GetLocale) == "function" and GetLocale() or "enUS"
+    local locale = PC.locale or "enUS"
     local saved = PC.char and PC.char.questNPCNames
     if type(saved) ~= "table" or saved.locale ~= locale then saved = { locale = locale } end
     local clean, ordered = {}, {}
@@ -205,7 +205,7 @@ local function sourceLabels(objective)
             labels[#labels + 1] = value
         end
     end
-    local locale = type(GetLocale) == "function" and GetLocale() or "enUS"
+    local locale = PC.locale or "enUS"
     if objectiveType(objective.type) == "monster" and validID(objective.id) then
         add(Quests:GetObservedName(objective.id))
     end

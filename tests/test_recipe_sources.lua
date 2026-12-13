@@ -19,10 +19,7 @@ for _,side in ipairs({"Alliance","Horde"}) do
             all[id]=true
             known=known+1
         else
-            assert(rows.hint and rows.hint~="" and not rows.filtered,id)
-            if record.itemID and not rows.otherFaction then
-                assert(rows.item and rows.item~="" and not rows.item:find("Item #",1,true),id)
-            end
+            assert(rows.otherFaction and rows.hint and rows.hint~="" and not rows.filtered,id)
         end
         for _,row in ipairs(rows) do
             assert(row.confirmed and not row.reference and row.label~="" and row.name~="" and not row.name:match("^#"),id)
@@ -45,7 +42,7 @@ for _,side in ipairs({"Alliance","Horde"}) do
         end
         if position then mapped=mapped+1 end
     end
-    assert(total==2228 and known>=(side=="Horde" and 1957 or 1958) and mapped>=1363)
+    assert(total==1981 and known==(side=="Horde" and 1957 or 1958) and mapped>=1363)
     print("Recipe sources",side,total,known,mapped)
     local trader=p:GetRecipeSources(1251749)
     assert(#trader==1 and trader[1].sourceID==(side=="Horde" and 248196 or 256729))
@@ -55,7 +52,18 @@ for _,side in ipairs({"Alliance","Horde"}) do
 end
 local known=0
 for id in pairs(all) do known=known+1 end
-assert(known>=1981)
+assert(known==1981)
+for id in pairs(p.data.recipes) do
+    assert(all[id], "Missing verified Forever source on both factions: "..id)
+    assert(p.data.recipeIcons[id] and p.data.recipeCategories[id])
+end
+for id in pairs(p.data.recipeCategories) do assert(p.data.recipes[id],id) end
+-- Old scrolls, client-only spells and item-only names must not enter any index.
+for _,id in ipairs({12068,1293559,1252992,22967,11452,16965,2671,1253005}) do
+    assert(not p.data.recipes[id] and not p.data.recipeIcons[id] and not p.data.recipeCategories[id])
+    assert(#p:GetRecipeSources(id)==0 and not p:RecipeMethod(id))
+end
+for _,id in ipairs({254683,274277,251748}) do assert(#p:GetRecipesForItem(id)==0) end
 for id in pairs(p.data.recipeIcons) do assert(p.data.recipes[id],id) end
 -- Reject seasonal recipes across professions, both uses of the same seasonal
 -- suit, two item-use spells and two recipes outside the seasonal tree.
@@ -69,11 +77,12 @@ for _,spell in ipairs({3969,19830,428424,435841,435848,1219579,1294289}) do
     assert(p.data.recipes[spell] and p.data.recipeIcons[spell],spell)
 end
 -- Old account snapshots cannot put a removed recipe back in the cooldown list.
-local previous={[461692]={name="Old recipe",professionID=197,readyAt=1},
+local previous={[1293559]={name="Unconfirmed recipe",professionID=171,readyAt=1},
+                [461692]={name="Old recipe",professionID=197,readyAt=1},
                 [18560]={name="Mooncloth",professionID=197,readyAt=1}}
 PahnsCodexDB.characters.Old={professionCooldowns={name="Old",recipes=previous}}
 local timers=PC.ProfessionCooldowns:List()
-assert(#timers==1 and timers[1].name=="Mooncloth" and previous[461692])
+assert(#timers==1 and timers[1].name=="Mooncloth" and previous[461692] and previous[1293559])
 PahnsCodexDB.characters.Old=nil
 local water=p:GetRecipesForItem(288206)[1]
 assert(water.id==11447 and water.craftedItemID==8827 and water.requiredSkill==180)
@@ -100,21 +109,27 @@ end
 
 -- Recorded vendors are character-specific, and products are not learning items.
 local records=PC.Sources.store.records
-local record=p.data.recipes[12068]
+local record={id=999888,professionID=197,itemID=999881,craftedItemID=999882,sources={}}
+p.data.recipes[record.id]=record
 local visit={kind="vendor",id="vendor:999999:1434",npcID=999999,mapID=1434,
     label="Visited vendor",x=.42,y=.56,offers={}}
 records[visit.id]=visit
 PC.db.observeSources=true
 visit.offers["item:"..record.craftedItemID]={itemID=record.craftedItemID}
-assert(#p:GetRecipeSources(12068)==0)
+assert(#p:GetRecipeSources(record.id)==0)
 visit.offers["item:"..record.itemID]={itemID=record.itemID}
-local observed=p:GetRecipeSources(12068)
+local observed=p:GetRecipeSources(record.id)
 assert(#observed==1 and observed[1].npcID==visit.npcID and observed[1].approximate)
 PC.db.showVendorSources=false
-assert(#p:GetRecipeSources(12068)==0 and p:GetRecipeSources(12068).filtered)
+assert(#p:GetRecipeSources(record.id)==0 and p:GetRecipeSources(record.id).filtered)
 PC.db.showVendorSources=true
 PC.db.observeSources=false
-assert(#p:GetRecipeSources(12068)==0)
+assert(#p:GetRecipeSources(record.id)==0)
+p.data.recipes[record.id]=nil
+visit.offers["item:254683"]={itemID=254683}
+PC.db.observeSources=true
+assert(#p:GetRecipeSources(12068)==0 and #p:GetRecipesForItem(254683)==0)
+PC.db.observeSources=false
 records[visit.id]=nil
 
 PC:Open();PC.UI:SetTab("recipes");flush()
@@ -140,5 +155,5 @@ ui:Act("remove")
 assert(ui.tab=="recipes")
 local german=setup(nil,{id=11,token="DRUID"},"deDE")
 assert(german.Professions:GetRecipeSources(11447)[1].label=="Angeln: Zone 2482")
-assert(german.Professions:GetRecipeSources(12068).item=="Muster: Sturmstoffweste")
+assert(#german.Professions:GetRecipeSources(12068)==0)
 assert(german.Professions:GetRecipeSources(3275)[1].label=="Mit dem Beruf erlernt")

@@ -1,5 +1,5 @@
 local _, PC = ...
-if PC.locale ~= "esES" and PC.locale ~= "esMX" then return end
+if PC.catalogLocale ~= "esES" then return end
 local L = PC.LocaleStrings
 
 L[" · Skill "] = " · Habilidad "
@@ -110,7 +110,6 @@ L["Follow my dungeon floor"] = "Seguir mi planta de mazmorra"
 L["Forest and Grassland"] = "Bosques y praderas"
 L["From skill %d"] = "Desde habilidad %d"
 L["Gap"] = "Margen"
-L["General"] = "General"
 L["Half as many hits"] = "La mitad de golpes necesarios"
 L["Haunted"] = "Zonas encantadas"
 L["Health regeneration"] = "Regeneración de salud"

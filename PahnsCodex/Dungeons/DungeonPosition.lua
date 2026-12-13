@@ -31,13 +31,6 @@ local function Atan2(y, x)
     return 0
 end
 
-function Position:ReadLocale()
-    if self.locale then return end
-    -- Match room names in the client language.
-    local ok, locale = Read(GetLocale)
-    self.locale = ok and Text(locale) or "enUS"
-end
-
 function Position:Projection(floorID)
     local floor = ID(floorID) and self.data and self.data.floors[floorID]
     if not Table(floor) then return end
@@ -135,7 +128,7 @@ function Position:FindRoomFloor(candidates,subzone,knownFloor)
     for _, dungeon in ipairs(candidates) do
         for _, room in ipairs(dungeon.rooms or {}) do
             local names = room.names or {}
-            local name = names[self.locale] or names.enUS or room.name
+            local name = names[PC.catalogLocale] or names.enUS or room.name
             if name ~= subzone and room.areaID and C_Map and type(C_Map.GetAreaInfo) == "function" then
                 local got, nativeName = Read(C_Map.GetAreaInfo, room.areaID)
                 if got and Text(nativeName) then name = nativeName end
@@ -205,7 +198,6 @@ end
 -- unavailable. It is safe to reuse this exact sample during one display update.
 function Position:Locate()
     if not Enabled(true) then return nil, T("Player display is disabled.") end
-    self:ReadLocale()
     local ok, instanceName, instanceType, _, _, _, _, _, instanceID = Read(GetInstanceInfo)
     if not ok or (Text(instanceType) ~= "party" and Text(instanceType) ~= "raid" and Text(instanceType) ~= "scenario")
         or not ID(instanceID) then
@@ -337,7 +329,6 @@ end
 
 function Position:GetNativePlacement(floorID)
     if not Enabled() then return nil, T("Dungeons are disabled.") end
-    self:ReadLocale()
     if not ID(floorID) then return nil end
     local cached = self.geometry[floorID]
     if cached then return cached.value, cached.reason end

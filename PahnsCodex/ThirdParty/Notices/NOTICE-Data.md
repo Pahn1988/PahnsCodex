@@ -5,9 +5,7 @@ The original license texts are in `../Licenses/`. None of the upstream
 addons, communication modules, purchase actions, version checkers or UI code is
 required or loaded by PahnsCodex.
 
-## Forever recipe item names and icons
-
-The 27 catalog entries with empty spell names use their original teaching items in `Data/RecipeItems.lua`. English and German item names and icon file IDs come from the WoW Forever 1.60.1.71309 client. Other languages use the item name supplied by the running client. These display values do not supply acquisition locations or change recipe knowledge. [ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71309) · [Item](https://wago.tools/db2/Item?build=1.60.1.71309)
+## Forever recipe icons
 
 `Data/RecipeIcons.lua` records client texture IDs for the recipe list. Products use their item icon or the icon of their default appearance. Recipes without a product use their spell or teaching item icon. To regenerate the table, run `python tools/import_recipe_icons.py <csv-directory>` with the four 1.60.1.71346 exports. [Item](https://wago.tools/db2/Item?build=1.60.1.71346) · [ItemModifiedAppearance](https://wago.tools/db2/ItemModifiedAppearance?build=1.60.1.71346) · [ItemAppearance](https://wago.tools/db2/ItemAppearance?build=1.60.1.71346) · [SpellMisc](https://wago.tools/db2/SpellMisc?build=1.60.1.71346)
 
@@ -21,8 +19,9 @@ The 27 catalog entries with empty spell names use their original teaching items 
 - Imported: Forever `_core` recipe records, real teaching item links,
   acquisition methods, source IDs/names, vendor costs/factions, borrowed-field
   markers, and enUS/deDE recipe names.
-- The raw snapshot contains 2,516 distinct craft spell IDs. The packaged
-  catalog retains 2,226 of them after checking Forever profession membership.
+- The snapshot contains 2,516 distinct craft spell IDs. Of the 2,226 matching
+  the Forever profession trees and rank books, 1,979 have a confirmed learning
+  method. Two further client recipes bring the total to 1,981.
 - Recipe facts come from the Forever client, build `1.60.1.70938`, exported by
   the upstream author through wago.tools. These are a pinned snapshot, not an
   assertion that no later hotfix or newly discovered recipe exists.
@@ -152,7 +151,7 @@ Class training rows can show the documented base copper cost from the pinned For
 
 The profession importer uses the [SkillLineAbility](https://wago.tools/db2/SkillLineAbility?build=1.60.1.71346) and [TradeSkillCategory](https://wago.tools/db2/TradeSkillCategory?build=1.60.1.71346) exports for build 1.60.1.71346. Pass the directory containing both CSVs with `--client-tables`. The reviewed export hashes are in `tools/recipe_additions.json`. Each recipe must belong to its own profession under one of the twelve regular roots (2424–2435). Three uncategorized rank books remain linked to the rank guide. The two Dragonling item uses and the uncategorized obsidian smelt have no matching recipe category. The actual Dragonling crafts use spells 3969 and 19830.
 
-Two other spells sit under regular categories but lack a current Forever counterpart. The [Shredder Autosalvage Unit](https://www.wowhead.com/forever/spell=424641/shredder-autosalvage-unit) has only a seasonal record and [Dense Runecloth Bandage](https://www.wowhead.com/forever/spell=470349/dense-runecloth-bandage) is flagged out of game. Both are excluded. The catalog retains recipes with an unknown acquisition method if they otherwise match the Forever profession data.
+Two other spells sit under regular categories but lack a current Forever counterpart. The [Shredder Autosalvage Unit](https://www.wowhead.com/forever/spell=424641/shredder-autosalvage-unit) has only a seasonal record and [Dense Runecloth Bandage](https://www.wowhead.com/forever/spell=470349/dense-runecloth-bandage) is flagged out of game. Both are excluded. The importer applies the Forever source supplements before selecting recipes. It retains a recipe with a confirmed source for either faction, a verified drop or fishing area, automatic learning, or a confirmed craft that produces its teaching item. A client category, a teaching item or a historical source alone is insufficient. This excludes 247 records from the current snapshot without classifying them as permanently unavailable.
 
 Run `python tools/import_recipe_categories.py <csv-directory>` to regenerate the category labels and faction restrictions for this catalog. Use the same build’s `SkillLineAbility.csv`, `TradeSkillCategory.csv` and `TradeSkillCategory-<locale>.csv` for deDE, esES, frFR, itIT, koKR, ptBR, ruRU, zhCN and zhTW. The three rank books use the localized profession rank heading.
 

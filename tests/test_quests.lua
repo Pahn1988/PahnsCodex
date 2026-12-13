@@ -539,7 +539,7 @@ end
 do
     local PC, state, rows, watched, events, timers = setup()
     addCatalog(PC)
-    GetLocale = function() return "deDE" end
+    PC.locale = "deDE"
     PC.Quests:InitializeNameCache()
     PC.Data.Quests[100].objectives = {
         { type = "monster", id = 1, label = "Timber Wolf", count = 3,
@@ -597,7 +597,7 @@ do
     equal(count, 512, "localized observed-name cache is bounded")
     equal(PC.Quests:GetObservedName(1), nil, "oldest cached NPC removed")
     equal(PC.Quests:GetObservedName(600), "Observed creature", "most recent cached NPC kept")
-    GetLocale = function() return "deDE" end
+    PC.locale = "deDE"
     PC.Quests:InitializeNameCache()
     equal(PC.Quests:GetObservedName(600), nil, "other-locale cache is not used for matching")
     tests = tests + 1

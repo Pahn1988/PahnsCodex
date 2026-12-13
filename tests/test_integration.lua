@@ -138,7 +138,10 @@ local function setup(saved,playerClass,clientLocale,playerGUID)
     UnitFactionGroup = function() return "Alliance" end
     UnitExists = function() return false end
     UnitIsFriend = function() return false end
-    GetLocale = function() return clientLocale or "enUS" end
+    GetLocale = function()
+        state.localeReads = (state.localeReads or 0) + 1
+        return clientLocale or "enUS"
+    end
     GetBuildInfo = function() return "1.60.1", "test", "2026-11-27", 16001 end
     issecretvalue = function(value) return value == SECRET end
     geterrorhandler = function() return function(err) state.errors[#state.errors + 1] = err end end
@@ -1795,7 +1798,7 @@ do
     for id,record in pairs(p.data.recipes) do if p:OwnProfession(record) and p:GetKnown(id)~=true then missing=missing+1 end end
     for _,mode in ipairs({"missing","all"}) do
         ui:SetRecipeMode(mode);flush()
-        equal(#ui.entries,mode=="all" and 2227 or missing,"recipe rows respect the known filter in every profession")
+        equal(#ui.entries,mode=="all" and 1980 or missing,"recipe rows respect the known filter in every profession")
         local display=PC.RecipeList.display
         local seen,count={},0
         for start=1,#display,7 do
@@ -1812,11 +1815,7 @@ do
                     check(type(icon)=="number" and icon>0 and icon~=136235 and icon~=134400,"every recipe has specific artwork")
                     check(row.icon:IsShown(),"recipe artwork is visible before item and spell data load")
                     equal(row.icon.texture,icon,"the bound row displays that recipe's verified texture")
-                    local item=p.data.recipeItems[entry.itemID]
-                    if item then
-                        equal(row.label.text,item.enUS,"teaching item supplies its name")
-                        equal(row.icon.texture,item.icon,"teaching item supplies its actual icon")
-                    end
+                    check(not entry.name:find("^Spell %d+$"),"every remaining recipe has a name")
                 end
             end
         end
@@ -1852,29 +1851,24 @@ do
 end
 
 do
-    local PC,_,event,flush=setup(nil,nil,"frFR")
+    local PC,state,event,flush=setup(nil,nil,"frFR")
     local p,ui=PC.Professions,PC.UI
-    local recipe=p.data.recipes[1252992]
-    local itemID=recipe.itemID
-    local localized,requests=nil,0
-    C_Item={GetItemNameByID=function(id)if id==itemID then return localized end end,
-        RequestLoadItemDataByID=function(id)if id==itemID then requests=requests+1 end end}
-    C_SkillInfo.GetSkillLineInfoByID=function(id)
-        if id==197 then return {skillID=id,rank=285,name="Couture"} end
-    end
-    p:RefreshProfessions()
+    local requests=0
+    C_Item={RequestLoadItemDataByID=function() requests=requests+1 end}
+    C_Spell={GetSpellInfo=function(id) if id==11447 then return {name="Recette localisée"} end end}
+    for _,id in ipairs(PC.professionIDs) do p.own[id]=300 end
+    PC.db.recipeDisplayMode="all";p:Changed()
     PC:Open();ui:SetTab("recipes");flush()
-    equal(p:GetName(recipe),"Pattern: Slimetender's Adaptive Bracers","readable while item data loads")
-    equal(requests,1,"only one pending request for a missing localized name")
-    event("ITEM_DATA_LOAD_RESULT",itemID,true);flush()
-    equal(requests,1,"a response without a name does not loop or rebuild the list")
-    localized="Patron localisé"
-    event("ITEM_DATA_LOAD_RESULT",itemID,true);flush()
-    ui.search:SetText(localized);ui:Refresh()
-    equal(#ui.entries,1,"new localized name is searchable through the recipe tab")
-    equal(ui.rows[1].label.text,localized,"a late item name refreshes the cached recipe list")
+    ui.search:SetText("Recette localisée");ui:Refresh()
+    equal(#ui.entries,1,"localized client names are searchable")
+    equal(ui.entries[1].id,11447,"localized lookup retains the verified spell")
+    event("ITEM_DATA_LOAD_RESULT",251748,true);flush()
+    ui.search:SetText("Adaptive Bracers");ui:Refresh()
+    equal(#ui.entries,0,"client-only patterns never reappear after an item update")
+    equal(requests,0,"the list never requests excluded teaching item names")
     local de=setup(nil,nil,"deDE")
-    equal(de.Professions:GetName(de.ProfessionData.recipes[1252992]),"Muster: Adaptive Armschienen des Schleimhüters","German item name works from a cold cache")
+    equal(de.Professions:GetName(de.ProfessionData.recipes[11447]),"Trunk des Wasserwandelns","verified recipes retain German names")
+    equal(#state.errors,0,"localized recipe filters stay error-free")
     scenarios=scenarios+1
 end
 

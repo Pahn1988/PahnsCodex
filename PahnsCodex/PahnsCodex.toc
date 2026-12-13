@@ -23,7 +23,6 @@ Core/Portraits.lua
 Quests/QuestPoints.lua
 Data/Quests.lua
 Data/Professions.lua
-Data/RecipeItems.lua
 Data/RecipeIcons.lua
 Data/Wowhead.lua
 Data/ZoneSources.lua

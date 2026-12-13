@@ -46,6 +46,9 @@ class WowheadSupplement(unittest.TestCase):
         point_sets=facts['npc-255770']['maps']['16591']
         self.assertEqual(point_sets[0]['uiMapId'],2548)
         self.assertGreater(len(point_sets[0]['coords']),20)
+        for spell in (2671,7636,8366,8368,8778,9942):
+            self.assertIn(f'spell-{spell}',facts)
+            self.assertNotIn(f'spell-{spell}',catalog['pages'])
         self.assertFalse(catalog['verifiedInClient'])
         self.assertFalse(catalog['complete'])
 

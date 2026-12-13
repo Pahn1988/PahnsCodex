@@ -45,7 +45,7 @@ On a square minimap, quest area shading is hidden by default. To bring it back, 
 
 **Source** shows how to learn the recipe at a glance. A **+** means more than one type of source is available. A dash in that column means there is no confirmed source for your faction with the current filters. A dash under **Skill** means the requirement is unknown.
 
-If the source is unknown, the tooltip shows the teaching item when available. With source recording enabled, a vendor you visited can fill a gap when they sold that exact item.
+The list includes recipes with a confirmed way to learn them in WoW Forever. Some sources are specific to one faction. A vendor visit can add a location for a listed recipe when the vendor sells the exact teaching item.
 
 Choose **Profession ranks** in the **Recipes** tab to find the trainer for your next rank. You’ll find **Missing spells** in the **Trainers** tab. Some spells are quest rewards.
 

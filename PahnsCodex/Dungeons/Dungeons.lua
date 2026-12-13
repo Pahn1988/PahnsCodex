@@ -850,7 +850,6 @@ function Dungeons:GetCurrentWing()
     -- Reuse its static room lookup without requesting player coordinates.
     local controller=PC.DungeonPosition
     if controller and controller.FindRoomFloor then
-        controller:ReadLocale()
         local id,floorID=controller:FindRoomFloor(candidates,controller:RoomName())
         local dungeon=id and self:Get(id)
         for index,value in ipairs(dungeon and dungeon.floorIDs or {})do

@@ -267,21 +267,6 @@ function Professions:GetName(record)
     local info = self:IsEnabled() and C_Spell and publicTable(call(C_Spell.GetSpellInfo,record.id))
     name = clean(info and info.name)
     if name ~= "" then return name end
-    local item = self.data and self.data.recipeItems and self.data.recipeItems[record.itemID]
-    if item then
-        local localized = item[locale == "enGB" and "enUS" or locale]
-        if localized then return localized end
-        name = TeachingItemName(record.itemID)
-        if name ~= "" then return name end
-        if C_Item and type(C_Item.RequestLoadItemDataByID) == "function" then
-            self.pendingRecipeItems = self.pendingRecipeItems or {}
-            if not self.pendingRecipeItems[record.itemID] then
-                self.pendingRecipeItems[record.itemID] = true
-                call(C_Item.RequestLoadItemDataByID, record.itemID)
-            end
-        end
-        return item.enUS
-    end
     return clean(record.names and record.names.enUS, T("Spell ") .. record.id)
 end
 
@@ -594,8 +579,7 @@ function Professions:GetRecipeSources(spell)
             rows.hint=T("No confirmed Forever source.")
             if record.itemID then
                 local item=TeachingItemName(record.itemID)
-                local saved=self.data.recipeItems and self.data.recipeItems[record.itemID]
-                rows.item=item~="" and item or record.teachingItemName or saved and (saved[PC.locale] or saved.enUS) or T("Item #")..record.itemID
+                rows.item=item~="" and item or T("Item #")..record.itemID
             end
         end
     end
@@ -613,11 +597,10 @@ function Professions:List(includeSources)
             local known=self:GetKnown(spell)
             -- The recipe list needs names and learned state. Expand locations
             -- only for callers that actually display or choose those sources.
-            local item = self.data.recipeItems and self.data.recipeItems[record.itemID]
             local required=not (record.borrowed and record.borrowed.requiredSkill or record.requiredSkillProvenance and record.requiredSkillProvenance.reference) and record.requiredSkill or nil
             local row={id=spell,name=self:GetName(record),professionID=professionID,professionName=self:GetProfessionName(professionID),
                 category=self.data.recipeCategories and self.data.recipeCategories[spell],skillRequired=required,requiredSkill=required,
-                known=known,itemID=record.itemID,craftedItemID=record.craftedItemID,itemIcon=item and item.icon,
+                known=known,itemID=record.itemID,craftedItemID=record.craftedItemID,
                 requiredLevel=record.requiredLevel,details=skillDetails}
             if includeSources~=false then
                 row.sources=self:GetRecipeSources(spell)
@@ -1138,17 +1121,6 @@ function Professions:Initialize()
         if integer(spell) and spells and spells[spell] then
             self.checkedTrainerHistory = nil
             trainingChanged()
-        end
-    end)
-    PC:RegisterEvent("ITEM_DATA_LOAD_RESULT", function(_, itemID, success)
-        if integer(itemID) and self.pendingRecipeItems and self.pendingRecipeItems[itemID] then
-            if isTrue(success) and TeachingItemName(itemID) ~= "" then
-                self.pendingRecipeItems[itemID] = nil
-                self.listCache = nil
-                PC:Fire("PROFESSION_CATALOG_CHANGED")
-            elseif isFalse(success) then
-                self.pendingRecipeItems[itemID] = nil
-            end
         end
     end)
     PC:RegisterCallback("SOURCES_CHANGED",function() self.trainingRows=nil;self:ScanObservedKnowledge() end)

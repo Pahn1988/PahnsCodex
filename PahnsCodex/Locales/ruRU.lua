@@ -1,5 +1,5 @@
 local _, PC = ...
-if PC.locale ~= "ruRU" then return end
+if PC.catalogLocale ~= "ruRU" then return end
 local L = PC.LocaleStrings
 
 L["  (level %d–%d)"] = "  (уровень %d–%d)"

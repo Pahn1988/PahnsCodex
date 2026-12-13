@@ -12,7 +12,7 @@ addon = ROOT / 'PahnsCodex'
 toc = addon / 'PahnsCodex.toc'
 manifest = [line.strip() for line in toc.read_text().splitlines()
             if line.strip() and not line.startswith('#')]
-if len(manifest) != len(set(manifest)):
+if len(manifest) != len({entry.replace('\\','/').casefold() for entry in manifest}):
     raise SystemExit('Duplicate manifest entries')
 for entry in manifest:
     path = (addon / entry.replace('\\', '/')).resolve()
@@ -31,7 +31,10 @@ loaded_lua = {entry.replace('\\', '/') for entry in manifest if entry.lower().en
 for path in addon.rglob('*.xml'):
     for element in ET.parse(path).iter():
         if element.tag.rsplit('}', 1)[-1] == 'Script' and element.get('file'):
-            loaded_lua.add((path.parent / element.get('file').replace('\\', '/')).relative_to(addon).as_posix())
+            script = (path.parent / element.get('file').replace('\\', '/')).resolve().relative_to(addon).as_posix()
+            if script.casefold() in {entry.casefold() for entry in loaded_lua}:
+                raise SystemExit(f'Duplicate script in manifest/XML: {script}')
+            loaded_lua.add(script)
 unloaded = [path.relative_to(addon).as_posix() for path in lua_paths
             if path.relative_to(addon).as_posix() not in loaded_lua]
 if unloaded:

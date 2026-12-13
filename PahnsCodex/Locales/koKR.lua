@@ -1,5 +1,5 @@
 local _, PC = ...
-if PC.locale ~= "koKR" then return end
+if PC.catalogLocale ~= "koKR" then return end
 local L = PC.LocaleStrings
 
 L[" · Skill "] = " · 숙련도 "

@@ -141,7 +141,7 @@ do
     equal(location.floorID, nil, "multi-floor room and overlapping XY do not guess an active floor")
     equal(PC.DungeonPosition:GetPlayer("one", 101, location), nil, "manually displayed floor is not proof of actual floor")
     state.subzone, state.locale = "Obere Halle", "deDE"
-    PC.DungeonPosition.locale = nil
+    assert(loadfile("PahnsCodex/Core/Localization.lua"))("PahnsCodex",PC)
     location = assert(PC.DungeonPosition:Locate())
     equal(location.floorID, 102, "exact localized single-floor room resolves floor")
     equal(location.floorEvidence, "subzone", "room evidence is retained")

@@ -296,6 +296,13 @@ def build(source=None):
     quests=own_table(ROOT/'PahnsCodex/Data/Quests.lua','PC.Data.Quests')
     professions=own_table(ROOT/'PahnsCodex/Data/Professions.lua','PC.ProfessionData')
     areas=own_table(ROOT/'PahnsCodex/Data/Quests.lua','PC.Data.Areas')
+    # Keep the reviewed snapshot intact, but omit pages for recipes no
+    # longer in the install. Remaining pages still pass all identity checks.
+    omitted={key for key,page in facts.items() if page['kind']=='spell'
+             and page['id'] not in professions['recipes']}
+    for key in omitted:
+        del facts[key]
+        del manifest['pages'][key]
     supplement,skipped=compile_facts(facts,manifest,quests,professions,areas)
     catalog={'retrievedDate':manifest['retrievedDate'],'source':'Wowhead Forever','dataEnvironment':16,'factsSHA256':manifest['factsSHA256'],
         'reference':True,'verifiedInClient':False,'complete':False,'pages':manifest['pages'],'skippedMapFrames':skipped,

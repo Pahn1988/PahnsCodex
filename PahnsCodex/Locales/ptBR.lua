@@ -1,5 +1,5 @@
 local _, PC = ...
-if PC.locale ~= "ptBR" then return end
+if PC.catalogLocale ~= "ptBR" then return end
 local L = PC.LocaleStrings
 
 L[" · Skill "] = " · Perícia "
@@ -126,7 +126,6 @@ L["Infotext"] = "Texto informativo"
 L["Inn"] = "Estalagem"
 L["Inns"] = "Estalagens"
 L["Inscription"] = "Escrivania"
-L["Item "] = "Item "
 L["Item bonuses"] = "Bônus de itens"
 L["Jewelcrafting"] = "Joalheria"
 L["Journeyman"] = "Profissional"

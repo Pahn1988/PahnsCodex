@@ -11,6 +11,8 @@ if type(GetLocale) == "function" then
     if ok and public and type(value) == "string" and supported[value] then locale = value end
 end
 PC.locale = locale
+-- Share published translations, but keep the exact client locale for saved names.
+PC.catalogLocale = locale == "esMX" and "esES" or locale == "enGB" and "enUS" or locale
 PC.LocaleStrings = {}
 
 function PC.Translate(text)

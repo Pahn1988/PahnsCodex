@@ -45,6 +45,14 @@ for locale,label in pairs(expected)do
     event('PLAYER_ENTERING_WORLD');event('PLAYER_ENTERING_WORLD');flush()
     check(PC.UI.commandHint:IsShown() and received:find(PC.Translate(notice),1,true),'world entry shows the hint in '..locale)
     eq(state.chat,1,'the login hint prints once')
+    if locale=="esMX" or locale=="esES" then
+        local dungeon=PC.DungeonData.dungeons[1]
+        local room=dungeon.rooms[1]
+        local id,floor=PC.DungeonPosition:FindRoomFloor({dungeon},assert(room.names.esES))
+        eq(id,dungeon.id,"Spanish room name resolves in both regions")
+        eq(floor,room.floorIDs[1],"Spanish room floor resolves in both regions")
+    end
+    eq(state.localeReads,1,'client locale queried once during load and browsing')
     eq(#state.errors,0,'real callbacks remain error-free')
 end
 -- Unsupported and restricted locale values cannot index or mutate native state.
