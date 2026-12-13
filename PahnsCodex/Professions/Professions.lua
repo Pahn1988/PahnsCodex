@@ -11,6 +11,7 @@ local L = {
     reference = T("Classic reference; not confirmed on Forever."), captured = T("Source observed on Forever; not current stock."),
     approximate = T("Approximate location from an NPC encounter."), spawn = T("One recorded spawn on this map."),
     trainer = T("Trainer"), vendor = T("Vendor"), quest = T("Quest reward"), container = T("Container"), drop = T("Drop"),
+    object = T("Object"), worldDrop = T("World drop"),
     noPosition = T("No confirmed map position"), requires = T("Requires %s %d"),
     learnable = T("Learnable at the currently open trainer"), unavailable = T("Not yet learnable at the currently open trainer"),
     more = T("%d more recipes"),
@@ -227,6 +228,10 @@ function Professions:BuildRecipeIndexes()
             local rows=self.recipeItemIndex[record.itemID] or {}
             rows[#rows+1]=record;self.recipeItemIndex[record.itemID]=rows
         end
+        if record.alternateItemID then
+            local rows=self.recipeItemIndex[record.alternateItemID] or {}
+            rows[#rows+1]=record;self.recipeItemIndex[record.alternateItemID]=rows
+        end
         local seen={}
         for _,ref in ipairs(record.sources or {}) do
             if (ref.kind=="vendor" or ref.kind=="trainer") and integer(ref.sourceID) and not seen[ref.sourceID] then
@@ -417,24 +422,29 @@ function Professions:FormatCost(parts)
     return table.concat(values,", ")
 end
 
-function Professions:SourceRows(record,mapID,kind)
+function Professions:SourceRows(record,mapID,kind,passive)
     local rows = {}
     if not self:IsEnabled() then return rows end
     local professionID=self:OwnProfession(record)
     for _,ref in ipairs(record.sources or {}) do
-        local source = self.data.sources[sourceKey(ref.kind,ref.sourceID)]
-        local allowed = true
-        if source and source.faction and self.faction and source.faction ~= self.faction then allowed = false end
-        if allowed and (not kind or ref.kind==kind) and PC:IsSourceEnabled(ref.kind) and ref.confirmed==true then
+        -- Rank pins and current offers already handle passive trainer visibility.
+        local match=ref.confirmed==true and (not kind or ref.kind==kind)
+            and not (passive and ref.kind=="trainer" and ref.sourceVerified)
+        local source=match and self.data.sources[sourceKey(ref.kind,ref.sourceID)]
+        local quest=match and ref.kind=="quest" and PC.Data and PC.Data.Quests and PC.Data.Quests[ref.sourceID]
+        local faction=quest and quest.requiredFaction or source and source.faction
+        if match and faction and self.faction and faction~=self.faction then
+            rows.otherFaction=true
+        elseif match and not PC:IsSourceEnabled(ref.kind) then
+            rows.filtered=true
+        elseif match and (not passive or quest or source and source.locations and #source.locations>0) then
             local name = source and source.name
-            if ref.kind == "quest" then
-                local quest=PC.Data and PC.Data.Quests and PC.Data.Quests[ref.sourceID]
-                name=C_QuestLog and text(call(C_QuestLog.GetTitleForQuestID,ref.sourceID)) or quest and (quest.title or quest.name) or name
-            elseif ref.kind == "container" then name=C_Item and text(call(C_Item.GetItemNameByID,ref.sourceID)) or name end
             local locations = source and source.locations or {}
-            if ref.kind == "quest" then
-                local quest=PC.Data and PC.Data.Quests and PC.Data.Quests[ref.sourceID]
+            if ref.kind=="quest" then
+                name=C_QuestLog and text(call(C_QuestLog.GetTitleForQuestID,ref.sourceID)) or quest and (quest.title or quest.name) or name
                 if quest then locations=#(quest.ends or {})>0 and quest.ends or quest.starts or locations end
+            elseif ref.kind=="container" then
+                name=C_Item and text(call(C_Item.GetItemNameByID,ref.sourceID)) or name
             end
             local npcID=(ref.kind=="vendor" or ref.kind=="trainer" or ref.kind=="drop") and ref.sourceID or nil
             local availability=PC.Availability
@@ -446,12 +456,14 @@ function Professions:SourceRows(record,mapID,kind)
                 if ref.kind=="quest" and PC.GetQuestPoint then point=PC:GetQuestPoint(point) end
                 if not mapID or point and point.mapID==mapID and self:CanMarkOffer(ref.kind,professionID,record) then
                     local details = {ref.sourceVerified and T("Published Forever source; not current stock.") or L.captured}
+                    local dungeon
                     if source and text(source.dungeonID) and PC.Dungeons and PC.Dungeons.GetName then
-                        local dungeon=PC.Dungeons:GetName(source.dungeonID)
+                        dungeon=PC.Dungeons:GetName(source.dungeonID)
                         if text(dungeon) and dungeon~="" then details[#details+1]=dungeon end
                     end
-                    local quest=source and integer(source.requiredQuest) and PC.Data and PC.Data.Quests and PC.Data.Quests[source.requiredQuest]
-                    if quest and text(quest.name) then details[#details+1]=T("Requires: %s"):format(quest.name) end
+                    local prerequisite=source and integer(source.requiredQuest) and PC.Data and PC.Data.Quests and PC.Data.Quests[source.requiredQuest]
+                    local requirement=prerequisite and text(prerequisite.name) and T("Requires: %s"):format(prerequisite.name)
+                    if requirement then details[#details+1]=requirement end
                     if seasonal then details[#details+1]=seasonal end
                     if ref.cost then details[#details+1]=L.cost..": "..self:FormatCost(ref.cost) end
                     if source and source.approximate then details[#details+1] = L.approximate
@@ -466,6 +478,7 @@ function Professions:SourceRows(record,mapID,kind)
                     local row = {id=record.id .. ":" .. ref.kind .. ":" .. ref.sourceID .. ":" .. (point and point.mapID or 0),
                         label=(L[ref.kind] or ref.kind) .. ": " .. clean(name, "#" .. ref.sourceID), name=clean(name,"#" .. ref.sourceID),
                         kind=ref.kind, sourceID=ref.sourceID, npcID=npcID,
+                        dungeon=dungeon, zoneMapID=source and source.zoneMapID, requirement=requirement, seasonal=seasonal,
                         details=details, borrowed=ref.borrowed, confirmed=ref.confirmed, cost=ref.cost,
                         approximate=source and source.approximate, reference=not ref.confirmed,
                         professionID=professionID,
@@ -480,9 +493,79 @@ function Professions:SourceRows(record,mapID,kind)
     return rows
 end
 
+-- A known way to learn a recipe does not always have a waypoint.
+local function addMethod(rows,kind,id,label)
+    rows[#rows+1]={id=id,kind=kind,label=label,name=label,confirmed=true}
+end
+
+local function addVisitedVendors(self,record,rows)
+    -- Only consult this character's visits on demand, by exact teaching item.
+    local visits=PC.Sources and PC.Sources.store and PC.Sources.store.records
+    if not visits or not enabled("observeSources") then return end
+    local key="item:"..record.itemID
+    local alternate=record.alternateItemID and "item:"..record.alternateItemID
+    for _,visit in pairs(visits) do
+        if visit.kind=="vendor" and visit.offers and (visit.offers[key] or alternate and visit.offers[alternate])
+            and (not PC.Availability or PC.Availability:IsAvailable(visit.npcID)) then
+            local npc=self.data.sources["npc:"..visit.npcID]
+            if npc and npc.faction and self.faction and self.faction~=npc.faction then
+                rows.otherFaction=true
+            elseif PC:IsSourceEnabled("vendor") then
+                rows[#rows+1]={id=visit.id,kind="vendor",sourceID=visit.npcID,npcID=visit.npcID,
+                    name=visit.label,label=L.vendor..": "..visit.label,mapID=visit.mapID,x=visit.x,y=visit.y,
+                    confirmed=true,approximate=true,details={L.captured,L.approximate}}
+            else
+                rows.filtered=true
+            end
+        end
+    end
+end
+
 function Professions:GetRecipeSources(spell)
     local record = integer(spell) and self.data.recipes[spell]
-    return record and self:SourceRows(record) or {}
+    if not record or not self:IsEnabled() then return {} end
+    local rows=self:SourceRows(record)
+    if #rows==0 and record.itemID then addVisitedVendors(self,record,rows) end
+    for _,row in ipairs(rows) do
+        local zone=row.zoneMapID or row.mapID
+        local area=row.dungeon or zone and PC.GetMapName and PC:GetMapName(zone)
+        if area and area~="" then row.summary=row.label.." · "..area end
+    end
+    if record.autoTaught then
+        addMethod(rows,"automatic",spell,L.auto)
+    elseif record.craftedBy then
+        local plan=self.data.recipes[record.craftedBy]
+        addMethod(rows,"crafted",plan.id,self:GetProfessionName(plan.professionID).." · "..self:GetName(plan))
+    end
+    if record.worldDrop or record.dropAreas then
+        if PC:IsSourceEnabled("drop") then
+            if record.worldDrop then
+                table.insert(rows,1,{id="world",kind="drop",label=L.worldDrop,name=L.worldDrop,confirmed=true})
+            end
+            for _,area in ipairs(record.dropAreas or {}) do
+                local name=integer(area) and PC:GetMapName(area) or PC.Dungeons:GetName(area)
+                addMethod(rows,"drop","area:"..area,L.drop..": "..name)
+            end
+        else
+            rows.filtered=true
+        end
+    end
+    if #rows==0 then
+        if rows.filtered then rows.hint=T("Sources hidden by filters.")
+        elseif rows.otherFaction then rows.hint=T("No known source for your faction.")
+        else
+            rows.hint=T("No confirmed Forever source.")
+            if record.seasonOfDiscovery then
+                rows.hint="Season of Discovery · "..rows.hint
+            end
+            if record.itemID then
+                local item=TeachingItemName(record.itemID)
+                local saved=self.data.recipeItems and self.data.recipeItems[record.itemID]
+                rows.item=item~="" and item or record.teachingItemName or saved and (saved[PC.locale] or saved.enUS) or T("Item #")..record.itemID
+            end
+        end
+    end
+    return rows
 end
 
 function Professions:List(includeSources)
@@ -495,7 +578,7 @@ function Professions:List(includeSources)
             local known=self:GetKnown(spell)
             -- The recipe list needs names and learned state. Expand locations
             -- only for callers that actually display or choose those sources.
-            local sources=includeSources~=false and self:SourceRows(record) or nil
+            local sources=includeSources~=false and self:GetRecipeSources(spell) or nil
             local item = self.data.recipeItems and self.data.recipeItems[record.itemID]
             rows[#rows+1]={id=spell,name=self:GetName(record),professionID=professionID,professionName=self:GetProfessionName(professionID),
                 skillRequired=not (record.borrowed and record.borrowed.requiredSkill or record.requiredSkillProvenance and record.requiredSkillProvenance.reference) and record.requiredSkill or nil,
@@ -518,7 +601,7 @@ function Professions:GetEntries(mapID)
     for spell,record in pairs(self.data.recipes) do
         if self:MatchesRecipe(record) and (not ranks or ranks:CanMarkSpell(spell)) then
             local known=self:GetKnown(spell)
-            for _,source in ipairs(self:SourceRows(record,mapID)) do
+            for _,source in ipairs(self:SourceRows(record,mapID,nil,true)) do
                 if source.mapID and (not mapID or source.mapID==mapID) then
                     local key=sourceKey(source.kind,source.sourceID) .. ":" .. source.mapID .. ":" .. source.kind
                     local entry=grouped[key]

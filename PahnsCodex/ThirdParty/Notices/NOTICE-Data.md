@@ -152,3 +152,15 @@ Class training rows can show the documented base copper cost from the pinned For
 ## Current-client recipe addition
 
 `tools/recipe_additions.json` records Centaur Hoofwarmers (spell 1294289), taught by item 274491 and creating item 274490. Skill-line membership, English/German names, the create-item effect, the teaching-item skill requirement (Leatherworking 165) and product icon 132539 were checked against build 1.60.1.71346. Exact CSV URLs and hashes are retained. The item/spell pair and Gorhak/Molkar vendor identities are independently matched to current MIT-licensed ATT Forever facts. This adds one recipe to the base catalogue; it does not turn every uncatalogued client ability into an obtainable recipe.
+
+## Forever recipe sources
+
+The additional relations in `Data/RecipeSources.lua` were reviewed on 13 December 2026.
+
+Data from [Efficient Games](https://efficient.games), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The [EG Link Forever data](https://github.com/JIVESCORP/eg-link-output-wowf/tree/43c4fad7a951768df74451aa78a1afc411db26d8/data/wowf) was filtered, combined across 1.60.1 builds through 71346, and converted into shared recipe references. Trainer services match recipe spells. Vendor offers, item rewards and loot observations match teaching items. Quest rewards also include direct and triggered learning spells. Loot observed only in a shared pool was excluded from individual creature matches. Creature names and sampled positions supplement existing map data. Recorded positions are approximate. Game content belongs to Blizzard Entertainment.
+
+The [AllTheThings Forever data](https://github.com/ATTWoWAddon/AllTheThings/tree/04c4527d3300b894cf1c71bce1e5c0d4c9b07c57/.contrib/.db/forever) supplies facts about trainer groups, professions, vendors, events, quests, objects, containers and drops. See the [MIT license](../Licenses/AllTheThings-LICENSE.txt). Inactive raid lists, commented stock and speculative event rewards were excluded. Sources for a whole region or instance have no artificial waypoint.
+
+Blizzard client data from [Wago Tools](https://wago.tools/db2/SkillLineAbility?build=1.60.1.71346), build 1.60.1.71346, was checked by spell and skill line. SkillLineAbility and TradeSkillCategory identify automatic learning and the Season of Discovery category. ItemXItemEffect, ItemEffect and SpellEffect distinguish teaching items from crafted products. ItemSparse supplies English and German fallback names. A teaching item alone does not establish a location. The same applies to historical references without independent Forever evidence.

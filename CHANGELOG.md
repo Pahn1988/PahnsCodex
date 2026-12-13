@@ -1,3 +1,13 @@
+**PahnsCodex 1.0.6**
+
+**Fixes:**
+
+\- Added missing recipe trainers, vendors, quests and drops for both factions.  
+\- Recipe tooltips now show world drops, dungeon sources and recipes learned with a profession, even without map coordinates.  
+\- Choose source now lists all known sources when a recipe has several. Map actions are available for locations with coordinates.  
+\- Fixed missing Horde vendors and filtered quest rewards by faction.  
+\- Recipes with no confirmed source now show the teaching item when known. A vendor you visited can fill in the missing source.  
+
 **PahnsCodex 1.0.5**
 
 **Fixes:**

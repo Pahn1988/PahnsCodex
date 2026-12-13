@@ -3070,5 +3070,35 @@
       "file": "PahnsCodex/Dungeons/DungeonLocator.lua",
       "line": 183
     }
+  ],
+  "Object": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 14
+    }
+  ],
+  "World drop": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 14
+    }
+  ],
+  "No confirmed Forever source.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 557
+    }
+  ],
+  "Sources hidden by filters.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 554
+    }
+  ],
+  "No known source for your faction.": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 555
+    }
   ]
 }

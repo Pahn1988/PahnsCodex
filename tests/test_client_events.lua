@@ -16,13 +16,15 @@ event("CRAFT_SHOW");check(P.craftOpen and P.tradeOpen)
 event("CRAFT_UPDATE");event("CRAFT_CLOSE");event("CRAFT_UPDATE");flush()
 check(not P.tradeOpen and not P.craftOpen)
 
-local getEntries=S.GetEntries
+-- Isolate recorded visits from the static profession trainer catalogue.
+local getEntries,list=S.GetEntries,P.List
+P.List=function()return {}end
 S.GetEntries=function()return {
     {kind="trainer",id="trainer:12",npcID=12},{kind="trainer",id="trainer:10",npcID=10},
     {kind="trainer",id="trainer:10",npcID=10}
 }end
 local rows=P:ListTrainers();check(#rows==2 and rows[1].npcID==10 and rows[2].npcID==12)
-S.GetEntries=getEntries
+S.GetEntries,P.List=getEntries,list
 
 local offers=P.GetNPCOffers
 P.GetNPCOffers=function(_,id)

@@ -208,6 +208,11 @@ function UI:ReturnFromSource()
     end
 end
 
+local function HasMapPosition(point)
+    return U.IsInteger(point.mapID) and point.mapID>0 and U.IsNumber(point.x) and U.IsNumber(point.y)
+        and point.x>=0 and point.x<=1 and point.y>=0 and point.y<=1
+end
+
 function UI:Act(action)
     if PC:IsCombat() then self:SetStatus(S.combat, true) return end
     if self.tab=="recipes" and self.recipeView=="cooldowns" then return end
@@ -225,6 +230,7 @@ function UI:Act(action)
             else ok, reason = PC.Quests:Track(entry.id) end
         end
     elseif self.tab == "points" then
+        if entry.sourceInfoOnly then return end
         if action == "show" then
             if entry.professionRankSource and PC.ProfessionRanks then ok,reason=PC.ProfessionRanks:ShowSource(entry)
             else ok,reason=self:ShowMap(entry.mapID,entry)end
@@ -248,10 +254,14 @@ function UI:Act(action)
         self:ChooseDestination(entry.label,choices);return
     elseif self.tab == "recipes" then
         local choices=PC.Professions and PC.Professions.GetRecipeSources and PC.Professions:GetRecipeSources(entry.id) or entry.sources or {}
-        if #choices==0 then self:SetStatus(S.noLocation,false);return end
+        if #choices==0 then self:SetStatus(choices.hint or S.noLocation,false);return end
+        -- The source list also covers drops and teachers without a waypoint.
+        if action=="navigate" and #choices>1 then
+            self:ChooseDestination(entry.name or entry.label,choices);return
+        end
         local mapped={}
-        for _,point in ipairs(choices) do if U.IsInteger(point.mapID) and point.mapID>0 and U.IsNumber(point.x) and U.IsNumber(point.y) and point.x>=0 and point.x<=1 and point.y>=0 and point.y<=1 then mapped[#mapped+1]=point end end
-        if #mapped==0 then self:SetStatus(S.noLocation,false);return end
+        for _,point in ipairs(choices) do if HasMapPosition(point) then mapped[#mapped+1]=point end end
+        if #mapped==0 then self:SetStatus(choices[1].summary or choices[1].label or S.noLocation,false);return end
         if action=="show" and #mapped==1 then
             local shown,reason=self:ShowMap(mapped[1].mapID,mapped[1])
             if shown then self.frame:Hide() end
@@ -299,6 +309,10 @@ function UI:ChooseDestination(title,points,anchor)
             point.sourceEntryID=point.id
             point.id="location:"..index
             point.label=point.label or point.name or point.npcName or title
+            if self.tab=="recipes" and not point.professionRankSource and not HasMapPosition(point) then
+                point.sourceInfoOnly=true
+                point.label=point.summary or point.label
+            end
             self.tempPoints[#self.tempPoints+1]=point
         end
     end
@@ -503,13 +517,14 @@ function UI:ShowEntryTooltip(row)
                 local key=U.Text(source.kind)..":"..tostring(source.sourceID or source.id)
                 if not seen[key]then unique[#unique+1]=source;seen[key]=true end
             end
+            if sources.item then GameTooltip:AddLine(U.Text(sources.item),1,1,1,true) end
+            if sources.hint then GameTooltip:AddLine(U.Text(sources.hint),1,.82,0,true) end
             if #unique>0 then GameTooltip:AddLine(S.sources.." ("..#unique..")",1,.82,0,true)end
             for i=1,math.min(4,#unique)do
                 local source=unique[i]
-                GameTooltip:AddLine(U.Text(source.label),1,1,1,true)
-                if not source.mapID then
-                    for _,line in ipairs(source.details or {})do GameTooltip:AddLine(U.Text(line),.8,.8,.8,true)end
-                end
+                GameTooltip:AddLine(U.Text(source.summary or source.label),1,1,1,true)
+                if source.requirement then GameTooltip:AddLine(U.Text(source.requirement),.8,.8,.8,true) end
+                if source.seasonal then GameTooltip:AddLine(U.Text(source.seasonal),.8,.8,.8,true) end
             end
         end
     elseif U.IsNumber(entry.x) and U.IsNumber(entry.y) then
@@ -621,6 +636,8 @@ function UI:RenderRows(scrolling)
             row.sub:SetText(table.concat(parts," · "))
         elseif entry.kind=="professionCooldown" then row.sub:SetText(PC.ProfessionCooldowns:Status(entry))
         elseif entry.kind=="professionRank" then row.sub:SetText(U.Text(entry.description))
+        elseif entry.sourceInfoOnly then
+            row.sub:SetText(entry.seasonal or entry.requirement or T("No confirmed map position"))
         elseif self.tab=="points" and entry.professionRankSource then
             row.sub:SetText(U.Text(entry.zoneName)~=""and U.Text(entry.zoneName)or PC:GetMapName(entry.mapID))
         elseif self.tab=="recipes" then
@@ -700,6 +717,8 @@ function UI:Refresh()
     self.pending=nil
     self.dirty=nil
     self.refreshing = true
+    if self.recipeStatus and self.status:GetText()==self.recipeStatus then self:SetStatus("") end
+    self.recipeStatus=nil
     local combat = PC:IsCombat()
     local rankView=self.tab=="recipes" and self.recipeView=="ranks" and PC.ProfessionRanks~=nil
     local cooldownView=self.tab=="recipes" and self.recipeView=="cooldowns" and PC.ProfessionCooldowns~=nil
@@ -808,15 +827,19 @@ function UI:Refresh()
             local sources=selected and PC.Professions and PC.Professions:GetRecipeSources(selected.id) or {}
             local mapped=false
             for _,point in ipairs(sources) do
-                if U.IsInteger(point.mapID) and point.mapID>0 and U.IsNumber(point.x) and U.IsNumber(point.y)
-                    and point.x>=0 and point.x<=1 and point.y>=0 and point.y<=1 then mapped=true;break end
+                if HasMapPosition(point) then mapped=true;break end
             end
-            self.navigate:SetEnabled(selected~=nil and mapped and not combat and not featureOff)
+            self.navigate:SetEnabled(selected~=nil and (mapped or #sources>1) and not combat and not featureOff)
             self.show:SetEnabled(selected~=nil and mapped and not combat and not featureOff)
-            if selected and not mapped and not combat and not featureOff then self:SetStatus(S.noLocation,false)
+            if selected and not mapped and not combat and not featureOff then
+                self.recipeStatus=sources.hint or sources[1] and (sources[1].summary or sources[1].label) or S.noLocation
+                self:SetStatus(self.recipeStatus,false)
             elseif self.status:GetText()==S.noLocation then self:SetStatus("") end
         end
-        if self.tab=="points" and selected and selected.professionRankSource and PC.ProfessionRanks then
+        if self.tab=="points" and selected and selected.sourceInfoOnly then
+            self.navigate:SetEnabled(false)
+            self.show:SetEnabled(false)
+        elseif self.tab=="points" and selected and selected.professionRankSource and PC.ProfessionRanks then
             self.navigate:SetEnabled(not combat and not featureOff and PC.ProfessionRanks:CanNavigateSource(selected))
             self.show:SetEnabled(not combat and not featureOff and PC.ProfessionRanks:CanShowSource(selected))
             if selected.dungeonID then self.show:SetText(S.rankDungeonMap)end

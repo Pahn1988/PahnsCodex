@@ -24,8 +24,10 @@ On a square minimap, quest area shading is hidden by default. To bring it back, 
 ## Find a recipe or trainer
 
 1. Open your profession window so PahnsCodex can check which recipes you know.
-2. Open the **Recipes** tab, choose **Missing**, select a recipe and click **Choose source**.
-3. Select a source. **Show on map** previews the location. **Navigate** makes it your destination.
+2. Open **Recipes** and choose **Missing**. Hover over a recipe to see how to learn it. A tooltip can name a drop, dungeon or quest even when the exact location is unknown.
+3. Click **Choose source** to browse the full list when several sources are known. Where coordinates are available, **Show on map** previews the location. **Navigate** makes it your destination.
+
+If the source is unknown, the tooltip shows the teaching item when available. With source recording enabled, a vendor you visited can fill a gap when they sold that exact item. Some entries belong to the client’s Season of Discovery category and have no confirmed source in Forever.
 
 Choose **Profession ranks** in the **Recipes** tab to find the trainer for your next rank. You’ll find **Missing spells** in the **Trainers** tab. Some spells are quest rewards.
 
