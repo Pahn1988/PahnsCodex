@@ -27,4 +27,4 @@ In 2026, Pahn adapted two MapUtils tables from commit `de260e55a6a80ce1d78345a44
 
 ## Artwork
 
-World of Warcraft and its in-game artwork belong to Blizzard Entertainment. The [Dungeon Guide](Notices/NOTICE-GuideArt.md) uses artwork from the installed client. The [class backgrounds](Notices/NOTICE-ClassArt.md), [window backgrounds](Notices/NOTICE-WindowArt.md) and [direction arrow](Notices/NOTICE-NavigationArt.md) were generated with AI for PahnsCodex.
+World of Warcraft and its in-game artwork belong to Blizzard Entertainment. The [Dungeon Guide](Notices/NOTICE-GuideArt.md) uses artwork from the installed client. The [class backgrounds](Notices/NOTICE-ClassArt.md), [window backgrounds](Notices/NOTICE-WindowArt.md), [biome symbols](Notices/NOTICE-Biomes.md) and [direction arrow](Notices/NOTICE-NavigationArt.md) were generated with AI for PahnsCodex.

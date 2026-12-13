@@ -1,21 +1,41 @@
-local _,PC=...
+local addonName,PC=...
 local U,T,D=PC.Util,PC.Translate,PC.BiomeData
 local B={catalog=D,slots={},equipped={},icons={}}
 PC:RegisterModule("Biomes",B)
 
 -- The same order is used by the index, hover captions and minimap.
 B.types={
-    {T("Forest and Grassland"),236761,"b1eb78"},
-    {T("Marsh and Swamp"),236845,"56ede0"},
-    {T("Wasteland"),236742,"dfa571"},
-    {T("Desert"),236846,"ffcf58"},
-    {T("Snowy"),236854,"95dfff"},
-    {T("Mountainous"),236832,"e2e4f2"},
-    {T("Haunted"),136163,"cf96ff"},
-    {T("Cavernous or Underground"),409594,"86cddd"},
-    {T("Stronghold or City"),236805,"ffc064"},
-    {T("Volcanic"),135830,"ff794c"},
+    {name=T("Forest and Grassland"),color="b1eb78"},
+    {name=T("Marsh and Swamp"),color="56ede0"},
+    {name=T("Wasteland"),color="dfa571"},
+    {name=T("Desert"),color="ffcf58"},
+    {name=T("Snowy"),color="95dfff"},
+    {name=T("Mountainous"),color="e2e4f2"},
+    {name=T("Haunted"),color="cf96ff"},
+    {name=T("Cavernous or Underground"),color="86cddd"},
+    {name=T("Stronghold or City"),color="ffc064"},
+    {name=T("Volcanic"),color="ff794c"},
 }
+-- Both font strings and texture regions sample the same 48px cells.
+local atlas="Interface\\AddOns\\"..addonName.."\\Media\\BiomeIcons.blp"
+for id,biome in ipairs(B.types) do
+    local x,y=(id-1)%5*48,math.floor((id-1)/5)*48
+    biome.x,biome.y=x,y
+    biome.crop=":0:0:256:128:"..x..":"..(x+48)..":"..y..":"..(y+48).."|t"
+end
+
+function B:SetIcon(icon,value)
+    if type(value)=="table" then
+        local x,y=value.x,value.y
+        icon:SetTexture(atlas)
+        icon:SetTexCoord(x/256,(x+48)/256,y/128,(y+48)/128)
+    else
+        -- A pooled minimap slot can change from a biome to an item.
+        icon:SetTexture(value)
+        icon:SetTexCoord(0,1,0,1)
+    end
+end
+
 local effects={
     x2=T("Effect doubled"),x3=T("Effect tripled"),proc=T("Double trigger chance"),
     half=T("Half as many hits"),set=T("4 pieces · Double mana"),
@@ -31,7 +51,10 @@ local function readText(fn,...)
     local ok,s=U.Read(fn,...)
     if ok and U.IsPublic(s) and type(s)=="string" and s~="" then return s end
 end
-local function texture(file,size) return "|T"..file..":"..size..":"..size.."|t" end
+local function texture(file,size)
+    if type(file)=="table" then return "|T"..atlas..":"..size..":"..size..file.crop end
+    return "|T"..file..":"..size..":"..size.."|t"
+end
 local function color(hex,text) return "|cff"..hex..text.."|r" end
 local function includes(row,id)
     for _,key in ipairs(row) do if key==id then return true end end
@@ -145,7 +168,7 @@ function B:Caption(area,biomes,gear,size,showName,compact)
     if not area then return end
     local parts={}
     if biomes then
-        for _,key in ipairs(area) do parts[#parts+1]=texture(self.types[key][2],size) end
+        for _,key in ipairs(area) do parts[#parts+1]=texture(self.types[key],size) end
     end
     if showName then parts[#parts+1]=self:AreaName(area) end
     if gear then
@@ -160,7 +183,7 @@ function B:Caption(area,biomes,gear,size,showName,compact)
 end
 
 function B:WorldCaption(mapID)
-    return self:Caption(D.maps[mapID],PC.db.showBiomes,PC.db.showBiomeItems,18)
+    return self:Caption(D.maps[mapID],PC.db.showBiomes,PC.db.showBiomeItems,24)
 end
 
 function B:ShowTooltip(frame)
@@ -170,7 +193,7 @@ function B:ShowTooltip(frame)
     if PC.db.showMinimapBiomes then
         for _,id in ipairs(area) do
             local t=self.types[id]
-            tip:AddLine(texture(t[2],16).." "..color(t[3],t[1]),1,1,1)
+            tip:AddLine(texture(t,18).." "..color(t.color,t.name),1,1,1)
         end
     end
     if PC.db.showMinimapBiomeItems then
@@ -201,7 +224,7 @@ function B:Draw()
     local n=0
     if area and Minimap and PC:IsFeatureEnabled("enableMapTools") and not PC:IsCombat() then
         if db.showMinimapBiomes then
-            for _,id in ipairs(area) do n=n+1;self.icons[n]=self.types[id][2] end
+            for _,id in ipairs(area) do n=n+1;self.icons[n]=self.types[id] end
         end
         if db.showMinimapBiomeItems then
             for _,item in ipairs(self.equipped) do
@@ -225,7 +248,7 @@ function B:Draw()
         if not icon then icon=frame:CreateTexture(nil,"ARTWORK");frame.textures[i]=icon end
         icon:SetSize(size,size);icon:ClearAllPoints()
         icon:SetPoint("LEFT",frame,"LEFT",(i-1)*(size+4),0)
-        icon:SetTexture(self.icons[i]);icon:Show()
+        self:SetIcon(icon,self.icons[i]);icon:Show()
     end
     for i=n+1,#frame.textures do frame.textures[i]:Hide() end
     frame:Show()

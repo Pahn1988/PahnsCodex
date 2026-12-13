@@ -28,7 +28,14 @@ local function setup(saved,playerClass,clientLocale,playerGUID)
     function Methods:RegisterEvent(event) self.events[event] = true end
     function Methods:SetText(text) self.text = tostring(text or "") end
     function Methods:GetText() return self.text or "" end
-    function Methods:GetUnboundedStringWidthForText(text) return #text * 5.5 end
+    function Methods:GetUnboundedStringWidthForText(text)
+        -- Inline textures take up their rendered width, independent of path length.
+        local pixels=0
+        local plain=text:gsub("|T[^:]-:%d+:(%d+).-|t",function(width)
+            pixels=pixels+tonumber(width);return ""
+        end)
+        return #plain*5.5+pixels
+    end
     function Methods:GetUnboundedStringWidth() return self:GetUnboundedStringWidthForText(self:GetText()) end
     function Methods:SetNonSpaceWrap(wrap) self.nonSpaceWrap = wrap end
     function Methods:GetStringHeight()
@@ -78,6 +85,7 @@ local function setup(saved,playerClass,clientLocale,playerGUID)
     function Methods:SetRotation(value)self.rotation=value end
     function Methods:SetAllPoints(relative)self.allPoints=relative end
     function Methods:SetTexture(value)self.texture=value end
+    function Methods:SetTexCoord(...)self.uv={...} end
     function Methods:IsForbidden() return false end
     function Methods:Disable() self.enabled=false end
     function Methods:Enable() self.enabled=true end
@@ -95,7 +103,7 @@ local function setup(saved,playerClass,clientLocale,playerGUID)
         "SetColorTexture","SetHighlightTexture","SetTextColor","SetClampedToScreen",
         "EnableMouse","RegisterForDrag","StartMoving","StopMovingOrSizing","SetMinMaxValues","SetValueStep",
         "SetObeyStepOnDrag","SetMultiLine","SetFontObject","HighlightText","SetBackdrop","SetBackdropColor",
-        "SetVertexColor","SetBlendMode","RegisterForClicks","EnableMouseWheel","SetJustifyV","SetDrawLayer","SetTexCoord",
+        "SetVertexColor","SetBlendMode","RegisterForClicks","EnableMouseWheel","SetJustifyV","SetDrawLayer",
         "SetThickness","SetStartPoint","SetEndPoint","SetClipsChildren","SetShadowColor","SetShadowOffset"}) do
         Methods[name] = function() end
     end

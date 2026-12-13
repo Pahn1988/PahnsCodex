@@ -37,14 +37,16 @@ allowed_images.update(window_images)
 navigation_artwork,navigation_images=validate_navigation_assets(ROOT)
 allowed_images.update(navigation_images)
 for name, digest in [
+    ('artwork/biomes/BiomeIcons.png', '8c7e41adb34fd2d8d7940a61e312c6dea63862ee8366b3c8489dd6d6fc6a6002'),
+    ('PahnsCodex/Media/BiomeIcons.blp', '2c765cc693690afa408d3fb634edff8097407699647fcbb20c34687ef6bfb16d'),
     ('artwork/launcher/MinimapButton.png', '29c1c28833b5bdb54e68273e7cb0e2d6b7535fbf94b6901e9f82590a00041f73'),
     ('PahnsCodex/Media/MinimapButton.blp', 'ef5cadd58e945a9454d8bfcac1b0d9e48b96b900c08e372a80e642bf70590d31'),
 ]:
     asset = ROOT / name
     raw = asset.read_bytes()
     if sha256(raw).hexdigest() != digest:
-        raise SystemExit(f'Launcher artwork mismatch: {name}')
-    if asset.suffix == '.blp':
+        raise SystemExit(f'Artwork mismatch: {name}')
+    if asset.name == 'MinimapButton.blp':
         # The small launcher has one prefiltered DXT5 level with alpha.
         header = pack('<4sI4BIII60xI60x1024x', b'BLP2', 1, 2, 8, 7, 0, 128, 128, 1172, 128**2)
         if not raw.startswith(header) or len(raw) != len(header) + 128**2:

@@ -1297,7 +1297,7 @@ function Map:CaptionPayload(state, sourceName)
     end
     local subtitle=fishing and self:GetFishingCaption(info.mapID) or nil
     local icons=biomes and PC.Biomes:WorldCaption(info.mapID)
-    if icons then subtitle=subtitle and (subtitle.."  |cffffce60·|r  "..icons) or icons end
+    if icons then subtitle=subtitle and (subtitle.."  |cffffce60|||r  "..icons) or icons end
     cache.payload={name=name,fishing=subtitle}
     return cache.payload
 end

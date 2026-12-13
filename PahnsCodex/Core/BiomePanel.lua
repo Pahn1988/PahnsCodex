@@ -115,8 +115,8 @@ function panel:Build(ui)
         b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight","ADD")
         b.selected=highlight(b)
         local icon=b:CreateTexture(nil,"ARTWORK")
-        icon:SetPoint("LEFT",4,0);icon:SetSize(19,19);icon:SetTexture(biome[2])
-        b.title=label(b,"|cff"..biome[3]..biome[1].."|r",31,5,222)
+        icon:SetPoint("LEFT",4,0);icon:SetSize(21,21);B:SetIcon(icon,biome)
+        b.title=label(b,"|cff"..biome.color..biome.name.."|r",31,5,222)
         b:SetScript("OnClick",function() panel:Select(i) end)
         self.buttons[i]=b
     end

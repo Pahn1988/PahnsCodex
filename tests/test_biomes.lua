@@ -43,10 +43,29 @@ s.mapID=2548;event("PLAYER_ENTERING_WORLD");flush()
 eq(#s.errors,0,s.errors[1] or "zone change")
 eq(B.current.name,"Riverglades","zone on entry")
 eq(B.strip:GetWidth(),40,"two terrain icons without gear")
+local atlas="Interface\\AddOns\\PahnsCodex\\Media\\BiomeIcons.blp"
+local function inline(size,rect)
+    return "|T"..atlas..":"..size..":"..size..":0:0:256:128:"..rect.."|t"
+end
+local world=B:WorldCaption(2548)
+eq(world,inline(24,"0:48:0:48").." "..inline(24,"48:96:0:48"),"leaf and reeds on the world map")
+eq(#B.types,10,"ten distinct biome icons")
+for i,biome in ipairs(B.types) do
+    local left,top=(i-1)%5*48,math.floor((i-1)/5)*48
+    local expected=table.concat({left,left+48,top,top+48},":")
+    eq(B:Caption({i},true,false,18),inline(18,expected),"matching inline symbol "..i)
+    local sample=B.strip:CreateTexture()
+    B:SetIcon(sample,biome)
+    eq(sample.texture,atlas,"shared texture "..i)
+    eq(table.concat(sample.uv,":"),table.concat({left/256,(left+48)/256,top/128,(top+48)/128},":"),"matching region "..i)
+end
+eq(B.strip.textures[1].texture,atlas,"atlas on the minimap")
+eq(B.strip.textures[2].uv[1],48/256,"reeds after leaf")
 eq(slots,17,"read each relevant slot once")
 eq(reads,0,"no bag checks on login")
 PC:Open();ui:SetTab("biomes");flush()
 check(P.frame:IsShown() and not ui.scroll:IsShown() and not ui.search:IsShown(),"dedicated panel")
+check(has(P.zone:GetText(),inline(18,"0:48:0:48")),"leaf in the panel")
 P.buttons[2].scripts.OnClick()
 eq(P.areas:GetText(),"Areas (13)","area list remains available without items")
 eq(P.equipment:GetText(),"Equipment (0)","no collectibles from database displayed")
@@ -71,6 +90,7 @@ check(has(B:WorldCaption(2548),"×2") and not has(B:WorldCaption(1429),"×2"),"m
 check(has(P.zone:GetText(),"Briarwood Reed"),"active trinket named in guide")
 B.strip.scripts.OnEnter(B.strip)
 local lines=table.concat(s.tooltipLines," ")
+check(has(lines,inline(18,"48:96:0:48")),"reeds in tooltip")
 check(has(lines,"Forest and Grassland") and has(lines,"Marsh and Swamp") and has(lines,"Briarwood Reed") and not has(lines,"Sporebloom"),"tooltip shows active bonus only")
 local old=PC.Map.frame
 Enum={UIMapType={Continent=2,Zone=3}}
@@ -78,6 +98,11 @@ PC.Map.frame={GetMapID=function()return 1415 end,IsCanvasMouseFocus=function()re
     GetNormalizedCursorPosition=function()return .5,.5 end}
 C_Map.GetMapInfo=function(id)return {mapID=id,mapType=2}end
 C_Map.GetMapInfoAtPosition=function()return {name="Riverglades",mapType=3,mapID=2548}end
+local fishing=PC.Map.GetFishingCaption
+PC.Map.GetFishingCaption=function()return "Fishing 126–225" end
+PC.db.showFishing=true
+check(has(PC.Map:CaptionPayload({},"Riverglades").fishing,"Fishing 126–225  |cffffce60|||r  "..world),"separator before terrain")
+PC.Map.GetFishingCaption=fishing
 PC.db.showFishing,PC.db.showLevels=false,false
 local cache={}
 check(has(PC.Map:CaptionPayload(cache,"Riverglades").fishing,"×2"),"biomes work without fishing or level range")
@@ -96,7 +121,10 @@ PC:SetSetting("showMinimapBiomes",false);flush()
 check(not B.strip:IsShown(),"no empty strip")
 PC:SetSetting("showMinimapBiomeItems",true);flush()
 eq(B.strip:GetWidth(),18,"can show just the trinket")
+eq(B.strip.textures[1].texture,B.catalog.items[12930].icon,"one native trinket texture")
+eq(table.concat(B.strip.textures[1].uv,":"),"0:1:0:1","item uses full texture after terrain")
 PC:SetSetting("showMinimapBiomes",true);flush()
+eq(B.strip.textures[1].uv[2],48/256,"restore first region after item")
 eq(slots,18,"display settings and hover reuse equipment")
 eq(reads,before,"no bag queries on settings changes")
 PC:Open();flush()
