@@ -1,19 +1,17 @@
 **PahnsCodex 1.0.6**
 
-\- Browse recipes by profession and category. Each recipe shows its required skill and source type.  
-\- The new Biomes tab lists areas and matching gear you own. Adjust icon size, spacing and position separately for the world map and minimap.  
-\- Enable minimap panning to look around outdoors with Ctrl + drag. The view snaps back when you release Ctrl, start moving or finish the third drag.  
-\- Filter normal, repeatable, daily and weekly quests separately. Recurring quests use blue markers. Weeklies also show a purple W.  
+\- Open Recipes to browse professions and expand recipe categories.  
+\- Open Biomes to check gear bonuses and adjust world map and minimap icons separately.  
+\- In Settings, open World map to enable minimap panning with Ctrl + drag.  
+\- Filter normal, repeatable, daily and weekly quests under Quest types in Settings or Quest display in the map filter.  
 
 **Fixes:**
 
-\- Added missing quest turn-ins across Azeroth. Distant hand-ins stay separate on busy maps. A shared location can show both a question mark and an exclamation mark.  
-\- Recipes earned from quests now use a scroll icon. Turn off Quests as sources under Source types to hide them.  
-\- Added missing trainers, vendors, drops and quest rewards for both factions. Faction Banner now shows only your faction’s version.  
-\- Choose source lists all known sources, including those without coordinates. Show on map is available when the location is known.  
-\- Added Draught of Water Walking and the zones where you can fish up the recipe.  
-\- Removed duplicate item effects and 247 recipes without a confirmed way to learn them in WoW Forever.  
-\- Reduced repeated map lookups, recipe checks and loot updates. Removed duplicate translations.  
+\- Added missing quest turn-ins and fixed distant markers merging on crowded maps.  
+\- Recipe rewards now use a scroll icon. Toggle Quests as sources under Source types in the map filter.  
+\- Choose source now lists all known sources, including those without map coordinates.  
+\- Added missing recipe sources for both factions and removed duplicate effects and unconfirmed recipes.  
+\- Reduced repeated map lookups, recipe checks and loot updates.  
 
 **PahnsCodex 1.0.5**
 
