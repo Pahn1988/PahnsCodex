@@ -2,14 +2,17 @@
 
 # PahnsCodex
 
-**PahnsCodex** is a map and profession guide for **WoW Forever**.
+**PahnsCodex** is a standalone map and guide addon for **WoW Forever**.
 
-- **Quests and maps** · Find objectives and turn-ins, follow waypoints and pan the minimap outdoors with Ctrl + drag.
-- **Professions** · Browse missing recipes by profession and category, check their sources and track cooldowns across characters.
-- **Dungeons and raids** · Press **M** in a supported instance to see boss locations, check loot and track rare sightings and kills.
-- **Biomes** · Check where your gear gets a bonus. Adjust icon size, spacing and position separately for the world map and minimap.
+- **Quests** · Filter starts, objectives and turn-ins for normal, repeatable, daily and weekly quests.
+- **Maps** · Check coordinates, zone levels and fishing skill. Find inns and flight points, reveal unexplored areas or pan the minimap outdoors.
+- **Navigation** · Save waypoints and follow routes with a direction arrow, distance indicator and in-world marker.
+- **Professions and trainers** · Browse missing recipes by profession and category. Find vendors, drops and quest rewards. Check where to learn profession ranks and class spells.
+- **Cooldowns** · Track crafting timers across characters. LibDataBroker displays can show timers or quest counts.
+- **Dungeons and raids** · Press **M** for floor maps in supported instances. Find your position, check boss loot and track rare sightings and kills.
+- **Biomes** · Check bonuses for gear you own and customize biome icons on both maps.
 
-Click the **P** on the minimap or type `/pcodex`. Right-click the **P** for settings.
+Type `/pcodex` or click the minimap button. Right-click it to adjust features, markers and backgrounds.
 
 [CurseForge](https://www.curseforge.com/wow/addons/pahnscodex) · [Wago](https://addons.wago.io/addons/pahnscodex) · [Changelog](https://github.com/Pahn1988/PahnsCodex/blob/main/CHANGELOG.md)
 

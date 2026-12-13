@@ -16,23 +16,25 @@ from lupa.lua51 import LuaRuntime
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def profile_file(path: Path, runs: int = 3) -> dict:
-    samples = []
+def data_files() -> list[Path]:
+    addon = ROOT / "PahnsCodex"
+    manifest = (addon / "PahnsCodex.toc").read_text(encoding="utf-8").splitlines()
+    return [addon / line for line in manifest if line.startswith("Data/") and line.endswith(".lua")]
+
+
+def profile_files(paths: list[Path], runs: int) -> list[dict]:
+    """Measure each file's net contribution after loading its prerequisites."""
+    requested = {p.resolve(): [] for p in paths}
+    manifest = data_files()
+    last = max((i for i, p in enumerate(manifest) if p in requested), default=-1)
+    ordered = manifest[:last + 1] + [p for p in requested if p not in manifest]
     for _ in range(runs):
         runtime = LuaRuntime(unpack_returned_tuples=True, register_eval=False, register_builtins=False)
-        runtime.execute("collectgarbage('collect');collectgarbage('stop')")
-        before = runtime.eval("collectgarbage('count')")
-        load = runtime.eval("function(path)pc={Util={}};assert(loadfile(path))('PahnsCodex',pc)end")
-        start = perf_counter()
-        load(str(path.resolve()))
-        seconds = perf_counter() - start
-        cold = runtime.eval("collectgarbage('count')") - before
-        # Development VM only: never install this script or collection policy.
-        runtime.execute("collectgarbage('restart')")
-        for _ in range(4):
-            runtime.execute("collectgarbage('collect')")
-        retained = runtime.eval("collectgarbage('count')") - before
-        tables, slots = runtime.eval("""function(root)
+        runtime.execute("pc={Util={}}")
+        load = runtime.eval("function(path) assert(loadfile(path))('PahnsCodex',pc) end")
+        load(str(ROOT / "PahnsCodex/Core/Localization.lua"))
+        load(str(ROOT / "PahnsCodex/Quests/QuestPoints.lua"))
+        count = runtime.eval("""function()
             local seen,tables,slots={},0,0
             local function visit(value)
                 if type(value)~='table' or seen[value] then return end
@@ -40,14 +42,38 @@ def profile_file(path: Path, runs: int = 3) -> dict:
                 for key,child in pairs(value)do slots=slots+1;visit(key);visit(child)end
                 visit(getmetatable(value))
             end
-            visit(root);return tables,slots
-        end""")(runtime.globals().pc)
-        samples.append((cold / 1024, retained / 1024, seconds, tables, slots))
-    return {"file": str(path), "file_bytes": path.stat().st_size,
-            "load_footprint_mib_gc_paused": round(statistics.median(v[0] for v in samples), 4),
-            "retained_mib_after_host_gc": round(statistics.median(v[1] for v in samples), 4),
-            "load_seconds_median": round(statistics.median(v[2] for v in samples), 4),
-            "unique_tables": samples[-1][3], "table_slots": samples[-1][4], "runs": runs}
+            visit(pc);return tables,slots
+        end""")
+        measure = runtime.eval("function() collectgarbage('collect');return collectgarbage('count') end")
+        for path in ordered:
+            if path not in requested:
+                load(str(path))
+                continue
+            initial_tables, initial_slots = count()
+            before = measure()
+            runtime.execute("collectgarbage('stop')")
+            start = perf_counter()
+            load(str(path))
+            seconds = perf_counter() - start
+            cold = runtime.eval("collectgarbage('count')") - before
+            runtime.execute("collectgarbage('restart')")
+            retained = measure() - before
+            tables, slots = count()
+            requested[path].append((cold / 1024, retained / 1024, seconds,
+                                    tables - initial_tables, slots - initial_slots))
+    result = []
+    for path in paths:
+        samples = requested[path.resolve()]
+        result.append({"file": str(path), "file_bytes": path.stat().st_size,
+                       "load_footprint_mib_gc_paused": round(statistics.median(v[0] for v in samples), 4),
+                       "retained_mib_after_host_gc": round(statistics.median(v[1] for v in samples), 4),
+                       "load_seconds_median": round(statistics.median(v[2] for v in samples), 4),
+                       "unique_tables": samples[-1][3], "table_slots": samples[-1][4], "runs": runs})
+    return result
+
+
+def profile_file(path: Path, runs: int = 3) -> dict:
+    return profile_files([path], runs)[0]
 
 
 def profile_workflows() -> dict:
@@ -68,6 +94,8 @@ PC.UI:SetTab('recipes');flush();record('recipes')
 if PC.UI.ShowProfessionRanks then PC.UI:ShowProfessionRanks();flush();record('profession_ranks');PC.UI:SetRecipeMode(PC.db.recipeDisplayMode);flush()end
 PC.UI:SetTab('trainers');flush();record('trainers')
 PC.UI:SetTab('dungeons');flush();record('dungeons')
+PC.UI:SetTab('biomes');flush();record('biomes')
+PC.UI:SetTab('settings');flush();record('settings')
 PC.UI:ShowMain();flush();record('return')
 return report
 '''
@@ -94,8 +122,8 @@ def main():
     if args.workflows:
         print(json.dumps(profile_workflows(), indent=2))
         return
-    paths = args.paths or sorted((ROOT / "PahnsCodex/Data").glob("*.lua"))
-    print(json.dumps([profile_file(path, args.runs) for path in paths], indent=2))
+    paths = args.paths or data_files()
+    print(json.dumps(profile_files(paths, args.runs), indent=2))
 
 
 if __name__ == "__main__":

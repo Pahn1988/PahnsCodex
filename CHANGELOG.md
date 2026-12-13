@@ -1,24 +1,19 @@
 **PahnsCodex 1.0.6**
 
-\- Browse recipes by profession and expand or collapse categories. The list shows the skill requirement and source type.  
-\- Added optional minimap panning outdoors. Hold Ctrl and drag to look around at your current zoom level. Release Ctrl, start moving or finish the third drag to return.  
-\- Added a Biomes tab for gear you own. The world map and minimap show where your equipped items get a bonus. You can adjust icon size, spacing and position separately for each map.  
-\- Filter normal, repeatable, daily and weekly quests separately on the map and in the quest list. Blue markers show recurring quests. A purple W marks weeklies.  
+\- Browse recipes by profession and category. Each recipe shows its required skill and source type.  
+\- The new Biomes tab lists areas and matching gear you own. Adjust icon size, spacing and position separately for the world map and minimap.  
+\- Enable minimap panning to look around outdoors with Ctrl + drag. The view snaps back when you release Ctrl, start moving or finish the third drag.  
+\- Filter normal, repeatable, daily and weekly quests separately. Recurring quests use blue markers. Weeklies also show a purple W.  
 
 **Fixes:**
 
-\- Added missing quest turn-in locations and fixed distant hand-ins merging on crowded maps. A shared location can show both a question mark and an exclamation mark.  
-\- Recipes earned from quests now use a scroll icon. You can hide them under Source types with Quests as sources.  
-\- The recipe list now shows only your faction’s version of Faction Banner.  
-\- Reduced repeated recipe checks, map lookups and loot updates.  
-\- Shared matching translations across professions and regions and reduced language checks.  
-\- Removed Season of Discovery recipes and duplicate item effects from the Forever recipe list.  
+\- Added missing quest turn-ins across Azeroth. Distant hand-ins stay separate on busy maps. A shared location can show both a question mark and an exclamation mark.  
+\- Recipes earned from quests now use a scroll icon. Turn off Quests as sources under Source types to hide them.  
+\- Added missing trainers, vendors, drops and quest rewards for both factions. Faction Banner now shows only your faction’s version.  
+\- Choose source lists all known sources, including those without coordinates. Show on map is available when the location is known.  
 \- Added Draught of Water Walking and the zones where you can fish up the recipe.  
-\- Added missing recipe trainers, vendors, quests and drops for both factions.  
-\- Recipe tooltips now show world drops, dungeon sources and recipes learned with a profession, even without map coordinates.  
-\- Choose source now lists all known sources when a recipe has several. Map actions are available for locations with coordinates.  
-\- Fixed missing Horde vendors and filtered quest rewards by faction.  
-\- Removed 247 recipes without a confirmed way to learn them in WoW Forever.  
+\- Removed duplicate item effects and 247 recipes without a confirmed way to learn them in WoW Forever.  
+\- Reduced repeated map lookups, recipe checks and loot updates. Removed duplicate translations.  
 
 **PahnsCodex 1.0.5**
 
