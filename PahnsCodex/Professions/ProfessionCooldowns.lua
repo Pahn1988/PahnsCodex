@@ -41,10 +41,10 @@ function Cooldowns:Store(key, professionID, name, readyAt, spellID, icon)
 end
 
 -- Reuse the recipe scan from the player's profession window.
-function Cooldowns:ObserveRecipe(record, info, professionID)
+function Cooldowns:ObserveRecipe(record, info, professionID, scannedProfession)
     if not enabled() or PC:IsCombat() or not self.store then return end
     local spellID = record.id
-    if currentProfession() ~= professionID or not PC.Professions.own[professionID]
+    if (scannedProfession or currentProfession()) ~= professionID or not PC.Professions.own[professionID]
         or info.recipeID ~= nil and info.recipeID ~= spellID then return end
     if info.learned == false then
         if self.store.recipes[spellID] then
@@ -54,20 +54,21 @@ function Cooldowns:ObserveRecipe(record, info, professionID)
         return
     end
     if info.learned ~= true then return end
-    local now = self:Now()
     local ok, remaining, _, charges = read(C_TradeSkillUI and C_TradeSkillUI.GetRecipeCooldown, spellID)
-    if not now or not ok or not U.IsPublic(remaining) or not U.IsPublic(charges)
-        or currentProfession() ~= professionID then return end
-    local name = PC.Professions:GetName(record)
+    if not ok or not U.IsPublic(remaining) or not U.IsPublic(charges) then return end
     -- These known recipes also appear when their native cooldown is ready.
     -- Durations and transmute timers are always read individually from the client.
     local identity = type(record.names)=="table" and text(record.names.enUS) or ""
     local expected = spellID == 18560 or professionID == 171 and identity:match("^Transmute:")
     if not expected and not self.store.recipes[spellID] and not (U.IsNumber(remaining) and remaining > 2) then return end
     if remaining ~= nil and (not U.IsNumber(remaining) or remaining < 0) then return end
+    -- Only a timer we could actually store needs the post-read book guard.
+    if currentProfession() ~= professionID then return end
+    local now=self:Now()
+    if not now then return end
     local readyAt = recipeExpiry(now, remaining, charges, self.store.recipes[spellID])
     if readyAt == nil then return end
-    self:Store(spellID, professionID, name, readyAt, spellID, info.icon)
+    self:Store(spellID, professionID, PC.Professions:GetName(record), readyAt, spellID, info.icon)
 end
 
 function Cooldowns:Refresh()

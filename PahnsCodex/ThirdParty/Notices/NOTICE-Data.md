@@ -154,6 +154,10 @@ The profession importer uses the [SkillLineAbility](https://wago.tools/db2/Skill
 
 Two other spells sit under regular categories but lack a current Forever counterpart. The [Shredder Autosalvage Unit](https://www.wowhead.com/forever/spell=424641/shredder-autosalvage-unit) has only a seasonal record and [Dense Runecloth Bandage](https://www.wowhead.com/forever/spell=470349/dense-runecloth-bandage) is flagged out of game. Both are excluded. The catalog retains recipes with an unknown acquisition method if they otherwise match the Forever profession data.
 
+Run `python tools/import_recipe_categories.py <csv-directory>` to regenerate the category labels and faction restrictions for this catalog. Use the same build’s `SkillLineAbility.csv`, `TradeSkillCategory.csv` and `TradeSkillCategory-<locale>.csv` for deDE, esES, frFR, itIT, koKR, ptBR, ruRU, zhCN and zhTW. The three rank books use the localized profession rank heading.
+
+The two Faction Banner recipes have distinct race masks in SkillLineAbility. Spell 1229504 creates item 279972 for the Horde. Spell 1263425 creates item 279973 for the Alliance. The faction assignments also match the Forever crafted items in All The Things at revision `04c4527d3300b894cf1c71bce1e5c0d4c9b07c57`.
+
 ## Current-client recipe additions
 
 [Recipe: Draught of Water Walking](https://www.wowhead.com/forever/item=288206/recipe-draught-of-water-walking) requires Alchemy 180. Item 288206 teaches spell 11447 through ItemEffect 238912. The create-item effect produces 8827. The fishing source records nine named areas matched against the client’s UiMap table. No coordinates are inferred.

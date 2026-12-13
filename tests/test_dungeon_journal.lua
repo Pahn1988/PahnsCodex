@@ -418,6 +418,11 @@ do
     equal(#s.timers,1,"current loot refreshes coalesce")
     flush(s)
     check(s.itemReads+s.lootReads+s.dataReads>reads,"current item's useful metadata refreshes")
+    local previous=s.itemReads
+    s.events.GET_ITEM_INFO_RECEIVED("GET_ITEM_INFO_RECEIVED",101,true)
+    s.events.GET_ITEM_INFO_RECEIVED("GET_ITEM_INFO_RECEIVED",101,true)
+    flush(s)
+    equal(s.itemReads,previous+1,"duplicate item notifications refresh only the affected item once")
     J:SelectBoss(s.b);reads=s.itemReads+s.lootReads+s.dataReads
     s.events.GET_ITEM_INFO_RECEIVED("GET_ITEM_INFO_RECEIVED",101,true);flush(s)
     equal(s.itemReads+s.lootReads+s.dataReads,reads,"old boss item cannot refresh another boss")

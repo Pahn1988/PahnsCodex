@@ -105,16 +105,15 @@ function Professions:RefreshProfessions()
         end
     end
     local api = C_TradeSkillUI
-    if self.tradeOpen and IsOwnTradeWindow() then
-        local info = api and publicTable(call(api.GetBaseProfessionInfo))
-        if info and integer(info.professionID) and U.IsNumber(info.skillLevel) and info.skillLevel>0 then
-            local id=info.professionID
-            own[id]=info.skillLevel;names[id]=clean(info.professionName,tostring(id));removed[id]=nil
-            updateCap(id,info.skillLevel,info.maxSkillLevel)
-        end
+    local ownWindow=self.tradeOpen and IsOwnTradeWindow()
+    local current=ownWindow and not self.craftOpen and api and publicTable(call(api.GetBaseProfessionInfo))
+    if current and integer(current.professionID) and U.IsNumber(current.skillLevel) and current.skillLevel>0 then
+        local id=current.professionID
+        own[id]=current.skillLevel;names[id]=clean(current.professionName,tostring(id));removed[id]=nil
+        updateCap(id,current.skillLevel,current.maxSkillLevel)
     end
     local changed=false
-    for id,rank in pairs(own) do if not self.own or self.own[id]~=rank then changed=true end end
+    for id,rank in pairs(own) do if not self.own or self.own[id]~=rank or not self.professionNames or names[id]~=self.professionNames[id] then changed=true end end
     for id in pairs(self.own or {}) do if not own[id] then changed=true end end
     for id,cap in pairs(caps) do if not self.skillCaps or self.skillCaps[id]~=cap then changed=true end end
     for id in pairs(self.skillCaps or {}) do if not caps[id] then changed=true end end
@@ -128,7 +127,7 @@ function Professions:RefreshProfessions()
         end
     end
     if changed then self.listCache=nil end
-    return changed
+    return changed,current,ownWindow
 end
 
 function Professions:GetSkillCap(professionID)
@@ -138,13 +137,14 @@ end
 
 function Professions:OwnProfession(record)
     if not self:IsEnabled() or not publicTable(record) then return nil end
+    if record.requiredFaction and self.faction and record.requiredFaction~=self.faction then return end
     for _,id in ipairs(publicTable(record.professionIDs) or {record.professionID}) do
         if integer(id) and self.own and U.IsNumber(self.own[id]) and self.own[id]>0 then return id end
     end
 end
 
-function Professions:GetSkillReady(record)
-    if not self:IsEnabled() or not publicTable(record) or not self:OwnProfession(record) then return nil end
+function Professions:GetSkillReady(record,owned)
+    if not self:IsEnabled() or not publicTable(record) or not (owned or self:OwnProfession(record)) then return nil end
     local required=record.requiredSkill
     if record.borrowed and record.borrowed.requiredSkill or record.requiredSkillProvenance and record.requiredSkillProvenance.reference then required=nil end
     local ready
@@ -207,17 +207,18 @@ function Professions:MatchesRecipe(recordOrRow,known)
     if not row then return false end
     local canonical=integer(row.id) and self.data and self.data.recipes[row.id]
     local record=canonical or row
-    if not self:OwnProfession(record) then return false end
+    local owned=self:OwnProfession(record)
+    if not owned then return false end
     local current
     if canonical then current=self:GetKnown(canonical.id) else current=row.known end
     if not U.IsPublic(known) or type(known)~="boolean" then known=current end
     -- A positive known result must not be downgraded by an older observation.
     if isTrue(current) then known=true end
     local mode=PC.db and text(PC.db.recipeDisplayMode)
-    if mode=="all" then return true end
+    if mode=="all" then return true,known,owned end
     -- A client recipe is valid even before this character's profession window
     -- has supplied its learned state. Only positive knowledge hides it.
-    return known~=true
+    return known~=true,known,owned
 end
 
 function Professions:BuildRecipeIndexes()
@@ -318,36 +319,40 @@ function Professions:SetKnown(spell,known,professionID)
 end
 
 function Professions:ScanKnowledge()
+    self.scanPending=nil
     if not self:IsEnabled() then return end
     if blocked() then self.refreshPending = true; return end
     self.refreshPending=nil
     local changed=self.knowledgeDirty and true or false
     if self.knowledgeDirty then self:InvalidateMissing();self.knowledgeDirty=nil end
     self:ReadCharacter()
-    changed=self:RefreshProfessions() or changed
+    local updated,current,ownWindow=self:RefreshProfessions()
+    changed=updated or changed
     local api = C_TradeSkillUI
-    local current = self.tradeOpen and not self.craftOpen and api and publicTable(call(api.GetBaseProfessionInfo))
     local currentID = current and integer(current.professionID)
-    if self.tradeOpen and not currentID then
+    if ownWindow and not currentID then
         local currentName=text(call(self.craftOpen and GetCraftDisplaySkillLine or GetTradeSkillLine))
         for id,name in pairs(self.professionNames) do if currentName==name then currentID=id end end
     end
-    local ownWindow = self.tradeOpen and currentID and self.own[currentID] and IsOwnTradeWindow()
+    ownWindow = ownWindow and currentID and self.own[currentID]
     for spell,record in pairs(self.data.recipes) do
         local professionID = self:OwnProfession(record)
         if professionID then
             -- Some learned recipes never appear in the spellbook.
             local bank = Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player
-            local known = C_SpellBook and call(C_SpellBook.IsSpellKnown,spell,bank) or call(IsPlayerSpell,spell)
+            local known = C_SpellBook and call(C_SpellBook.IsSpellKnown,spell,bank)
+            if U.IsPublic(known) and known==nil then known=call(IsPlayerSpell,spell) end
             if isTrue(known) then changed = self:SetKnown(spell,true,professionID) or changed end
-            local belongsCurrent = false
-            for _,id in ipairs(record.professionIDs or {record.professionID}) do if id == currentID then belongsCurrent = true end end
+            local belongsCurrent=professionID==currentID
+            if ownWindow and not belongsCurrent and record.professionIDs and #record.professionIDs>1 then
+                for _,id in ipairs(record.professionIDs) do if id==currentID then belongsCurrent=true;break end end
+            end
             if ownWindow and belongsCurrent and not self.craftOpen then
                 local info = api and publicTable(call(api.GetRecipeInfo,spell))
                 -- A filtered list can omit learned recipes. Check the recipe itself.
                 if info and integer(info.recipeID) == spell and U.IsPublic(info.learned) and type(info.learned) == "boolean" then
-                    changed = self:SetKnown(spell,isTrue(known) or info.learned,professionID) or changed
-                    if PC.ProfessionCooldowns then PC.ProfessionCooldowns:ObserveRecipe(record,info,professionID) end
+                    if not isTrue(known) then changed = self:SetKnown(spell,info.learned,professionID) or changed end
+                    if PC.ProfessionCooldowns then PC.ProfessionCooldowns:ObserveRecipe(record,info,professionID,current and currentID) end
                 end
             end
         end
@@ -422,18 +427,24 @@ function Professions:FormatCost(parts)
     return table.concat(values,", ")
 end
 
-function Professions:SourceRows(record,mapID,kind,passive)
+local function sourceInfo(self,ref)
+    local source=self.data.sources[sourceKey(ref.kind,ref.sourceID)]
+    local quest=ref.kind=="quest" and PC.Data and PC.Data.Quests and PC.Data.Quests[ref.sourceID]
+    local faction=quest and quest.requiredFaction or source and source.faction
+    return source,quest,faction and self.faction and faction~=self.faction
+end
+
+function Professions:SourceRows(record,mapID,kind,passive,owned,listed)
     local rows = {}
     if not self:IsEnabled() then return rows end
-    local professionID=self:OwnProfession(record)
+    local professionID=owned or self:OwnProfession(record)
     for _,ref in ipairs(record.sources or {}) do
         -- Rank pins and current offers already handle passive trainer visibility.
-        local match=ref.confirmed==true and (not kind or ref.kind==kind)
+        local match=ref.confirmed==true and (not kind or ref.kind==kind) and not (listed and listed[ref.sourceID])
             and not (passive and ref.kind=="trainer" and ref.sourceVerified)
-        local source=match and self.data.sources[sourceKey(ref.kind,ref.sourceID)]
-        local quest=match and ref.kind=="quest" and PC.Data and PC.Data.Quests and PC.Data.Quests[ref.sourceID]
-        local faction=quest and quest.requiredFaction or source and source.faction
-        if match and faction and self.faction and faction~=self.faction then
+        local source,quest,otherFaction
+        if match then source,quest,otherFaction=sourceInfo(self,ref) end
+        if otherFaction then
             rows.otherFaction=true
         elseif match and not PC:IsSourceEnabled(ref.kind) then
             rows.filtered=true
@@ -449,7 +460,7 @@ function Professions:SourceRows(record,mapID,kind,passive)
             local npcID=(ref.kind=="vendor" or ref.kind=="trainer" or ref.kind=="drop") and ref.sourceID or nil
             local availability=PC.Availability
             local available=not availability or availability:IsAvailable(npcID)
-            local seasonal=availability and availability:Reason(npcID)
+            local seasonal=availability and availability:Reason(npcID,available)
             if not available or source and source.locationReference=="ClassicReference" then locations={} end
             if #locations == 0 then locations = {false} end
             for _,point in ipairs(locations) do
@@ -498,7 +509,7 @@ local function addMethod(rows,kind,id,label)
     rows[#rows+1]={id=id,kind=kind,label=label,name=label,confirmed=true}
 end
 
-local function addVisitedVendors(self,record,rows)
+local function addVisitedVendors(self,record,rows,summary)
     -- Only consult this character's visits on demand, by exact teaching item.
     local visits=PC.Sources and PC.Sources.store and PC.Sources.store.records
     if not visits or not enabled("observeSources") then return end
@@ -509,16 +520,41 @@ local function addVisitedVendors(self,record,rows)
             and (not PC.Availability or PC.Availability:IsAvailable(visit.npcID)) then
             local npc=self.data.sources["npc:"..visit.npcID]
             if npc and npc.faction and self.faction and self.faction~=npc.faction then
-                rows.otherFaction=true
+                if rows then rows.otherFaction=true end
             elseif PC:IsSourceEnabled("vendor") then
+                if summary then return true end
                 rows[#rows+1]={id=visit.id,kind="vendor",sourceID=visit.npcID,npcID=visit.npcID,
                     name=visit.label,label=L.vendor..": "..visit.label,mapID=visit.mapID,x=visit.x,y=visit.y,
                     confirmed=true,approximate=true,details={L.captured,L.approximate}}
-            else
+            elseif rows then
                 rows.filtered=true
             end
         end
     end
+end
+
+-- Only inspect method types for visible rows. Names, waypoints, quest
+-- locations and item data are resolved on hover or selection.
+function Professions:RecipeMethod(spell)
+    local record=self.data.recipes[spell]
+    if not record then return end
+    local first,other
+    for _,ref in ipairs(record.sources or {}) do
+        if ref.confirmed and PC:IsSourceEnabled(ref.kind) then
+            local _,_,excluded=sourceInfo(self,ref)
+            if not excluded then
+                if first and first~=ref.kind then other=true else first=ref.kind end
+            end
+        end
+    end
+    if not first and record.itemID and PC:IsSourceEnabled("vendor") and addVisitedVendors(self,record,nil,true) then first="vendor" end
+    local special=record.autoTaught and "automatic" or record.craftedBy and "crafted"
+        or (record.worldDrop or record.dropAreas) and PC:IsSourceEnabled("drop") and (record.fished and "fishing" or "drop")
+    if special and first and first~=special then other=true end
+    local kind=first or special or nil
+    local label=kind=="quest" and T("Quest") or kind=="automatic" and T("Automatic")
+        or kind=="crafted" and T("Crafted") or kind=="fishing" and T("Fishing") or L[kind]
+    return kind, label and (other and label.." +" or label) or "—"
 end
 
 function Professions:GetRecipeSources(spell)
@@ -566,40 +602,77 @@ function Professions:GetRecipeSources(spell)
     return rows
 end
 
+local skillDetails={L.skillOnly}
 function Professions:List(includeSources)
+    if includeSources==false and self.listCache and self.listFaction==self.faction and self:IsEnabled() then return self.listCache end
     local rows = {}
     if not self:IsEnabled() or not self.store then return rows end
-    if includeSources==false and self.listCache then return self.listCache end
     for spell,record in pairs(self.data.recipes) do
         local professionID=self:OwnProfession(record)
         if professionID then
             local known=self:GetKnown(spell)
             -- The recipe list needs names and learned state. Expand locations
             -- only for callers that actually display or choose those sources.
-            local sources=includeSources~=false and self:GetRecipeSources(spell) or nil
             local item = self.data.recipeItems and self.data.recipeItems[record.itemID]
-            rows[#rows+1]={id=spell,name=self:GetName(record),professionID=professionID,professionName=self:GetProfessionName(professionID),
-                skillRequired=not (record.borrowed and record.borrowed.requiredSkill or record.requiredSkillProvenance and record.requiredSkillProvenance.reference) and record.requiredSkill or nil,
-                requiredSkill=not (record.borrowed and record.borrowed.requiredSkill or record.requiredSkillProvenance and record.requiredSkillProvenance.reference) and record.requiredSkill or nil,
-                known=known,learnable=nil,itemID=record.itemID,craftedItemID=record.craftedItemID,itemIcon=item and item.icon,
-                requiredLevel=record.requiredLevel,skillReady=self:GetSkillReady(record),details={L.skillOnly},
-                borrowed=record.borrowed,autoTaught=record.autoTaught,sources=sources,sourceTotals=record.sourceTotals,
-                status=known == true and L.known or known == false and L.missing or nil}
+            local required=not (record.borrowed and record.borrowed.requiredSkill or record.requiredSkillProvenance and record.requiredSkillProvenance.reference) and record.requiredSkill or nil
+            local row={id=spell,name=self:GetName(record),professionID=professionID,professionName=self:GetProfessionName(professionID),
+                category=self.data.recipeCategories and self.data.recipeCategories[spell],skillRequired=required,requiredSkill=required,
+                known=known,itemID=record.itemID,craftedItemID=record.craftedItemID,itemIcon=item and item.icon,
+                requiredLevel=record.requiredLevel,details=skillDetails}
+            if includeSources~=false then
+                row.sources=self:GetRecipeSources(spell)
+                row.skillReady=self:GetSkillReady(record,professionID)
+                row.borrowed,row.autoTaught,row.sourceTotals=record.borrowed,record.autoTaught,record.sourceTotals
+                row.status=known==true and L.known or known==false and L.missing or nil
+            end
+            rows[#rows+1]=row
         end
     end
     table.sort(rows,function(a,b) if a.name==b.name then return a.id<b.id end return a.name<b.name end)
-    if includeSources==false then self.listCache=rows end
+    if includeSources==false then self.listCache,self.listFaction=rows,self.faction end
     return rows
+end
+
+-- Only immutable locations are indexed. Evaluate ownership, faction,
+-- season, skill, known state and settings at display time.
+function Professions:RecipesOnMap(mapID)
+    if not mapID then return self.data.recipes end
+    if not self.recipesByMap or self.indexedCatalog~=self.data.recipes then
+        local maps={}
+        for _,record in pairs(self.data.recipes) do
+            for _,ref in ipairs(record.sources or {}) do
+                if ref.confirmed and not (ref.kind=="trainer" and ref.sourceVerified) then
+                    local source,quest=sourceInfo(self,ref)
+                    local points=source and source.locations
+                    if quest then points=#(quest.ends or {})>0 and quest.ends or quest.starts or points end
+                    if points and not (source and source.locationReference=="ClassicReference") then
+                        for _,point in ipairs(points) do
+                            if ref.kind=="quest" and PC.GetQuestPoint then point=PC:GetQuestPoint(point) end
+                            local id=point and point.mapID
+                            if id then
+                                local group=maps[id]
+                                if not group then group={};maps[id]=group end
+                                if group[#group]~=record then group[#group+1]=record end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        self.recipesByMap,self.indexedCatalog=maps,self.data.recipes
+    end
+    return self.recipesByMap[mapID]
 end
 
 function Professions:GetEntries(mapID)
     local entries,grouped={},{}
     if not self:IsEnabled() or not self.store or mapID ~= nil and not integer(mapID) then return entries end
     local ranks=PC.ProfessionRanks
-    for spell,record in pairs(self.data.recipes) do
-        if self:MatchesRecipe(record) and (not ranks or ranks:CanMarkSpell(spell)) then
-            local known=self:GetKnown(spell)
-            for _,source in ipairs(self:SourceRows(record,mapID,nil,true)) do
+    for _,record in pairs(self:RecipesOnMap(mapID) or {}) do
+        local spell=record.id
+        local matches,known,owned=self:MatchesRecipe(record)
+        if matches and (not ranks or ranks:CanMarkSpell(spell)) then
+            for _,source in ipairs(self:SourceRows(record,mapID,nil,true,owned)) do
                 if source.mapID and (not mapID or source.mapID==mapID) then
                     local key=sourceKey(source.kind,source.sourceID) .. ":" .. source.mapID .. ":" .. source.kind
                     local entry=grouped[key]
@@ -639,8 +712,8 @@ function Professions:GetNPCOffers(npcID)
     if PC.Availability and not PC.Availability:IsAvailable(npcID) then return offers end
     for _,record in ipairs(self:GetRecipesForNPC(npcID)) do
         local spell=record.id
-        local professionID=self:OwnProfession(record)
-        if professionID and self:GetKnown(spell)==false and self:MatchesRecipe(record) then
+        local matches,known,professionID=self:MatchesRecipe(record)
+        if matches and known==false then
             for _,ref in ipairs(record.sources or {}) do
                 if ref.sourceID==npcID and PC:IsSourceEnabled(ref.kind) and (ref.kind=="trainer" or ref.kind=="vendor") and ref.confirmed==true then
                     local source=self.data.sources["npc:"..npcID]
@@ -648,7 +721,7 @@ function Professions:GetNPCOffers(npcID)
                         offers[#offers+1]={id=spell,name=self:GetName(record),kind="recipe",sourceKind=ref.kind,known=false,learnable=nil,professionID=professionID,
                             requiredSkill=not (record.borrowed and record.borrowed.requiredSkill or record.requiredSkillProvenance and record.requiredSkillProvenance.reference) and record.requiredSkill or nil,
                             itemID=record.itemID,reference=false,confirmed=true,cost=ref.cost,
-                            skillReady=self:GetSkillReady(record),requiredLevel=record.requiredLevel,
+                            skillReady=self:GetSkillReady(record,professionID),requiredLevel=record.requiredLevel,
                             skillReference=record.borrowed and record.borrowed.requiredSkill}
                     end
                     break
@@ -680,9 +753,11 @@ end
 function Professions:ListTrainers()
     local rows,seen={},{ }
     if not self:IsEnabled() or not self.store then return rows end
+    local trainers={}
     for _,recipe in ipairs(self:List(false)) do
-        if self:MatchesRecipe(recipe) then
-            for _,source in ipairs(self:SourceRows(self.data.recipes[recipe.id],nil,"trainer")) do
+        if PC.db.recipeDisplayMode=="all" or recipe.known~=true then
+            for _,source in ipairs(self:SourceRows(self.data.recipes[recipe.id],nil,"trainer",false,recipe.professionID,trainers)) do
+                trainers[source.sourceID]=true
                 local key="profession-trainer:"..source.sourceID..":"..(source.mapID or 0)
                 if source.kind=="trainer" and not seen[key] then
                     source.id=key;rows[#rows+1]=source;seen[key]=true
@@ -990,18 +1065,24 @@ function Professions:Initialize()
         if integer(id) and isTrue(purchased) then trainedSpells[id] = true end
     end
     self.store={version=2,knowledge=knowledge,professions=professions,trainedSpells=trainedSpells};PC.char.professions=self.store
-    self:RefreshProfessions()
+    if blocked() then self:RefreshProfessions() end
     PC:RegisterEvent("TRADE_SKILL_SHOW",function() self.tradeOpen=true;self.craftOpen=false;self:ScanKnowledge() end)
     if type(GetNumCrafts)=="function" then
         PC:RegisterEvent("CRAFT_SHOW",function() self.tradeOpen=true;self.craftOpen=true;self:ScanKnowledge() end)
         PC:RegisterEvent("CRAFT_CLOSE",function() self.tradeOpen=false;self.craftOpen=false end)
         PC:RegisterEvent("CRAFT_UPDATE",function() if self.craftOpen then self:ScanKnowledge() end end)
     end
-    PC:RegisterEvent("TRADE_SKILL_DATA_SOURCE_CHANGED",function() if self.tradeOpen then self:ScanKnowledge() end end)
-    PC:RegisterEvent("TRADE_SKILL_CLOSE",function() self.tradeOpen=false;self.craftOpen=false end)
-    PC:RegisterEvent("TRADE_SKILL_LIST_UPDATE",function()
-        if self.tradeOpen or self.knowledgeDirty or self.refreshPending then self:ScanKnowledge() end
-    end)
+    local function queueScan()
+        if self.scanPending or not (self.tradeOpen or self.knowledgeDirty or self.refreshPending) then return end
+        if not C_Timer or not C_Timer.After then self:ScanKnowledge();return end
+        self.scanPending=true
+        C_Timer.After(0,function()
+            if self.scanPending then self:ScanKnowledge() end
+        end)
+    end
+    PC:RegisterEvent("TRADE_SKILL_DATA_SOURCE_CHANGED",queueScan)
+    PC:RegisterEvent("TRADE_SKILL_CLOSE",function() self.tradeOpen=false;self.craftOpen=false;self.scanPending=nil end)
+    PC:RegisterEvent("TRADE_SKILL_LIST_UPDATE",queueScan)
     local function learningChanged(event)
         self.trainingRows,self.trainingNames=nil,nil
         self.knowledgeDirty=true
@@ -1074,13 +1155,16 @@ function Professions:Initialize()
     PC:RegisterCallback("SETTINGS_CHANGED",function(key)
         local sourceSetting = PC:IsSourceSetting(key)
         if key and not sourceSetting and key~="enableProfessions" and key~="observeSources" and key~="recipeDisplayMode" then return end
-        if sourceSetting or key=="recipeDisplayMode" then self:Changed();return end
+        if sourceSetting or key=="recipeDisplayMode" then
+            -- The cached recipe snapshot contains every learned state and no locations.
+            PC:Fire("PROFESSIONS_CHANGED")
+            return
+        end
         if not self:IsEnabled() then
             if self.pendingLearned then self.knowledgeDirty=true end
             self.pendingLearned=nil
         end
-        if self:IsEnabled() then self:ScanKnowledge() end
-        self:Changed()
+        if not self:IsEnabled() or not self:ScanKnowledge() then self:Changed() end
     end)
     self:ScanKnowledge()
 end

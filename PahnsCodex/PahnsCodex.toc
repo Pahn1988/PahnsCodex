@@ -29,6 +29,7 @@ Data/Wowhead.lua
 Data/ZoneSources.lua
 Data/ProfessionRanks.lua
 Data/RecipeSources.lua
+Data/RecipeCategories.lua
 Data/Fog.lua
 Data/Dungeons.lua
 Data/GuideArt.lua
@@ -43,6 +44,7 @@ Navigation/Waypoints.lua
 Navigation/Navigation.lua
 Quests/Availability.lua
 Professions/Professions.lua
+Professions/RecipeList.lua
 Professions/ProfessionCooldowns.lua
 Professions/CooldownWindow.lua
 Professions/ProfessionRanks.lua
@@ -62,6 +64,7 @@ Map/MapPins.xml
 Map/Fog.lua
 Map/Fishing.lua
 Map/Minimap.lua
+Map/MinimapPreview.lua
 Professions/NPCs.lua
 Core/UI.lua
 Core/Launcher.lua

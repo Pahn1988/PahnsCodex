@@ -80,6 +80,8 @@ local function TileSize(total, tile, index, count)
     return pixels, fileSize
 end
 
+Fog.TileSize=TileSize
+
 function Fog:Hide()
     for _, texture in ipairs(self.textures or {}) do texture:Hide() end
     if self.frame then self.frame:Hide() end

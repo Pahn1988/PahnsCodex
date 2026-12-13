@@ -511,10 +511,10 @@ do
     end
     PC.eventFrame.scripts.OnEvent(PC.eventFrame,"TRADE_SKILL_SHOW");flush();ui:Refresh()
     check(#ui.entries>100,"confirmed native recipe catalogue supports virtualized browsing")
-    check(#ui.rows<=7,"large lists only allocate visible row pool")
+    check(#ui.rows<=math.ceil(PC.RecipeList.viewport/PC.RecipeList.height)+1,"large lists only allocate visible row pool")
     local totalRows=#ui.entries
-    ui.scroll:SetVerticalScroll(400);ui:RenderRows()
-    check(ui:GetRow(1).entry==ui.entries[11],"scroll reuses visible row with correct dataset offset")
+    ui.scroll:SetVerticalScroll(10*PC.RecipeList.height);ui:RenderRows()
+    check(ui:GetRow(1).entry==PC.RecipeList.display[11],"scroll reuses visible row with correct dataset offset")
     ui.search:SetText("no such recipe 739129");ui:Refresh()
     equal(#ui.entries,0,"search filters catalogue without new frames")
     ui.search:SetText("");ui:Refresh()
@@ -1783,28 +1783,35 @@ do
     p:RefreshProfessions()
     PC:Open();ui:SetTab("recipes");flush()
     local missing=0
-    for id in pairs(p.data.recipes) do if p:GetKnown(id)~=true then missing=missing+1 end end
+    for id,record in pairs(p.data.recipes) do if p:OwnProfession(record) and p:GetKnown(id)~=true then missing=missing+1 end end
     for _,mode in ipairs({"missing","all"}) do
         ui:SetRecipeMode(mode);flush()
-        equal(#ui.entries,mode=="all" and 2228 or missing,"recipe rows respect the known filter in every profession")
-        for start=1,#ui.entries,7 do
-            ui.scroll:SetVerticalScroll((start-1)*40)
-            for i=1,math.min(7,#ui.entries-start+1) do
+        equal(#ui.entries,mode=="all" and 2227 or missing,"recipe rows respect the known filter in every profession")
+        local display=PC.RecipeList.display
+        local seen,count={},0
+        for start=1,#display,7 do
+            ui.scroll:SetVerticalScroll((start-1)*PC.RecipeList.height)
+            for i=1,math.min(7,#display-start+1) do
                 local row=ui.rows[i]
-                local entry=ui.entries[start+i-1]
-                equal(row.entry,entry,"scrolling binds the current recipe")
-                check(row.label.text~="" and row.label.text==entry.name,"every recipe has a visible title")
-                local icon=p.data.recipeIcons[entry.id]
-                check(type(icon)=="number" and icon>0 and icon~=136235 and icon~=134400,"every recipe has specific artwork")
-                check(row.icon:IsShown(),"recipe artwork is visible before item and spell data load")
-                equal(row.icon.texture,icon,"the bound row displays that recipe's verified texture")
-                local item=p.data.recipeItems[entry.itemID]
-                if item then
-                    equal(row.label.text,item.enUS,"teaching item supplies its name")
-                    equal(row.icon.texture,item.icon,"teaching item supplies its actual icon")
+                local entry=display[start+i-1]
+                equal(row.entry,entry,"scrolling binds the current recipe or section")
+                if not entry.heading then
+                    check(not seen[entry.id],"no recipe appears in two sections")
+                    seen[entry.id]=true;count=count+1
+                    check(row.label.text~="" and row.label.text==entry.name,"every recipe has a visible title")
+                    local icon=p.data.recipeIcons[entry.id]
+                    check(type(icon)=="number" and icon>0 and icon~=136235 and icon~=134400,"every recipe has specific artwork")
+                    check(row.icon:IsShown(),"recipe artwork is visible before item and spell data load")
+                    equal(row.icon.texture,icon,"the bound row displays that recipe's verified texture")
+                    local item=p.data.recipeItems[entry.itemID]
+                    if item then
+                        equal(row.label.text,item.enUS,"teaching item supplies its name")
+                        equal(row.icon.texture,item.icon,"teaching item supplies its actual icon")
+                    end
                 end
             end
         end
+        equal(count,#ui.entries,"section headers do not hide any recipes")
     end
     local expectedProductIcons={
         [12081]=133131, [7934]=134437, [1263082]=3622205, [1263056]=986482, [23664]=132560, [23665]=135044,

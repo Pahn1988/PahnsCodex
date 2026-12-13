@@ -13,6 +13,12 @@ If you’ve hidden the button, type `/pcodex` or `/pahnscodex`. To bring it back
 
 If a marker covers several destinations, click it to choose one. During combat, PahnsCodex hides its own world map markers and restores them afterward.
 
+### Look around on the minimap
+
+In **Settings**, open **World map** and enable **Pan zone map on minimap (Ctrl + drag)**. This option starts off. Outside instances and out of combat, hold **Ctrl** and drag with the left mouse button. The preview uses the north-up zone map. A gold dot marks where you were when you started dragging. Live minimap icons stay on the normal minimap.
+
+Release **Ctrl**, finish your third drag or start moving to return to the live minimap. **Alt** and drag still moves the gold **P** button.
+
 ## Follow a quest
 
 Select a quest under **Quests**, then choose **Show on map** to preview it or **Navigate** to follow it. The highlighted marker is your current target. In the navigation settings, you can choose the direction arrow with distance, the in-world diamond or both. The diamond needs a position from WoW to appear.
@@ -26,6 +32,10 @@ On a square minimap, quest area shading is hidden by default. To bring it back, 
 1. Open your profession window so PahnsCodex can check which recipes you know.
 2. Open **Recipes** and choose **Missing**. Hover over a recipe to see how to learn it. A tooltip can name a drop, dungeon or quest even when the exact location is unknown.
 3. Click **Choose source** to browse the full list when several sources are known. Where coordinates are available, **Show on map** previews the location. **Navigate** makes it your destination.
+
+**All professions** groups the list by profession. Select one of your professions to browse its categories in skill order. Click a heading to collapse or expand it. Search also finds recipes in collapsed sections. Switch between **Missing** and **All** without losing the selected profession.
+
+**Source** shows how to learn the recipe at a glance. A **+** means more than one type of source is available. A dash in that column means there is no confirmed source for your faction with the current filters. A dash under **Skill** means the requirement is unknown.
 
 If the source is unknown, the tooltip shows the teaching item when available. With source recording enabled, a vendor you visited can fill a gap when they sold that exact item.
 

@@ -1,7 +1,12 @@
 **PahnsCodex 1.0.6**
 
+\- Browse recipes by profession and expand or collapse categories. The list shows the skill requirement and source type.  
+\- Added an optional zone map preview on the minimap. Hold Ctrl and drag to look around. Release Ctrl or finish the third drag to return.  
+
 **Fixes:**
 
+\- The recipe list now shows only your faction’s version of Faction Banner.  
+\- Reduced repeated recipe checks, map lookups and loot updates.  
 \- Removed Season of Discovery recipes and duplicate item effects from the Forever recipe list.  
 \- Added Draught of Water Walking and the zones where you can fish up the recipe.  
 \- Added missing recipe trainers, vendors, quests and drops for both factions.  

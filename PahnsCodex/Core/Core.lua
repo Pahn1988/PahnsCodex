@@ -276,6 +276,7 @@ local defaults = {
     showNPCIcons = true,
     showMinimapPins = true,
     hideSquareQuestAreas = true,
+    minimapPreview = false,
     showMinimapButton = true,
     minimapButtonAngle = 225,
     showFishing = true,
@@ -407,11 +408,16 @@ function PC:InitializeDatabase()
     saved.schema = 1
 end
 
-function PC:GetPlayerPosition()
+function PC:GetPlayerPosition(currentMapID)
     if self:IsInInstance() or not C_Map or type(C_Map.GetBestMapForUnit) ~= "function"
         or type(C_Map.GetPlayerMapPosition) ~= "function" then return nil end
-    local ok, mapID = pcall(C_Map.GetBestMapForUnit, "player")
-    if not ok or not U.IsInteger(mapID) or mapID <= 0 then return nil end
+    local mapID=currentMapID
+    if not mapID then
+        local ok,id=pcall(C_Map.GetBestMapForUnit,"player")
+        if not ok then return end
+        mapID=id
+    end
+    if not U.IsInteger(mapID) or mapID<=0 then return end
     local got, position = pcall(C_Map.GetPlayerMapPosition, mapID, "player")
     if not got or not U.IsPublic(position) or not position then return nil end
     local good, x, y = pcall(function() return position:GetXY() end)
@@ -455,6 +461,7 @@ function PC:SetSetting(key, value)
         if not U.IsNumber(value) then return false end
         value = U.Clamp(value,ranges[key][1],ranges[key][2])
     end
+    if self.db[key]==value then return true end
     self.db[key] = value
     self:Fire("SETTINGS_CHANGED", key, value)
     return true

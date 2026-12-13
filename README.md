@@ -30,7 +30,7 @@ Preview a destination on the map or follow it with a direction arrow, a distance
 
 ## Recipes, trainers and class spells
 
-Open your profession window to update the list of recipes you know. Pick a missing recipe to see who sells or teaches it, where it drops or which quest rewards it. If a location is known, you can go straight to it from the recipe list.
+Open your profession window to update the list of recipes you know. Select a profession to browse categories, skill requirements and source types. Pick a missing recipe to see who sells or teaches it, where it drops or which quest rewards it. If a location is known, you can go straight to it from the recipe list.
 
 Filter trainers and vendors by profession and skill level. You can also check where to learn the next profession rank or which class spells you’re missing.
 

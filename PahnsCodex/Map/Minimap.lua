@@ -397,9 +397,9 @@ local function updateIcon(button,point)
         questID=point.questID,stage=point.stage}
 end
 
-function Mini:Update()
+function Mini:Update(currentMapID)
     if not self:IsEnabled() or not self:IsSurfaceVisible() or self:IsBlocked() then self:HideAll(); return end
-    local mapID, x, y = PC:GetPlayerPosition()
+    local mapID, x, y = PC:GetPlayerPosition(currentMapID)
     if not id(mapID) or not number(x) or not number(y) or x < 0 or x > 1 or y < 0 or y > 1 then self:HideAll(); return end
     if self.dirty or self.mapID ~= mapID then self:RefreshCandidates(mapID) end
     if self.candidateCount == 0 then self:HideAll(); return end
@@ -441,8 +441,9 @@ end
 
 function Mini:ScheduleRefresh()
     self.dirty = true
-    if not self:IsEnabled() or not self:IsSurfaceVisible() or self:IsBlocked() then self:HideAll(); return end
+    if not self:IsEnabled() then self:HideAll();return end
     if self.refreshPending then return end
+    if not self:IsSurfaceVisible() or self:IsBlocked() then self:HideAll();return end
     if C_Timer and type(C_Timer.After) == "function" then
         self.refreshPending = true
         C_Timer.After(0.05, function() self:Refresh() end)
@@ -456,12 +457,13 @@ function Mini:OnPlayerAreaChanged()
     if got and id(mapID) and mapID==self.mapID and not self.dirty then
         -- Radius/rotation are read afresh by Update; a doorway does not change
         -- the cached destination catalogue on the same map.
-        self:Update()
+        self:Update(mapID)
     else self:ScheduleRefresh() end
 end
 
 function Mini:Initialize()
     if not usableFrame(Minimap) or type(CreateFrame) ~= "function" then return end
+    if self.InitializePreview then self:InitializePreview() end
     local driver = CreateFrame("Frame", nil, Minimap)
     self.driver = driver
     driver:Hide()

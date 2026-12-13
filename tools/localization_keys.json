@@ -3100,5 +3100,41 @@
       "file": "PahnsCodex/Professions/Professions.lua",
       "line": 555
     }
+  ],
+  "Recipe": [
+    {
+      "file": "PahnsCodex/Professions/RecipeList.lua",
+      "line": 25
+    }
+  ],
+  "Source": [
+    {
+      "file": "PahnsCodex/Professions/RecipeList.lua",
+      "line": 25
+    }
+  ],
+  "All professions": [
+    {
+      "file": "PahnsCodex/Professions/RecipeList.lua",
+      "line": 95
+    }
+  ],
+  "Automatic": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 555
+    }
+  ],
+  "Crafted": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 556
+    }
+  ],
+  "Pan zone map on minimap (Ctrl + drag)": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 39
+    }
   ]
 }

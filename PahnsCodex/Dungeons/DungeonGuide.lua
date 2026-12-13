@@ -117,10 +117,14 @@ function Guide:ItemRecord(itemID)
     if not ID(itemID) then return end
     local itemAPI=C_Item or {}
     local ok,name,link,_,_,_,_,_,_,equipLoc,icon=Read(itemAPI.GetItemInfo or GetItemInfo,itemID)
-    local instant,id,_,_,instantSlot,instantIcon=Read(itemAPI.GetItemInfoInstant or GetItemInfoInstant,itemID)
     if not ok then name,link,equipLoc,icon=nil,nil,nil,nil end
-    if not ID(icon) and instant and ID(id)==itemID then icon=ID(instantIcon) end
-    if not Text(equipLoc) and instant and ID(id)==itemID then equipLoc=Text(instantSlot) end
+    if not ID(icon) or not Text(equipLoc) then
+        local instant,id,_,_,instantSlot,instantIcon=Read(itemAPI.GetItemInfoInstant or GetItemInfoInstant,itemID)
+        if instant and ID(id)==itemID then
+            icon=ID(icon) or ID(instantIcon)
+            equipLoc=Text(equipLoc) or Text(instantSlot)
+        end
+    end
     local slot=Text(equipLoc)
     local localized=slot and _G[slot]
     if Text(localized) then slot=localized end
@@ -224,6 +228,7 @@ function Guide:GetLoot(details)
         end
     end
     local observed=ForeverNPC(ID(details.creatureID) or Table(reference) and ID(reference.creatureID))
+    if observed and reference and reference.confirmedLoot and reference.itemIDs==observed.itemIDs then observed=nil end
     for index,itemID in ipairs(observed and Table(observed.itemIDs) or {}) do
         if index>500 then break end
         if ID(itemID) and not seen[itemID] then
@@ -821,19 +826,38 @@ function Guide:Initialize()
     end)
     PC:RegisterEvent("GET_ITEM_INFO_RECEIVED",function(_,itemID,success)
         if U.IsPublic(success) and success==true and ID(itemID) and self.currentItemIDs and self.currentItemIDs[itemID] then
-            self:ScheduleContentRefresh()
+            self:ScheduleContentRefresh(itemID)
         end
     end)
 end
 
-function Guide:ScheduleContentRefresh()
-    if self.contentPending or not Enabled() or not self.frame or not self.frame:IsShown() or self.view~="details" or PC:IsCombat() then return end
-    if C_Timer and type(C_Timer.After)=="function" then
-        local ticket={};self.contentPending=ticket
-        C_Timer.After(0,function()
-            if self.contentPending~=ticket then return end
-            self.contentPending=nil
-            if Enabled() and self.frame:IsShown() and self.view=="details" and not PC:IsCombat() then self:RenderContent() end
-        end)
-    else self:RenderContent() end
+function Guide:ScheduleContentRefresh(itemID)
+    if not Enabled() or not self.frame or not self.frame:IsShown() or self.view~="details" or PC:IsCombat() then return end
+    local ticket=self.contentPending
+    if ticket then
+        if not itemID then ticket.full=true else ticket[itemID]=true end
+        return
+    end
+    ticket={}
+    if itemID then ticket[itemID]=true else ticket.full=true end
+    self.contentPending=ticket
+    local function refresh()
+        if self.contentPending~=ticket then return end
+        self.contentPending=nil
+        if not Enabled() or not self.frame:IsShown() or self.view~="details" or PC:IsCombat() then return end
+        if ticket.full then self:RenderContent();return end
+        -- An item cache notification only changes the named items. Keep the
+        -- encounter, native attribution and all other item data intact.
+        for _,row in ipairs(self.loot or {}) do
+            if ticket[row.itemID] then
+                local info=self:ItemRecord(row.itemID)
+                row.name,row.link=info.name or row.name,info.link or row.link
+                row.slot,row.icon=info.slot or row.slot,info.icon or row.icon
+            end
+        end
+        local offset=self.contentScroll:GetVerticalScroll()
+        self:RenderContent(true)
+        self.contentScroll:SetVerticalScroll(offset)
+    end
+    if C_Timer and type(C_Timer.After)=="function" then C_Timer.After(0,refresh) else refresh() end
 end

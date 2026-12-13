@@ -77,9 +77,10 @@ function Availability:IsAvailable(npcID)
     return self.winterActive==true
 end
 
-function Availability:Reason(npcID)
+function Availability:Reason(npcID,available)
     if not U.IsInteger(npcID) or not winterVendors[npcID] then return nil end
-    if self:IsAvailable(npcID) then return (T("Seasonal vendor: ")..eventName) end
+    if available==nil then available=self:IsAvailable(npcID) end
+    if available then return (T("Seasonal vendor: ")..eventName) end
     if self.winterActive==false then
         return (T("Seasonal vendor: ")..eventName..T(" is not currently active."))
     end

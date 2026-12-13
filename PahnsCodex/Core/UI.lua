@@ -36,6 +36,7 @@ local S = {
     showNavigation = T("Enable destination displays"), showWorldMarker = T("In-world destination diamond"), showDirectionArrow = T("Separate direction arrow"), navigationLocked = T("Lock direction arrow"), autoAdvance = T("Advance saved route on arrival"),
     showDungeonJournal = T("Use Dungeon Guide"), trainerClassBackground = T("Show class background for trainers"), trainerBackgroundBrightness = T("Class background brightness"), fog = T("Unexplored areas"), fogOpacity = T("Unexplored area darkness"),
     hideSquareQuestAreas = T("Hide quest areas on square minimaps (/reload)"),
+    minimapPreview = T("Pan zone map on minimap (Ctrl + drag)"),
     showMinimapButton = T("Show minimap button"), showMinimapPins = T("Extra minimap markers"), showNPCIcons = T("Hint above matching NPCs"),
     revealFog = T("Reveal unexplored map areas"), showFishing = T("Show fishing requirements"),
     navigationScale = T("Navigation size"), pinScale = T("Marker size"), maxPins = T("Maximum markers"),
@@ -192,15 +193,16 @@ function UI:ShowMap(mapID,entry)
 end
 
 function UI:Selected()
+    if not self.selection then return end
     for _, entry in ipairs(self.entries or {}) do
         if entry.id == self.selection then return entry end
     end
 end
 
 function UI:ReturnFromSource()
-    local state=self.returnRankState;self.returnRankState=nil
+    local state=self.returnRecipeState;self.returnRecipeState=nil
     self:SetTab(ReturnTab(self.returnTab))
-    if state and self.tab=="recipes" and self.recipeView=="ranks"then
+    if state and self.tab=="recipes" then
         self.selection=state.selection
         if self.search then self.search:SetText(state.query)end
         if self.scroll then self.scroll:SetVerticalScroll(state.scroll)end
@@ -211,6 +213,18 @@ end
 local function HasMapPosition(point)
     return U.IsInteger(point.mapID) and point.mapID>0 and U.IsNumber(point.x) and U.IsNumber(point.y)
         and point.x>=0 and point.x<=1 and point.y>=0 and point.y<=1
+end
+
+-- Keep at most one expanded recipe while the list is visible. The same
+-- snapshot serves hover, button state and the source chooser.
+function UI:RecipeSources(entry)
+    local p=PC.Professions
+    if not p or not p.GetRecipeSources then return entry.sources or {} end
+    if not p.listCache or self.sourceEntry~=entry or self.sourceFaction~=p.faction then
+        self.sourceEntry,self.sourceFaction=entry,p.faction
+        self.sourceChoices=p:GetRecipeSources(entry.id)
+    end
+    return self.sourceChoices
 end
 
 function UI:Act(action)
@@ -253,7 +267,7 @@ function UI:Act(action)
         end
         self:ChooseDestination(entry.label,choices);return
     elseif self.tab == "recipes" then
-        local choices=PC.Professions and PC.Professions.GetRecipeSources and PC.Professions:GetRecipeSources(entry.id) or entry.sources or {}
+        local choices=self:RecipeSources(entry)
         if #choices==0 then self:SetStatus(choices.hint or S.noLocation,false);return end
         -- The source list also covers drops and teachers without a waypoint.
         if action=="navigate" and #choices>1 then
@@ -296,9 +310,9 @@ function UI:ChooseDestination(title,points,anchor)
     if anchor~=nil and self:OpenMapChooser(title,points,anchor) then return true end
     self:CloseMapChooser()
     if not self.frame then self:Build() end
-    if self.tab=="recipes" and self.recipeView=="ranks"then
-        self.returnRankState={selection=self.selection,query=self.search and self.search:GetText()or"",scroll=self.scroll and self.scroll:GetVerticalScroll()or 0}
-    elseif self.tab~="points"then self.returnRankState=nil end
+    if self.tab=="recipes" then
+        self.returnRecipeState={selection=self.selection,query=self.search and self.search:GetText()or"",scroll=self.scroll and self.scroll:GetVerticalScroll()or 0}
+    elseif self.tab~="points"then self.returnRecipeState=nil end
     self.returnTab=ReturnTab(self.tab~="points" and self.tab or self.returnTab)
     self.tempPoints={}
     for index,source in ipairs(points or{})do
@@ -493,7 +507,7 @@ end
 
 function UI:ShowEntryTooltip(row)
     local entry = row.entry
-    if not entry or not GameTooltip then return end
+    if not entry or entry.heading or not GameTooltip then return end
     GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
     GameTooltip:AddLine(U.Text(entry.label or entry.title or entry.name, S.details), 1, 0.82, 0, true)
     if entry.kind=="professionCooldown" then
@@ -506,12 +520,13 @@ function UI:ShowEntryTooltip(row)
             if type(line) == "string" then GameTooltip:AddLine(line, 1, 1, 1, true) end
         end
     elseif self.tab=="recipes" then
+        if entry.professionName then GameTooltip:AddLine(entry.professionName,1,1,1,true) end
         local state=entry.known==true and S.known or (entry.known==false and S.notKnown or nil)
         if state then GameTooltip:AddLine(state,1,1,1,true) end
         if U.IsNumber(entry.skillRequired) then GameTooltip:AddLine(T("Skill ")..entry.skillRequired,.8,.8,.8)end
         for _,line in ipairs(entry.details or {})do if type(line)=="string"then GameTooltip:AddLine(line,1,1,1,true)end end
         if not entry.kind then
-            local sources=PC.Professions and PC.Professions.GetRecipeSources and PC.Professions:GetRecipeSources(entry.id) or entry.sources or {}
+            local sources=self:RecipeSources(entry)
             local unique,seen={},{}
             for _,source in ipairs(sources)do
                 local key=U.Text(source.kind)..":"..tostring(source.sourceID or source.id)
@@ -598,66 +613,80 @@ end
 
 function UI:RenderRows(scrolling)
     if not self.entries or not self.scroll then return end
-    local offset=math.floor((self.scroll:GetVerticalScroll() or 0)/40)
-    -- The scroll frame moves the child smoothly. Only rebind the seven
+    local recipes=PC.RecipeList and PC.RecipeList.active and PC.RecipeList.display
+    local stride=recipes and PC.RecipeList.height or 40
+    local data=recipes or self.entries
+    local offset=math.floor((self.scroll:GetVerticalScroll() or 0)/stride)
+    -- The scroll frame moves the child smoothly. Only rebind the
     -- visible rows when scrolling crosses a row boundary. Data updates and
     -- the cooldown timer still redraw at the current offset.
-    if scrolling and offset==self.rowOffset then return end
+    if scrolling and (self.refreshing or offset==self.rowOffset) then return end
     self.rowOffset=offset
-    local shown=math.min(7,math.max(0,#self.entries-offset))
+    local pool=recipes and math.ceil(PC.RecipeList.viewport/stride)+1 or 7
+    local shown=math.min(pool,math.max(0,#data-offset))
     for index=1,shown do
         local dataIndex=offset+index
-        local entry=self.entries[dataIndex]
+        local entry=data[dataIndex]
         local row=self:GetRow(index)
-        row:ClearAllPoints();row:SetPoint("TOPLEFT",0,-(dataIndex-1)*40)
+        row:ClearAllPoints();row:SetPoint("TOPLEFT",0,-(dataIndex-1)*stride)
         row.entry=entry
-        local icon
-        if entry.kind=="professionCooldown" then
-            icon=entry.icon or entry.spellID and self:GetSpellTexture(entry.spellID)
-        elseif entry.kind=="professionRank"then
-            icon=self:GetSpellTexture(entry.spellID)
-            if not icon and PC.Sources and PC.Sources.GetMapPresentation then
-                local presentation=PC.Sources:GetMapPresentation({kind="trainer",professionID=entry.professionID,serviceType="profession-rank"})
-                icon=presentation and presentation.texture
-            end
-        elseif self.tab=="recipes" then icon=self:GetRecipeTexture(entry)
-        elseif self.tab=="trainers" and entry.kind=="training" then icon=self:GetSpellTexture(entry.id) end
-        row.icon:SetTexture(icon)
-        row.icon:SetShown(icon~=nil)
-        row.label:ClearAllPoints();row.label:SetPoint("TOPLEFT",icon and 44 or 6,-4);row.label:SetWidth(icon and 510 or 550)
-        row.sub:ClearAllPoints();row.sub:SetPoint("TOPLEFT",icon and 44 or 6,-21);row.sub:SetWidth(icon and 510 or 550)
-        row.label:SetText(U.Text(entry.label or entry.title or entry.name))
-        if self.tab=="quests" then
-            local parts={}
-            if U.IsNumber(entry.level)then parts[#parts+1]=T("Level ")..entry.level end
-            if entry.isComplete then parts[#parts+1]=S.complete end
-            if entry.isWatched then parts[#parts+1]=S.watched end
-            if entry.isAvailable then parts[#parts+1]=S.availableQuest end
-            row.sub:SetText(table.concat(parts," · "))
-        elseif entry.kind=="professionCooldown" then row.sub:SetText(PC.ProfessionCooldowns:Status(entry))
-        elseif entry.kind=="professionRank" then row.sub:SetText(U.Text(entry.description))
-        elseif entry.sourceInfoOnly then
-            row.sub:SetText(entry.seasonal or entry.requirement or T("No confirmed map position"))
-        elseif self.tab=="points" and entry.professionRankSource then
-            row.sub:SetText(U.Text(entry.zoneName)~=""and U.Text(entry.zoneName)or PC:GetMapName(entry.mapID))
-        elseif self.tab=="recipes" then
-            local known=entry.known==true and S.known or(entry.known==false and S.notKnown or nil)
-            row.sub:SetText(U.Text(entry.professionName)..(entry.skillRequired and(T(" · Skill ")..entry.skillRequired)or"")..(known and " · "..known or ""))
-        elseif self.tab=="trainers" and entry.kind=="training"then
-            local parts={}
-            if U.IsNumber(entry.requiredLevel)then parts[#parts+1]=T("Level ")..entry.requiredLevel end
-            if entry.known==true then parts[#parts+1]=S.known elseif entry.known==false then parts[#parts+1]=S.notKnown end
-            if U.IsPublic(entry.costText) and type(entry.costText)=="string" then parts[#parts+1]=entry.costText end
-            row.sub:SetText(table.concat(parts," · "))
-        elseif U.IsNumber(entry.x)and U.IsNumber(entry.y)then
-            row.sub:SetText(PC:GetMapName(entry.mapID)..string.format(" · %.1f, %.1f",entry.x*100,entry.y*100))
-        else row.sub:SetText("")end
-        row.selected:SetShown(self.selection==entry.id);row:Show()
+        if recipes then PC.RecipeList:Bind(row,entry,dataIndex,self)
+        else self:BindRow(row,entry) end
+        row:Show()
     end
     for index=shown+1,#self.rows do
         local row=self.rows[index]
         row:Hide();row.entry=nil;row.icon:SetTexture(nil);row.icon:Hide()
     end
+end
+
+function UI:BindRow(row,entry)
+    if row.stripe then
+        row.stripe:Hide();row.method:Hide();row.methodIcon:Hide()
+        row:SetHeight(38);row.icon:SetSize(32,32);row.label:SetTextColor(1,1,1)
+    end
+    local icon
+    if entry.kind=="professionCooldown" then
+        icon=entry.icon or entry.spellID and self:GetSpellTexture(entry.spellID)
+    elseif entry.kind=="professionRank"then
+        icon=self:GetSpellTexture(entry.spellID)
+        if not icon and PC.Sources and PC.Sources.GetMapPresentation then
+            local presentation=PC.Sources:GetMapPresentation({kind="trainer",professionID=entry.professionID,serviceType="profession-rank"})
+            icon=presentation and presentation.texture
+        end
+    elseif self.tab=="recipes" then icon=self:GetRecipeTexture(entry)
+    elseif self.tab=="trainers" and entry.kind=="training" then icon=self:GetSpellTexture(entry.id) end
+    row.icon:SetTexture(icon)
+    row.icon:SetShown(icon~=nil)
+    row.label:ClearAllPoints();row.label:SetPoint("TOPLEFT",icon and 44 or 6,-4);row.label:SetWidth(icon and 510 or 550)
+    row.sub:ClearAllPoints();row.sub:SetPoint("TOPLEFT",icon and 44 or 6,-21);row.sub:SetWidth(icon and 510 or 550)
+    row.label:SetText(U.Text(entry.label or entry.title or entry.name))
+    if self.tab=="quests" then
+        local parts={}
+        if U.IsNumber(entry.level)then parts[#parts+1]=T("Level ")..entry.level end
+        if entry.isComplete then parts[#parts+1]=S.complete end
+        if entry.isWatched then parts[#parts+1]=S.watched end
+        if entry.isAvailable then parts[#parts+1]=S.availableQuest end
+        row.sub:SetText(table.concat(parts," · "))
+    elseif entry.kind=="professionCooldown" then row.sub:SetText(PC.ProfessionCooldowns:Status(entry))
+    elseif entry.kind=="professionRank" then row.sub:SetText(U.Text(entry.description))
+    elseif entry.sourceInfoOnly then
+        row.sub:SetText(entry.seasonal or entry.requirement or T("No confirmed map position"))
+    elseif self.tab=="points" and entry.professionRankSource then
+        row.sub:SetText(U.Text(entry.zoneName)~=""and U.Text(entry.zoneName)or PC:GetMapName(entry.mapID))
+    elseif self.tab=="recipes" then
+        local known=entry.known==true and S.known or(entry.known==false and S.notKnown or nil)
+        row.sub:SetText(U.Text(entry.professionName)..(entry.skillRequired and(T(" · Skill ")..entry.skillRequired)or"")..(known and " · "..known or ""))
+    elseif self.tab=="trainers" and entry.kind=="training"then
+        local parts={}
+        if U.IsNumber(entry.requiredLevel)then parts[#parts+1]=T("Level ")..entry.requiredLevel end
+        if entry.known==true then parts[#parts+1]=S.known elseif entry.known==false then parts[#parts+1]=S.notKnown end
+        if U.IsPublic(entry.costText) and type(entry.costText)=="string" then parts[#parts+1]=entry.costText end
+        row.sub:SetText(table.concat(parts," · "))
+    elseif U.IsNumber(entry.x)and U.IsNumber(entry.y)then
+        row.sub:SetText(PC:GetMapName(entry.mapID)..string.format(" · %.1f, %.1f",entry.x*100,entry.y*100))
+    else row.sub:SetText("")end
+    row.selected:SetShown(self.selection==entry.id)
 end
 
 function UI:GetRow(index)
@@ -681,6 +710,13 @@ function UI:GetRow(index)
     row.sub:SetWordWrap(false)
     row:SetScript("OnClick", function(self)
         if not self.entry then return end
+        if self.entry.heading then
+            if PC:IsCombat() then return end
+            local folded=PC.RecipeList.collapsed
+            folded[self.entry.heading]=not folded[self.entry.heading] or nil
+            PC.RecipeList.display=nil
+            UI.selection=nil;UI:Refresh();return
+        end
         UI.selection = self.entry.id
         if UI.tab == "quests" and PC.Quests.Select then
             local ok, reason = PC.Quests:Select(self.entry.id)
@@ -716,6 +752,7 @@ function UI:Refresh()
     if not self.frame:IsShown()then self.dirty=true;return end
     self.pending=nil
     self.dirty=nil
+    if self.tab~="recipes" then self.sourceEntry,self.sourceChoices=nil,nil end
     self.refreshing = true
     if self.recipeStatus and self.status:GetText()==self.recipeStatus then self:SetStatus("") end
     self.recipeStatus=nil
@@ -740,6 +777,8 @@ function UI:Refresh()
     self.search:SetShown(self.tab~="settings")
     self.recipePanel:SetShown(self.tab=="recipes")
     self.trainerPanel:SetShown(self.tab=="trainers")
+    local tableView=PC.RecipeList and self.tab=="recipes" and not rankView and not cooldownView
+    if PC.RecipeList then PC.RecipeList:Layout(self,tableView) end
     self:UpdateBackground()
     local active
     local waypoints=PC.Waypoints
@@ -779,19 +818,28 @@ function UI:Refresh()
             else entries=PC.Professions and PC.Professions.ListTraining and PC.Professions:ListTraining(true)or{}end
         end
         local recipeRows=self.tab=="recipes"and not rankView and not cooldownView and entries or nil
-        local filtered={}
         local query=self.search:GetText():lower()
-        for _,entry in ipairs(entries)do
-            local label=rankView and U.Text(entry.searchText,entry.label)or U.Text(entry.label or entry.title or entry.name)
-            local recipeOK=self.tab~="recipes" or rankView or cooldownView or (PC.Professions and type(PC.Professions.MatchesRecipe)=="function"
-                and PC.Professions:MatchesRecipe(entry))
-            local trainingOK=self.tab~="trainers"or self.trainerMode=="locations"or self.trainerMode=="all"or entry.known==false
-            local rankSourceOK=self.tab~="points"or not entry.professionRankSource
-                or PC.ProfessionRanks and PC.ProfessionRanks:IsRankNeeded(entry.rankID)
-            if recipeOK and trainingOK and rankSourceOK and(query==""or label:lower():find(query,1,true))then filtered[#filtered+1]=entry end
+        if tableView then
+            entries,recipeRows=PC.RecipeList:Filter(self,recipeRows,query,combat)
+        else
+            local filtered={}
+            for _,entry in ipairs(entries)do
+                local label=rankView and U.Text(entry.searchText,entry.label)or U.Text(entry.label or entry.title or entry.name)
+                local recipeOK=self.tab~="recipes" or rankView or cooldownView or (PC.Professions and type(PC.Professions.MatchesRecipe)=="function"
+                    and PC.Professions:MatchesRecipe(entry))
+                local trainingOK=self.tab~="trainers"or self.trainerMode=="locations"or self.trainerMode=="all"or entry.known==false
+                local rankSourceOK=self.tab~="points"or not entry.professionRankSource
+                    or PC.ProfessionRanks and PC.ProfessionRanks:IsRankNeeded(entry.rankID)
+                if recipeOK and trainingOK and rankSourceOK and(query==""or label:lower():find(query,1,true))then filtered[#filtered+1]=entry end
+            end
+            entries=filtered
         end
-        entries=filtered;self.entries=entries
-        self.scrollChild:SetHeight(math.max(1, #entries * 40))
+        self.entries=entries
+        local height=tableView and #PC.RecipeList.display*PC.RecipeList.height or #entries*40
+        self.scrollChild:SetHeight(math.max(1,height))
+        if tableView and self.scroll:GetVerticalScroll()>math.max(0,height-PC.RecipeList.viewport) then
+            self.scroll:SetVerticalScroll(math.max(0,height-PC.RecipeList.viewport))
+        end
         self:RenderRows()
         local selected = self:Selected()
         local features={quests="enableQuests",recipes="enableProfessions",trainers="enableProfessions"}
@@ -824,7 +872,7 @@ function UI:Refresh()
             if selected and #sources==0 then self:SetStatus(S.noLocation,false)
             elseif self.status:GetText()==S.noLocation then self:SetStatus("")end
         elseif self.tab=="recipes" and not cooldownView then
-            local sources=selected and PC.Professions and PC.Professions:GetRecipeSources(selected.id) or {}
+            local sources=selected and self:RecipeSources(selected) or {}
             local mapped=false
             for _,point in ipairs(sources) do
                 if HasMapPosition(point) then mapped=true;break end
@@ -851,7 +899,7 @@ function UI:Refresh()
         if self.tab=="points"then self.summary:SetText(self.choiceTitle or S.choose)
         elseif self.tab=="recipes"then
             self.summary:SetText(cooldownView and T("Account-wide cooldowns · Open each character's profession window once.")
-                or rankView and PC.ProfessionRanks:GetSummary()or PC.Professions and PC.Professions:GetSummary(recipeRows,#entries)or"")
+                or rankView and PC.ProfessionRanks:GetSummary()or #recipeRows==0 and query=="" and emptyMessage or PC.Professions and PC.Professions:GetSummary(recipeRows,#entries)or"")
         elseif self.tab=="trainers"then self.summary:SetText(S.trainers)
         end
         if self.tab == "quests" then
@@ -911,7 +959,7 @@ function UI:SetTab(tab)
         return nil,T("This view is unavailable.")
     end
     if self.tab=="points" and tab~="points" then
-        self.tempPoints,self.choiceTitle,self.returnTab,self.returnRankState=nil,nil,nil,nil
+        self.tempPoints,self.choiceTitle,self.returnTab,self.returnRecipeState=nil,nil,nil,nil
     end
     self.tab, self.selection = tab, nil
     if self.search then self.search:SetText("")end
@@ -925,7 +973,7 @@ function UI:SetRecipeMode(mode)
     if PC:IsCombat()then return false end
     local ranks=self.recipeView=="ranks" or self.recipeView=="cooldowns"
     if PC:SetSetting("recipeDisplayMode",mode)then
-        self.recipeView="recipes";self.selection=nil;self.returnRankState=nil
+        self.recipeView="recipes";self.selection=nil;self.returnRecipeState=nil
         if ranks and self.search then self.search:SetText("")end
         if self.scroll then self.scroll:SetVerticalScroll(0)end
         self:Refresh();return true
@@ -943,7 +991,7 @@ end
 
 function UI:ShowProfessionCooldowns()
     if PC:IsCombat() or not PC:IsFeatureEnabled("enableProfessions") or not PC.ProfessionCooldowns then return false end
-    self.recipeView="cooldowns"; self.selection=nil; self.returnRankState=nil
+    self.recipeView="cooldowns"; self.selection=nil; self.returnRecipeState=nil
     if self.search then self.search:SetText("") end
     if self.scroll then self.scroll:SetVerticalScroll(0) end
     self:SetStatus(""); self:Refresh(); return true
@@ -966,7 +1014,7 @@ function UI:BuildSettings()
             hint=T("Turn each feature on or off independently. Saved destinations and settings stay stored.")},
         {id="infotext",title=T("Infotext"),keys={},brokerModes=true,
             hint=T("Choose what your infotext shows here. Its placement stays the same.")},
-        {id="worldMap",title=S.worldMap,keys={"mapUnlocked","showCoordinates","showLevels","showFishing","mapFilterButton"},sliders={"mapScale"},hint=S.nativeHint},
+        {id="worldMap",title=S.worldMap,keys={"mapUnlocked","showCoordinates","showLevels","showFishing","mapFilterButton","minimapPreview"},sliders={"mapScale"},hint=S.nativeHint},
         {id="markers",title=S.markers,keys={"showPins","showQuests","showPinCounts","showSources","showMinimapPins","showMinimapButton"},sliders={"pinScale","maxPins"},
             hint=T("Nearby destinations are grouped. Click a group to choose a source. Browse map temporarily hides extra markers.")},
         {id="symbolSizes",title=T("Symbol sizes"),keys={},sliders=symbolKeys,sliderColumns=2,
@@ -1253,7 +1301,7 @@ function UI:Build()
         if PC.DungeonMap and type(PC.DungeonMap.HideForWindow)=="function" then PC.DungeonMap:HideForWindow() end
         UI:Refresh()
     end)
-    frame:SetScript("OnHide", function() PC.Backgrounds:Clear(UI.windowBackground) end)
+    frame:SetScript("OnHide", function() UI.sourceEntry,UI.sourceChoices=nil,nil;PC.Backgrounds:Clear(UI.windowBackground) end)
     self.cooldownTick=function(_,elapsed)
         if UI.tab~="recipes" or UI.recipeView~="cooldowns" then UI.cooldownElapsed=nil; return end
         UI.cooldownElapsed=(UI.cooldownElapsed or 0)+elapsed
@@ -1377,10 +1425,15 @@ function UI:Initialize()
     PC:RegisterEvent("PLAYER_REGEN_ENABLED", function() if self.commandHintPending then self:ShowCommandHint() end end)
     PC:RegisterEvent("UPDATE_CHAT_WINDOWS", function() self:ScheduleCommandPrint() end)
     for _, topic in ipairs({"WAYPOINTS_CHANGED", "NAVIGATION_CHANGED", "QUESTS_CHANGED", "SOURCES_CHANGED", "PROFESSIONS_CHANGED", "PROFESSION_CATALOG_CHANGED", "PROFESSION_COOLDOWNS_CHANGED"}) do
-        PC:RegisterCallback(topic, function() self:ScheduleRefresh() end)
+        local affectsSources=topic=="SOURCES_CHANGED" or topic=="PROFESSIONS_CHANGED" or topic=="PROFESSION_CATALOG_CHANGED" or topic=="QUESTS_CHANGED"
+        PC:RegisterCallback(topic, function()
+            if affectsSources then self.sourceEntry,self.sourceChoices=nil,nil end
+            self:ScheduleRefresh()
+        end)
     end
     PC:RegisterCallback("SETTINGS_CHANGED",function(key)
         self:CloseMapChooser()
+        self.sourceEntry,self.sourceChoices=nil,nil
         if self.commandHint and self.commandHint:IsShown() then UpdateCommandHintBackground(self.commandHint) end
         if key=="recipeDisplayMode"and self.scroll and self.tab=="recipes"then self.scroll:SetVerticalScroll(0)end
         self:ScheduleRefresh()
