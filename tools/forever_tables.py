@@ -9,6 +9,7 @@ HASHES = {
     "AreaTable": "9aac5960ef4b8f3c01d9f46f399628ce7bb633ff865709d59fb59d9ce4cb43df",
     "AreaGroupMember": "3acc931e34591bea18fd047924b2b6fe9f67c7c247e8d1e5696e23ea2a189127",
     "SkillLine": "f3867d43ab42d1f5278e6e5028d0151bc06e4ef8e5cbd790a20df6ee57aa654d",
+    "SkillRaceClassInfo": "18ea77eac96dcc3a0a7b4935670d25725b7a613476190b99ccb26c3015ffb33f",
     "TaxiNodes": "4360793e0edfbb8de62d12d87a69260b6a1bc6314b1e506b141c33e8802d8249",
     "UiMapAssignment": "79267e8be8034e47daab14350411b3acc0b1f64e86efc9d821a217497254ca0a",
     "UiMapXMapArt": "81092d619701f0b31a3537129ec5667b38630b5291e211034971a1dde05678dc",

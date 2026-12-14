@@ -529,6 +529,9 @@ function UI:ShowEntryTooltip(row)
         if U.IsNumber(entry.skillRequired) then GameTooltip:AddLine(T("Skill ")..entry.skillRequired,.8,.8,.8)end
         for _,line in ipairs(entry.details or {})do if type(line)=="string"then GameTooltip:AddLine(line,1,1,1,true)end end
         if not entry.kind then
+            if PC.RecipeList and PC.RecipeList.active then
+                GameTooltip:AddLine(T("Hover over the icon for a preview."),.6,1,.6,true)
+            end
             local sources=self:RecipeSources(entry)
             local unique,seen={},{}
             for _,source in ipairs(sources)do
@@ -633,6 +636,8 @@ function UI:RenderRows(scrolling)
         local entry=data[dataIndex]
         local row=self:GetRow(index)
         row:ClearAllPoints();row:SetPoint("TOPLEFT",0,-(dataIndex-1)*stride)
+        if row.entry~=entry and row.preview and GameTooltip and GameTooltip.IsOwned
+            and (GameTooltip:IsOwned(row.preview) or GameTooltip:IsOwned(row)) then GameTooltip:Hide() end
         row.entry=entry
         if recipes then PC.RecipeList:Bind(row,entry,dataIndex,self)
         else self:BindRow(row,entry) end
@@ -646,7 +651,7 @@ end
 
 function UI:BindRow(row,entry)
     if row.stripe then
-        row.stripe:Hide();row.method:Hide();row.methodIcon:Hide()
+        row.preview:Hide();row.stripe:Hide();row.method:Hide();row.methodIcon:Hide()
         row:SetHeight(38);row.icon:SetSize(32,32);row.label:SetTextColor(1,1,1)
     end
     local icon
@@ -722,6 +727,8 @@ function UI:GetRow(index)
             PC.RecipeList.display=nil
             UI.selection=nil;UI:Refresh();return
         end
+        if UI.tab=="recipes" and PC.RecipeList and PC.RecipeList.active
+            and PC.ItemFilters:ModifiedClick(self.entry.craftedItemID or self.entry.itemID,nil,self.entry.id) then return end
         UI.selection = self.entry.id
         if UI.tab == "quests" and PC.Quests.Select then
             local ok, reason = PC.Quests:Select(self.entry.id)
@@ -866,7 +873,7 @@ function UI:Refresh()
             emptyMessage=T("Open each character's profession window once to record learned cooldowns.")
         elseif self.tab=="recipes" and not rankView and query=="" and PC.Professions then
             if #recipeRows==0 then emptyMessage=PC.Professions:GetSummary(recipeRows)
-            elseif (PC.db.recipeDisplayMode or "all")~="all" then
+            elseif (PC.db.recipeDisplayMode or "all")~="all" and not (tableView and PC.RecipeList.filters:Active()) then
                 emptyMessage=T("All recipes in this filter are already learned.")
             end
         end
@@ -913,6 +920,8 @@ function UI:Refresh()
         self.clearQuest:SetShown(self.tab == "quests")
         self.clearQuest:SetEnabled(not combat)
         if self.tab=="points"then self.summary:SetText(self.choiceTitle or S.choose)
+        elseif tableView and PC.RecipeList.filters:Active() and #recipeRows>0 then
+            self.summary:SetText(PC.RecipeList.filters:Summary(#entries,#recipeRows))
         elseif self.tab=="recipes"then
             self.summary:SetText(cooldownView and T("Account-wide cooldowns · Open each character's profession window once.")
                 or rankView and PC.ProfessionRanks:GetSummary()or #recipeRows==0 and query=="" and emptyMessage or PC.Professions and PC.Professions:GetSummary(recipeRows,#entries)or"")

@@ -203,6 +203,7 @@ local function setup(locale)
     }
     PC.DungeonMap=nil
     assert(loadfile("PahnsCodex/Core/Portraits.lua"))("PahnsCodex",PC)
+    assert(loadfile("PahnsCodex/Core/ItemFilters.lua"))("PahnsCodex",PC)
     assert(loadfile("PahnsCodex/Dungeons/DungeonGuide.lua"))("PahnsCodex",PC)
     PC.DungeonGuide:Initialize()
     return PC.DungeonGuide,PC,state
@@ -361,18 +362,17 @@ do
     local J,PC,s=setup()
     PC.Data.GuideBosses.one["boss-a"].sourceKey="ATT:ragefire chasm.lua:n:11517"
     assert(J:Open("one",s.a))
-    equal(J.classButton,nil,"removed class filter button is never constructed")
-    equal(J.slotButton,nil,"removed slot filter button is never constructed")
-    equal(J.ChooseClass,nil,"removed class menu cannot reopen")
-    equal(J.ChooseSlot,nil,"removed slot menu cannot reopen")
+    check(J.filters.button:IsShown() and J.allButton:IsShown(),"item filters and instance scope share the loot header")
+    check(not J.filters.reset:IsShown(),"the initial view has no active filters")
     equal(J.status.text,"","loot has no reference coverage footer")
     check(J.lootContext:find("Confirmed drops",1,true),"only confirmed drops enter item tooltips")
-    J.classFilter=1;J.slotFilter="Trinket"
-    s.specs[101]={71};s.classMatches[101]=false
-    J:RenderContent(true)
-    equal(#shownLoot(J),3,"obsolete class/slot state never restricts any recorded loot")
-    equal(s.specReads or 0,0,"loot no longer requests class/spec eligibility")
-    equal(s.classReads or 0,0,"removed filters perform no class matching work")
+    J.filters:Change("slot",1)
+    equal(#shownLoot(J),1,"slot selects a single helmet without a name")
+    equal(shownLoot(J)[1].itemID,102,"uses the inventory slot, not localized display text")
+    J.filters:Change("reset")
+    equal(#shownLoot(J),3,"reset restores the full boss list")
+    equal(s.specReads or 0,0,"no Retail spec queries")
+    equal(s.classReads or 0,0,"no native class filter changes")
     for _,row in ipairs(J.lootRows)do
         if row:IsShown()then check(not row.slot.text:find("Reference",1,true),"ordinary item rows show no repetitive reference suffix")end
     end
@@ -384,6 +384,50 @@ do
     check(not text:find("Unconfirmed reference drop",1,true),"shown item is not an unconfirmed reference")
     check(not text:find("ATT:",1,true),"item hover omits raw ATT source identifiers")
     equal(J.lootRows[1].item.sourceKey,"ATT:ragefire chasm.lua:n:11517","source attribution remains in internal metadata")
+    scenarios=scenarios+1
+end
+
+do
+    local J,PC,s=setup()
+    PC.ItemFacts={
+        [101]={kind=2,sub=0,slot=13,mask=79,stats="S"},
+        [102]={kind=4,sub=2,slot=1,mask=1103},
+        [103]={kind=4,sub=2,slot=10,mask=1103},
+        [104]={kind=4,sub=3,slot=8,mask=71},
+    }
+    s.nativeLoot={{itemID=104,encounterID=501,name="Boots"},{itemID=199,encounterID=900}}
+    s.shared[1]={s.nativeLoot[1],{itemID=104,encounterID=502,name="Boots"}}
+    local calls=0
+    C_Item.GetItemStats=function(link)
+        calls=calls+1
+        if link=="item:102" then return {ITEM_MOD_NATURE_DAMAGE_DONE_SHORT=12} end
+        if link=="item:103" then return {ITEM_MOD_SPELL_HEALING_DONE_SHORT=24,ITEM_MOD_INTELLECT_SHORT=5} end
+    end
+    assert(J:Open("one"))
+    s.lootReads=0;J.allButton.scripts.OnClick()
+    equal(s.lootReads,3,"one native list read including a shared attribution")
+    equal(#J.loot,4,"the instance view coalesces shared drops without unrelated encounters")
+    equal(J.loot[1].bossNames,"Boss A, Boss B","both sources are listed")
+    equal(calls,0,"no stats read without a spec")
+    J.filters:Change("class",11)
+    equal(#shownLoot(J),2,"druid proficiencies exclude axes and mail")
+    equal(calls,0,"class alone uses proficiencies")
+    J.filters:Change("class",11,1)
+    equal(shownLoot(J)[1].itemID,102,"nature damage suggests Balance")
+    equal(#shownLoot(J),1,"pure healing is not suggested for Balance")
+    check(J.status.text:find("Balance (suggested)",1,true),"the filter identifies recommendations")
+    J.filters:Change("class",11,3)
+    equal(shownLoot(J)[1].itemID,103,"healing suggests Restoration")
+    equal(calls,2,"switching talent trees reuses stats")
+    C_Item.GetItemStats=function()return {ITEM_MOD_STAMINA_SHORT=2} end
+    s.events.GET_ITEM_INFO_RECEIVED("GET_ITEM_INFO_RECEIVED",103,true);flush(s)
+    equal(#shownLoot(J),0,"updated neutral gear has no specific recommendation")
+    equal(J.filters.unrated,1,"unrated gear is counted")
+    J.bossRows[2].scripts.OnClick(J.bossRows[2])
+    check(not J.allBosses and J.filters.spec==3,"boss selection narrows scope and retains filters")
+    J.filters:Change("reset")
+    equal(#shownLoot(J),1,"reset keeps the boss selection")
+    equal(s.nativeWrites,0,"instance browsing never mutates the journal")
     scenarios=scenarios+1
 end
 

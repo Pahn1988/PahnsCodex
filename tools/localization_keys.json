@@ -3522,5 +3522,249 @@
       "file": "PahnsCodex/Core/UI.lua",
       "line": 1039
     }
+  ],
+  "Arms": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 11
+    }
+  ],
+  "Fury": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 11
+    }
+  ],
+  "Protection": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 11
+    },
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 12
+    }
+  ],
+  "Holy": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 12
+    },
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 15
+    }
+  ],
+  "Retribution": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 12
+    }
+  ],
+  "Beast Mastery": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 13
+    }
+  ],
+  "Marksmanship": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 13
+    }
+  ],
+  "Survival": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 13
+    }
+  ],
+  "Assassination": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 14
+    }
+  ],
+  "Combat": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 14
+    }
+  ],
+  "Subtlety": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 14
+    }
+  ],
+  "Discipline": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 15
+    }
+  ],
+  "Shadow": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 15
+    }
+  ],
+  "Elemental": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 16
+    }
+  ],
+  "Enhancement": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 16
+    }
+  ],
+  "Restoration": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 16
+    },
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 19
+    }
+  ],
+  "Arcane": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 17
+    }
+  ],
+  "Fire": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 17
+    }
+  ],
+  "Frost": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 17
+    }
+  ],
+  "Affliction": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 18
+    }
+  ],
+  "Demonology": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 18
+    }
+  ],
+  "Destruction": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 18
+    }
+  ],
+  "Balance": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 19
+    }
+  ],
+  "Feral Combat": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 19
+    }
+  ],
+  "%s (suggested)": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 189
+    }
+  ],
+  "Filters": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 205
+    },
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 208
+    },
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 293
+    }
+  ],
+  "Class and spec": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 240
+    }
+  ],
+  "Suggestions by stats": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 245
+    }
+  ],
+  "Item type": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 248
+    }
+  ],
+  "Equipment slot": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 270
+    }
+  ],
+  "Class filters use equipment proficiencies. Spec suggestions use item stats.": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 295
+    }
+  ],
+  "Unrated items: %d": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 199
+    },
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 296
+    }
+  ],
+  "Ctrl-click to preview · Shift-click to link": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 363
+    }
+  ],
+  "Shift-click to link": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 363
+    }
+  ],
+  "All bosses": [
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 767
+    },
+    {
+      "file": "PahnsCodex/Dungeons/DungeonGuide.lua",
+      "line": 891
+    }
+  ],
+  "Hover over the icon for a preview.": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 533
+    }
   ]
 }

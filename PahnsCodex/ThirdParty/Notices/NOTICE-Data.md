@@ -5,6 +5,13 @@ The original license texts are in `../Licenses/`. None of the upstream
 addons, communication modules, purchase actions, version checkers or UI code is
 required or loaded by PahnsCodex.
 
+## Item filters
+
+`tools/import_item_filters.py` groups boss drops and crafted products by type, slot, class proficiency and positive stats in `Data/ItemFilters.lua`.
+It uses Forever 1.60.1.71346 [Item](https://wago.tools/db2/Item?build=1.60.1.71346), [ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71346) and [SkillRaceClassInfo](https://wago.tools/db2/SkillRaceClassInfo?build=1.60.1.71346).
+[TalentTab](https://wago.tools/db2/TalentTab?build=1.60.1.71346) supplies the tree names and order.
+PahnsCodex suggests talent trees from item stats and checks missing stats with `C_Item.GetItemStats` in game.
+
 ## Forever recipe icons
 
 `Data/RecipeIcons.lua` records client texture IDs for the recipe list. Products use their item icon or the icon of their default appearance. Recipes without a product use their spell or teaching item icon. To regenerate the table, run `python tools/import_recipe_icons.py <csv-directory>` with the four 1.60.1.71346 exports. [Item](https://wago.tools/db2/Item?build=1.60.1.71346) · [ItemModifiedAppearance](https://wago.tools/db2/ItemModifiedAppearance?build=1.60.1.71346) · [ItemAppearance](https://wago.tools/db2/ItemAppearance?build=1.60.1.71346) · [SpellMisc](https://wago.tools/db2/SpellMisc?build=1.60.1.71346)

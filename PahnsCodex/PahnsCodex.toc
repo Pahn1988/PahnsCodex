@@ -42,6 +42,8 @@ Data/MinimapTiles.lua
 Data/TravelServices.lua
 Data/NavigationAnchors.lua
 Data/NavigationArt.lua
+Data/ItemFilters.lua
+Core/ItemFilters.lua
 Navigation/Waypoints.lua
 Navigation/Navigation.lua
 Quests/Availability.lua

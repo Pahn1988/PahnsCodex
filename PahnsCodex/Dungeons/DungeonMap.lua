@@ -475,6 +475,7 @@ function DungeonMap:EnsureOverlay()
         local opened,reason=guide:Open(target.dungeonID,target.boss)
         if not opened then self:ShowFailure(reason,back);return end
         self:HideForWindow()
+        if target.allBosses then guide:ToggleAll() end
         guide.bossScroll:SetVerticalScroll(target.bossScroll or 0)
         guide.contentScroll:SetVerticalScroll(target.lootScroll or 0)
     end)

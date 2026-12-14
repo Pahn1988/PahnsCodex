@@ -1,0 +1,146 @@
+-- Real catalog and UI, with the same client stubs as the main integration tests.
+local f=assert(io.open("tests/test_integration.lua"))
+local src=f:read("*a");f:close()
+local setup=assert(loadstring(src:sub(1,assert(src:find("\ndo\n",1,true))-1).."\nreturn setup"))()
+local PC,s,event,flush=setup(nil,nil,"deDE")
+local ui,g,list=PC.UI,PC.DungeonGuide,PC.RecipeList
+local function click(row)
+    row.scripts.OnClick(row,"LeftButton");flush()
+end
+local seen,total,max={},0,0
+for _,dungeon in ipairs(PC.Dungeons:List()) do
+    assert(g:Open(dungeon.id))
+    click(g.allButton)
+    local sources={}
+    for i,item in ipairs(g.loot) do
+        assert(item.bossNames~="" and not sources[item.itemID])
+        assert(PC.ItemFacts[item.itemID])
+        sources[item.itemID]=true
+        if not seen[item.itemID] then seen[item.itemID]=true;total=total+1 end
+    end
+    if #g.loot>max then
+        max=#g.loot
+        g.contentScroll:SetVerticalScroll(max*68-402)
+        assert(g.lootRows[1].item==g.loot[math.floor((max*68-402)/68)+1])
+    end
+    assert(#g.lootRows<=8,"raid drops use a bounded pool")
+end
+assert(total>=1987 and max>100)
+local filters=g.filters
+local function menu()
+    local t={}
+    function t:CreateButton(label,action)local item=menu();item.click=action;self[label]=item;return item end
+    function t:CreateRadio(label,checked,action)local item=self:CreateButton(label,action);item.checked=checked;return item end
+    t.CreateCheckbox=t.CreateRadio
+    function t:CreateDivider()end
+    function t:CreateTitle(label)self.title=label end
+    return t
+end
+local root=menu()
+MenuUtil={CreateContextMenu=function(b,populate) populate(b,root) end}
+INVTYPE_HEAD="Kopf"
+click(filters.button)
+local classes=root["Klasse und Spezialisierung"]
+local trees=0
+for _,c in pairs(classes) do
+    if type(c)=="table" and c.title then
+        assert(c.title=="Empfehlungen nach Werten")
+        for label,spec in pairs(c) do
+            if type(spec)=="table" and label~=PC.Translate("All") then
+                spec.click();assert(spec.checked() and filters:Describe():find("(Empfehlung)",1,true))
+                trees=trees+1
+            end
+        end
+    end
+end
+assert(trees==27)
+classes.Druide.Gleichgewicht.click()
+root["Ausrüstungsplatz"].Kopf.click()
+assert(filters.slot==1 and filters.spec==1 and filters.classID==11)
+click(filters.reset)
+local scroll,product
+for id,output in pairs(PC.LootProducts) do
+    local fact=PC.ItemFacts[output]
+    if fact.kind==4 and fact.sub==2 and fact.slot~=16 then scroll,product=id,output;break end
+end
+assert(scroll and seen[scroll])
+root.Rezepte.click()
+assert(filters:Matches(scroll,{}) and not filters:Matches(product,{}) and not filters:Matches(16665,{}))
+filters:Change("type",4,2,"Leder")
+assert(filters:Matches(scroll,{}))
+filters:Change("type",4,3,"Schwere Rüstung")
+assert(not filters:Matches(scroll,{}))
+filters:Change("reset")
+g:Close()
+
+local modifier,links,hover=nil,{}
+IsModifiedClick=function(action)return action==modifier end
+HandleModifiedItemClick=function(link)links[#links+1]={modifier,link} end
+C_Item={GetItemInfo=function(id)return "item","item:"..id end}
+GameTooltip.SetItemByID=function(_,id)hover=id end
+local gear=g:LootRow(1)
+gear.item={itemID=scroll,link="item:"..scroll}
+modifier="CHATLINK";click(gear)
+modifier="DRESSUP";click(gear)
+assert(links[1][2]=="item:"..scroll and links[2][2]=="item:"..product)
+for _,id in ipairs(PC.professionIDs) do PC.Professions.own[id]=300 end
+PC:Open();ui:SetTab("recipes");ui:SetRecipeMode("all");flush()
+assert(not list.filters:Active() and ui.search:GetWidth()<575)
+for _,entry in ipairs(ui.entries) do
+    if entry.craftedItemID then assert(PC.ItemFacts[entry.craftedItemID]) end
+end
+local before=#ui.entries
+list.filters:Change("type",4,2,"Leder")
+list.filters:Change("slot",1)
+list.filters:Change("class",11,1)
+assert(#ui.entries>0 and #ui.entries<before)
+for _,entry in ipairs(ui.entries) do
+    local info=PC.ItemFacts[entry.craftedItemID]
+    assert(info.kind==4 and info.sub==2 and info.slot==1 and info.stats~="")
+end
+local row=ui.rows[2]
+assert(row.entry.craftedItemID and row.preview:IsShown())
+row.preview.scripts.OnEnter(row.preview)
+assert(hover==row.entry.craftedItemID)
+modifier="CHATLINK";click(row)
+modifier="DRESSUP";click(row.preview)
+assert(#links==4 and links[3][2]=="item:"..hover and links[4][2]==links[3][2])
+assert(not ui.selection)
+modifier=nil;click(row.preview)
+assert(ui:Selected()==row.entry,"normal clicking preserves source selection")
+click(list.filters.reset)
+assert(#ui.entries==before,"reset restores recipes including those without a product")
+-- Request missing product data once. Only the matching event invalidates
+-- the filtered display. A delayed response must never replay a chat click.
+local delayed
+for _,entry in ipairs(ui.entries) do
+    local info=PC.ItemFacts[entry.craftedItemID]
+    if info and info.kind==4 and info.sub==1 and info.stats==nil then delayed=entry;break end
+end
+assert(delayed)
+local ready,requests=false,0
+local id=delayed.craftedItemID
+C_Item.GetItemInfo=function(i) if ready or i~=id then return "item","item:"..i end end
+C_Item.RequestLoadItemDataByID=function(i) if i==id then requests=requests+1 end end
+C_Item.GetItemStats=function(link)
+    if ready and link=="item:"..id then return {ITEM_MOD_ARCANE_DAMAGE_DONE_SHORT=15} end
+    return {}
+end
+list.filters:Change("class",11,1)
+local display=list.display
+assert(requests==1 and list.filters.unrated>0)
+event("GET_ITEM_INFO_RECEIVED",999999,true);flush()
+assert(display==list.display and requests==1)
+modifier="CHATLINK";PC.ItemFilters:ModifiedClick(id)
+assert(#links==4)
+ready=true
+event("ITEM_DATA_LOAD_RESULT",id,true);flush()
+assert(display~=list.display and #links==4)
+assert(delayed.itemStats=="X")
+assert(ui.summary:GetText():find("Gleichgewicht (Empfehlung)",1,true))
+modifier=nil
+list.filters:Change("reset")
+ui:SetTab("quests");flush()
+assert(ui.search:GetWidth()==575 and not list.bar:IsShown())
+assert(#s.errors==0 and s.calls==0)
+print("Item filters:",trees,"talent trees,",total,"drops,",before,"recipes")

@@ -116,19 +116,20 @@ end
 function Guide:ItemRecord(itemID)
     if not ID(itemID) then return end
     local itemAPI=C_Item or {}
-    local ok,name,link,_,_,_,_,_,_,equipLoc,icon=Read(itemAPI.GetItemInfo or GetItemInfo,itemID)
-    if not ok then name,link,equipLoc,icon=nil,nil,nil,nil end
+    local ok,name,link,_,_,_,_,subtype,_,equipLoc,icon=Read(itemAPI.GetItemInfo or GetItemInfo,itemID)
+    if not ok then name,link,equipLoc,icon,subtype=nil,nil,nil,nil,nil end
     if not ID(icon) or not Text(equipLoc) then
-        local instant,id,_,_,instantSlot,instantIcon=Read(itemAPI.GetItemInfoInstant or GetItemInfoInstant,itemID)
+        local instant,id,_,instantType,instantSlot,instantIcon=Read(itemAPI.GetItemInfoInstant or GetItemInfoInstant,itemID)
         if instant and ID(id)==itemID then
             icon=ID(icon) or ID(instantIcon)
+            subtype=Text(subtype) or Text(instantType)
             equipLoc=Text(equipLoc) or Text(instantSlot)
         end
     end
     local slot=Text(equipLoc)
     local localized=slot and _G[slot]
     if Text(localized) then slot=localized end
-    return {itemID=itemID,name=Text(name),link=Text(link),icon=ID(icon),slot=slot,reference=true}
+    return {itemID=itemID,name=Text(name),link=Text(link),icon=ID(icon),slot=slot,armorType=Text(subtype),reference=true}
 end
 
 function Guide:GetBosses(dungeonID)
@@ -193,11 +194,10 @@ end
 -- Loot enumeration belongs to the current native journal selection and filter.
 -- Inspect it only on explicit request; matching encounter IDs prove which boss
 -- each positive row describes. Empty results never prove an empty loot table.
-function Guide:GetLoot(details)
-    local result,seen={},{}
-    if not details then return result end
+local function NativeLoot(wanted)
+    local loot={}
     local api=C_EncounterJournal
-    local canReadNative=ID(details.journalEncounterID) and api and type(api.GetLootInfoByIndex)=="function"
+    local canReadNative=next(wanted) and api and type(api.GetLootInfoByIndex)=="function"
     local ok,count
     if canReadNative then ok,count=Read(EJ_GetNumLoot) end
     if not ok or not U.IsNumber(count) or count<0 or count%1~=0 then count=0 end
@@ -210,10 +210,34 @@ function Guide:GetLoot(details)
             else got,row=Read(C_EncounterJournal.GetLootInfoByIndex,index,attribution) end
             row=got and Table(row)
             local itemID=row and ID(row.itemID)
-            if row and itemID and ID(row.encounterID)==details.journalEncounterID and not seen[itemID] then
-                seen[itemID]=true
+            local encounter=row and ID(row.encounterID)
+            if encounter and itemID and wanted[encounter] then
+                local result=loot[encounter] or {}
+                loot[encounter]=result
                 result[#result+1]={itemID=itemID,name=Text(row.name),link=Text(row.link),icon=ID(row.icon),
                     slot=Text(row.slot),armorType=Text(row.armorType),filterType=U.IsNumber(row.filterType) and row.filterType or nil}
+            end
+        end
+    end
+    return loot
+end
+
+function Guide:GetLoot(details,native)
+    local result,seen={},{}
+    if not details then return result end
+    local encounter=ID(details.journalEncounterID)
+    if encounter then
+        native=native or NativeLoot({[encounter]=true})
+        for _,item in ipairs(native[encounter] or {}) do
+            if not seen[item.itemID] then
+                local row={}
+                for k,v in pairs(item) do row[k]=v end
+                if not row.link then
+                    local info=self:ItemRecord(item.itemID)
+                    row.name,row.icon,row.link=row.name or info.name,row.icon or info.icon,info.link
+                    row.slot,row.armorType=row.slot or info.slot,row.armorType or info.armorType
+                end
+                result[#result+1]=row;seen[item.itemID]=true
             end
         end
     end
@@ -250,6 +274,45 @@ function Guide:GetLoot(details)
     return result
 end
 
+-- Read the native list once per instance. Keep the first occurrence in boss
+-- order and attribute shared drops to every matching encounter.
+function Guide:InstanceLoot()
+    local details,wanted={},{}
+    for index,boss in ipairs(self.bosses) do
+        local data=boss==self.stop and self.details or self:GetNativeBossDetails(boss)
+        local encounter=data and ID(data.journalEncounterID)
+        if encounter then wanted[encounter]=true end
+        details[index]={journalEncounterID=encounter,reference=self:GetReference(self.dungeonID,boss),
+            creatureID=data and data.creatureID or boss.creatureID or boss.npcID}
+    end
+    local native=NativeLoot(wanted)
+    local result,seen={},{}
+    for index,boss in ipairs(self.bosses) do
+        local name=Name(boss)
+        for _,item in ipairs(self:GetLoot(details[index],native)) do
+            local row=seen[item.itemID]
+            if not row then
+                item.bossNames=name
+                seen[item.itemID]=item
+                result[#result+1]=item
+            else
+                row.bossNames=row.bossNames..", "..name
+                row.link,row.icon,row.name=row.link or item.link,row.icon or item.icon,row.name or item.name
+                row.sourceRequirement=row.sourceRequirement or item.sourceRequirement
+            end
+        end
+    end
+    self.currentItemIDs=seen
+    return result
+end
+
+function Guide:ToggleAll()
+    if not Enabled() or PC:IsCombat() or self.view~="details" then return end
+    self.contentPending=nil
+    self.allBosses=not self.allBosses
+    self:RenderBosses();self:RenderContent()
+end
+
 function Guide:GetFilterContext()
     if #(self.loot or {})>0 then return T("Confirmed drops") end
     return ""
@@ -267,7 +330,7 @@ function Guide:SelectBoss(stop,prepared)
     self.stop,self.details=match,details
     self.contentPending=nil
     self.details.reference=self:GetReference(self.dungeonID,match)
-    self.slotFilter,self.classFilter=nil,nil
+    self.allBosses=false
     self:RenderBosses();self:RenderContent()
     return true
 end
@@ -493,6 +556,9 @@ function Guide:ShowView(view)
     self.status:SetShown(not catalog)
     self.nativeButton:Hide();self.mapButton:SetShown(not catalog)
     self.lootHeading:SetShown(not catalog)
+    self.allButton:SetShown(not catalog)
+    self.filters.button:SetShown(not catalog)
+    if catalog then self.filters.reset:Hide() else self.filters:Update() end
     self.backButton:SetShown(not catalog)
     self.catalogButton:SetText(not catalog and self.returnCatalogKind=="raids" and T("Raids") or T("Dungeons"))
     self.raidsButton:SetShown(catalog and self.hasRaids==true)
@@ -511,6 +577,7 @@ function Guide:OpenCatalog(kind)
     self.view,self.catalogKind,self.catalogEntries,self.hasRaids="catalog",kind,entries,hasRaids
     self.lfgArtCache=nil
     self.contentPending,self.currentItemIDs=nil,nil
+    self.allBosses,self.filteredLoot,self.filters.waiting=nil,nil,nil
     self.dungeonID,self.stop,self.details,self.bosses,self.loot=nil,nil,nil,nil,nil
     self.frame:Show();self:ShowView("catalog")
     self.instanceTitle:SetText(kind=="raids" and T("Raids") or T("Dungeons"))
@@ -648,7 +715,8 @@ function Guide:Build()
     self.catalogButton:SetPoint("TOPLEFT",74,-40)
     self.raidsButton=Button(frame,T("Raids"),116,function()self:OpenCatalog("raids")end)
     self.raidsButton:SetPoint("TOPLEFT",198,-40)
-    self.breadcrumb=Font(frame,"",410,"GameFontNormal",HEADING)
+    self.breadcrumb=Font(frame,"",290,"GameFontNormal",HEADING)
+    self.breadcrumb:SetWordWrap(false)
     self.breadcrumb:SetPoint("TOPLEFT",202,-44)
     self.instanceTitle=Font(frame,"",325,"GameFontNormalLarge",HEADING)
     self.instanceTitle:SetPoint("TOPLEFT",26,-76)
@@ -683,7 +751,7 @@ function Guide:Build()
         local opened,reason
         if PC.DungeonMap and PC.DungeonMap.OpenDungeon then
             opened,reason=PC.DungeonMap:OpenDungeon(self.dungeonID,{
-                dungeonID=self.dungeonID, boss=self.stop,
+                dungeonID=self.dungeonID, boss=self.stop, allBosses=self.allBosses,
                 bossScroll=self.bossScroll:GetVerticalScroll(), lootScroll=self.contentScroll:GetVerticalScroll(),
             })
         end
@@ -694,8 +762,13 @@ function Guide:Build()
     self.mainButton:SetPoint("BOTTOMRIGHT",-24,18)
     self.status=Font(frame,"",PAGE_WIDTH,"GameFontHighlightSmall");self.status:SetPoint("BOTTOMLEFT",frame,"BOTTOMLEFT",RIGHT_PAGE,50);self.status:SetHeight(30);self.status:SetWordWrap(true)
     self.bossRows,self.lootRows,self.catalogRows={},{},{}
-    self.lootHeading=Font(frame,T("Loot"),116,"GameFontNormal",HEADING)
-    self.lootHeading:SetPoint("TOPLEFT",654,-44)
+    self.lootHeading=Font(frame,T("Loot"),70,"GameFontNormal",HEADING)
+    self.lootHeading:SetPoint("TOPLEFT",RIGHT_PAGE,-44)
+    self.allButton=Button(frame,T("All bosses"),122,function()self:ToggleAll()end)
+    self.allButton:SetPoint("TOPLEFT",582,-40)
+    self.filters=PC.ItemFilters:Create(frame,false,144,function()self:RenderContent(true)end)
+    self.filters.button:SetPoint("TOPLEFT",710,-40)
+    self.contentScroll:HookScript("OnVerticalScroll",function()self:RenderLootRows(true)end)
     frame:HookScript("OnSizeChanged",function()
         UpdateScroll(self.bossScroll,self.bossChild);UpdateScroll(self.contentScroll,self.content)
         UpdateScroll(self.catalogScroll,self.catalogChild)
@@ -733,7 +806,7 @@ function Guide:RenderBosses()
             self.bossRows[index]=row
         end
         row.boss=boss;row.name:SetText(Name(boss));row.portrait:ClearAllPoints()
-        local selected=self.stop and boss.id==self.stop.id and boss.floorID==self.stop.floorID or false
+        local selected=not self.allBosses and self.stop and boss.id==self.stop.id and boss.floorID==self.stop.floorID or false
         local details=selected and Table(self.details)
         local art,displayID,crop=self:GetBossArt(boss,details)
         if not selected and not art and not displayID then
@@ -756,62 +829,97 @@ function Guide:RenderBosses()
     UpdateScroll(self.bossScroll,self.bossChild)
 end
 
-function Guide:RenderContent(reuseLoot)
+function Guide:LootRow(index)
+    if self.lootRows[index] then return self.lootRows[index] end
+    local row=CreateFrame("Button",nil,self.content)
+    row.icon=row:CreateTexture(nil,"ARTWORK");row.icon:SetSize(46,46);row.icon:SetPoint("LEFT",0,0)
+    row.name=Font(row,"",CONTENT_WIDTH-55,"GameFontNormal");row.name:SetPoint("TOPLEFT",55,-7)
+    row.slot=Font(row,"",CONTENT_WIDTH-55,"GameFontHighlightSmall");row.slot:SetPoint("TOPLEFT",55,-27)
+    row.source=Font(row,"",CONTENT_WIDTH-55,"GameFontHighlightSmall");row.source:SetPoint("TOPLEFT",55,-44)
+    row.name:SetWordWrap(false);row.slot:SetWordWrap(false);row.source:SetWordWrap(false)
+    row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight","ADD")
+    row:SetScript("OnEnter",function(button)
+        local item=button.item
+        if not item or not GameTooltip then return end
+        PC.ItemFilters:Tooltip(button,item.itemID,item.link,item.name)
+        if item.bossNames then GameTooltip:AddLine(item.bossNames,1,.82,0,true) end
+        if item.reference then
+            GameTooltip:AddLine(T("Unconfirmed reference drop; current availability may differ."),1,.82,0,true)
+        end
+        if Text(item.sourceRequirement) then GameTooltip:AddLine(item.sourceRequirement,1,.82,0,true) end
+        if self.lootContext~="" then GameTooltip:AddLine(self.lootContext,.75,.75,.75,true) end
+        GameTooltip:Show()
+    end)
+    row:SetScript("OnLeave",function()if GameTooltip then GameTooltip:Hide()end end)
+    row:SetScript("OnClick",function(button)
+        if button.item and Enabled() then PC.ItemFilters:ModifiedClick(button.item.itemID,button.item.link) end
+    end)
+    self.lootRows[index]=row
+    return row
+end
+
+-- Long raid lists use the same few buttons as a single boss.
+function Guide:RenderLootRows(scrolling)
+    local items=self.filteredLoot
+    if not items then return end
+    local stride=self.allBosses and 68 or 58
+    local offset=math.floor(self.contentScroll:GetVerticalScroll()/stride)
+    if scrolling and offset==self.lootOffset then return end
+    self.lootOffset=offset
+    local count=math.min(math.ceil(self.contentScroll:GetHeight()/stride)+1,math.max(0,#items-offset))
+    for i=1,count do
+        local item=items[i+offset]
+        local row=self:LootRow(i)
+        if row.item~=item and GameTooltip and GameTooltip.IsOwned and GameTooltip:IsOwned(row) then GameTooltip:Hide() end
+        row:ClearAllPoints();row:SetPoint("TOPLEFT",0,-(offset+i-1)*stride);row:SetSize(CONTENT_WIDTH,stride-4)
+        row.item=item;row.icon:SetTexture(item.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
+        row.name:SetText(item.link or item.name or (T("Item ")..item.itemID))
+        local line=item.slot or ""
+        if item.armorType and item.armorType~=line then line=(line~="" and line.." · " or "")..item.armorType end
+        row.slot:SetText(line);row.source:SetText(item.bossNames or "");row:Show()
+    end
+    for i=count+1,#self.lootRows do
+        local row=self.lootRows[i]
+        row.item=nil;row:Hide()
+    end
+end
+
+function Guide:RenderContent(reuseLoot,offset)
     if not Enabled() or PC:IsCombat() or not self.details then return end
-    self.bossTitle:SetText(self.details.name or Name(self.stop))
-    local hasNative=ID(self.details.journalEncounterID)~=nil
+    local details=self.details
+    self.allButton:SetButtonState(self.allBosses and "PUSHED" or "NORMAL",self.allBosses)
+    self.bossTitle:SetText(self.allBosses and T("All bosses") or details.name or Name(self.stop))
+    local hasNative=not self.allBosses and ID(details.journalEncounterID)~=nil
     self.nativeButton:SetEnabled(hasNative);self.nativeButton:SetShown(hasNative)
-    self.mapButton:ClearAllPoints();self.mapButton:SetPoint("BOTTOMLEFT",120,18)
     local dungeon=PC.Dungeons:Get(self.dungeonID)
     self.mapButton:SetEnabled(dungeon and #dungeon.floorIDs>0 and (not dungeon.outdoorsOnly or self.stop.floorID~=nil))
-    self.status:SetText("")
-    for _,row in ipairs(self.lootRows) do row:Hide() end
-    self.body:SetText("");self.body:Show()
-    self.context:SetText("")
-    self.context:ClearAllPoints();self.context:SetPoint("TOPLEFT",self.frame,"TOPLEFT",RIGHT_PAGE,-108);self.context:SetWidth(PAGE_WIDTH)
-    self.contentScroll:SetVerticalScroll(0)
-    local details=self.details
-    if not reuseLoot then self.loot=self:GetLoot(details) end
-    self.lootContext=self:GetFilterContext()
-    local shown=0
-    for _,item in ipairs(self.loot or {}) do
-        shown=shown+1
-        local row=self.lootRows[shown]
-        if not row then
-            row=CreateFrame("Button",nil,self.content);row:SetSize(CONTENT_WIDTH,54);row:SetPoint("TOPLEFT",0,-(shown-1)*58)
-            row.icon=row:CreateTexture(nil,"ARTWORK");row.icon:SetSize(46,46);row.icon:SetPoint("LEFT",0,0)
-            row.name=Font(row,"",CONTENT_WIDTH-55,"GameFontNormal");row.name:SetPoint("TOPLEFT",55,-7)
-            row.slot=Font(row,"",CONTENT_WIDTH-55,"GameFontHighlightSmall");row.slot:SetPoint("TOPLEFT",55,-28)
-            row:SetScript("OnEnter",function(button)
-                if button.item and GameTooltip then
-                    GameTooltip:SetOwner(button,"ANCHOR_RIGHT")
-                    if button.item.link and GameTooltip.SetHyperlink then Read(GameTooltip.SetHyperlink,GameTooltip,button.item.link)
-                    else GameTooltip:SetText(button.item.name or(T("Item ")..button.item.itemID))end
-                    if button.item.reference then
-                        GameTooltip:AddLine(T("Unconfirmed reference drop; current availability may differ."),1,.82,0,true)
-                    end
-                    if Text(button.item.sourceRequirement) then
-                        GameTooltip:AddLine(button.item.sourceRequirement,1,.82,0,true)
-                    end
-                    if Text(self.lootContext) and self.lootContext~="" then
-                        GameTooltip:AddLine(self.lootContext,.75,.75,.75,true)
-                    end
-                    GameTooltip:Show()
-                end
-            end)
-            row:SetScript("OnLeave",function()if GameTooltip then GameTooltip:Hide()end end)
-            self.lootRows[shown]=row
-        end
-        row.item=item;row.icon:SetTexture(item.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
-        row.name:SetText(item.link or item.name or(T("Item ")..item.itemID))
-        row.slot:SetText((item.slot or "")..(item.armorType and (" · "..item.armorType) or ""));row:Show()
+    self.body:SetText("");self.body:Show();self.context:SetText("")
+    if not reuseLoot then
+        self.filters.waiting=nil
+        self.loot=self.allBosses and self:InstanceLoot() or self:GetLoot(details)
     end
-    if shown==0 then
-        if not ID(details.journalEncounterID) or (Table(details.reference) and U.IsPublic(details.reference.lootUnavailable) and details.reference.lootUnavailable==true) then
+    self.lootContext=self:GetFilterContext()
+    local items=self.loot
+    self.filters.unrated=0
+    local status=""
+    if self.filters:Active() then
+        items={}
+        for _,item in ipairs(self.loot) do
+            if self.filters:Matches(item.itemID,item) then items[#items+1]=item end
+        end
+        status=self.filters:Summary(#items,#self.loot)
+    end
+    self.status:SetText(status)
+    if #items==0 then
+        if #self.loot>0 or self.allBosses then self.body:SetText(T("No matching entries."))
+        elseif not ID(details.journalEncounterID) or (Table(details.reference) and U.IsPublic(details.reference.lootUnavailable) and details.reference.lootUnavailable==true) then
             self.body:SetText(T("No loot data is recorded for this boss yet. Its drops remain unknown."))
         else self.body:SetText(T("No matching loot is currently loaded for this boss. This does not mean the boss has no loot. Open the Blizzard journal to load its data.")) end
     end
-    self.content:SetHeight(math.max(shown*58,self.body:GetStringHeight()+16))
+    self.filteredLoot=items
+    self.content:SetHeight(math.max(#items*(self.allBosses and 68 or 58),self.body:GetStringHeight()+16))
+    self.contentScroll:SetVerticalScroll(offset or 0)
+    self:RenderLootRows()
     UpdateScroll(self.contentScroll,self.content)
 end
 
@@ -824,11 +932,14 @@ function Guide:Initialize()
     PC:RegisterEvent("EJ_LOOT_DATA_RECIEVED",function()
         self:ScheduleContentRefresh()
     end)
-    PC:RegisterEvent("GET_ITEM_INFO_RECEIVED",function(_,itemID,success)
-        if U.IsPublic(success) and success==true and ID(itemID) and self.currentItemIDs and self.currentItemIDs[itemID] then
+    local function loaded(event,itemID,success)
+        if not self.currentItemIDs or not U.IsPublic(success) or success~=true or not ID(itemID) then return end
+        if self.filters:Received(itemID) or (event=="GET_ITEM_INFO_RECEIVED" and self.currentItemIDs[itemID]) then
             self:ScheduleContentRefresh(itemID)
         end
-    end)
+    end
+    PC:RegisterEvent("GET_ITEM_INFO_RECEIVED",loaded)
+    PC:RegisterEvent("ITEM_DATA_LOAD_RESULT",loaded)
 end
 
 function Guide:ScheduleContentRefresh(itemID)
@@ -853,11 +964,11 @@ function Guide:ScheduleContentRefresh(itemID)
                 local info=self:ItemRecord(row.itemID)
                 row.name,row.link=info.name or row.name,info.link or row.link
                 row.slot,row.icon=info.slot or row.slot,info.icon or row.icon
+                row.armorType=info.armorType or row.armorType
+                row.itemStats,row.allowedClasses=nil,nil
             end
         end
-        local offset=self.contentScroll:GetVerticalScroll()
-        self:RenderContent(true)
-        self.contentScroll:SetVerticalScroll(offset)
+        self:RenderContent(true,self.contentScroll:GetVerticalScroll())
     end
     if C_Timer and type(C_Timer.After)=="function" then C_Timer.After(0,refresh) else refresh() end
 end

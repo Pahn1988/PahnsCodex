@@ -28,12 +28,27 @@ function List:Layout(ui,active)
         bar:SetPoint("TOPLEFT",22,-198);bar:SetSize(574,43)
         cell(bar,30,250,T("Recipe"));cell(bar,284,72,T("Skill"));cell(bar,364,203,T("Source"))
         self.bar=bar
+        self.filters=PC.ItemFilters:Create(bar,true,166,function()
+            self.display,ui.selection=nil,nil
+            ui.scroll:SetVerticalScroll(0)
+            ui:Refresh()
+        end)
+        self.filters.button:SetPoint("TOPLEFT",380,25)
+        local function loaded(_,id,success)
+            if PC.Util.IsNumber(id) and PC.Util.IsPublic(success) and success and self.filters:Received(id) then
+                self.display=nil
+                if self.active then ui:ScheduleRefresh() end
+            end
+        end
+        PC:RegisterEvent("GET_ITEM_INFO_RECEIVED",loaded)
+        PC:RegisterEvent("ITEM_DATA_LOAD_RESULT",loaded)
         PC:RegisterCallback("PROFESSION_CATALOG_CHANGED",function()
             if self.catalog~=PC.Professions.listCache then self:Clear() end
         end)
     end
     if self.active==active then return end
     self.active=active
+    ui.search:SetWidth(active and 360 or 575)
     if self.bar then self.bar:SetShown(active) end
     ui.scroll:ClearAllPoints();ui.scroll:SetPoint("TOPLEFT",22,active and -243 or -201)
     ui.scroll:SetHeight(active and self.viewport or 220)
@@ -113,12 +128,14 @@ function List:Filter(ui,rows,query,combat)
     end
     for i=count+1,#self.tabs do self.tabs[i]:Hide() end
     local scope=self.byID[self.profession] or rows
+    local filtering=self.filters:Active()
+    self.filters.unrated=0
     local grouped=query=="" and (self.profession or #self.ids>1)
     local filtered,groups,keys={},{},{}
     for _,entry in ipairs(scope) do
         local group=self.profession and entry.category or entry.professionName or T("Recipes")
         if (all or entry.known~=true) and (query=="" or entry.name:lower():find(query,1,true)
-            or group:lower():find(query,1,true)) then
+            or group:lower():find(query,1,true)) and (not filtering or self.filters:Matches(entry.craftedItemID,entry)) then
             filtered[#filtered+1]=entry
             if grouped then
                 if not groups[group] then keys[#keys+1]=group;groups[group]={} end
@@ -131,7 +148,7 @@ function List:Filter(ui,rows,query,combat)
         display={}
         table.sort(keys)
         for _,name in ipairs(keys) do
-            local key=(self.profession or 0)..":"..name
+            local key=(filtering and "filtered:" or "")..(self.profession or 0)..":"..name
             local bucket=groups[name]
             display[#display+1]={heading=key,name=name}
             if not self.collapsed[key] then
@@ -147,12 +164,25 @@ end
 
 function List:Bind(row,entry,index,ui)
     if not row.stripe then
+        local preview=CreateFrame("Button",nil,row)
+        preview:SetAllPoints(row.icon)
+        preview:SetScript("OnEnter",function(button)
+            local recipe=row.entry
+            if GameTooltip and recipe and not recipe.heading then
+                PC.ItemFilters:Tooltip(button,recipe.craftedItemID or recipe.itemID,nil,recipe.name,recipe.id)
+                GameTooltip:Show()
+            end
+        end)
+        preview:SetScript("OnLeave",function()if GameTooltip then GameTooltip:Hide() end end)
+        preview:SetScript("OnClick",function()row:GetScript("OnClick")(row)end)
+        row.preview=preview
         row.stripe=row:CreateTexture(nil,"BACKGROUND",nil,-2);row.stripe:SetAllPoints()
         row.method=label(row,181,"GameFontHighlightSmall");row.method:SetPoint("LEFT",388,0)
         row.methodIcon=row:CreateTexture(nil,"ARTWORK");row.methodIcon:SetPoint("LEFT",364,0);row.methodIcon:SetSize(17,17)
         row.label:SetShadowColor(0,0,0,1);row.label:SetShadowOffset(1,-1)
         row.sub:SetShadowColor(0,0,0,1);row.sub:SetShadowOffset(1,-1)
     end
+    row.preview:SetShown(not entry.heading)
     row.stripe:Show();row:SetHeight(self.height-1)
     row.label:ClearAllPoints();row.label:SetPoint("LEFT",30,0)
     row.label:SetWidth(entry.heading and 530 or 242)
