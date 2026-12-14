@@ -3,22 +3,18 @@ import argparse
 from collections import defaultdict
 import json
 from pathlib import Path
-from lupa.lua51 import LuaRuntime
 
 from compile_locales import LOCALES
 from import_profession_data import forever_recipe_ids
-from import_recipe_icons import records, ROOT, BUILD
+from import_recipe_icons import load_recipes, records, ROOT, BUILD
 
 
-def build(tables, allowed=None):
+def build(tables, allowed=None, recipes=None):
     if allowed is None:
         allowed = forever_recipe_ids(tables)
-    lua = LuaRuntime(unpack_returned_tuples=True)
-    pc = lua.table()
-    lua.execute('return assert(loadfile(...))', str(ROOT/'PahnsCodex/Data/Professions.lua'))('PahnsCodex', pc)
-    skills = {s: r.professionID for s, r in pc.ProfessionData.recipes.items()}
-    for spell, row in json.loads((ROOT/'tools/recipe_additions.json').read_text())['recipes'].items():
-        skills[int(spell)] = row['professionID']
+    if recipes is None:
+        recipes = load_recipes()
+    skills = {s: r.professionID for s, r in recipes.items()}
     selected = {}
     factions = {}
     # Faction Banner uses separate crafting spells, products and quest chains.

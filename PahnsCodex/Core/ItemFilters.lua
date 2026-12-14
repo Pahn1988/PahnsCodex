@@ -60,26 +60,40 @@ local function slotMatches(filter,slot)
     return false
 end
 
--- GetItemInfoInstant only reads local client data. Cache on the displayed
--- entry so that changing a filter does not rescan all items or load links.
+-- Both the guide and the filters can already have the client fields.
+-- Reuse the shared catalog group unless the item actually changed.
 local slotIDs={}
 for index,key in pairs(slotKeys) do slotIDs["INVTYPE_"..key]=index end
-function Filters:Info(itemID,entry)
-    if not itemID then return end
-    if entry and entry.factID==itemID then return entry.fact end
+function Filters:ItemFact(itemID,loc,kind,sub)
+    if not U.IsNumber(kind) or not U.IsNumber(sub) then return end
     local info=PC.ItemFacts and PC.ItemFacts[itemID]
-    local ok,id,_,_,loc,_,kind,sub=Read(C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant,itemID)
-    if not ok or not U.IsNumber(id) or id~=itemID or not U.IsNumber(kind) or not U.IsNumber(sub) then return info end
     local slot=slotIDs[validText(loc)] or 0
-    if (kind==2 or kind==4) and slot==0 and info then return info end
+    if (kind==2 or kind==4) and slot==0 and info then return end
     if not info or kind~=info.kind or sub~=info.sub or slot~=info.slot then
         local masks=PC.ItemProficiencies and PC.ItemProficiencies[kind]
         local sameType=info and info.kind==kind and info.sub==sub
         local mask=sameType and info.mask or masks and masks[sub]
-        if info and not mask and (kind==2 or kind==4) then return info end
+        if info and not mask and (kind==2 or kind==4) then return end
         info={kind=kind,sub=sub,slot=slot,mask=mask}
     end
-    if entry then entry.factID,entry.fact=itemID,info end
+    return info
+end
+
+-- A dropped recipe and its product share a row, but have different types.
+-- Keep both results on that row only. Incomplete reads can be retried.
+function Filters:Info(itemID,entry,product)
+    if not itemID then return end
+    if entry then
+        if product and entry.productFactID==itemID then return entry.productFact end
+        if entry.factID==itemID then return entry.fact end
+    end
+    local ok,id,_,_,loc,_,kind,sub=Read(C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant,itemID)
+    local info=ok and U.IsNumber(id) and id==itemID and self:ItemFact(itemID,loc,kind,sub)
+    if not info then return PC.ItemFacts and PC.ItemFacts[itemID] end
+    if entry then
+        if product then entry.productFactID,entry.productFact=itemID,info
+        else entry.factID,entry.fact=itemID,info end
+    end
     return info
 end
 
@@ -175,13 +189,13 @@ function Filters:Matches(itemID,entry)
         if not (self.classID or self.slot or self.kind) then return true end
     end
     if tokens[itemID] and not self.scrolls then return tokenMatches(self,tokens[itemID]) end
-    local info=self:Info(itemID,not self.scrolls and entry)
+    local info=self:Info(itemID,entry)
     if not info then return false end
     if self.scrolls then
         if info.kind~=9 or (info.sub==0 and not (PC.LootProducts and PC.LootProducts[itemID])) then return false end
         if not (self.kind or self.classID or self.slot) then return true end
         itemID=PC.LootProducts and PC.LootProducts[itemID]
-        info=self:Info(itemID,entry)
+        info=self:Info(itemID,entry,true)
         if not info then return false end
     end
     if self.kind and self.kind~=info.kind then return false end

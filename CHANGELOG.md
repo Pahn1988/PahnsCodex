@@ -6,6 +6,7 @@
 \- The Recipes tab now prefers spell names from the game.  
 \- Added six Taldramir recipes and the letters that start their quest chains.  
 \- Corrected the Blacksmithing requirement for Plans: Orcish War Leggings to 205.  
+\- Reduced repeated item lookups when browsing all bosses and filtering recipe drops in the Dungeon Guide.  
 
 **PahnsCodex 1.0.7**
 

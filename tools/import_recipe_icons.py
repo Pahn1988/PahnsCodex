@@ -2,11 +2,10 @@
 """Rebuild recipe icons from WoW Forever DB2 CSV exports."""
 import argparse
 import csv
-import json
 from pathlib import Path
 
 from lupa.lua51 import LuaRuntime
-from forever_tables import CATALOG_BUILD as BUILD
+from forever_tables import CATALOG, CATALOG_BUILD as BUILD
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +31,22 @@ def main():
     args.output.write_text(build(args.tables, args.build), encoding="utf-8")
 
 
-def build(tables, version=BUILD):
+def load_recipes():
+    """Standalone importers need only the base recipes and reviewed additions."""
+    lua = LuaRuntime(unpack_returned_tuples=True)
+    pc = lua.table()
+    lua.execute((ROOT / "PahnsCodex/Data/Professions.lua").read_text(encoding="utf-8"), "PahnsCodex", pc)
+    recipes = dict(pc.ProfessionData.recipes.items())
+    for spell, record in CATALOG["recipes"].items():
+        if int(spell) in recipes:
+            raise ValueError(f"Recipe addition already exists: {spell}")
+        recipes[int(spell)] = lua.table_from(record, recursive=True)
+    return recipes
+
+
+def build(tables, version=BUILD, recipes=None):
+    if recipes is None:
+        recipes = load_recipes()
     items = {int(r["ID"]): icon(r["IconFileDataID"]) for r in records(tables, "Item")}
     appearances = {int(r["ID"]): icon(r["DefaultIconFileDataID"]) for r in records(tables, "ItemAppearance")}
     base_appearances = {}
@@ -44,17 +58,10 @@ def build(tables, version=BUILD):
                 raise ValueError(f"Ambiguous default appearance for item {item}")
     spells = {int(r["SpellID"]): icon(r["SpellIconFileDataID"]) for r in records(tables, "SpellMisc")
               if int(r["DifficultyID"]) == 0}
-    lua = LuaRuntime(unpack_returned_tuples=True)
-    pc = lua.table()
-    lua.execute("return assert(loadfile(...))", str(ROOT / "PahnsCodex/Data/Professions.lua"))("PahnsCodex", pc)
-    additions=json.loads((ROOT/'tools/recipe_additions.json').read_text())
-    for spell,record in additions['recipes'].items():
-        if pc.ProfessionData.recipes[int(spell)] is not None:raise ValueError('Recipe addition already exists')
-        pc.ProfessionData.recipes[int(spell)]=lua.table_from(record,recursive=True)
     lines = [f"-- Generated from the WoW Forever {version} client tables by tools/import_recipe_icons.py.",
              "-- Only client texture file IDs are stored here. See ThirdParty/Notices/NOTICE-Data.md.",
              "local _, PC = ...", "PC.ProfessionData.recipeIcons = {"]
-    for spell, recipe in sorted(pc.ProfessionData.recipes.items()):
+    for spell, recipe in sorted(recipes.items()):
         product = recipe.craftedItemID
         if product:
             artwork = items.get(product) or base_appearances.get(product)

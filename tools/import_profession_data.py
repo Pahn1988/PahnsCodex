@@ -15,7 +15,7 @@ from pathlib import Path
 
 from lupa.lua51 import LuaRuntime, lua_type
 
-from forever_tables import CATALOG_BUILD as BUILD, HASHES, rows as client_rows, world_areas
+from forever_tables import CATALOG, CATALOG_BUILD as BUILD, HASHES, rows as client_rows, world_areas
 
 
 # Spells with several client scrolls retain the choice from the reviewed
@@ -55,30 +55,40 @@ def recipe_links(tables, spells, read):
     return candidates, products
 
 
-def recipe_items(tables, spells):
-    candidates, products = recipe_links(tables, spells, client_rows)
-    for spell, item in EXCLUDED_SCROLLS:
-        if spell in candidates:
-            candidates[spell].discard(item)
+def recipe_requirements(tables, candidates, read, starters=()):
+    """Keep the needed ranks and quest letters, not the entire ItemSparse table."""
     wanted = {item for group in candidates.values() for item in group}
-    # The First Aid book requires the child skill line for this expansion.
-    parents = {int(r["ID"]): int(r["ParentSkillLineID"]) for r in client_rows(tables, "SkillLine")}
-    requirements = {}
-    for r in client_rows(tables, "ItemSparse"):
+    parents = {int(r["ID"]): int(r["ParentSkillLineID"]) for r in read(tables, "SkillLine")}
+    requirements, letters = {}, {}
+    for r in read(tables, "ItemSparse"):
         item = int(r["ID"])
         if item in wanted:
             skill = int(r["RequiredSkill"])
             requirements[item] = (parents.get(skill) or skill, int(r["RequiredSkillRank"]))
+        if item in starters:
+            letters[item] = int(r["StartQuestID"]), r["Display_lang"]
+    return requirements, letters
+
+
+def select_scrolls(spells, candidates, requirements):
+    # Apply base-only exclusions without changing links shared with the supplements.
     items = {}
-    for spell, group in candidates.items():
-        valid = group & requirements.keys()
+    for spell in spells:
+        valid = {item for item in candidates.get(spell, ())
+                 if item in requirements and (spell, item) not in EXCLUDED_SCROLLS}
         if not valid:
             continue
         choice = next(iter(valid)) if len(valid) == 1 else SCROLL_CHOICES.get(spell)
         if choice not in valid:
             raise ValueError(f"Review teaching items for {spell}")
         items[spell] = choice
-    return items, requirements, products
+    return items
+
+
+def recipe_items(tables, spells):
+    candidates, products = recipe_links(tables, spells, client_rows)
+    requirements, _ = recipe_requirements(tables, candidates, client_rows)
+    return select_scrolls(spells, candidates, requirements), requirements, products
 
 
 def apply_requirements(recipes, requirements):
@@ -118,9 +128,13 @@ def apply_requirements(recipes, requirements):
             "meaning": "Learning requirements for the four corrected Enchanting formulas"}
 
 
-def apply_client_recipes(recipes, tables, requirements, products):
-    for locale, table in (("enUS", "SpellName"), ("deDE", "SpellName-deDE")):
-        names = {int(r["ID"]): r["Name_lang"] for r in client_rows(tables, table)}
+def recipe_names(tables, spells, read):
+    return {locale: {int(r["ID"]): r["Name_lang"] for r in read(tables, table) if int(r["ID"]) in spells}
+            for locale, table in (("enUS", "SpellName"), ("deDE", "SpellName-deDE"))}
+
+
+def apply_client_recipes(recipes, names_by_locale, requirements, products):
+    for locale, names in names_by_locale.items():
         for spell, record in recipes.items():
             if not names.get(spell):
                 raise ValueError(f"Missing {locale} name for {spell}")
@@ -134,10 +148,9 @@ def apply_client_recipes(recipes, tables, requirements, products):
         raise ValueError("Unexpected product or teaching item coverage")
     # The supplement adds plans 7994. Its item requirement takes precedence
     # over the crafting spell's learned-at value.
-    plans = next(row for row in client_rows(tables, "ItemSparse") if row["ID"] == "7994")
-    if int(plans["RequiredSkill"]) != recipes[9957]["professionID"]:
+    if 7994 not in requirements or requirements[7994][0] != recipes[9957]["professionID"]:
         raise ValueError("Check Orcish War Leggings profession")
-    recipes[9957]["requiredSkill"] = int(plans["RequiredSkillRank"])
+    recipes[9957]["requiredSkill"] = requirements[7994][1]
     return apply_requirements(recipes, requirements)
 
 
@@ -178,7 +191,6 @@ def calls(captured, name):
 def forever_recipe_ids(tables: Path, read=None) -> set[tuple[int, int]]:
     """Match the actual profession category and skill line, never a spell ID range."""
     read = read or client_rows
-    snapshot = json.loads(Path(__file__).with_name("recipe_additions.json").read_text(encoding="utf-8"))
     categories = {int(r["ID"]): r for r in read(tables, "TradeSkillCategory")}
     # The twelve Forever profession trees. Separate seasonal trees
     # reuse the same skill lines and must never establish recipe membership.
@@ -198,7 +210,7 @@ def forever_recipe_ids(tables: Path, read=None) -> set[tuple[int, int]]:
         parent = int(categories[category]["ParentTradeSkillCategoryID"])
         if roots.get(parent) == skill:
             result.add((spell, skill))
-    for spell, recipe in snapshot["recipes"].items():
+    for spell, recipe in CATALOG["recipes"].items():
         if (int(spell), recipe["professionID"]) not in result:
             raise ValueError(f"Unmatched Forever recipe addition {spell}")
     return result
@@ -253,12 +265,14 @@ def render(result):
     return pooled_catalog({"ProfessionData": result}, namespace="PC", preamble=comments)
 
 
-def refresh(tables, path):
+def refresh(path, scrolls, products, requirements, names):
     """Reuse reviewed sources and trainer data. Rebuild recipe facts from DB2."""
     from import_quest_data import generated_catalog
     result = generated_catalog(path, "PC")["ProfessionData"]
     recipes = result["recipes"]
-    links, requirements, products = recipe_items(tables, recipes)
+    if recipes.keys() & {int(s) for s in CATALOG["recipes"]}:
+        raise ValueError("Recipe addition already exists in base catalog")
+    links = select_scrolls(recipes, scrolls, requirements)
     for spell, recipe in recipes.items():
         # A changed scroll can also invalidate a vendor, quest or drop source.
         if links.get(spell) != recipe.get("itemID"):
@@ -267,7 +281,7 @@ def refresh(tables, path):
             recipe["itemID"] = links[spell]
         if recipe.get("craftedItemID") and spell not in products:
             raise ValueError(f"Missing create-item effect for {spell}")
-    result["supplements"]["recipeRequirements"] = apply_client_recipes(recipes, tables, requirements, products)
+    result["supplements"]["recipeRequirements"] = apply_client_recipes(recipes, names, requirements, products)
     return render(result)
 
 
@@ -430,7 +444,8 @@ def main():
                         hint[field] = [v for _, v in sorted(hint[field].items())]
             training[class_token].setdefault(spell, {"id": spell})["questHints"] = [v for _, v in sorted(hints.items())]
     excluded = retain_confirmed_recipes(recipes, sources)
-    supplement = apply_client_recipes(recipes, args.client_tables, requirements, products)
+    names = recipe_names(args.client_tables, recipes, client_rows)
+    supplement = apply_client_recipes(recipes, names, requirements, products)
     result = {"schema": 1, "build": "1.60.1.70938", "release": "LibProfessionDB 1.10.1 / LibQuestDB 0.2.0 / WhatsTraining 59763c2", "supplements": {"recipeRequirements": supplement}, "recipes": recipes, "sources": sources, "classTrainers": trainers, "training": training, "trainingOverrides": overrides}
     assert len(recipes) == 1979, f"Confirmed base recipe count changed: {len(recipes)}"
     args.output.parent.mkdir(parents=True, exist_ok=True)

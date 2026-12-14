@@ -113,23 +113,30 @@ function Guide:GetReference(dungeonID,stop)
     return dungeon and Table(dungeon[stop.id]) or nil
 end
 
-function Guide:ItemRecord(itemID)
+function Guide:ItemRecord(itemID,shared)
     if not ID(itemID) then return end
+    -- InstanceLoot already has a full record for drops shared by bosses.
+    -- Native journal rows can still need missing fields from the client.
+    local prior=shared and shared[itemID]
+    if prior and prior.reference~=nil then return prior end
     local itemAPI=C_Item or {}
-    local ok,name,link,_,_,_,_,subtype,_,equipLoc,icon=Read(itemAPI.GetItemInfo or GetItemInfo,itemID)
+    local ok,name,link,_,_,_,_,subtype,_,equipLoc,icon,_,kind,sub=Read(itemAPI.GetItemInfo or GetItemInfo,itemID)
     if not ok then name,link,equipLoc,icon,subtype=nil,nil,nil,nil,nil end
     if not ID(icon) or not Text(equipLoc) then
-        local instant,id,_,instantType,instantSlot,instantIcon=Read(itemAPI.GetItemInfoInstant or GetItemInfoInstant,itemID)
+        local instant,id,_,instantType,instantSlot,instantIcon,class,subclass=Read(itemAPI.GetItemInfoInstant or GetItemInfoInstant,itemID)
         if instant and ID(id)==itemID then
             icon=ID(icon) or ID(instantIcon)
             subtype=Text(subtype) or Text(instantType)
             equipLoc=Text(equipLoc) or Text(instantSlot)
+            if U.IsNumber(class) and U.IsNumber(subclass) then kind,sub=class,subclass end
         end
     end
+    local fact=PC.ItemFilters:ItemFact(itemID,equipLoc,kind,sub)
     local slot=Text(equipLoc)
     local localized=slot and _G[slot]
     if Text(localized) then slot=localized end
-    return {itemID=itemID,name=Text(name),link=Text(link),icon=ID(icon),slot=slot,armorType=Text(subtype),reference=true}
+    return {itemID=itemID,name=Text(name),link=Text(link),icon=ID(icon),slot=slot,armorType=Text(subtype),
+        reference=true,factID=fact and itemID,fact=fact}
 end
 
 function Guide:GetBosses(dungeonID)
@@ -222,7 +229,7 @@ local function NativeLoot(wanted)
     return loot
 end
 
-function Guide:GetLoot(details,native)
+function Guide:GetLoot(details,native,shared)
     local result,seen={},{}
     if not details then return result end
     local encounter=ID(details.journalEncounterID)
@@ -233,9 +240,10 @@ function Guide:GetLoot(details,native)
                 local row={}
                 for k,v in pairs(item) do row[k]=v end
                 if not row.link then
-                    local info=self:ItemRecord(item.itemID)
+                    local info=self:ItemRecord(item.itemID,shared)
                     row.name,row.icon,row.link=row.name or info.name,row.icon or info.icon,info.link
                     row.slot,row.armorType=row.slot or info.slot,row.armorType or info.armorType
+                    row.factID,row.fact=info.factID,info.fact
                 end
                 result[#result+1]=row;seen[item.itemID]=true
             end
@@ -246,8 +254,9 @@ function Guide:GetLoot(details,native)
         for index,itemID in ipairs(Table(reference.itemIDs) or {}) do
             if index>500 then break end
             if ID(itemID) and not seen[itemID] then
-                local row=self:ItemRecord(itemID)
-                if row then seen[itemID]=true;row.sourceKey=reference.sourceKey;row.reference=false;row.confirmed=true;result[#result+1]=row end
+                local row=self:ItemRecord(itemID,shared)
+                if row.reference then row.sourceKey=reference.sourceKey;row.reference=false;row.confirmed=true end
+                seen[itemID]=true;result[#result+1]=row
             end
         end
     end
@@ -256,17 +265,15 @@ function Guide:GetLoot(details,native)
     for index,itemID in ipairs(observed and Table(observed.itemIDs) or {}) do
         if index>500 then break end
         if ID(itemID) and not seen[itemID] then
-            local row=self:ItemRecord(itemID)
-            if row then
-                seen[itemID]=true;row.sourceURL=observed.sourceURL;row.foreverObserved=true;row.reference=false;row.confirmed=true
-                result[#result+1]=row
-            end
+            local row=self:ItemRecord(itemID,shared)
+            if row.reference then row.sourceURL=observed.sourceURL;row.foreverObserved=true;row.reference=false;row.confirmed=true end
+            seen[itemID]=true;result[#result+1]=row
         end
     end
     local requirements=Table(reference) and Table(reference.itemRequirements)
     for _,row in ipairs(result)do
         local requirement=requirements and Table(requirements[tostring(row.itemID)])
-        if requirement and requirement.method=="skinning" and ID(requirement.professionID)==393 and ID(requirement.requiredSkill) then
+        if not row.sourceRequirement and requirement and requirement.method=="skinning" and ID(requirement.professionID)==393 and ID(requirement.requiredSkill) then
             row.sourceRequirement=T("Requires %s %d"):format(T("Skinning"),requirement.requiredSkill)
         end
     end
@@ -289,7 +296,7 @@ function Guide:InstanceLoot()
     local result,seen={},{}
     for index,boss in ipairs(self.bosses) do
         local name=Name(boss)
-        for _,item in ipairs(self:GetLoot(details[index],native)) do
+        for _,item in ipairs(self:GetLoot(details[index],native,seen)) do
             local row=seen[item.itemID]
             if not row then
                 item.bossNames=name
@@ -297,8 +304,11 @@ function Guide:InstanceLoot()
                 result[#result+1]=item
             else
                 row.bossNames=row.bossNames..", "..name
-                row.link,row.icon,row.name=row.link or item.link,row.icon or item.icon,row.name or item.name
-                row.sourceRequirement=row.sourceRequirement or item.sourceRequirement
+                if row~=item then
+                    row.link,row.icon,row.name=row.link or item.link,row.icon or item.icon,row.name or item.name
+                    row.sourceRequirement=row.sourceRequirement or item.sourceRequirement
+                    if not row.fact then row.factID,row.fact=item.factID,item.fact end
+                end
             end
         end
     end
@@ -965,6 +975,7 @@ function Guide:ScheduleContentRefresh(itemID)
                 row.name,row.link=info.name or row.name,info.link or row.link
                 row.slot,row.icon=info.slot or row.slot,info.icon or row.icon
                 row.armorType=info.armorType or row.armorType
+                row.factID,row.fact=info.factID,info.fact
                 row.itemStats,row.allowedClasses=nil,nil
             end
         end

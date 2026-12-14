@@ -32,8 +32,9 @@ def load_catalog(with_filters=False):
     return pc
 
 
-def catalog():
-    pc = load_catalog()
+def catalog(pc=None):
+    if pc is None:
+        pc = load_catalog()
     drops = {item for bosses in pc.Data.GuideBosses.values() for boss in bosses.values()
              if boss.confirmedLoot for item in boss.itemIDs.values()}
     drops.update(item for npc in pc.Data.GuideNPCs.values() if npc.confirmed
@@ -102,8 +103,8 @@ def reward_lines(groups, sparse, recipes):
     return lines + ["}"]
 
 
-def build(tables, read=rows):
-    wanted, scrolls, recipes = catalog()
+def build(tables, read=rows, pc=None):
+    wanted, scrolls, recipes = catalog(pc)
     reputation_recipes = defaultdict(list)
     reward_groups = rewards()
     original = wanted.copy()

@@ -13,12 +13,11 @@ import import_recipe_categories as categories
 import import_recipe_icons as icons
 import import_profession_data as professions
 import import_zone_sources as zones
-from forever_tables import CATALOG_BUILD as BUILD
+from forever_tables import CATALOG, CATALOG_BUILD as BUILD
 from import_profession_data import forever_recipe_ids, recipe_links
 from import_recipe_icons import records
 
-MANIFEST = json.loads((items.ROOT / 'tools/recipe_additions.json').read_text(encoding='utf-8'))
-INPUTS = MANIFEST['clientInputs']
+INPUTS = CATALOG['clientInputs']
 
 
 def fetch(url):
@@ -51,16 +50,18 @@ def verify(tables, version):
             print(f'Changed table: {table} {digest}')
 
 
-def check_recipes(tables, recipes, allowed):
+def check_recipes(tables, recipes, allowed, scrolls, products):
     """Match actual links, including alternate scrolls, before selecting any source."""
-    scrolls, products = recipe_links(tables, recipes, records)
-    for language, table in [('enUS', 'SpellName'), ('deDE', 'SpellName-deDE')]:
-        names = {int(r['ID']): r['Name_lang'] for r in records(tables, table)}
+    names_by_locale = professions.recipe_names(tables, recipes, records)
+    for language, names in names_by_locale.items():
         for spell, recipe in recipes.items():
             if names.get(spell) != recipe.names[language]:
                 raise ValueError(f'Review {language} name for recipe {spell}')
-    sparse = {int(r['ID']): r for r in records(tables, 'ItemSparse')}
-    parents = {int(r['ID']): int(r['ParentSkillLineID']) for r in records(tables, 'SkillLine')}
+    starters = [s for r in recipes.values() for s in r.sources.values() if s.startItemID]
+    requirements, letters = professions.recipe_requirements(tables, scrolls, records, {s.startItemID for s in starters})
+    for source in starters:
+        if letters.get(source.startItemID) != (source.sourceID, source.name):
+            raise ValueError(f'Review quest starter {source.startItemID}')
     taught = crafted = 0
     for spell, recipe in recipes.items():
         if (spell, recipe.professionID) not in allowed:
@@ -73,36 +74,40 @@ def check_recipes(tables, recipes, allowed):
             if recipe.itemID not in scrolls[spell]:
                 raise ValueError(f'Review teaching item for recipe {spell}')
             taught += 1
-            row = sparse.get(recipe.itemID)
-            if row:
-                skill = int(row['RequiredSkill'])
-                if (parents.get(skill) or skill) != recipe.professionID or int(row['RequiredSkillRank']) != (recipe.requiredSkill or 0):
-                    raise ValueError(f'Review requirement for recipe {spell}, item {recipe.itemID}')
-        for source in recipe.sources.values():
-            if source.startItemID:
-                letter = sparse[source.startItemID]
-                if int(letter['StartQuestID']) != source.sourceID or letter['Display_lang'] != source.name:
-                    raise ValueError(f'Review quest starter {source.startItemID}')
+            rank = requirements.get(recipe.itemID)
+            if rank and rank != (recipe.professionID, recipe.requiredSkill or 0):
+                raise ValueError(f'Review requirement for recipe {spell}, item {recipe.itemID}')
     print(f'{len(recipes)} recipes, {taught} teaching items, {crafted} crafted outputs verified.')
+    return requirements, names_by_locale
 
 
-def compare_release(tables, version, write=False):
+def compare_release(tables, version, write=False, previous=None):
     if write and version != BUILD:
         raise ValueError('New builds require review before writing')
     verify(tables, version)
-    pc = items.load_catalog(with_filters=True)
+    if previous is None:
+        pc = items.load_catalog(with_filters=True)
+    else:
+        old, pc, before = previous
     recipes = dict(pc.ProfessionData.recipes.items())
     allowed = forever_recipe_ids(tables, records)
     print(f'Forever {version}: {len(allowed)} profession entries. Only confirmed sources are listed.')
-    check_recipes(tables, recipes, allowed)
+    # Include unlisted spells in the comparison without adding unconfirmed sources.
+    spells = {spell for spell, _ in allowed}
+    scrolls, products = recipe_links(tables, spells, records)
+    links = {s: (sorted(scrolls.get(s, ())), sorted(products.get(s, ()))) for s in spells}
+    if previous is not None:
+        compare_new_build(old, tables, pc, before, links)
+    requirements, names = check_recipes(tables, recipes, allowed, scrolls, products)
     generated = {
-        'ZoneSources.lua': zones.build(),
-        'RecipeIcons.lua': icons.build(tables),
-        'RecipeCategories.lua': categories.build(tables, allowed),
-        'ItemFilters.lua': items.build(tables, records),
+        'RecipeIcons.lua': icons.build(tables, recipes=recipes),
+        'RecipeCategories.lua': categories.build(tables, allowed, recipes),
+        'ItemFilters.lua': items.build(tables, records, pc),
     }
     if version == BUILD:
-        generated['Professions.lua'] = professions.refresh(tables, items.ADDON / 'Data/Professions.lua')
+        generated['ZoneSources.lua'] = zones.build()
+        generated['Professions.lua'] = professions.refresh(
+            items.ADDON / 'Data/Professions.lua', scrolls, products, requirements, names)
     changed = [name for name, body in generated.items()
                if (items.ADDON / 'Data' / name).read_text(encoding='utf-8') != body]
     if changed and not write:
@@ -110,33 +115,27 @@ def compare_release(tables, version, write=False):
     for name in changed:
         (items.ADDON / 'Data' / name).write_text(generated[name], encoding='utf-8')
     print(f'{len(list(pc.ItemFacts.keys()))} item IDs checked. Updated {len(changed)} files.')
+    return tables, pc, links
 
 
-def compare_new_build(old, new):
-    # Source evidence is separate. A client row alone never unlocks a recipe.
-    # Spells can have skill entries long before their items and scrolls ship.
-    def links(path):
-        spells = {spell for spell, _ in forever_recipe_ids(path, records)}
-        scrolls, products = recipe_links(path, spells, records)
-        return {spell: (sorted(scrolls.get(spell, ())), sorted(products.get(spell, ())))
-                for spell in spells}
-    before, after = links(old), links(new)
+def compare_new_build(old, new, pc, before, after):
     for spell in sorted(before.keys() | after.keys()):
         if before.get(spell) != after.get(spell):
             print(f'Recipe {spell} (teaching items, products): {before.get(spell)} -> {after.get(spell)}')
-    pc = items.load_catalog(with_filters=True)
     ids = set(pc.ItemFacts.keys()) | {r.itemID for r in pc.ProfessionData.recipes.values() if r.itemID}
-    def subset(directory):
-        return {int(row['ID']): row for row in records(directory, 'ItemSparse') if int(row['ID']) in ids}
-    base, current = subset(old), subset(new)
-    for item in sorted(base.keys() | current.keys()):
-        if item not in base:
+    base = {int(row['ID']): row for row in records(old, 'ItemSparse') if int(row['ID']) in ids}
+    for row in records(new, 'ItemSparse'):
+        item = int(row['ID'])
+        if item not in ids:
+            continue
+        prior = base.pop(item, None)
+        if prior is None:
             print(f'Item {item}: new ItemSparse row')
-        elif item not in current:
-            print(f'Item {item}: no longer in ItemSparse')
-        elif base[item] != current[item]:
-            fields = [k for k in current[item] if base[item].get(k) != current[item][k]]
+        elif prior != row:
+            fields = sorted(k for k in prior.keys() | row.keys() if prior.get(k) != row.get(k))
             print(f'Item {item}: {", ".join(fields)}')
+    for item in sorted(base):
+        print(f'Item {item}: no longer in ItemSparse')
 
 
 def main():
@@ -150,7 +149,7 @@ def main():
         tables = args.tables or Path(temp)
         if not args.tables:
             download(tables, BUILD)
-        compare_release(tables, BUILD, args.write)
+        previous = compare_release(tables, BUILD, args.write)
         if args.latest:
             latest = latest_build(json.loads(fetch('https://wago.tools/api/builds')))
             if latest != BUILD:
@@ -158,8 +157,7 @@ def main():
                 candidate = Path(temp) / latest
                 candidate.mkdir()
                 download(candidate, latest)
-                compare_new_build(tables, candidate)
-                compare_release(candidate, latest)
+                compare_release(candidate, latest, previous=previous)
 
 
 if __name__ == '__main__':

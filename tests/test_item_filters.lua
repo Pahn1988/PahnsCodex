@@ -215,3 +215,34 @@ do
     f.sub,f.slot=4,6
     assert(f:Matches(id,{}) and loads==0)
 end
+
+-- Share client reads between bosses, then retain the teaching item and its
+-- product independently when the user changes armor filters.
+do
+    local reads,instant=0,0
+    C_Item={GetItemInfo=function(id)
+        reads=reads+1
+        if id==scroll then return "Recipe","item:"..id,2,1,1,"","",1,"",12345,0,9,1 end
+    end,GetItemInfoInstant=function(id)
+        instant=instant+1
+        if id==product then return id,"","","INVTYPE_HAND",12345,4,2 end
+    end}
+    local row=g:ItemRecord(scroll)
+    local f=setmetatable({scrolls=true,kind=4,sub=2},{__index=PC.ItemFilters})
+    assert(f:Matches(scroll,row))
+    f.sub=3
+    assert(not f:Matches(scroll,row))
+    f.sub=2
+    assert(f:Matches(scroll,row) and reads==1 and instant==1)
+    assert(row.fact.kind==9 and row.productFact.kind==4)
+    assert(g:Open("deadmines"))
+    reads=0
+    g:ToggleAll();flush()
+    assert(reads==#g.loot,"shared boss drops must only be read once")
+    local shared=false
+    for _,item in ipairs(g.loot) do
+        if item.bossNames:find(", ",1,true) then shared=true end
+    end
+    assert(shared and #s.errors==0)
+    g:Close()
+end

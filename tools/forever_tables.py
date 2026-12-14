@@ -16,15 +16,15 @@ HASHES = {
     "WorldMapOverlay": "d8c884864504ab54d7dc1e048fd4e49e41177bee5cce3d43d8ee3c339e284d85",
     "WorldMapOverlayTile": "31d8b8c4cae7a1afd312f13a74ba75a461042e00b6e69e2b63809ce9809df02f",
 }
-_recipes = json.loads(Path(__file__).with_name("recipe_additions.json").read_text(encoding="utf-8"))
-CATALOG_BUILD = _recipes["clientBuild"]
-HASHES.update({k: v["sha256"] for k, v in _recipes["clientInputs"].items()})
+CATALOG = json.loads(Path(__file__).with_name("recipe_additions.json").read_text(encoding="utf-8"))
+CATALOG_BUILD = CATALOG["clientBuild"]
+HASHES.update({k: v["sha256"] for k, v in CATALOG["clientInputs"].items()})
 
 
 def rows(directory, table):
     path = directory / (table + ".csv")
     if hashlib.sha256(path.read_bytes()).hexdigest() != HASHES[table]:
-        build = CATALOG_BUILD if table in _recipes["clientInputs"] else BUILD
+        build = CATALOG_BUILD if table in CATALOG["clientInputs"] else BUILD
         raise ValueError(f"Expected {table} from Forever {build}")
     with path.open(encoding="utf-8-sig", newline="") as stream:
         yield from csv.DictReader(stream)

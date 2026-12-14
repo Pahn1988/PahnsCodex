@@ -31,16 +31,22 @@ class ClientTableTests(unittest.TestCase):
 
     def test_wrong_recipe_product_is_rejected(self):
         from types import SimpleNamespace
-        recipe = SimpleNamespace(professionID=171, craftedItemID=266144,
+        recipe = SimpleNamespace(professionID=171, craftedItemID=266144, sources={},
                                  names={"enUS":"A", "deDE":"A"})
         def rows(folder, table):
             if table.startswith("SpellName"):
                 return [{"ID":"1277779","Name_lang":"A"}]
             return []
-        with patch.object(catalog, "records", rows), patch.object(catalog, "recipe_links",
-                return_value=({}, {1277779:{266145}})):
+        with patch.object(catalog, "records", rows):
             with self.assertRaisesRegex(ValueError, "Review product"):
-                catalog.check_recipes(None, {1277779:recipe}, {(1277779,171)})
+                catalog.check_recipes(None, {1277779:recipe}, {(1277779,171)}, {}, {1277779:{266145}})
+
+    def test_base_exclusions_preserve_supplement_links(self):
+        scrolls = {9957: {7994}, 9513: {7678, 18160}}
+        ranks = {7994: (164, 205), 7678: (185, 60), 18160: (185, 60)}
+        chosen = catalog.professions.select_scrolls({9957, 9513}, scrolls, ranks)
+        self.assertEqual(chosen, {9513: 7678})
+        self.assertEqual(scrolls, {9957: {7994}, 9513: {7678, 18160}})
 
     def test_two_zone_maps_for_one_area_need_review(self):
         tables = {
