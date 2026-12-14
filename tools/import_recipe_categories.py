@@ -10,8 +10,9 @@ from import_profession_data import forever_recipe_ids
 from import_recipe_icons import records, ROOT, BUILD
 
 
-def build(tables):
-    allowed = forever_recipe_ids(tables)
+def build(tables, allowed=None):
+    if allowed is None:
+        allowed = forever_recipe_ids(tables)
     lua = LuaRuntime(unpack_returned_tuples=True)
     pc = lua.table()
     lua.execute('return assert(loadfile(...))', str(ROOT/'PahnsCodex/Data/Professions.lua'))('PahnsCodex', pc)

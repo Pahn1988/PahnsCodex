@@ -1812,7 +1812,7 @@ T[1737]={["itemID"]=274401,["name"]="Enchant Bracer - Greater Spellpower",["sour
 T[1738]={["confirmed"]=false,["kind"]="vendor",["reference"]=true,["sourceID"]=3356,["sourceURL"]="https://www.wowhead.com/forever/spell=9957"}
 T[1739]={["confirmed"]=false,["kind"]="quest",["reference"]=true,["sourceID"]=2756,["sourceURL"]="https://www.wowhead.com/forever/spell=9957"}
 T[1740]={T[1738],T[1739]}
-T[1741]={["itemID"]=7994,["name"]="Orcish War Leggings",["requiredSkill"]=230,["sources"]=T[1740]}
+T[1741]={["itemID"]=7994,["name"]="Orcish War Leggings",["sources"]=T[1740]}
 T[1742]={["confirmed"]=false,["kind"]="vendor",["reference"]=true,["sourceID"]=259962,["sourceURL"]="https://www.wowhead.com/forever/spell=1295805"}
 T[1743]={["confirmed"]=false,["kind"]="quest",["reference"]=true,["sourceID"]=95121,["sourceURL"]="https://www.wowhead.com/forever/spell=1295805"}
 T[1744]={T[1742],T[1743]}

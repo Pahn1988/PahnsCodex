@@ -55,7 +55,7 @@ for _,side in ipairs({"Alliance","Horde"}) do
         end
         if position then mapped=mapped+1 end
     end
-    assert(total==1982 and known==(side=="Horde" and 1958 or 1959) and mapped>=(side=='Horde' and 1393 or 1399))
+    assert(total==1988 and known==(side=="Horde" and 1964 or 1965) and mapped>=(side=='Horde' and 1393 or 1399))
     assert(tradable==(side=="Horde" and 22 or 13) and bound==(side=="Horde" and 2 or 9))
     print("Recipe sources",side,total,known,mapped,"neutral AH",tradable,"bound",bound)
     local trader=p:GetRecipeSources(1251749)
@@ -103,7 +103,7 @@ quest.starts,old.locations=starts,locations
 p.faction="Horde"
 local known=0
 for id in pairs(all) do known=known+1 end
-assert(known==1982)
+assert(known==1988)
 for id in pairs(p.data.recipes) do
     assert(all[id], "Missing verified Forever source on both factions: "..id)
     assert(p.data.recipeIcons[id] and p.data.recipeCategories[id])
@@ -229,3 +229,19 @@ assert(german.Professions:GetRecipeSources(3275)[1].label=="Mit dem Beruf erlern
 german.Professions.faction="Horde"
 assert(select(2,german.Professions:RecipeMethod(6412))=="Neutrales AH")
 assert(german.Professions:GetRecipeSources(6412).hint:find("Beutebucht"))
+
+-- The letters start quest chains. A hand-in is not the final recipe reward.
+for i,product in ipairs({266144,266145,266146,266147,266149,266150}) do
+    local id=1277778+i
+    local record=p.data.recipes[id]
+    assert(record.requiredSkill==300 and record.craftedItemID==product and record.itemID==266131+i)
+    assert(record.sources[1].startItemID==268604+i)
+    local choices=p:GetRecipeSources(id)
+    assert(#choices==1 and choices[1].sourceID==95355+i and not choices[1].mapID)
+    assert(choices[1].kind=="quest" and not choices[1].label:find("Quest reward",1,true))
+end
+local water=p.data.recipes[1277779]
+C_Spell={GetSpellName=function(id)if id==water.id then return "Current name" end end}
+assert(p:GetName(water)=="Current name")
+C_Spell.GetSpellName=function() error("unavailable") end
+assert(p:GetName(water)==water.names.enUS)

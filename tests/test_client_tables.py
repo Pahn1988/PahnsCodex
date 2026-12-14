@@ -7,11 +7,41 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import forever_tables
+import refresh_catalog as catalog
+from tempfile import TemporaryDirectory
 import import_fog_data as fog
 import import_navigation_anchors as navigation
 
 
 class ClientTableTests(unittest.TestCase):
+    def test_only_published_forever_builds(self):
+        rows = [{"product": p, "version": v, "is_bgdl": background} for p, v, background in [
+            ("wowf", "1.60.1.9", False), ("wowf", "1.60.1.10", False),
+            ("wowf", "1.60.1.11", True), ("wowf_ptr", "1.60.2.1", False),
+            ("wowf", "1.60.1.10~99", False)]]
+        self.assertEqual(catalog.latest_build({"wowf": rows}), "1.60.1.10")
+
+    def test_no_catalog_overwrite_from_unreviewed_or_truncated_exports(self):
+        with TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError, "require review"):
+                catalog.compare_release(Path(folder), "1.60.1.99999", write=True)
+            (Path(folder) / "Item.csv").write_text("ID,Name")
+            with self.assertRaisesRegex(ValueError, "Unexpected Item export"):
+                catalog.compare_release(Path(folder), catalog.BUILD, write=True)
+
+    def test_wrong_recipe_product_is_rejected(self):
+        from types import SimpleNamespace
+        recipe = SimpleNamespace(professionID=171, craftedItemID=266144,
+                                 names={"enUS":"A", "deDE":"A"})
+        def rows(folder, table):
+            if table.startswith("SpellName"):
+                return [{"ID":"1277779","Name_lang":"A"}]
+            return []
+        with patch.object(catalog, "records", rows), patch.object(catalog, "recipe_links",
+                return_value=({}, {1277779:{266145}})):
+            with self.assertRaisesRegex(ValueError, "Review product"):
+                catalog.check_recipes(None, {1277779:recipe}, {(1277779,171)})
+
     def test_two_zone_maps_for_one_area_need_review(self):
         tables = {
             "UiMap": [{"ID": "11", "Type": "3"}, {"ID": "12", "Type": "3"}],

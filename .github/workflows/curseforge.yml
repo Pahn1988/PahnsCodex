@@ -54,6 +54,9 @@ jobs:
         run: |
           python -m pip install lupa Pillow
           python tools/check.py
+          # A new client can appear between the main push and the release.
+          timeout 150s python tools/refresh_catalog.py --latest ||
+            echo "::warning::Check Forever data reported a difference or an unavailable export. See the catalog log above."
           # Build the same ZIP bytes if the release is retried.
           commit_time=$(git show -s --format=%ct HEAD)
           find PahnsCodex -type f -exec touch -d "@$commit_time" {} +

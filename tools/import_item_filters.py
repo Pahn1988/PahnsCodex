@@ -5,7 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 from lupa.lua51 import LuaRuntime
 
-from forever_tables import BUILD, rows
+from forever_tables import CATALOG_BUILD as BUILD, rows
 
 ROOT = Path(__file__).resolve().parents[1]
 ADDON = ROOT / "PahnsCodex"
@@ -21,14 +21,19 @@ STATS = {3:"A",4:"S",5:"I",6:"W",12:"T",13:"T",14:"T",15:"T",16:"P",17:"R",18:"M
          47:"M",48:"T",83:"P",84:"L",85:"F",86:"N",87:"C",88:"D",89:"X"}
 
 
-def catalog():
+def load_catalog(with_filters=False):
     vm = LuaRuntime(unpack_returned_tuples=True)
     pc = vm.eval('{Translate=function(s) return s end, catalogLocale="enUS"}')
     for name in (ADDON / "PahnsCodex.toc").read_text(encoding="utf-8").splitlines():
-        if name == "Data/ItemFilters.lua":
+        if not with_filters and name == "Data/ItemFilters.lua":
             continue
         if name == "Quests/QuestPoints.lua" or name.startswith("Data/"):
             vm.execute((ADDON / name).read_text(encoding="utf-8"), "PahnsCodex", pc)
+    return pc
+
+
+def catalog():
+    pc = load_catalog()
     drops = {item for bosses in pc.Data.GuideBosses.values() for boss in bosses.values()
              if boss.confirmedLoot for item in boss.itemIDs.values()}
     drops.update(item for npc in pc.Data.GuideNPCs.values() if npc.confirmed
@@ -97,7 +102,7 @@ def reward_lines(groups, sparse, recipes):
     return lines + ["}"]
 
 
-def build(tables):
+def build(tables, read=rows):
     wanted, scrolls, recipes = catalog()
     reputation_recipes = defaultdict(list)
     reward_groups = rewards()
@@ -106,13 +111,13 @@ def build(tables):
     wanted.update(reward_items)
     reward_data = {}
     skills = defaultdict(int)
-    for r in rows(tables, "SkillRaceClassInfo"):
+    for r in read(tables, "SkillRaceClassInfo"):
         skills[int(r["SkillID"])] |= int(r["ClassMask"])
     all_classes = skills[415]
     if all_classes != 1503 or not all(skills[i] for i in (*WEAPONS.values(), *ARMOR.values())):
         raise ValueError("Check Forever class proficiencies")
     sparse = {}
-    for r in rows(tables, "ItemSparse"):
+    for r in read(tables, "ItemSparse"):
         item = int(r["ID"])
         if item in recipes and int(r["MinFactionID"]):
             faction = int(r["MinFactionID"])
@@ -127,7 +132,7 @@ def build(tables):
             if item in reward_items:
                 reward_data[item] = r
     groups = defaultdict(list)
-    for r in rows(tables, "Item"):
+    for r in read(tables, "Item"):
         item = int(r["ID"])
         if item not in wanted:
             continue
@@ -149,7 +154,12 @@ def build(tables):
              "-- Item class, subclass, slot, eligible class mask and stat tags. Missing stats are read in game.",
              "local _,PC=...", "local groups={"]
     items = {}
-    for index, (group, ids) in enumerate(sorted(groups.items(), key=lambda pair:min((i if i in original else i+1000000) for i in pair[1])), 1):
+    def group_order(pair):
+        (kind, _, _, mask, _), ids = pair
+        # Append class-specific quest components without renumbering equipment groups.
+        return kind == 15 and mask != all_classes, min(i if i in original else i+1000000 for i in ids)
+
+    for index, (group, ids) in enumerate(sorted(groups.items(), key=group_order), 1):
         kind, sub, slot, mask, stats = group
         part = '' if stats is None else f',stats="{stats}"'
         lines.append(f'    {{kind={kind},sub={sub},slot={slot},mask={mask}{part}}},')

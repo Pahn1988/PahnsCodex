@@ -1,46 +1,98 @@
 {
-  "date": "2026-12-13",
-  "clientBuild": "1.60.1.71346",
+  "date": "2026-12-14",
+  "clientBuild": "1.60.1.71427",
   "clientInputs": {
     "Item": {
-      "url": "https://wago.tools/db2/Item/csv?build=1.60.1.71346",
-      "sha256": "6b1531b7bae6c08d7bc124c05d6b9fb7ddd7a9d90a3e3019e17ac2741af40bcd"
+      "url": "https://wago.tools/db2/Item/csv?build=1.60.1.71427",
+      "sha256": "772779f4d929fdab41f71fb5912ecd13fb8ceff2db3f27991d8698a5d37841f1"
     },
     "ItemSparse": {
-      "url": "https://wago.tools/db2/ItemSparse/csv?build=1.60.1.71346",
-      "sha256": "ee39b661e1d932df33a8833bb4fb515ebd393e1672e6881fca7bdb6b0ac024e7"
+      "url": "https://wago.tools/db2/ItemSparse/csv?build=1.60.1.71427",
+      "sha256": "1eea53e273798fed61eec3d60de80579a1469591afad049341d29fe3caadaa1d"
     },
     "SpellEffect": {
-      "url": "https://wago.tools/db2/SpellEffect/csv?build=1.60.1.71346",
-      "sha256": "5553a57fd5025121d21fed544e1f7e23c28babe13e8759287cacb32aae147a8c"
+      "url": "https://wago.tools/db2/SpellEffect/csv?build=1.60.1.71427",
+      "sha256": "b1ffd5a2b41ddbb7092175a5620a29c6c43b9fbde7bee3c3a9a03b6bbb5c7cc4"
     },
     "SkillLineAbility": {
-      "url": "https://wago.tools/db2/SkillLineAbility/csv?build=1.60.1.71346",
+      "url": "https://wago.tools/db2/SkillLineAbility/csv?build=1.60.1.71427",
       "sha256": "01be997e6dbf1c4d897477a734d58c186d85a917ea1976cdfcd2cb07e715205e"
     },
     "SpellName": {
-      "url": "https://wago.tools/db2/SpellName/csv?build=1.60.1.71346",
-      "sha256": "974e658c82e1ff04caaa9d40980f4edbaaedac0bd3bd86049b1b4645b80e2fff"
+      "url": "https://wago.tools/db2/SpellName/csv?build=1.60.1.71427",
+      "sha256": "6314e5a493de0539d4179a87b15b9a5cfe4c62f158f4cd62738ab6d7a562666b"
     },
     "SpellName-deDE": {
-      "url": "https://wago.tools/db2/SpellName/csv?build=1.60.1.71346&locale=deDE",
-      "sha256": "94f96e3a544de19941454ea1383c1e5a6db819b07eca07eac851f7c32dd44650"
+      "url": "https://wago.tools/db2/SpellName/csv?build=1.60.1.71427&locale=deDE",
+      "sha256": "c767c5a3c7ac5560483c73ac0293742b8471b79d7185d78f5bf5a59657fe70d8"
     },
     "TradeSkillCategory": {
-      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71346",
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71427",
       "sha256": "96d291070c6e099a16e5251fcf511cdfe0fef700a7dc1d691d8839c8633699c8"
     },
     "ItemEffect": {
-      "url": "https://wago.tools/db2/ItemEffect/csv?build=1.60.1.71346",
-      "sha256": "91cb8d9389de3088660965501c1ca720050abd48655e3369efb55565dcee5b99"
+      "url": "https://wago.tools/db2/ItemEffect/csv?build=1.60.1.71427",
+      "sha256": "be593c1f9fe1b2f1509450e46e2e41b2df014450dcd8b379a134484c7601ed90"
     },
     "ItemXItemEffect": {
-      "url": "https://wago.tools/db2/ItemXItemEffect/csv?build=1.60.1.71346",
-      "sha256": "34545365043a710f0fc9a312fc547dec0162ac5b9ee97d5c58be1ff918bb7fd8"
+      "url": "https://wago.tools/db2/ItemXItemEffect/csv?build=1.60.1.71427",
+      "sha256": "270bff63a4f7a90a83aee95febb7f5d03caca57b44ad1af268352d903c736379"
     },
-    "UiMap": {
-      "url": "https://wago.tools/db2/UiMap/csv?build=1.60.1.71346",
-      "sha256": "1f4aac70eaac015b1d2d0ea0faf6e3d7fb2cf7afdf45e5bb6772d9b80a72346b"
+    "SkillLine": {
+      "url": "https://wago.tools/db2/SkillLine/csv?build=1.60.1.71427",
+      "sha256": "f3867d43ab42d1f5278e6e5028d0151bc06e4ef8e5cbd790a20df6ee57aa654d"
+    },
+    "SkillRaceClassInfo": {
+      "url": "https://wago.tools/db2/SkillRaceClassInfo/csv?build=1.60.1.71427",
+      "sha256": "18ea77eac96dcc3a0a7b4935670d25725b7a613476190b99ccb26c3015ffb33f"
+    },
+    "ItemAppearance": {
+      "url": "https://wago.tools/db2/ItemAppearance/csv?build=1.60.1.71427",
+      "sha256": "b386ba092757266f028a9598606c5ab6b7f7d6510a566ed370454da84d3f69bb"
+    },
+    "ItemModifiedAppearance": {
+      "url": "https://wago.tools/db2/ItemModifiedAppearance/csv?build=1.60.1.71427",
+      "sha256": "59f374bbf7197d5455cc60ba62bada1e8608dab98f9dd80b2165256f062d540b"
+    },
+    "SpellMisc": {
+      "url": "https://wago.tools/db2/SpellMisc/csv?build=1.60.1.71427",
+      "sha256": "b8a858021c4804454d70497b12264eb26f5ae82833e663b8fbc68929e136d89c"
+    },
+    "TradeSkillCategory-deDE": {
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71427&locale=deDE",
+      "sha256": "cb7b345f196f2f62a3e195f4ca2cd4d657dcc0ecd3d91ecd22fd972bd4c3418f"
+    },
+    "TradeSkillCategory-ruRU": {
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71427&locale=ruRU",
+      "sha256": "2ca4facf53a1f33189cf4613757a003f25e56b01f4b2b58d150022395e74192d"
+    },
+    "TradeSkillCategory-frFR": {
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71427&locale=frFR",
+      "sha256": "d318914db490d5b20308d7b7095d25378c198f0aeb52b896de7597236604b757"
+    },
+    "TradeSkillCategory-esES": {
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71427&locale=esES",
+      "sha256": "a6b0dfa4bfd2e26f00642f199358a73a789e1a66656008ed8cf8f303eb457a7f"
+    },
+    "TradeSkillCategory-itIT": {
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71427&locale=itIT",
+      "sha256": "96d291070c6e099a16e5251fcf511cdfe0fef700a7dc1d691d8839c8633699c8"
+    },
+    "TradeSkillCategory-ptBR": {
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71427&locale=ptBR",
+      "sha256": "1d2933da00a86c9328330163586e73eb4dc13b7cde9382472904a6089ab7f2ff"
+    },
+    "TradeSkillCategory-koKR": {
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71427&locale=koKR",
+      "sha256": "3332d44d654b6b6973edb3e0beb19c854a9f4829f9a41f908f2b8af2f1dcd3bf"
+    },
+    "TradeSkillCategory-zhCN": {
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71427&locale=zhCN",
+      "sha256": "683b150ef844d3e073692d0dbf75ed860af872db16ebe998eb159a8eeb29bb5c"
+    },
+    "TradeSkillCategory-zhTW": {
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71427&locale=zhTW",
+      "sha256": "29e02ae77ca5e9632dea3d55bf2d8149b815fcb936228b95bb9e54021b0edf39"
     }
   },
   "attRevision": "9addf7127c986e446e483145724ad8b095d518c4",
@@ -123,16 +175,185 @@
         "vendor": 1
       },
       "autoTaught": false
+    },
+    "1277779": {
+      "id": 1277779,
+      "professionID": 171,
+      "professionIDs": [
+        171
+      ],
+      "names": {
+        "enUS": "Blessed Moonwell Water",
+        "deDE": "Gesegnetes Mondbrunnenwasser"
+      },
+      "requiredSkill": 300,
+      "itemID": 266132,
+      "craftedItemID": 266144,
+      "sources": [
+        {
+          "kind": "quest",
+          "sourceID": 95356,
+          "confirmed": true,
+          "sourceVerified": true,
+          "startItemID": 268605,
+          "name": "Letter of Recommendation: Alchemy"
+        }
+      ],
+      "sourceTotals": {
+        "quest": 1
+      }
+    },
+    "1277780": {
+      "id": 1277780,
+      "professionID": 164,
+      "professionIDs": [
+        164
+      ],
+      "names": {
+        "enUS": "Dark Iron Brazier",
+        "deDE": "Dunkeleisenkohlenpfanne"
+      },
+      "requiredSkill": 300,
+      "itemID": 266133,
+      "craftedItemID": 266145,
+      "sources": [
+        {
+          "kind": "quest",
+          "sourceID": 95357,
+          "confirmed": true,
+          "sourceVerified": true,
+          "startItemID": 268606,
+          "name": "Letter of Recommendation: Blacksmithing"
+        }
+      ],
+      "sourceTotals": {
+        "quest": 1
+      }
+    },
+    "1277781": {
+      "id": 1277781,
+      "professionID": 333,
+      "professionIDs": [
+        333
+      ],
+      "names": {
+        "enUS": "Wisplight Lantern",
+        "deDE": "Irrlichtlaterne"
+      },
+      "requiredSkill": 300,
+      "itemID": 266134,
+      "craftedItemID": 266146,
+      "sources": [
+        {
+          "kind": "quest",
+          "sourceID": 95358,
+          "confirmed": true,
+          "sourceVerified": true,
+          "startItemID": 268607,
+          "name": "Letter of Recommendation: Enchanting"
+        }
+      ],
+      "sourceTotals": {
+        "quest": 1
+      }
+    },
+    "1277782": {
+      "id": 1277782,
+      "professionID": 202,
+      "professionIDs": [
+        202
+      ],
+      "names": {
+        "enUS": "Moongazer's Lens",
+        "deDE": "Mondguckerlinse"
+      },
+      "requiredSkill": 300,
+      "itemID": 266135,
+      "craftedItemID": 266147,
+      "sources": [
+        {
+          "kind": "quest",
+          "sourceID": 95359,
+          "confirmed": true,
+          "sourceVerified": true,
+          "startItemID": 268608,
+          "name": "Letter of Recommendation: Engineering"
+        }
+      ],
+      "sourceTotals": {
+        "quest": 1
+      }
+    },
+    "1277783": {
+      "id": 1277783,
+      "professionID": 165,
+      "professionIDs": [
+        165
+      ],
+      "names": {
+        "enUS": "Drums of Glory",
+        "deDE": "Trommeln des Ruhms"
+      },
+      "requiredSkill": 300,
+      "itemID": 266136,
+      "craftedItemID": 266149,
+      "sources": [
+        {
+          "kind": "quest",
+          "sourceID": 95360,
+          "confirmed": true,
+          "sourceVerified": true,
+          "startItemID": 268609,
+          "name": "Letter of Recommendation: Leatherworking"
+        }
+      ],
+      "sourceTotals": {
+        "quest": 1
+      }
+    },
+    "1277784": {
+      "id": 1277784,
+      "professionID": 197,
+      "professionIDs": [
+        197
+      ],
+      "names": {
+        "enUS": "Shroud of Stars",
+        "deDE": "Tuch der Sterne"
+      },
+      "requiredSkill": 300,
+      "itemID": 266137,
+      "craftedItemID": 266150,
+      "sources": [
+        {
+          "kind": "quest",
+          "sourceID": 95361,
+          "confirmed": true,
+          "sourceVerified": true,
+          "startItemID": 268610,
+          "name": "Letter of Recommendation: Tailoring"
+        }
+      ],
+      "sourceTotals": {
+        "quest": 1
+      }
     }
   },
   "verifiedIcons": {
     "1294289": 132539,
     "11447": 134776,
-    "19068": 132719
+    "19068": 132719,
+    "1277779": 134797,
+    "1277780": 409594,
+    "1277781": 971283,
+    "1277782": 3610512,
+    "1277783": 133841,
+    "1277784": 878157
   },
   "meaning": "Each recipe has a Forever skill-line entry, a named create-item effect and an identified teaching item. Vendor stock and fishing areas are checked separately.",
   "reviewedSources": {
     "11447": "https://www.wowhead.com/forever/item=288206/recipe-draught-of-water-walking",
-    "19068": "https://www.wowhead.com/forever/guide/reputation/timbermaw-hold-quests-quartermaster-rewards"
+    "19068": "https://www.wowhead.com/forever/guide/reputation/timbermaw-hold-quests-quartermaster-rewards",
+    "taldramir": "https://www.wowhead.com/forever/guide/raids/taldramir-the-whispering-wood-legendary-walkthrough"
   }
 }

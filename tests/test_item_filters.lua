@@ -171,3 +171,47 @@ ui:SetTab("quests");flush()
 assert(ui.search:GetWidth()==575 and not list.bar:IsShown())
 assert(#s.errors==0 and s.calls==0)
 print("Item filters:",trees,"talent trees,",total,"drops,",before,"recipes")
+
+-- An item can change after packaging. Reading a filtered row must neither
+-- alter the shared DB2 group nor force downloads for the whole catalog.
+do
+    local id=272403
+    local base=PC.ItemFacts[id]
+    assert(base.stats=="AS" and base.sub==4)
+    local f=setmetatable({recipes=true,classID=1,unrated=0},{__index=PC.ItemFilters})
+    local available,reads,loads,instant=false,0,0,0
+    C_Item.IsItemDataCachedByID=function(item)return available and item==id end
+    C_Item.GetItemInfoInstant=function(item)
+        instant=instant+1
+        return item,nil,nil,"INVTYPE_WAIST",1,4,4
+    end
+    C_Item.RequestLoadItemDataByID=function()loads=loads+1 end
+    C_Item.GetItemStats=function(link)
+        reads=reads+1
+        assert(link=="item:"..id)
+        return {ITEM_MOD_DODGE_RATING_SHORT=14}
+    end
+    local row={}
+    assert(f:Matches(id,row) and reads==0)
+    f.spec=1
+    assert(f:Matches(id,row) and reads==0 and loads==0)
+    available=true
+    assert(f:Received(id) and not f:Received(id))
+    assert(not f:Matches(id,row) and reads==1)
+    f.spec=3
+    assert(f:Matches(id,row) and reads==1 and instant==1)
+    assert(base.stats=="AS" and row.itemStats=="T")
+    f.spec=1
+    for _,value in ipairs({{},false})do
+        C_Item.GetItemStats=function()if value then return value end end
+        assert(f:Matches(id,{}),"unavailable or empty stats retain DB2 data")
+    end
+    C_Item.GetItemStats=function()return {ITEM_MOD_STAMINA_SHORT=12} end
+    assert(not f:Matches(id,{}),"neutral gear no longer suggests physical damage")
+    C_Item.GetItemInfoInstant=function(item)return item,nil,nil,"INVTYPE_HEAD",1,4,2 end
+    f.classID,f.spec,f.kind,f.sub,f.slot=nil,nil,4,2,1
+    assert(f:Matches(id,{}) and base.sub==4 and base.slot==6)
+    C_Item.GetItemInfoInstant=function()error("cache unavailable")end
+    f.sub,f.slot=4,6
+    assert(f:Matches(id,{}) and loads==0)
+end

@@ -6,10 +6,10 @@ import json
 from pathlib import Path
 
 from lupa.lua51 import LuaRuntime
+from forever_tables import CATALOG_BUILD as BUILD
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILD = "1.60.1.71346"
 PLACEHOLDERS = {134400, 136235}  # INV_Misc_QuestionMark and Temp
 
 
@@ -29,16 +29,20 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "PahnsCodex/Data/RecipeIcons.lua")
     parser.add_argument("--build", default=BUILD, help="client build used for all four exports")
     args = parser.parse_args()
-    items = {int(r["ID"]): icon(r["IconFileDataID"]) for r in records(args.tables, "Item")}
-    appearances = {int(r["ID"]): icon(r["DefaultIconFileDataID"]) for r in records(args.tables, "ItemAppearance")}
+    args.output.write_text(build(args.tables, args.build), encoding="utf-8")
+
+
+def build(tables, version=BUILD):
+    items = {int(r["ID"]): icon(r["IconFileDataID"]) for r in records(tables, "Item")}
+    appearances = {int(r["ID"]): icon(r["DefaultIconFileDataID"]) for r in records(tables, "ItemAppearance")}
     base_appearances = {}
-    for r in records(args.tables, "ItemModifiedAppearance"):
+    for r in records(tables, "ItemModifiedAppearance"):
         if int(r["ItemAppearanceModifierID"]) == 0 and int(r["OrderIndex"]) == 0:
             item = int(r["ItemID"])
             artwork = appearances.get(int(r["ItemAppearanceID"]))
             if artwork and base_appearances.setdefault(item, artwork) != artwork:
                 raise ValueError(f"Ambiguous default appearance for item {item}")
-    spells = {int(r["SpellID"]): icon(r["SpellIconFileDataID"]) for r in records(args.tables, "SpellMisc")
+    spells = {int(r["SpellID"]): icon(r["SpellIconFileDataID"]) for r in records(tables, "SpellMisc")
               if int(r["DifficultyID"]) == 0}
     lua = LuaRuntime(unpack_returned_tuples=True)
     pc = lua.table()
@@ -47,7 +51,7 @@ def main():
     for spell,record in additions['recipes'].items():
         if pc.ProfessionData.recipes[int(spell)] is not None:raise ValueError('Recipe addition already exists')
         pc.ProfessionData.recipes[int(spell)]=lua.table_from(record,recursive=True)
-    lines = [f"-- Generated from the WoW Forever {args.build} client tables by tools/import_recipe_icons.py.",
+    lines = [f"-- Generated from the WoW Forever {version} client tables by tools/import_recipe_icons.py.",
              "-- Only client texture file IDs are stored here. See ThirdParty/Notices/NOTICE-Data.md.",
              "local _, PC = ...", "PC.ProfessionData.recipeIcons = {"]
     for spell, recipe in sorted(pc.ProfessionData.recipes.items()):
@@ -59,7 +63,7 @@ def main():
         if not artwork:
             raise ValueError(f"Missing artwork for recipe {spell}, product {product}")
         lines.append(f"    [{spell}] = {artwork},")
-    args.output.write_text("\n".join([*lines, "}", ""]), encoding="utf-8")
+    return "\n".join([*lines, "}", ""])
 
 
 if __name__ == "__main__":

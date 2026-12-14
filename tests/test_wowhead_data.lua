@@ -47,6 +47,7 @@ check(vendor.name=="Beneris" and vendor.faction=="Horde","exact new vendor ident
 check(vendor.locations[1].mapID==1413,"vendor page provides native Barrens UiMapID")
 check(#PC.ProfessionData.recipes[2329].sources==31,"documented basic alchemy trainer relationships filled")
 local plans=PC.ProfessionData.recipes[9957]
+check(plans.requiredSkill==205,"plans 7994 require Blacksmithing 205")
 check(plans.itemID==7994,"learning item is distinct from crafted output")
 local sourceKinds={}
 for _,source in ipairs(plans.sources) do sourceKinds[source.kind]=source.sourceID;check(not source.confirmed,"database references do not claim an actual visit") end

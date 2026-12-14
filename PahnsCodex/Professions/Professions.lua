@@ -262,6 +262,9 @@ end
 
 function Professions:GetName(record)
     local locale = PC.locale or "enUS"
+    -- GetSpellName reads the local spell table without requesting item data.
+    local live = self:IsEnabled() and C_Spell and text(call(C_Spell.GetSpellName,record.id))
+    if live and live~="" then return live end
     local name = record.names and text(record.names[locale])
     if name and name~="" then return name end
     local info = self:IsEnabled() and C_Spell and publicTable(call(C_Spell.GetSpellInfo,record.id))
@@ -461,7 +464,9 @@ function Professions:SourceRows(record,mapID,kind,passive,owned,listed)
             rows.filtered=true
         elseif match and (not passive or quest or source and source.locations and #source.locations>0) then
             local name = source and source.name
-            if ref.kind=="quest" then
+            if ref.startItemID then
+                name=C_Item and text(call(C_Item.GetItemNameByID,ref.startItemID)) or ref.name
+            elseif ref.kind=="quest" then
                 name=C_QuestLog and text(call(C_QuestLog.GetTitleForQuestID,ref.sourceID)) or quest and (quest.title or quest.name) or name
             elseif ref.kind=="container" then
                 name=C_Item and text(call(C_Item.GetItemNameByID,ref.sourceID)) or name
@@ -470,7 +475,8 @@ function Professions:SourceRows(record,mapID,kind,passive,owned,listed)
             local availability=PC.Availability
             local available=not availability or availability:IsAvailable(npcID)
             local seasonal=availability and availability:Reason(npcID,available)
-            local locations=available and sourceLocations(source,quest)
+            -- A letter starts the chain. Its hand-in isn't a recipe pickup point.
+            local locations=available and not ref.startItemID and sourceLocations(source,quest)
             if not locations or #locations==0 then locations={false} end
             for _,point in ipairs(locations) do
                 if ref.kind=="quest" and PC.GetQuestPoint then point=PC:GetQuestPoint(point) end
@@ -499,7 +505,7 @@ function Professions:SourceRows(record,mapID,kind,passive,owned,listed)
                         if ref.kind~="quest" then details[#details+1]=L.skillOnly end
                     end
                     local row = {id=record.id .. ":" .. ref.kind .. ":" .. ref.sourceID .. ":" .. (point and point.mapID or 0),
-                        label=(L[ref.kind] or ref.kind) .. ": " .. clean(name, "#" .. ref.sourceID), name=clean(name,"#" .. ref.sourceID),
+                        label=(ref.startItemID and T("Quest") or L[ref.kind] or ref.kind) .. ": " .. clean(name, "#" .. ref.sourceID), name=clean(name,"#" .. ref.sourceID),
                         kind=ref.kind, sourceID=ref.sourceID, npcID=npcID,
                         dungeon=dungeon, zoneMapID=source and source.zoneMapID, requirement=requirement, seasonal=seasonal,
                         details=details, borrowed=ref.borrowed, confirmed=ref.confirmed, cost=ref.cost,

@@ -31,6 +31,8 @@ local tags={
     SPELL_HEALING_DONE="H",SPELL_DAMAGE_DONE="M",SPELL_POWER="B",SPELL_PENETRATION="M",
     HOLY_DAMAGE_DONE="L",FIRE_DAMAGE_DONE="F",FROST_DAMAGE_DONE="C",SHADOW_DAMAGE_DONE="D",
     ARCANE_DAMAGE_DONE="X",NATURE_DAMAGE_DONE="N",
+    HIT_SPELL_RATING="M",CRIT_SPELL_RATING="M",HIT_MELEE_RATING="P",CRIT_MELEE_RATING="P",
+    HIT_RANGED_RATING="R",CRIT_RANGED_RATING="R",
 }
 local slots={1,2,3,16,5,9,10,6,7,8,11,12,21,22,17,15,28}
 local slotKeys={[1]="HEAD",[2]="NECK",[3]="SHOULDER",[4]="BODY",[5]="CHEST",[6]="WAIST",[7]="LEGS",
@@ -58,19 +60,27 @@ local function slotMatches(filter,slot)
     return false
 end
 
-function Filters:Info(itemID)
+-- GetItemInfoInstant only reads local client data. Cache on the displayed
+-- entry so that changing a filter does not rescan all items or load links.
+local slotIDs={}
+for index,key in pairs(slotKeys) do slotIDs["INVTYPE_"..key]=index end
+function Filters:Info(itemID,entry)
     if not itemID then return end
+    if entry and entry.factID==itemID then return entry.fact end
     local info=PC.ItemFacts and PC.ItemFacts[itemID]
-    if info then return info end
-    -- Newly loaded native journal items can be newer than the compiled catalog.
     local ok,id,_,_,loc,_,kind,sub=Read(C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant,itemID)
-    if not ok or not U.IsNumber(id) or id~=itemID or not U.IsNumber(kind) or not U.IsNumber(sub) then return end
-    local slot=0
-    if validText(loc) then
-        for index,key in pairs(slotKeys) do if loc=="INVTYPE_"..key then slot=index;break end end
+    if not ok or not U.IsNumber(id) or id~=itemID or not U.IsNumber(kind) or not U.IsNumber(sub) then return info end
+    local slot=slotIDs[validText(loc)] or 0
+    if (kind==2 or kind==4) and slot==0 and info then return info end
+    if not info or kind~=info.kind or sub~=info.sub or slot~=info.slot then
+        local masks=PC.ItemProficiencies and PC.ItemProficiencies[kind]
+        local sameType=info and info.kind==kind and info.sub==sub
+        local mask=sameType and info.mask or masks and masks[sub]
+        if info and not mask and (kind==2 or kind==4) then return info end
+        info={kind=kind,sub=sub,slot=slot,mask=mask}
     end
-    local masks=PC.ItemProficiencies and PC.ItemProficiencies[kind]
-    return {kind=kind,sub=sub,slot=slot,mask=masks and masks[sub]}
+    if entry then entry.factID,entry.fact=itemID,info end
+    return info
 end
 
 local function itemLink(id)
@@ -81,14 +91,15 @@ end
 local function liveStats(id,link)
     local ok,values=Read(C_Item and C_Item.GetItemStats or GetItemStats,link or ("item:"..id))
     if not ok or not U.IsPublic(values) or type(values)~="table" then return end
-    local text=""
+    local text,hasValue="",false
     for key,value in pairs(values) do
         if validText(key) and U.IsNumber(value) and value>0 then
+            hasValue=true
             local tag=tags[key:match("^ITEM_MOD_(.+)_SHORT$") or key]
             if tag then text=text..tag end
         end
     end
-    return text
+    if hasValue then return text end
 end
 
 local function suggested(classID,spec,stats)
@@ -164,13 +175,13 @@ function Filters:Matches(itemID,entry)
         if not (self.classID or self.slot or self.kind) then return true end
     end
     if tokens[itemID] and not self.scrolls then return tokenMatches(self,tokens[itemID]) end
-    local info=self:Info(itemID)
+    local info=self:Info(itemID,not self.scrolls and entry)
     if not info then return false end
     if self.scrolls then
         if info.kind~=9 or (info.sub==0 and not (PC.LootProducts and PC.LootProducts[itemID])) then return false end
         if not (self.kind or self.classID or self.slot) then return true end
         itemID=PC.LootProducts and PC.LootProducts[itemID]
-        info=self:Info(itemID)
+        info=self:Info(itemID,entry)
         if not info then return false end
     end
     if self.kind and self.kind~=info.kind then return false end
@@ -179,10 +190,22 @@ function Filters:Matches(itemID,entry)
     if not self.classID then return true end
     if (info.kind~=2 and info.kind~=4) or info.slot==0 then return false end
     if info.mask and math.floor(info.mask/2^(self.classID-1))%2==0 then return false end
-    local stats=info.stats or entry.itemStats
-    local needsClasses=entry.allowedClasses==nil and C_TooltipInfo and ITEM_CLASSES_ALLOWED
-    local needsStats=self.spec and not stats
-    if info.stats==nil and (needsClasses or needsStats) and not PC:IsCombat() then
+    -- Keep live results on the row, never on a fact shared by many items.
+    -- Only read cached equipment when we already have a usable fallback.
+    local stats=entry.itemStats or info.stats
+    local needsClasses=info.stats==nil and entry.allowedClasses==nil and C_TooltipInfo and ITEM_CLASSES_ALLOWED
+    local needsStats=self.spec and entry.itemStats==nil
+    if needsStats and info.stats~=nil and not PC:IsCombat() then
+        local ok,cached=Read(C_Item and C_Item.IsItemDataCachedByID,itemID)
+        if (ok and U.IsPublic(cached) and cached==true) or (not self.scrolls and entry.link) then
+            local current=liveStats(itemID,not self.scrolls and entry.link)
+            if current then entry.itemStats=current;stats=current end
+        elseif ok and U.IsPublic(cached) and cached==false and not (self.waiting and self.waiting[itemID]) then
+            -- A later tooltip or merchant visit may load the item naturally.
+            self.waiting=self.waiting or {}
+            self.waiting[itemID]=true
+        end
+    elseif info.stats==nil and (needsClasses or needsStats) and not PC:IsCombat() then
         local product=self.recipes or self.scrolls or self.factions
         local pending=self.waiting and self.waiting[itemID]
         if pending~=true then

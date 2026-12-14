@@ -37,7 +37,11 @@ Keep `PahnMapsDB` in the migration code so older profiles still load. Use the cu
 
 ### Forever client exports
 
-Keep CSVs outside the repository. Download the raw [Wago Tools exports](https://wago.tools/db2/AreaTable/csv?build=1.60.1.71346) using `https://wago.tools/db2/<table>/csv?build=1.60.1.71346` and save them as `<table>.csv`. For `SpellName-deDE.csv` append `&locale=deDE` to the SpellName URL. The importers check the original bytes against [forever_tables.py](tools/forever_tables.py) and [recipe_additions.json](tools/recipe_additions.json). The addon makes no requests to Wago Tools.
+Run `python tools/refresh_catalog.py --latest` to check the packaged catalog and compare it with the latest published **wowf** build. The release workflow runs this check before packaging. It issues a warning if exports are unavailable or differ and continues with the reviewed catalog. It reports changed items, new teaching items and crafted outputs, including spells already present in an earlier build. A spell alone does not establish a drop or vendor.
+
+To rebuild from the reviewed [catalog exports](tools/recipe_additions.json), run `python tools/refresh_catalog.py --write`. Supply a local CSV directory before the flag for an offline run. The tool verifies hashes, reuses the existing source and trainer records, and rebuilds profession data, icons, categories, item filters and reward requirements. It needs no other addon checkout. Review changed source links before updating a build. The addon makes no web requests.
+
+Keep CSVs outside the repository. World tables use the separate [map build](tools/forever_tables.py) 1.60.1.71346. For a full historical import, combine those map tables with the reviewed catalog exports. Use `<table>.csv` or `<table>-<locale>.csv` for translations.
 
 | Import | Required tables |
 | --- | --- |
