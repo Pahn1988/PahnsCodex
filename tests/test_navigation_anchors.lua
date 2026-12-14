@@ -28,7 +28,7 @@ equal(reads, 0, "loading reference facts does not locate, track or change the cl
 equal(PC.Data.existingData, sentinel, "other compiled data remains intact")
 local source, anchors = PC.Data.NavigationAnchorSource, PC.Data.NavigationAnchors
 equal(source.name, "Blizzard TaxiNodes", "client navigation table")
-equal(source.build, "1.60.1.71346", "reviewed build pinned")
+equal(source.build, "1.60.1.71427", "reviewed build pinned")
 equal(source.license, "GPL-3.0-only", "original node selection attribution retained")
 equal(source.sha256, "4360793e0edfbb8de62d12d87a69260b6a1bc6314b1e506b141c33e8802d8249", "source file checksum pinned")
 equal(source.url, "https://wago.tools/db2/TaxiNodes/csv?build=" .. source.build, "client export URL")

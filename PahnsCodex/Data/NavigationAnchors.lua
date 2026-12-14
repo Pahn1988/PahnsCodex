@@ -5,8 +5,8 @@
 local _, PC = ...
 PC.Data = PC.Data or {}
 PC.Data.NavigationAnchorSource = {
-    name="Blizzard TaxiNodes", build="1.60.1.71346", license="GPL-3.0-only",
-    url="https://wago.tools/db2/TaxiNodes/csv?build=1.60.1.71346",
+    name="Blizzard TaxiNodes", build="1.60.1.71427", license="GPL-3.0-only",
+    url="https://wago.tools/db2/TaxiNodes/csv?build=1.60.1.71427",
     sha256="4360793e0edfbb8de62d12d87a69260b6a1bc6314b1e506b141c33e8802d8249",
     count=44, alliance=20, horde=18, neutral=6,
 }

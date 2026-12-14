@@ -5,16 +5,21 @@ import json
 from pathlib import Path
 import re
 
-from forever_tables import rows
+from forever_tables import BUILD, INSTANCE_AREAS_71427, rows
 
 TARGET = Path(__file__).resolve().parents[1] / "PahnsCodex/Data/Biomes.lua"
 # Ordered like the icon sheet. Volcanic has no confirmed area group.
 GROUPS = (9161, 9162, 9163, 9097, 9164, 9165, 9202, 9324, 9326)
-AREA = re.compile(r'\barea\((\d+),"[^"]*",(\d+|nil),(\d+|nil),[\d,]+\)')
+AREA = re.compile(r'\barea\((\d+),"[^"]*",(\d+|nil),(\d+|nil),[\d,]+\)(?:\nsubarea\([^\n]*\))*')
 
 
 def build(tables, existing):
-    names = {int(r["ID"]): r["AreaName_lang"] for r in rows(tables, "AreaTable")}
+    areas = {int(r["ID"]): r for r in rows(tables, "AreaTable")}
+    children = defaultdict(list)
+    for key, row in areas.items():
+        parent = int(row["ParentAreaID"])
+        if parent in INSTANCE_AREAS_71427:
+            children[parent].append(key)
     groups = defaultdict(set)
     for r in rows(tables, "AreaGroupMember"):
         group = int(r["AreaGroupID"])
@@ -23,18 +28,30 @@ def build(tables, existing):
 
     seen = set()
 
+    def fields(key, maps=""):
+        name = areas[key]["AreaName_lang"]
+        if key in seen or not name or (maps and not groups[key]):
+            raise ValueError(f"Check biome area {key}")
+        seen.add(key)
+        indices = "".join(f",{i}" for i in sorted(groups[key]))
+        return f"{key},{json.dumps(name, ensure_ascii=False)}{maps}{indices}"
+
     def update(match):
         area, ui, instance = match.groups()
         key = int(area)
-        if key in seen or not names.get(key) or not groups[key]:
-            raise ValueError(f"Check biome area {area}")
-        seen.add(key)
-        name = json.dumps(names[key], ensure_ascii=False)
-        indices = ",".join(map(str, sorted(groups[key])))
-        return f"area({area},{name},{ui},{instance},{indices})"
+        if key in INSTANCE_AREAS_71427:
+            instance = areas[key]["ContinentID"]
+        lines = ["area(" + fields(key, f",{ui},{instance}") + ")"]
+        for child in sorted(children[key]):
+            if areas[child]["ContinentID"] != instance:
+                raise ValueError(f"Check biome instance for {child}")
+            lines.append(f"subarea({instance},{fields(child)})")
+        return "\n".join(lines)
 
-    result = AREA.sub(update, existing)
-    if len(seen) != 99 or sum(len(groups[k]) for k in seen) != 219:
+    result = re.sub(r"^-- WoW Forever [\d.]+ ", f"-- WoW Forever {BUILD}. ", existing)
+    result = AREA.sub(update, result)
+    if (INSTANCE_AREAS_71427 - seen or sum(bool(groups[k]) for k in seen) != 115
+            or sum(len(groups[k]) for k in seen) != 251):
         raise ValueError("Unexpected biome area coverage")
     return result
 

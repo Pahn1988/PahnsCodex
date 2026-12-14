@@ -5,9 +5,9 @@ local _, PC = ...
 PC.Data = PC.Data or {}
 PC.Data.Fishing = {
     source="Blizzard AreaTable",
-    sourceURL="https://wago.tools/db2/AreaTable/csv?build=1.60.1.71346",
-    sourceRevision="1.60.1.71346",
-    sourceSHA256="9aac5960ef4b8f3c01d9f46f399628ce7bb633ff865709d59fb59d9ce4cb43df",
+    sourceURL="https://wago.tools/db2/AreaTable/csv?build=1.60.1.71427",
+    sourceRevision="1.60.1.71427",
+    sourceSHA256="a27b4d7e8fecd42b8841ab57738fc503417fb8fceeb8015be78755540de060bf",
     isReference=true, verifiedForever=false,
     zones={
         [1]={name="Dun Morogh",min=1,full=25},

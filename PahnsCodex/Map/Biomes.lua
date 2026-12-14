@@ -96,7 +96,7 @@ local function localArea(subzone,zone)
     if not B.enclaves then
         B.enclaves={}
         for _,area in ipairs(D.areas) do
-            if not area.map and not area.instance then
+            if not area.map and not area.instance and not area.parent then
                 B.enclaves[B:AreaName(area)]=area
             end
         end
@@ -107,8 +107,19 @@ end
 function B:Locate(mapID)
     if PC:IsInInstance() then
         local ok,_,_,_,_,_,_,_,id=U.Read(GetInstanceInfo)
-        if ok and valid(id) then return D.instances[id] end
-        return
+        if not ok or not valid(id) then return end
+        local area=D.instances[id]
+        if area and area.subzones then
+            local sub=readText(GetSubZoneText)
+            if sub then
+                for _,row in ipairs(area.subzones) do
+                    if sub==row.name or sub==self:AreaName(row) then
+                        return #row>0 and row or nil
+                    end
+                end
+            end
+        end
+        return area
     end
     local sub=readText(GetSubZoneText)
     local zone=readText(GetZoneText)

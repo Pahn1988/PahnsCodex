@@ -15,7 +15,7 @@ from pathlib import Path
 
 from lupa.lua51 import LuaRuntime, lua_type
 
-from forever_tables import CATALOG, CATALOG_BUILD as BUILD, HASHES, rows as client_rows, world_areas
+from forever_tables import BUILD as MAP_BUILD, CATALOG, CATALOG_BUILD as BUILD, HASHES, rows as client_rows, world_areas
 
 
 # Spells with several client scrolls retain the choice from the reviewed
@@ -259,7 +259,7 @@ def render(result):
                 "-- MIT: LibProfessionDB/LibQuestDB, Copyright (c) 2026 Pimptasty;",
                 "-- WhatsTraining, Copyright (c) 2019. See ThirdParty/Notices/NOTICE-Data.md and exact licenses.",
                 f"-- Recipe names, products, teaching items and ranks: Blizzard Forever {BUILD}.",
-                "-- Zone maps: Blizzard Forever 1.60.1.71346.",
+                f"-- Zone maps: Blizzard Forever {MAP_BUILD}.",
                 "-- Other client recipe facts build 1.60.1.70938; acquisition/spawns marked ClassicReference",
                 "-- are historical references, not verified Forever availability. Capture points approximate."]
     return pooled_catalog({"ProfessionData": result}, namespace="PC", preamble=comments)

@@ -26,6 +26,10 @@ equal(catalog.observedQuests, 43, "observed objective coverage retained honestly
 equal(PC.Data.Areas[87].uiMapID, 1429, "Goldshire uses Elwynn's map")
 equal(PC.Data.Areas[87].parentAreaID, 12, "area parent retained")
 equal(PC.Data.Areas[16591].uiMapID, 2548, "new Forever zone uses its native map")
+equal(PC.Data.Areas[16597].instanceMapID, 2981, "Hyjal Summit parent resolves")
+equal(PC.Data.Areas[16870].instanceMapID, 3049, "Archimonde's Fall instance")
+equal(PC.Data.Areas[17189].parentAreaID, 16871, "The Shadow Expanse belongs to The Barrow Deeps")
+equal(PC.Data.Areas[17189].uiMapID, nil, "no invented outdoor map for the instance")
 
 local q = quests[7]
 equal(q.name, "Kobold Camp Cleanup", "classic quest title")

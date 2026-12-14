@@ -2,7 +2,7 @@
 -- MIT: LibProfessionDB/LibQuestDB, Copyright (c) 2026 Pimptasty;
 -- WhatsTraining, Copyright (c) 2019. See ThirdParty/Notices/NOTICE-Data.md and exact licenses.
 -- Recipe names, products, teaching items and ranks: Blizzard Forever 1.60.1.71427.
--- Zone maps: Blizzard Forever 1.60.1.71346.
+-- Zone maps: Blizzard Forever 1.60.1.71427.
 -- Other client recipe facts build 1.60.1.70938; acquisition/spawns marked ClassicReference
 -- are historical references, not verified Forever availability. Capture points approximate.
 local _, PC = ...

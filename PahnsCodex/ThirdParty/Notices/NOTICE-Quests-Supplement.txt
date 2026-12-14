@@ -49,16 +49,16 @@ references. For 150 of them the combined catalogue has no other mapped start.
 
 Area and map IDs
 
-The area list uses Blizzard data for WoW Forever 1.60.1.71346.
-https://wago.tools/db2/AreaTable?build=1.60.1.71346
-https://wago.tools/db2/UiMap?build=1.60.1.71346
-https://wago.tools/db2/UiMapAssignment?build=1.60.1.71346
+The area list uses Blizzard data for WoW Forever 1.60.1.71427.
+https://wago.tools/db2/AreaTable?build=1.60.1.71427
+https://wago.tools/db2/UiMap?build=1.60.1.71427
+https://wago.tools/db2/UiMapAssignment?build=1.60.1.71427
 
-AreaTable supplies 1,404 IDs, parents and world map IDs. UiMapAssignment
+AreaTable supplies 1,421 IDs, parents and world map IDs. UiMapAssignment
 links 50 areas directly to zone maps of UiMap type 3. Other areas follow
 their parent chain. Areas without a matching zone keep an empty map ID.
-All 1,404 records match the original QuestDB v0.2.0, v0.2.1 and v0.2.3
-area tables. QuestDB still supplies quest relationships, spawns and
+The original 1,404 records match QuestDB v0.2.0, v0.2.1 and v0.2.3.
+Blizzard added 17 areas in build 71427. QuestDB supplies relationships, spawns and
 trigger positions. The dungeon importer also reads the Naxxramas entrance.
 
 Reproduction

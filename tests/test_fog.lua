@@ -239,7 +239,7 @@ do
     equal(rectangles, 572, "recorded data revision overlay coverage")
     equal(tiles, 972, "complete client texture references")
     equal(PC.Data.Fog.source, "Blizzard WorldMapOverlay", "client overlay source")
-    equal(PC.Data.Fog.build, "1.60.1.71346", "client build provenance retained")
+    equal(PC.Data.Fog.build, "1.60.1.71427", "client build provenance retained")
     tests = tests + 1
 end
 

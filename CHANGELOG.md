@@ -7,6 +7,7 @@
 \- Added six Taldramir recipes and the letters that start their quest chains.  
 \- Corrected the Blacksmithing requirement for Plans: Orcish War Leggings to 205.  
 \- Reduced repeated item lookups when browsing all bosses and filtering recipe drops in the Dungeon Guide.  
+\- Added biomes for Hyjal Summit, Archimonde's Fall and The Barrow Deeps, including subzones.  
 
 **PahnsCodex 1.0.7**
 

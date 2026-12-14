@@ -5,10 +5,11 @@ import json
 from pathlib import Path
 
 # World geometry and the equipment/recipe catalog have separate release cycles.
-BUILD = "1.60.1.71346"
+BUILD = "1.60.1.71427"
+INSTANCE_AREAS_71427 = {16587, 16590, 16597, 16805, 16870, 16871, *range(17179, 17190)}
 HASHES = {
-    "AreaTable": "9aac5960ef4b8f3c01d9f46f399628ce7bb633ff865709d59fb59d9ce4cb43df",
-    "AreaGroupMember": "3acc931e34591bea18fd047924b2b6fe9f67c7c247e8d1e5696e23ea2a189127",
+    "AreaTable": "a27b4d7e8fecd42b8841ab57738fc503417fb8fceeb8015be78755540de060bf",
+    "AreaGroupMember": "b90edf6f6601ee8eda54bc7c38bc0b1ade488ed671ec69d9be48aa05ff6b6c48",
     "TaxiNodes": "4360793e0edfbb8de62d12d87a69260b6a1bc6314b1e506b141c33e8802d8249",
     "UiMap": "1f4aac70eaac015b1d2d0ea0faf6e3d7fb2cf7afdf45e5bb6772d9b80a72346b",
     "UiMapAssignment": "79267e8be8034e47daab14350411b3acc0b1f64e86efc9d821a217497254ca0a",
@@ -40,6 +41,6 @@ def world_areas(directory):
             raise ValueError(f"Ambiguous zone for area {area}")
     result = {int(r["ID"]): (int(r["ParentAreaID"]), direct.get(int(r["ID"])), int(r["ContinentID"]))
               for r in rows(directory, "AreaTable")}
-    if len(result) != 1404 or len(direct) != 50 or direct.keys() - result.keys():
+    if len(result) != 1421 or len(direct) != 50 or direct.keys() - result.keys():
         raise ValueError("Unexpected Forever area coverage")
     return result

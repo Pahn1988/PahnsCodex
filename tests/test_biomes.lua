@@ -27,13 +27,16 @@ end}
 local function equip(i,id)
     gear[i]=id;event("PLAYER_EQUIPMENT_CHANGED",i,id~=nil);flush()
 end
-local ids,names={},{}
+local ids,names,links={},{},0
 for _,a in ipairs(B.catalog.areas) do
-    check(not names[a.name] and not ids[a.id] and #a>0,"one entry per named area")
-    names[a.name]=true;ids[a.id]=true
+    check(not ids[a.id] and #a>0,"one entry per assigned area ID")
+    check(not names[a.name] or names[a.name]==a.parent,"only a named subzone can share its parent's name")
+    names[a.name]=a;ids[a.id]=true;links=links+#a
     if a.map then eq(B.catalog.maps[a.map],a,"lookup by map") end
     if a.instance then eq(B.catalog.instances[a.instance],a,"lookup by instance") end
 end
+eq(#B.catalog.areas,115,"all named biome records")
+eq(links,251,"all reviewed biome assignments")
 for _,item in ipairs(B.catalog.gear) do
     eq(B.catalog.items[item.id],item,"one entry per item")
     check(item.icon>0 and B:Effect(item) and #item>0,"item has icon, effect and region")
@@ -72,7 +75,7 @@ PC:Open();ui:SetTab("biomes");flush()
 check(P.frame:IsShown() and not ui.scroll:IsShown() and not ui.search:IsShown(),"dedicated panel")
 check(has(P.zone:GetText(),inline(18,"0:48:0:48")),"leaf in the panel")
 P.buttons[2].scripts.OnClick()
-eq(P.areas:GetText(),"Areas (13)","area list remains available without items")
+eq(P.areas:GetText(),"Areas (18)","area list remains available without items")
 eq(P.equipment:GetText(),"Equipment (0)","no collectibles from database displayed")
 check(P.empty:IsShown() and not P.rows[1].item,"placeholder in place of unknown equipment")
 local before=reads
@@ -294,8 +297,44 @@ s.combat=false;event("PLAYER_REGEN_ENABLED");flush()
 eq(#B.equipped,1,"equipment resynced after combat")
 s.inside=true;s.instanceID=2970;event("ZONE_CHANGED_NEW_AREA");flush()
 eq(B.current.name,"The Drowned City","instance takes priority over outdoor map")
+local beforeZone=slots
+s.instanceID=2981;event("ZONE_CHANGED_NEW_AREA");flush()
+eq(B.current.id,16597,"Hyjal Summit")
+s.subZone="Gebiet 16587";event("ZONE_CHANGED");flush()
+eq(B.current.id,16587,"localized subzone without changing map")
+eq(table.concat(B.current,","),"5","snow replaces the parent biomes")
+s.subZone="The Undergrove";event("ZONE_CHANGED_INDOORS");flush()
+eq(table.concat(B.current,","),"2,7,8","English subzone and multiple bonuses")
+s.subZone="Dreambound Pinnacle";event("ZONE_CHANGED");flush()
+check(not B.current,"no assumed bonus in Dreambound Pinnacle")
+s.subZone="The Undergrove"
+s.instanceID=3049;event("ZONE_CHANGED_NEW_AREA");flush()
+eq(B.current.id,16870,"no subzone carried into Archimonde's Fall")
+s.instanceID=3052;s.subZone=nil;event("ZONE_CHANGED_NEW_AREA");flush()
+eq(table.concat(B.current,","),"8","The Barrow Deeps entrance")
+s.subZone="The Barrow Deeps";event("ZONE_CHANGED");flush()
+eq(table.concat(B.current,","),"7,8","same-name subzone has its own bonus")
+for _,biome in ipairs({7,8}) do
+    P:Select(biome)
+    local count=0
+    for _,row in ipairs(P.rows) do
+        if row:IsShown() and (row.name:GetText()=="Gebiet 16871" or row.name:GetText()=="Gebiet 17180") then
+            check(row.selected:IsShown(),"active Barrow Deeps row highlighted")
+            count=count+1
+        end
+    end
+    eq(count,1,"one Barrow Deeps entry per biome")
+end
+s.subZone="Gebiet 17189";event("ZONE_CHANGED");flush()
+check(not B.current and not B.strip:IsShown(),"no assumed bonus in The Shadow Expanse")
+s.subZone=nil;event("ZONE_CHANGED");flush()
+eq(B.current.id,16871,"parent restored after leaving a subzone")
+eq(slots,beforeZone,"no equipment rescans on subzone changes")
 s.instanceID=99999;event("ZONE_CHANGED_NEW_AREA");flush()
 check(not B.current and not B.strip:IsShown(),"unsupported instance has no inferred biome")
+s.inside=false;s.subZone="Gebiet 17184"
+eq(B:Locate(2548).id,16591,"instance subzones never override an outdoor map")
+s.inside=true;s.subZone=nil
 ui:SetTab("recipes");flush()
 PC:SetSetting("showMinimapBiomeItems",false);PC:SetSetting("showBiomeItems",false);flush()
 local oldSlots=slots

@@ -1,4 +1,4 @@
--- WoW Forever 1.60.1.71346. See ThirdParty/Notices/NOTICE-Biomes.md.
+-- WoW Forever 1.60.1.71427. See ThirdParty/Notices/NOTICE-Biomes.md.
 local _,PC=...
 local data={areas={},maps={},instances={},gear={},items={}}
 PC.BiomeData=data
@@ -10,6 +10,14 @@ local function area(id,name,map,instance,...)
     if map then data.maps[map]=row end
     if instance then data.instances[instance]=row end
     return row
+end
+local function subarea(instance,id,name,...)
+    local parent=data.instances[instance]
+    local row={id=id,name=name,parent=parent,...}
+    parent.subzones=parent.subzones or {}
+    parent.subzones[#parent.subzones+1]=row
+    -- Keep unassigned subzones out of the list and suppress the parent bonus there.
+    if #row>0 then data.areas[#data.areas+1]=row end
 end
 area(16591,"Riverglades",2548,nil,1,2)
 area(8,"Swamp of Sorrows",1435,nil,1,2,7)
@@ -110,6 +118,24 @@ area(16638,"Valanaar",nil,nil,1,9)
 area(718,"Wailing Caverns",nil,43,2,8)
 area(1176,"Zul'Farrak",nil,209,3,4,7,9)
 area(1977,"Zul'Gurub",nil,309,1,7,9)
+area(16597,"Hyjal Summit",nil,2981,1,6)
+subarea(2981,16587,"Southern Peaks",5)
+subarea(2981,16590,"Verdant Labyrinth",7)
+subarea(2981,16805,"The Undergrove",2,7,8)
+subarea(2981,17845,"Dreambound Pinnacle")
+area(16870,"Archimonde's Fall",nil,3049,1,6)
+area(16871,"The Barrow Deeps",nil,3052,8)
+subarea(3052,17179,"Shimmering Cavern",5,8)
+subarea(3052,17180,"The Barrow Deeps",7,8)
+subarea(3052,17181,"Vor'danar Prison",3,8,9)
+subarea(3052,17182,"Vault of Chains",3,8,9)
+subarea(3052,17183,"Blackmaw Den",1,2)
+subarea(3052,17184,"Seat of the Raven",5,8,9)
+subarea(3052,17185,"Fungi Forest",1,2)
+subarea(3052,17186,"Lucent Grotto",5,8)
+subarea(3052,17187,"Silken Hollow",2)
+subarea(3052,17188,"Lair of the Seer",1,2)
+subarea(3052,17189,"The Shadow Expanse")
 
 -- Keep one item record when a bonus applies in more than one biome.
 local function item(id,name,icon,effect,level,...)

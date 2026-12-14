@@ -4,7 +4,7 @@ local addonName, PC = ...
 -- The client supplies the textures. See ThirdParty/Notices/NOTICE-Fog.txt.
 PC.Data = PC.Data or {}
 PC.Data.Fog = {
-    build = "1.60.1.71346",
+    build = "1.60.1.71427",
     source = "Blizzard WorldMapOverlay",
     tileWidth = 256, tileHeight = 256,
     overlays = {

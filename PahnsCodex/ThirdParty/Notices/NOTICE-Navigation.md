@@ -1,6 +1,6 @@
 # Navigation reference points
 
-`Data/NavigationAnchors.lua` uses [Blizzard TaxiNodes for Forever 1.60.1.71346](https://wago.tools/db2/TaxiNodes/csv?build=1.60.1.71346).
+`Data/NavigationAnchors.lua` uses [Blizzard TaxiNodes for Forever 1.60.1.71427](https://wago.tools/db2/TaxiNodes/csv?build=1.60.1.71427).
 The three position fields give north, west and height, rounded to two decimal
 places. The low two flag bits select Alliance (20), Horde (18) or both (6).
 The addon omits the faction field for neutral points.

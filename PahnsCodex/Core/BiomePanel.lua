@@ -258,14 +258,18 @@ function panel:Fill()
     self.areas:ClearAllPoints();self.areas:SetPoint("TOPLEFT",0,-y-5)
     y=y+25
     local count=0
+    -- The Barrow Deeps has a same-name subzone with an additional biome.
+    local current=B.current
     for _,area in ipairs(B.catalog.areas) do
-        if B.Includes(area,selected) then
+        local shared=area.parent and area.name==area.parent.name and B.Includes(area.parent,selected)
+        if not shared and B.Includes(area,selected) then
             count=count+1
             local row=self:Row(n+count,y)
             row.item=nil;row:EnableMouse(false);row:SetHeight(21)
             row.name:SetPoint("TOPLEFT",8,-4);row.name:SetWidth(265)
             row.name:SetText(B:AreaName(area));row.name:SetTextColor(1,1,1)
-            row.icon:Hide();row.bonus:Hide();row.selected:SetShown(area==B.current)
+            row.icon:Hide();row.bonus:Hide()
+            row.selected:SetShown((current and current.parent==area and current.name==area.name) or area==current)
             y=y+21
         end
     end
