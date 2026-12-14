@@ -3766,5 +3766,197 @@
       "file": "PahnsCodex/Core/UI.lua",
       "line": 533
     }
+  ],
+  "Tier token": [
+    {
+      "file": "PahnsCodex/Core/ItemFilters.lua",
+      "line": 146
+    }
+  ],
+  "Factions": [
+    {
+      "file": "PahnsCodex/Core/UI.lua",
+      "line": 9
+    }
+  ],
+  "Warsong Gulch": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 7
+    }
+  ],
+  "Arathi Basin": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 7
+    }
+  ],
+  "Alterac Valley": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 7
+    }
+  ],
+  "Darkspear Islands": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 7
+    }
+  ],
+  "Honor and ranks": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 7
+    }
+  ],
+  "Alliance": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 8
+    }
+  ],
+  "Horde": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 8
+    }
+  ],
+  "Friendly": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 27
+    }
+  ],
+  "Honored": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 27
+    }
+  ],
+  "Revered": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 27
+    }
+  ],
+  "Exalted": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 27
+    }
+  ],
+  "Price unavailable": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 43
+    }
+  ],
+  "Base price": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 45
+    }
+  ],
+  "Rank %d": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 49
+    }
+  ],
+  "Honor": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 49
+    },
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 57
+    }
+  ],
+  "%d marks": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 59
+    }
+  ],
+  "Seal": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 61
+    }
+  ],
+  "Your reputation": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 109
+    },
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 123
+    },
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 256
+    }
+  ],
+  "All PvP": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 247
+    }
+  ],
+  "All factions": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 250
+    }
+  ],
+  "Silverwing Sentinels": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 11
+    }
+  ],
+  "The League of Arathor": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 12
+    }
+  ],
+  "Stormpike Guard": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 13
+    }
+  ],
+  "Theramore Expeditionary Force": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 14
+    }
+  ],
+  "Warsong Outriders": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 18
+    }
+  ],
+  "The Defilers": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 19
+    }
+  ],
+  "Frostwolf Clan": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 20
+    }
+  ],
+  "Darkspear Raiders": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 21
+    }
   ]
 }

@@ -27,6 +27,33 @@ for _,dungeon in ipairs(PC.Dungeons:List()) do
 end
 assert(total>=1987 and max>100)
 local filters=g.filters
+-- Loot tokens have no equip slot in Item.db2. Test each real drop and
+-- ensure choosing a talent tree cannot hide a valid turn-in.
+local tokens=0
+for _,boss in ipairs({"onyxia","hyjalsummit"}) do
+    assert(g:Open(boss));g:ToggleAll()
+    for _,item in ipairs(g.loot) do
+        if filters:TokenLabel(item.itemID) then tokens=tokens+1 end
+    end
+end
+assert(tokens==12)
+for _,group in ipairs({{279031,3,8,11},{279032,2,4,5},{279033,1,7,9}}) do
+    for _,id in ipairs({1,2,3,4,5,7,8,9,11}) do
+        local eligible=id==group[2] or id==group[3] or id==group[4]
+        filters:Change("class",id)
+        assert(filters:Matches(group[1],{})==eligible)
+        filters:Change("class",id,1)
+        assert(filters:Matches(group[1],{})==eligible)
+    end
+end
+assert(g:Open("onyxia"))
+filters:Change("class",11)
+filters:Change("slot",1)
+filters:Change("type",4,2,"Leder")
+assert(filters:Matches(279031,{}) and not filters:Matches(279032,{}))
+filters:Change("type",4,3,"Mail")
+assert(not filters:Matches(279031,{}))
+filters:Change("reset")
 local function menu()
     local t={}
     function t:CreateButton(label,action)local item=menu();item.click=action;self[label]=item;return item end

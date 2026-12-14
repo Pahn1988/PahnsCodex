@@ -876,7 +876,7 @@ function Guide:RenderLootRows(scrolling)
         row.name:SetText(item.link or item.name or (T("Item ")..item.itemID))
         local line=item.slot or ""
         if item.armorType and item.armorType~=line then line=(line~="" and line.." · " or "")..item.armorType end
-        row.slot:SetText(line);row.source:SetText(item.bossNames or "");row:Show()
+        row.slot:SetText(self.filters:TokenLabel(item.itemID) or line);row.source:SetText(item.bossNames or "");row:Show()
     end
     for i=count+1,#self.lootRows do
         local row=self.lootRows[i]

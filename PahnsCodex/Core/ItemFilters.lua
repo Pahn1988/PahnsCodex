@@ -129,8 +129,37 @@ function Filters:Active()
     return self.classID or self.slot or self.kind or self.scrolls
 end
 
+-- Forever class tokens are miscellaneous items. Filter by the slot and the
+-- armor of the redeeming class, never by the token's own (empty) stats.
+local warden={[3]=3,[8]=1,[11]=2}
+local sentinel={[2]=4,[4]=2,[5]=1}
+local harbinger={[1]=4,[7]=3,[9]=1}
+local tokens={}
+for _,pair in ipairs({{279024,5},{279028,3},{279031,1},{279034,10},{279037,7},{279040,8}}) do
+    for offset,classes in ipairs({warden,sentinel,harbinger}) do
+        tokens[pair[1]+offset-1]={slot=pair[2],classes=classes}
+    end
+end
+
+function Filters:TokenLabel(id)
+    local token=tokens[id]
+    if token then return T("Tier token").." · "..(slotName(token.slot) or "") end
+end
+
+local function tokenMatches(self,token)
+    if self.slot and token.slot~=self.slot then return false end
+    if self.classID and not token.classes[self.classID] then return false end
+    if not self.kind or self.kind==15 then return true end
+    if self.kind~=4 then return false end
+    if not self.sub then return true end
+    if self.classID then return token.classes[self.classID]==self.sub end
+    for _,sub in pairs(token.classes) do if sub==self.sub then return true end end
+    return false
+end
+
 function Filters:Matches(itemID,entry)
     if not self:Active() then return true end
+    if tokens[itemID] and not self.scrolls then return tokenMatches(self,tokens[itemID]) end
     local info=self:Info(itemID)
     if not info then return false end
     if self.scrolls then
@@ -150,7 +179,7 @@ function Filters:Matches(itemID,entry)
     local needsClasses=entry.allowedClasses==nil and C_TooltipInfo and ITEM_CLASSES_ALLOWED
     local needsStats=self.spec and not stats
     if info.stats==nil and (needsClasses or needsStats) and not PC:IsCombat() then
-        local product=self.recipes or self.scrolls
+        local product=self.recipes or self.scrolls or self.factions
         local pending=self.waiting and self.waiting[itemID]
         if pending~=true then
             local link
@@ -234,7 +263,7 @@ function Filters:Menu(root)
         end
         keepOpen(parent:CreateRadio(label,selected,function()self:Change(key,value,extra,label)end))
     end
-    if not self.recipes then
+    if not self.recipes and not self.factions then
         keepOpen(root:CreateCheckbox(T("Recipes"),function()return self.scrolls end,function()self:Change("scrolls",not self.scrolls)end))
     end
     local classMenu=root:CreateButton(T("Class and spec"))

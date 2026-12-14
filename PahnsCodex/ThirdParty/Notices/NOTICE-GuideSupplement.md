@@ -4,6 +4,8 @@ The guide matches encounters to NPCs in the same instance. A portrait uses one m
 
 The source files, URLs, hashes and encounter assignments are listed in `tools/guide_supplement_facts.json`. Run `python3 tools/import_guide_supplement.py --check` to verify the generated data against the snapshot and its manifest.
 
+The item filter uses the [Forever tier token groups](https://www.wowhead.com/forever/news/tier-token-groupings-in-wow-forever-384171) to match class and slot even when a token has no equipment stats. This mapping adds no boss drops.
+
 ## AllTheThings
 
 The [Forever dungeon and raid data](https://github.com/ATTWoWAddon/AllTheThings/tree/8cdb0290d2e3604b20ea9a686392b4167c319eae/.contrib/.db/forever/dungeons%20%26%20raids) covers 40 files at revision `8cdb0290d2e3604b20ea9a686392b4167c319eae` (12 December 2026). See the [MIT license](../Licenses/AllTheThings-LICENSE.txt).

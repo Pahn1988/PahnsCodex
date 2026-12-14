@@ -6,7 +6,7 @@ PC:RegisterModule("UI", UI)
 
 local S = {
     professionRanks = T("Profession ranks"), professionCooldowns=T("Profession cooldowns"), rankDungeonMap=T("Open dungeon map"),
-    biomes = T("Biomes"), quests = T("Quests"), sources = T("Sources"), recipes = T("Recipes"), trainers = T("Trainers"), dungeons = T("Dungeons"), settings = T("Settings"),
+    factions = T("Factions"), biomes = T("Biomes"), quests = T("Quests"), sources = T("Sources"), recipes = T("Recipes"), trainers = T("Trainers"), dungeons = T("Dungeons"), settings = T("Settings"),
     quiet = T("Browse map"), quietHint = T("Temporarily hide PahnsCodex markers. Your selections stay saved."),
     quietNote = T("PahnsCodex markers are hidden."),
     map = T("Open map"),
@@ -82,7 +82,7 @@ local symbolSliders={
 }
 for _,option in ipairs(symbolSliders)do S[option[1]]=option[2]end
 
-local MAIN_TABS={quests=true,recipes=true,trainers=true,dungeons=true,biomes=true,settings=true}
+local MAIN_TABS={quests=true,recipes=true,trainers=true,dungeons=true,factions=true,biomes=true,settings=true}
 local function ReturnTab(tab)
     return MAIN_TABS[tab] and tab~="dungeons" and tab or "quests"
 end
@@ -120,6 +120,7 @@ end
 function UI:SetStatus(message, failed)
     if not self.frame then return end
     self.status:SetText(U.Text(message))
+    if PC.Factions and PC.Factions.active and PC.Factions.hint then PC.Factions.hint:SetShown(U.Text(message)=="") end
     if failed then self.status:SetTextColor(1, 0.35, 0.25) else self.status:SetTextColor(0.9, 0.85, 0.65) end
 end
 
@@ -567,7 +568,7 @@ function UI:UpdateBackground()
         end
     elseif PC.db.windowBackgrounds~=false then
         local feature=page=="quests" and "enableQuests" or page=="recipes" and "enableProfessions" or nil
-        if PC:IsFeatureEnabled(feature) then path=backgrounds:WindowFile(page) end
+        if PC:IsFeatureEnabled(feature) then path=backgrounds:WindowFile(page=="factions" and "quests" or page) end
         brightness=PC.db.windowBackgroundBrightness
     end
     return backgrounds:Show(self.windowBackground,self.frame,path,brightness,8,28)
@@ -777,10 +778,12 @@ function UI:Refresh()
     self.quiet:SetEnabled(not combat)
     for name, tab in pairs(self.tabButtons) do tab:SetEnabled(not combat and self.tab ~= name) end
     local biomes=self.tab=="biomes"
-    local listView=not biomes and self.tab~="settings"
+    local factions=self.tab=="factions"
+    local listView=not biomes and not factions and self.tab~="settings"
+    if PC.Factions then PC.Factions:Layout(self,factions) end
     if PC.BiomePanel then PC.BiomePanel:Layout(self,biomes,combat) end
-    self.quiet:SetShown(not biomes)
-    self.mapButton:SetShown(not biomes)
+    self.quiet:SetShown(not biomes and not factions)
+    self.mapButton:SetShown(not biomes and not factions)
     self.settingsPanel:SetShown(self.tab == "settings")
     self.scroll:SetShown(listView)
     self.actions:SetShown(listView and not cooldownView)
@@ -797,7 +800,7 @@ function UI:Refresh()
     local tableView=PC.RecipeList and self.tab=="recipes" and not rankView and not cooldownView
     if PC.RecipeList then PC.RecipeList:Layout(self,tableView) end
     self:UpdateBackground()
-    if biomes then
+    if biomes or factions then
         self.entries=nil
         self.activeLabel:Hide();self.stop:Hide()
         self.refreshing=nil
@@ -1200,13 +1203,16 @@ function UI:Build()
     end
     if type(UISpecialFrames) == "table" then table.insert(UISpecialFrames, "PahnsCodexWindow") end
     self.tabButtons = {}
-    local tabs = {"quests", "recipes", "trainers", "dungeons", "biomes", "settings"}
+    local tabs = {"quests", "recipes", "trainers", "dungeons", "factions", "biomes", "settings"}
+    local widths={75,82,76,90,94,67,104}
+    local left=19
     for index, tab in ipairs(tabs) do
-        local button = Button(frame, S[tab], 98, function() UI:SetTab(tab) end)
-        button:SetPoint("TOPLEFT", 19 + (index - 1) * 103, -35)
+        local button = Button(frame, S[tab], widths[index], function() UI:SetTab(tab) end)
+        button:SetPoint("TOPLEFT", left, -35)
+        left=left+widths[index]+4
         if button.GetFontString then
             local font=button:GetFontString()
-            if font and font.GetUnboundedStringWidth and font:GetUnboundedStringWidth()>88 then
+            if font and font.GetUnboundedStringWidth and font:GetUnboundedStringWidth()>widths[index]-10 then
                 font:SetFontObject("GameFontNormalSmall")
             end
         end

@@ -72,6 +72,7 @@ Map/Minimap.lua
 Map/MinimapPreview.lua
 Professions/NPCs.lua
 Core/BiomePanel.lua
+Core/Factions.lua
 Core/UI.lua
 Core/Launcher.lua
 Core/Broker.lua

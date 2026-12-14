@@ -7,10 +7,17 @@ required or loaded by PahnsCodex.
 
 ## Item filters
 
-`tools/import_item_filters.py` groups boss drops and crafted products by type, slot, class proficiency and positive stats in `Data/ItemFilters.lua`.
+`tools/import_item_filters.py` groups boss drops, crafted products and faction rewards by type, slot, class proficiency and positive stats in `Data/ItemFilters.lua`.
 It uses Forever 1.60.1.71346 [Item](https://wago.tools/db2/Item?build=1.60.1.71346), [ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71346) and [SkillRaceClassInfo](https://wago.tools/db2/SkillRaceClassInfo?build=1.60.1.71346).
 [TalentTab](https://wago.tools/db2/TalentTab?build=1.60.1.71346) supplies the tree names and order.
 PahnsCodex suggests talent trees from item stats and checks missing stats with `C_Item.GetItemStats` in game.
+
+## PvP rewards
+
+The faction tab uses the Forever [Faction](https://wago.tools/db2/Faction?build=1.60.1.71346) table and the player's in-game standing.
+The item IDs, standings and level brackets in `tools/faction_rewards.json` were checked against [Warsong Gulch](https://foreverbattlegrounds.com/battlegrounds/warsong-gulch/#reputation-rewards), [Arathi Basin](https://foreverbattlegrounds.com/battlegrounds/arathi-basin/#reputation-rewards), [Alterac Valley](https://foreverbattlegrounds.com/battlegrounds/alterac-valley/#reputation-rewards) and [Darkspear Islands](https://foreverbattlegrounds.com/battlegrounds/darkspear-islands/#reputation-rewards).
+[WoW Forever DB](https://wowfdb.com/pvp/rewards/) lists quartermasters and [Premier sets](https://wowfdb.com/pvp/rewards/honor-gear/). [Forever Battlegrounds](https://foreverbattlegrounds.com/gearing/ranks/) and [WoW Forever Talent](https://wowforevertalent.com/pvp/vendors/) document rank costs and vendor positions.
+The importer checks available level and standing requirements against ItemSparse and uses its base prices before discounts. Missing prices stay unknown. Reviewed 14 December 2026.
 
 ## Forever recipe icons
 
