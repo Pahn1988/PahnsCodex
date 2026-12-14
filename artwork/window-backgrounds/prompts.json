@@ -22,6 +22,12 @@
       "file": "Biomes.png",
       "date": "2026-12-13",
       "prompt": "A square hand-painted fantasy landscape in the style of the Quests background. A naturalist’s open notebook, brass lens and glowing lantern rest on a dock at a river marsh. Blue dragonfly with two distinct pairs of wings, reeds, distant bridge, woodland, snowy peaks and a hilltop city at dusk. Keep the centre calm and the foreground detail near the lower edges. No text or UI."
+    },
+    {
+      "page": "factions",
+      "file": "Factions.png",
+      "date": "2026-12-14",
+      "prompt": "Edit this square fantasy landscape painting as cleanly and faithfully as possible. Keep exactly the same winding sunlit river, valley, autumn colors, blue and snowcapped mountains on the right, golden low sun in the left half, clouds, sense of depth, and painterly brushwork. Preserve the same composition and camera. Completely remove both huge blue and red foreground flags, all their wooden beams, posts, ropes and fasteners so there is clear natural landscape all the way to the edges. Remove the entire stone castle and every flag and tower on the cliff on the left. Replace them with wild rocks, a few tall fir trees silhouetted in golden light and autumn foliage. Remove the entire wooden palisade, watch towers, and all fences and flags on the right. Replace with natural sunlit meadows, shrubs, boulders and scattered trees. Completely remove the lantern, its light, and the masonry wall at the bottom. Replace with a naturally rocky foreground and golden windblown grasses, keeping a few autumn leaves. Extend the landscape and sky to fill the whole square, with some dark natural pines at the far outer edges to frame the vista. No buildings, ruins, roads, fences, lamps, lights, fires, banners, fabric, emblems, lettering, people or animals. A single full-bleed illustration of a pristine wilderness. This will be the base layer for a window with separate UI elements. No interface or borders in the actual image."
     }
   ],
   "revisions": [

@@ -34,15 +34,15 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def check_blp(data: bytes) -> dict:
+def check_blp(data: bytes, edge: int = SIZE) -> dict:
     """Reject truncated, opaque-incompatible or malformed mip chains."""
     if len(data) < DATA_OFFSET:
         raise ValueError('Truncated BLP2 class background')
     values = HEADER.unpack_from(data)
-    if values[:8] != (b'BLP2', 1, 2, 0, 0, 1, SIZE, SIZE):
-        raise ValueError('Expected opaque 1024x1024 BLP2 DXT1 with mipmaps')
+    if values[:8] != (b'BLP2', 1, 2, 0, 0, 1, edge, edge):
+        raise ValueError(f'Expected opaque {edge}x{edge} BLP2 DXT1 with mipmaps')
     offsets, lengths = values[8:24], values[24:40]
-    offset, levels, size = DATA_OFFSET, 0, SIZE
+    offset, levels, size = DATA_OFFSET, 0, edge
     while True:
         length = max(1, (size + 3) // 4) ** 2 * 8
         if offsets[levels] != offset or lengths[levels] != length:
@@ -54,7 +54,7 @@ def check_blp(data: bytes) -> dict:
         size //= 2
     if any(offsets[levels:]) or any(lengths[levels:]) or offset != len(data):
         raise ValueError('Unexpected BLP2 mip data or trailing bytes')
-    return {'width': SIZE, 'height': SIZE, 'mip_levels': levels,
+    return {'width': edge, 'height': edge, 'mip_levels': levels,
             'texture_bytes': offset - DATA_OFFSET, 'file_bytes': len(data)}
 
 
@@ -85,22 +85,22 @@ def validate_assets(root: Path = ROOT) -> tuple[dict, set[Path]]:
     return manifest, allowed
 
 
-def encode_texture(source: Path, runtime: Path, directory: Path) -> dict:
+def encode_texture(source: Path, runtime: Path, directory: Path, edge: int = SIZE) -> dict:
     """Offline encoding shared by class and window art; source PNG is unchanged."""
     dds = directory / (runtime.stem + '.dds')
     subprocess.run([
-        'magick', '-limit', 'thread', '2', '-seed', '42', str(source), '-resize', f'{SIZE}x{SIZE}',
+        'magick', '-limit', 'thread', '2', '-seed', '42', str(source), '-resize', f'{edge}x{edge}',
         '-alpha', 'off', '-strip', '-define', 'dds:compression=dxt1',
         '-define', 'dds:cluster-fit=true', str(dds),
     ], check=True)
     data = dds.read_bytes()
     if (data[:4] != b'DDS ' or len(data) < 128
             or struct.unpack_from('<I', data, 4)[0] != 124
-            or struct.unpack_from('<II', data, 12) != (SIZE, SIZE)
-            or struct.unpack_from('<I', data, 28)[0] != 11
+            or struct.unpack_from('<II', data, 12) != (edge, edge)
+            or struct.unpack_from('<I', data, 28)[0] != edge.bit_length()
             or data[84:88] != b'DXT1'):
         raise ValueError('Unexpected encoder output: ' + runtime.stem)
-    offsets, lengths, offset, size = [], [], DATA_OFFSET, SIZE
+    offsets, lengths, offset, size = [], [], DATA_OFFSET, edge
     while True:
         length = max(1, (size + 3) // 4) ** 2 * 8
         offsets.append(offset)
@@ -110,10 +110,10 @@ def encode_texture(source: Path, runtime: Path, directory: Path) -> dict:
             break
         size //= 2
     padding = [0] * (16 - len(offsets))
-    header = HEADER.pack(b'BLP2', 1, 2, 0, 0, 1, SIZE, SIZE,
+    header = HEADER.pack(b'BLP2', 1, 2, 0, 0, 1, edge, edge,
                          *(offsets + padding), *(lengths + padding))
     blp = header + bytes(1024) + data[128:]
-    info = check_blp(blp)
+    info = check_blp(blp, edge)
     runtime.write_bytes(blp)
     return info
 

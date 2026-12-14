@@ -11,7 +11,7 @@ for _,side in ipairs({"Alliance","Horde"}) do
     p.faction=side
     local count=0
     local rows=p:List(false)
-    assert(#rows==1980)
+    assert(#rows==1981)
     for _,r in ipairs(rows) do
         if r.name=="Faction Banner" then
             assert(r.id==(side=="Alliance" and 1263425 or 1229504))
@@ -22,7 +22,7 @@ for _,side in ipairs({"Alliance","Horde"}) do
 end
 p.faction=nil
 local all=p:List(false)
-assert(#all==1981)
+assert(#all==1982)
 local count,groups=0,{}
 for _,entry in ipairs(all) do
     assert(entry.category and entry.category~="" and entry.category~="SEASON OF DISCOVERY")
@@ -48,7 +48,7 @@ for i=2,#list.ids+1 do
         end
     end
 end
-assert(total==1981 and expanded==0)
+assert(total==1982 and expanded==0)
 list:Select(197);flush()
 local display=list.display
 assert(display[1].heading and display[2].id)

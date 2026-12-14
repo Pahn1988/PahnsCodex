@@ -568,7 +568,7 @@ function UI:UpdateBackground()
         end
     elseif PC.db.windowBackgrounds~=false then
         local feature=page=="quests" and "enableQuests" or page=="recipes" and "enableProfessions" or nil
-        if PC:IsFeatureEnabled(feature) then path=backgrounds:WindowFile(page=="factions" and "quests" or page) end
+        if PC:IsFeatureEnabled(feature) then path=backgrounds:WindowFile(page) end
         brightness=PC.db.windowBackgroundBrightness
     end
     return backgrounds:Show(self.windowBackground,self.frame,path,brightness,8,28)

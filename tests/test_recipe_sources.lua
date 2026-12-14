@@ -55,7 +55,7 @@ for _,side in ipairs({"Alliance","Horde"}) do
         end
         if position then mapped=mapped+1 end
     end
-    assert(total==1981 and known==(side=="Horde" and 1957 or 1958) and mapped>=(side=='Horde' and 1392 or 1398))
+    assert(total==1982 and known==(side=="Horde" and 1958 or 1959) and mapped>=(side=='Horde' and 1393 or 1399))
     assert(tradable==(side=="Horde" and 22 or 13) and bound==(side=="Horde" and 2 or 9))
     print("Recipe sources",side,total,known,mapped,"neutral AH",tradable,"bound",bound)
     local trader=p:GetRecipeSources(1251749)
@@ -103,7 +103,7 @@ quest.starts,old.locations=starts,locations
 p.faction="Horde"
 local known=0
 for id in pairs(all) do known=known+1 end
-assert(known==1981)
+assert(known==1982)
 for id in pairs(p.data.recipes) do
     assert(all[id], "Missing verified Forever source on both factions: "..id)
     assert(p.data.recipeIcons[id] and p.data.recipeCategories[id])

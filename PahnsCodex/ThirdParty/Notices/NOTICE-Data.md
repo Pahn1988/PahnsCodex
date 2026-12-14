@@ -12,12 +12,14 @@ It uses Forever 1.60.1.71346 [Item](https://wago.tools/db2/Item?build=1.60.1.713
 [TalentTab](https://wago.tools/db2/TalentTab?build=1.60.1.71346) supplies the tree names and order.
 PahnsCodex suggests talent trees from item stats and checks missing stats with `C_Item.GetItemStats` in game.
 
-## PvP rewards
+## Faction rewards
 
 The faction tab uses the Forever [Faction](https://wago.tools/db2/Faction?build=1.60.1.71346) table and the player's in-game standing.
 The item IDs, standings and level brackets in `tools/faction_rewards.json` were checked against [Warsong Gulch](https://foreverbattlegrounds.com/battlegrounds/warsong-gulch/#reputation-rewards), [Arathi Basin](https://foreverbattlegrounds.com/battlegrounds/arathi-basin/#reputation-rewards), [Alterac Valley](https://foreverbattlegrounds.com/battlegrounds/alterac-valley/#reputation-rewards) and [Darkspear Islands](https://foreverbattlegrounds.com/battlegrounds/darkspear-islands/#reputation-rewards).
 [WoW Forever DB](https://wowfdb.com/pvp/rewards/) lists quartermasters and [Premier sets](https://wowfdb.com/pvp/rewards/honor-gear/). [Forever Battlegrounds](https://foreverbattlegrounds.com/gearing/ranks/) and [WoW Forever Talent](https://wowforevertalent.com/pvp/vendors/) document rank costs and vendor positions.
 The importer checks available level and standing requirements against ItemSparse and uses its base prices before discounts. Missing prices stay unknown. Reviewed 14 December 2026.
+
+Reputation recipes use the profession catalog and the teaching item's MinFactionID and MinReputation in ItemSparse. The Kirin Tor and Earthen Ring follow the [Forever faction assignments](https://wowfwiki.com/wiki/Factions). A reputation requirement alone does not establish a vendor.
 
 ## Forever recipe icons
 
@@ -51,7 +53,7 @@ A disagreement with a recorded rank requires review. The four documented Enchant
   files or `RecipeItems.lua`.
 - The snapshot contains 2,516 distinct craft spell IDs. Of the 2,226 matching
   the Forever profession trees and rank books, 1,979 have a confirmed learning
-  method. Two further client recipes bring the total to 1,981.
+  method. Three additional client recipes bring the total to 1,982.
 - The original recipe snapshot used the Forever client, build `1.60.1.70938`, exported by
   the upstream author through wago.tools. These are a pinned snapshot, not an
   assertion that no later hotfix or newly discovered recipe exists.
@@ -192,6 +194,8 @@ Run `python tools/import_recipe_categories.py <csv-directory>` to regenerate the
 The two Faction Banner recipes have distinct race masks in SkillLineAbility. Spell 1229504 creates item 279972 for the Horde. Spell 1263425 creates item 279973 for the Alliance. The faction assignments also match the Forever crafted items in All The Things at revision `04c4527d3300b894cf1c71bce1e5c0d4c9b07c57`.
 
 ## Current-client recipe additions
+
+[Meilosh sells Pattern: Warbear Harness](https://www.wowhead.com/forever/guide/reputation/timbermaw-hold-quests-quartermaster-rewards) at Friendly with Timbermaw Hold. Item 20253 teaches spell 19068 through ItemEffect 222938 and produces item 15064. The other scroll, 15742, has no reputation requirement and is excluded from that offer.
 
 [Recipe: Draught of Water Walking](https://www.wowhead.com/forever/item=288206/recipe-draught-of-water-walking) requires Alchemy 180. Item 288206 teaches spell 11447 through ItemEffect 238912. The create-item effect produces 8827. The fishing source records nine named areas matched against the client’s UiMap table. No coordinates are inferred.
 

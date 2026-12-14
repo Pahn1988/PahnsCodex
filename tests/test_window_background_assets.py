@@ -17,9 +17,9 @@ class WindowBackgroundAssets(unittest.TestCase):
     def setUpClass(cls):
         cls.manifest, cls.allowed = art.validate_assets()
 
-    def test_exactly_four_window_sources_and_runtime_files(self):
-        self.assertEqual(len(self.allowed), 8)
-        self.assertEqual({entry['page'] for entry in self.manifest['assets']}, {'quests', 'recipes', 'settings', 'biomes'})
+    def test_registered_window_sources_and_runtime_files(self):
+        self.assertEqual(len(self.allowed), 10)
+        self.assertEqual({entry['page'] for entry in self.manifest['assets']}, {'quests', 'recipes', 'settings', 'biomes', 'factions'})
         for entry in self.manifest['assets']:
             source = ROOT / entry['source']
             self.assertFalse(source.is_relative_to(ROOT / 'PahnsCodex'))
@@ -31,12 +31,13 @@ class WindowBackgroundAssets(unittest.TestCase):
         total = 0
         for entry in self.manifest['assets']:
             texture = ROOT / entry['runtime']
-            info = art.check_blp(texture.read_bytes())
+            edge = 512 if entry['page'] == 'factions' else 1024
+            info = art.check_blp(texture.read_bytes(), edge)
             total += info['file_bytes']
-            self.assertEqual(info['mip_levels'], 11)
+            self.assertEqual(info['mip_levels'], edge.bit_length())
             with Image.open(texture) as image:
                 self.assertEqual(image.format, 'BLP')
-                self.assertEqual(image.size, (1024, 1024))
+                self.assertEqual(image.size, (edge, edge))
                 image.load()
                 self.assertEqual(image.mode, 'RGB')
         self.assertLess(total, 3 * 1024 * 1024)
@@ -45,11 +46,11 @@ class WindowBackgroundAssets(unittest.TestCase):
         for entry in self.manifest['assets']:
             with self.subTest(page=entry['page']):
                 with Image.open(ROOT / entry['source']) as source, Image.open(ROOT / entry['runtime']) as texture:
-                    reference = source.convert('RGB').resize((1024, 1024), Image.Resampling.LANCZOS)
+                    reference = source.convert('RGB').resize(texture.size, Image.Resampling.LANCZOS)
                     diff = ImageChops.difference(reference, texture.convert('RGB'))
                     self.assertLess(math.sqrt(sum(v*v for v in ImageStat.Stat(diff).rms) / 3), 8)
 
-    def test_runtime_mappings_only_name_the_four_shipped_files(self):
+    def test_runtime_mappings_only_name_the_shipped_files(self):
         lua = (ROOT / 'PahnsCodex/Core/Backgrounds.lua').read_text()
         table = re.search(r'local WINDOW_BACKGROUNDS=\{(.*?)\}', lua, re.S).group(1)
         self.assertEqual(dict(re.findall(r'(\w+)="(\w+)"', table)), art.WINDOWS)

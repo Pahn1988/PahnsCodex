@@ -12,7 +12,11 @@ from class_background_assets import ROOT, check_blp, encode_texture, sha256
 MANIFEST = Path('tools/window_background_manifest.json')
 SOURCE = Path('artwork/window-backgrounds')
 RUNTIME = Path('PahnsCodex/Media/Windows')
-WINDOWS = {'quests': 'Quests', 'recipes': 'Recipes', 'settings': 'Settings', 'biomes': 'Biomes'}
+WINDOWS = {'quests': 'Quests', 'recipes': 'Recipes', 'settings': 'Settings', 'biomes': 'Biomes', 'factions': 'Factions'}
+
+
+def texture_size(page: str) -> int:
+    return 512 if page == 'factions' else 1024
 
 
 def validate_assets(root: Path = ROOT) -> tuple[dict, set[Path]]:
@@ -33,7 +37,7 @@ def validate_assets(root: Path = ROOT) -> tuple[dict, set[Path]]:
             if sha256(path) != entry[key + '_sha256']:
                 raise ValueError('Window artwork hash mismatch: ' + entry[key])
             allowed.add(path.resolve())
-        if check_blp((root / entry['runtime']).read_bytes()) != entry['texture']:
+        if check_blp((root / entry['runtime']).read_bytes(), texture_size(entry['page'])) != entry['texture']:
             raise ValueError('Window texture geometry differs from its manifest')
     return manifest, allowed
 
@@ -48,14 +52,16 @@ def build_assets() -> None:
             source, runtime = SOURCE / (name + '.png'), RUNTIME / (name + '.blp')
             source_hash = sha256(ROOT / source)
             old = cached.get(page, {})
+            edge = texture_size(page)
             if (old.get('source') == source.as_posix() and old.get('runtime') == runtime.as_posix()
+                    and old.get('texture', {}).get('width') == edge
                     and old.get('source_sha256') == source_hash and (ROOT / runtime).is_file()
                     and old.get('runtime_sha256') == sha256(ROOT / runtime)):
-                check_blp((ROOT / runtime).read_bytes())
+                check_blp((ROOT / runtime).read_bytes(), edge)
                 assets.append(old)
                 print(f'{page}: approved encoded texture retained', flush=True)
                 continue
-            info = encode_texture(ROOT / source, ROOT / runtime, Path(directory))
+            info = encode_texture(ROOT / source, ROOT / runtime, Path(directory), edge)
             assets.append({'page': page, 'source': source.as_posix(), 'source_sha256': source_hash,
                            'runtime': runtime.as_posix(), 'runtime_sha256': sha256(ROOT / runtime),
                            'texture': info})

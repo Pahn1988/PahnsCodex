@@ -3958,5 +3958,41 @@
       "file": "PahnsCodex/Core/Factions.lua",
       "line": 21
     }
+  ],
+  "Nightclaw Druids": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 25
+    }
+  ],
+  "Timbermaw Hold": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 26
+    }
+  ],
+  "Argent Dawn": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 27
+    }
+  ],
+  "Cenarion Circle": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 28
+    }
+  ],
+  "Kirin Tor": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 30
+    }
+  ],
+  "Earthen Ring": [
+    {
+      "file": "PahnsCodex/Core/Factions.lua",
+      "line": 31
+    }
   ]
 }

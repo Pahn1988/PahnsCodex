@@ -95,14 +95,44 @@
         1423,
         1450
       ]
+    },
+    "19068": {
+      "id": 19068,
+      "professionID": 165,
+      "professionIDs": [
+        165
+      ],
+      "names": {
+        "enUS": "Warbear Harness",
+        "deDE": "Kriegsbärenharnisch"
+      },
+      "requiredSkill": 250,
+      "requiredSpec": 10660,
+      "itemID": 20253,
+      "craftedItemID": 15064,
+      "sources": [
+        {
+          "kind": "vendor",
+          "sourceID": 11557,
+          "confirmed": true,
+          "sourceVerified": true,
+          "source": "Wowhead"
+        }
+      ],
+      "sourceTotals": {
+        "vendor": 1
+      },
+      "autoTaught": false
     }
   },
   "verifiedIcons": {
     "1294289": 132539,
-    "11447": 134776
+    "11447": 134776,
+    "19068": 132719
   },
   "meaning": "Each recipe has a Forever skill-line entry, a named create-item effect and an identified teaching item. Vendor stock and fishing areas are checked separately.",
   "reviewedSources": {
-    "11447": "https://www.wowhead.com/forever/item=288206/recipe-draught-of-water-walking"
+    "11447": "https://www.wowhead.com/forever/item=288206/recipe-draught-of-water-walking",
+    "19068": "https://www.wowhead.com/forever/guide/reputation/timbermaw-hold-quests-quartermaster-rewards"
   }
 }

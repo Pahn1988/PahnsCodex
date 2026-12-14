@@ -273,7 +273,7 @@ end
 function Professions:GetProfessionName(professionID)
     local ranks=PC.Data and PC.Data.ProfessionRanks
     local profession=ranks and ranks.professions and ranks.professions[professionID]
-    return self.professionNames[professionID] or profession and T(profession.names[PC.locale or "enUS"] or profession.names.enUS)
+    return self.professionNames and self.professionNames[professionID] or profession and T(profession.names[PC.locale or "enUS"] or profession.names.enUS)
 end
 
 function Professions:GetKnown(spell)

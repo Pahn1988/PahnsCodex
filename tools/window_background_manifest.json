@@ -61,6 +61,20 @@
         "texture_bytes": 699064,
         "file_bytes": 700236
       }
+    },
+    {
+      "page": "factions",
+      "source": "artwork/window-backgrounds/Factions.png",
+      "source_sha256": "1427555c7af3e8fe9532f991355009c73a892b802a4f907dd44d17af99598ab9",
+      "runtime": "PahnsCodex/Media/Windows/Factions.blp",
+      "runtime_sha256": "aaa1bd52fb3e69ded2c8d6185b50f6162034f213c8d7e0c1b103161f326f4f67",
+      "texture": {
+        "width": 512,
+        "height": 512,
+        "mip_levels": 10,
+        "texture_bytes": 174776,
+        "file_bytes": 175948
+      }
     }
   ]
 }

@@ -126,7 +126,7 @@ local function classList(id)
 end
 
 function Filters:Active()
-    return self.classID or self.slot or self.kind or self.scrolls
+    return self.classID or self.slot or self.kind or self.scrolls or self.profession
 end
 
 -- Forever class tokens are miscellaneous items. Filter by the slot and the
@@ -159,6 +159,10 @@ end
 
 function Filters:Matches(itemID,entry)
     if not self:Active() then return true end
+    if self.profession then
+        if not entry.recipe or self.profession~=entry.recipe.professionID then return false end
+        if not (self.classID or self.slot or self.kind) then return true end
+    end
     if tokens[itemID] and not self.scrolls then return tokenMatches(self,tokens[itemID]) end
     local info=self:Info(itemID)
     if not info then return false end
@@ -212,6 +216,7 @@ end
 
 function Filters:Describe()
     local labels={}
+    if self.profession then labels[1]=PC.Professions:GetProfessionName(self.profession) end
     local class=byClass[self.classID]
     if class then
         labels[#labels+1]=class[2]
@@ -242,10 +247,11 @@ end
 function Filters:Change(key,value,extra,name)
     if PC:IsCombat() then return end
     if key=="class" then self.classID,self.spec=value,extra
+    elseif key=="profession" then self.profession=value
     elseif key=="slot" then self.slot=value
     elseif key=="type" then self.kind,self.sub,self.typeName=value,extra,name or (extra and subName(value,extra))
     elseif key=="scrolls" then self.scrolls=value
-    elseif key=="reset" then self.classID,self.spec,self.slot,self.kind,self.sub,self.typeName,self.scrolls=nil,nil,nil,nil,nil,nil,nil end
+    elseif key=="reset" then self.classID,self.spec,self.slot,self.kind,self.sub,self.typeName,self.scrolls,self.profession=nil,nil,nil,nil,nil,nil,nil,nil end
     self.waiting=nil
     self:Update()
     self.refresh()
@@ -258,12 +264,19 @@ function Filters:Menu(root)
     local function option(parent,label,key,value,extra)
         local function selected()
             if key=="class" then return self.classID==value and self.spec==extra end
+            if key=="profession" then return self.profession==value end
             if key=="slot" then return self.slot==value end
             return self.kind==value and self.sub==extra
         end
         keepOpen(parent:CreateRadio(label,selected,function()self:Change(key,value,extra,label)end))
     end
-    if not self.recipes and not self.factions then
+    if self.professions then
+        local professions=root:CreateButton(T("All professions"))
+        option(professions,T("All"),"profession")
+        for _,id in ipairs(PC.professionIDs) do
+            if self.professions[id] then option(professions,PC.Professions:GetProfessionName(id),"profession",id) end
+        end
+    elseif not self.recipes and not self.factions then
         keepOpen(root:CreateCheckbox(T("Recipes"),function()return self.scrolls end,function()self:Change("scrolls",not self.scrolls)end))
     end
     local classMenu=root:CreateButton(T("Class and spec"))
@@ -340,7 +353,7 @@ end
 
 -- Use the client's real links and bindings. An uncached click is never replayed
 -- later, when the player may be typing in a different chat window.
-function Filters:ModifiedClick(id,link,spellID)
+function Filters:ModifiedClick(id,link,spellID,productID)
     local _,chat=Read(IsModifiedClick,"CHATLINK")
     local _,dress=Read(IsModifiedClick,"DRESSUP")
     if not IsModifiedClick then
@@ -350,8 +363,9 @@ function Filters:ModifiedClick(id,link,spellID)
     if not U.IsPublic(chat) or not U.IsPublic(dress) or (chat~=true and dress~=true) then return false end
     if PC:IsCombat() then return true end
     if id then
-        if dress and not chat and PC.LootProducts and PC.LootProducts[id] then
-            id,link=PC.LootProducts[id],nil
+        local product=productID or PC.LootProducts and PC.LootProducts[id]
+        if dress and not chat and product then
+            id,link=product,nil
         end
         link=validText(link) or itemLink(id)
         if not link then
@@ -371,7 +385,7 @@ function Filters:ModifiedClick(id,link,spellID)
     return true
 end
 
-function Filters:Tooltip(owner,id,link,name,spellID)
+function Filters:Tooltip(owner,id,link,name,spellID,productID)
     GameTooltip:SetOwner(owner,"ANCHOR_RIGHT")
     local ok
     if link then ok=Read(GameTooltip.SetHyperlink,GameTooltip,link) end
@@ -382,7 +396,7 @@ function Filters:Tooltip(owner,id,link,name,spellID)
         ok=Read(GameTooltip.SetSpellByID,GameTooltip,spellID)
     end
     if not ok then GameTooltip:SetText(name or id and (T("Item ")..id) or "") end
-    local target=PC.LootProducts and PC.LootProducts[id] or id
+    local target=productID or PC.LootProducts and PC.LootProducts[id] or id
     local known,preview=Read(target and C_Item and C_Item.IsDressableItemByID,target)
     if not known or not U.IsPublic(preview) then
         local info=self:Info(target)

@@ -36,7 +36,8 @@ def catalog():
     products = {r.craftedItemID for r in pc.ProfessionData.recipes.values() if r.craftedItemID}
     scrolls = {r.itemID:r.craftedItemID for r in pc.ProfessionData.recipes.values()
                if r.itemID in drops and r.craftedItemID}
-    return drops | products, scrolls
+    recipes = {r.itemID:r.id for r in pc.ProfessionData.recipes.values() if r.itemID}
+    return drops | products, scrolls, recipes
 
 
 def rewards():
@@ -65,7 +66,7 @@ def rewards():
     return groups
 
 
-def reward_lines(groups, sparse):
+def reward_lines(groups, sparse, recipes):
     lines = ["-- Reputation: item, level, standing (zero-based), base price in copper.",
              "-- Honor: item, level, rank, honor, battleground, marks, required item, seal, copper.",
              "PC.FactionRewards={"]
@@ -87,11 +88,18 @@ def reward_lines(groups, sparse):
             parts.append(",".join(map(str, (*record, copper))))
         lines.extend("        " + ", ".join(parts[i:i+4]) + "," for i in range(0, len(parts), 4))
         lines.append("    },")
+    lines.append("    -- Reputation recipes: profession spell, level, standing, base price.")
+    for faction, entries in sorted(recipes.items()):
+        lines.append(f"    [{faction}]={{")
+        parts = [",".join(map(str, record)) for record in sorted(entries)]
+        lines.extend("        " + ", ".join(parts[i:i+5]) + "," for i in range(0, len(parts), 5))
+        lines.append("    },")
     return lines + ["}"]
 
 
 def build(tables):
-    wanted, scrolls = catalog()
+    wanted, scrolls, recipes = catalog()
+    reputation_recipes = defaultdict(list)
     reward_groups = rewards()
     original = wanted.copy()
     reward_items = {entry[0] for entries in reward_groups.values() for entry in entries}
@@ -106,6 +114,12 @@ def build(tables):
     sparse = {}
     for r in rows(tables, "ItemSparse"):
         item = int(r["ID"])
+        if item in recipes and int(r["MinFactionID"]):
+            faction = int(r["MinFactionID"])
+            if faction not in (529, 576, 609, 2740, 2758, 2787):
+                raise ValueError(f"Review new recipe faction {faction}")
+            reputation_recipes[faction].append((recipes[item], int(r["RequiredLevel"]),
+                                                int(r["MinReputation"]), int(r["BuyPrice"])))
         if item in wanted:
             stats = {STATS.get(int(r[f"StatModifier_bonusStat_{j}"]), "") for j in range(10)
                      if int(r[f"StatPercentEditor_{j}"]) > 0}
@@ -154,7 +168,7 @@ def build(tables):
         entries = ",".join(f"[{sub}]={mask}" for sub, mask in masks.items())
         lines.append(f"    [{kind}]={{{entries}}},")
     lines.append("}")
-    lines.extend(reward_lines(reward_groups, reward_data))
+    lines.extend(reward_lines(reward_groups, reward_data, reputation_recipes))
     return "\n".join(lines + [""])
 
 
