@@ -330,14 +330,29 @@ def build():
           ' for _,old in ipairs(target) do',
           '  if PC.GetQuestPoint then old=PC:GetQuestPoint(old) end',
           '  if old and old.mapID==point.mapID and (old.npcID==point.npcID or old.x==point.x and old.y==point.y) then return end',
-          ' end', ' target[#target+1]=point','end']
+          ' end', ' target[#target+1]=point','end',
+          '-- Each patch is a fresh record. Never write into a pooled quest or start list.',
+          'local function quest(id,clearRaceMask,q,npc,...)',
+          ' local original=Q[id];if not original then return end',
+          ' for key,value in pairs(original) do if q[key]==nil then q[key]=value end end',
+          ' if clearRaceMask then q.requiredRaces=nil end',
+          ' local points=N[npc]',
+          ' if not ... and #points==1 and (not q.starts or #q.starts==0) then',
+          '  q.starts=points',
+          ' else',
+          '  q.starts=copy(q.starts)',
+          '  for _,point in ipairs(points) do addUnique(q.starts,point) end',
+          '  for i=1,select("#",...) do',
+          '   for _,point in ipairs(N[select(i,...)]) do addUnique(q.starts,point) end',
+          '  end',
+          ' end',
+          ' Q[id]=q',
+          'end']
     for qid,patch in sorted(facts['quests'].items(),key=lambda x:int(x[0])):
         props={k:v for k,v in patch.items() if k not in ('givers','source','clearRaceMask')}
-        body='do local original=Q['+qid+'];if original then local q=copy(original);q.starts=copy(original.starts);Q['+qid+']=q;'
-        if patch.get('clearRaceMask'):body+='q.requiredRaces=nil;'
-        for k,v in props.items():body+='q.'+k+'='+lua(v)+';'
-        for npc in patch['givers']:body+='for _,p in ipairs(N['+str(npc)+']) do addUnique(q.starts,p) end;'
-        body+='end end';out.append(body)
+        givers=','.join(map(str,patch['givers']))
+        clear=lua(bool(patch.get('clearRaceMask')))
+        out.append(f'quest({qid},{clear},{lua(props)},{givers})')
     # Independent Forever chain checks. Copy pooled records before changing
     # any relationship. See NOTICE-ZoneSources for sources and exact scope.
     chain=(92914,96010,96018,93016,93394,93341,93594,93404,93601,93604,93606,93609)

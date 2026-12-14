@@ -1444,3436 +1444,3453 @@ local function addUnique(target,point)
  end
  target[#target+1]=point
 end
-do local original=Q[5];if original then local q=copy(original);q.starts=copy(original.starts);Q[5]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={163};for _,p in ipairs(N[288]) do addUnique(q.starts,p) end;end end
-do local original=Q[6];if original then local q=copy(original);q.starts=copy(original.starts);Q[6]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[823]) do addUnique(q.starts,p) end;end end
-do local original=Q[7];if original then local q=copy(original);q.starts=copy(original.starts);Q[7]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[8];if original then local q=copy(original);q.starts=copy(original.starts);Q[8]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[6784]) do addUnique(q.starts,p) end;end end
-do local original=Q[9];if original then local q=copy(original);q.starts=copy(original.starts);Q[9]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[233]) do addUnique(q.starts,p) end;end end
-do local original=Q[10];if original then local q=copy(original);q.starts=copy(original.starts);Q[10]=q;for _,p in ipairs(N[7724]) do addUnique(q.starts,p) end;end end
-do local original=Q[11];if original then local q=copy(original);q.starts=copy(original.starts);Q[11]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={239};for _,p in ipairs(N[963]) do addUnique(q.starts,p) end;end end
-do local original=Q[12];if original then local q=copy(original);q.starts=copy(original.starts);Q[12]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[234]) do addUnique(q.starts,p) end;end end
-do local original=Q[13];if original then local q=copy(original);q.starts=copy(original.starts);Q[13]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[234]) do addUnique(q.starts,p) end;end end
-do local original=Q[14];if original then local q=copy(original);q.starts=copy(original.starts);Q[14]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[234]) do addUnique(q.starts,p) end;end end
-do local original=Q[15];if original then local q=copy(original);q.starts=copy(original.starts);Q[15]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[16];if original then local q=copy(original);q.starts=copy(original.starts);Q[16]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[255]) do addUnique(q.starts,p) end;end end
-do local original=Q[18];if original then local q=copy(original);q.starts=copy(original.starts);Q[18]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[823]) do addUnique(q.starts,p) end;end end
-do local original=Q[19];if original then local q=copy(original);q.starts=copy(original.starts);Q[19]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[382]) do addUnique(q.starts,p) end;end end
-do local original=Q[20];if original then local q=copy(original);q.starts=copy(original.starts);Q[20]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[382]) do addUnique(q.starts,p) end;end end
-do local original=Q[21];if original then local q=copy(original);q.starts=copy(original.starts);Q[21]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[22];if original then local q=copy(original);q.starts=copy(original.starts);Q[22]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[235]) do addUnique(q.starts,p) end;end end
-do local original=Q[25];if original then local q=copy(original);q.starts=copy(original.starts);Q[25]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12737]) do addUnique(q.starts,p) end;end end
-do local original=Q[26];if original then local q=copy(original);q.starts=copy(original.starts);Q[26]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1024;for _,p in ipairs(N[4217]) do addUnique(q.starts,p) end;end end
-do local original=Q[27];if original then local q=copy(original);q.starts=copy(original.starts);Q[27]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1024;for _,p in ipairs(N[3033]) do addUnique(q.starts,p) end;end end
-do local original=Q[33];if original then local q=copy(original);q.starts=copy(original.starts);Q[33]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={5261};for _,p in ipairs(N[196]) do addUnique(q.starts,p) end;end end
-do local original=Q[34];if original then local q=copy(original);q.starts=copy(original.starts);Q[34]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[342]) do addUnique(q.starts,p) end;end end
-do local original=Q[35];if original then local q=copy(original);q.starts=copy(original.starts);Q[35]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[240]) do addUnique(q.starts,p) end;end end
-do local original=Q[36];if original then local q=copy(original);q.starts=copy(original.starts);Q[36]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[238]) do addUnique(q.starts,p) end;end end
-do local original=Q[37];if original then local q=copy(original);q.starts=copy(original.starts);Q[37]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[261]) do addUnique(q.starts,p) end;end end
-do local original=Q[38];if original then local q=copy(original);q.starts=copy(original.starts);Q[38]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[235]) do addUnique(q.starts,p) end;end end
-do local original=Q[39];if original then local q=copy(original);q.starts=copy(original.starts);Q[39]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[261]) do addUnique(q.starts,p) end;end end
-do local original=Q[40];if original then local q=copy(original);q.starts=copy(original.starts);Q[40]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[241]) do addUnique(q.starts,p) end;end end
-do local original=Q[46];if original then local q=copy(original);q.starts=copy(original.starts);Q[46]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={39};for _,p in ipairs(N[261]) do addUnique(q.starts,p) end;end end
-do local original=Q[47];if original then local q=copy(original);q.starts=copy(original.starts);Q[47]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[241]) do addUnique(q.starts,p) end;end end
-do local original=Q[48];if original then local q=copy(original);q.starts=copy(original.starts);Q[48]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[239]) do addUnique(q.starts,p) end;end end
-do local original=Q[49];if original then local q=copy(original);q.starts=copy(original.starts);Q[49]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[239]) do addUnique(q.starts,p) end;end end
-do local original=Q[50];if original then local q=copy(original);q.starts=copy(original.starts);Q[50]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[239]) do addUnique(q.starts,p) end;end end
-do local original=Q[51];if original then local q=copy(original);q.starts=copy(original.starts);Q[51]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[239]) do addUnique(q.starts,p) end;end end
-do local original=Q[52];if original then local q=copy(original);q.starts=copy(original.starts);Q[52]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[261]) do addUnique(q.starts,p) end;end end
-do local original=Q[53];if original then local q=copy(original);q.starts=copy(original.starts);Q[53]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[239]) do addUnique(q.starts,p) end;end end
-do local original=Q[54];if original then local q=copy(original);q.starts=copy(original.starts);Q[54]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[55];if original then local q=copy(original);q.starts=copy(original.starts);Q[55]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[311]) do addUnique(q.starts,p) end;end end
-do local original=Q[56];if original then local q=copy(original);q.starts=copy(original.starts);Q[56]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[264]) do addUnique(q.starts,p) end;end end
-do local original=Q[57];if original then local q=copy(original);q.starts=copy(original.starts);Q[57]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[264]) do addUnique(q.starts,p) end;end end
-do local original=Q[58];if original then local q=copy(original);q.starts=copy(original.starts);Q[58]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[264]) do addUnique(q.starts,p) end;end end
-do local original=Q[59];if original then local q=copy(original);q.starts=copy(original.starts);Q[59]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[240]) do addUnique(q.starts,p) end;end end
-do local original=Q[60];if original then local q=copy(original);q.starts=copy(original.starts);Q[60]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[253]) do addUnique(q.starts,p) end;end end
-do local original=Q[61];if original then local q=copy(original);q.starts=copy(original.starts);Q[61]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[253]) do addUnique(q.starts,p) end;end end
-do local original=Q[62];if original then local q=copy(original);q.starts=copy(original.starts);Q[62]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[240]) do addUnique(q.starts,p) end;end end
-do local original=Q[63];if original then local q=copy(original);q.starts=copy(original.starts);Q[63]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5901]) do addUnique(q.starts,p) end;end end
-do local original=Q[64];if original then local q=copy(original);q.starts=copy(original.starts);Q[64]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[237]) do addUnique(q.starts,p) end;end end
-do local original=Q[65];if original then local q=copy(original);q.starts=copy(original.starts);Q[65]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[234]) do addUnique(q.starts,p) end;end end
-do local original=Q[66];if original then local q=copy(original);q.starts=copy(original.starts);Q[66]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[265]) do addUnique(q.starts,p) end;end end
-do local original=Q[67];if original then local q=copy(original);q.starts=copy(original.starts);Q[67]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[267]) do addUnique(q.starts,p) end;end end
-do local original=Q[69];if original then local q=copy(original);q.starts=copy(original.starts);Q[69]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[267]) do addUnique(q.starts,p) end;end end
-do local original=Q[70];if original then local q=copy(original);q.starts=copy(original.starts);Q[70]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[295]) do addUnique(q.starts,p) end;end end
-do local original=Q[72];if original then local q=copy(original);q.starts=copy(original.starts);Q[72]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[297]) do addUnique(q.starts,p) end;end end
-do local original=Q[75];if original then local q=copy(original);q.starts=copy(original.starts);Q[75]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[294]) do addUnique(q.starts,p) end;end end
-do local original=Q[76];if original then local q=copy(original);q.starts=copy(original.starts);Q[76]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[240]) do addUnique(q.starts,p) end;end end
-do local original=Q[77];if original then local q=copy(original);q.starts=copy(original.starts);Q[77]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7801]) do addUnique(q.starts,p) end;end end
-do local original=Q[78];if original then local q=copy(original);q.starts=copy(original.starts);Q[78]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[294]) do addUnique(q.starts,p) end;end end
-do local original=Q[79];if original then local q=copy(original);q.starts=copy(original.starts);Q[79]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[273]) do addUnique(q.starts,p) end;end end
-do local original=Q[80];if original then local q=copy(original);q.starts=copy(original.starts);Q[80]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[264]) do addUnique(q.starts,p) end;end end
-do local original=Q[81];if original then local q=copy(original);q.starts=copy(original.starts);Q[81]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7801]) do addUnique(q.starts,p) end;end end
-do local original=Q[82];if original then local q=copy(original);q.starts=copy(original.starts);Q[82]=q;for _,p in ipairs(N[7724]) do addUnique(q.starts,p) end;end end
-do local original=Q[83];if original then local q=copy(original);q.starts=copy(original.starts);Q[83]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[278]) do addUnique(q.starts,p) end;end end
-do local original=Q[84];if original then local q=copy(original);q.starts=copy(original.starts);Q[84]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[246]) do addUnique(q.starts,p) end;end end
-do local original=Q[85];if original then local q=copy(original);q.starts=copy(original.starts);Q[85]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[246]) do addUnique(q.starts,p) end;end end
-do local original=Q[86];if original then local q=copy(original);q.starts=copy(original.starts);Q[86]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[247]) do addUnique(q.starts,p) end;end end
-do local original=Q[87];if original then local q=copy(original);q.starts=copy(original.starts);Q[87]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[247]) do addUnique(q.starts,p) end;end end
-do local original=Q[88];if original then local q=copy(original);q.starts=copy(original.starts);Q[88]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[244]) do addUnique(q.starts,p) end;end end
-do local original=Q[89];if original then local q=copy(original);q.starts=copy(original.starts);Q[89]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[341]) do addUnique(q.starts,p) end;end end
-do local original=Q[90];if original then local q=copy(original);q.starts=copy(original.starts);Q[90]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[272]) do addUnique(q.starts,p) end;end end
-do local original=Q[91];if original then local q=copy(original);q.starts=copy(original.starts);Q[91]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[900]) do addUnique(q.starts,p) end;end end
-do local original=Q[92];if original then local q=copy(original);q.starts=copy(original.starts);Q[92]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[343]) do addUnique(q.starts,p) end;end end
-do local original=Q[93];if original then local q=copy(original);q.starts=copy(original.starts);Q[93]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[272]) do addUnique(q.starts,p) end;end end
-do local original=Q[94];if original then local q=copy(original);q.starts=copy(original.starts);Q[94]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[313]) do addUnique(q.starts,p) end;end end
-do local original=Q[95];if original then local q=copy(original);q.starts=copy(original.starts);Q[95]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={164};for _,p in ipairs(N[311]) do addUnique(q.starts,p) end;end end
-do local original=Q[96];if original then local q=copy(original);q.starts=copy(original.starts);Q[96]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5895]) do addUnique(q.starts,p) end;end end
-do local original=Q[97];if original then local q=copy(original);q.starts=copy(original.starts);Q[97]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[267]) do addUnique(q.starts,p) end;end end
-do local original=Q[98];if original then local q=copy(original);q.starts=copy(original.starts);Q[98]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[264]) do addUnique(q.starts,p) end;end end
-do local original=Q[99];if original then local q=copy(original);q.starts=copy(original.starts);Q[99]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1938]) do addUnique(q.starts,p) end;end end
-do local original=Q[101];if original then local q=copy(original);q.starts=copy(original.starts);Q[101]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[265]) do addUnique(q.starts,p) end;end end
-do local original=Q[102];if original then local q=copy(original);q.starts=copy(original.starts);Q[102]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[821]) do addUnique(q.starts,p) end;end end
-do local original=Q[103];if original then local q=copy(original);q.starts=copy(original.starts);Q[103]=q;for _,p in ipairs(N[392]) do addUnique(q.starts,p) end;end end
-do local original=Q[104];if original then local q=copy(original);q.starts=copy(original.starts);Q[104]=q;for _,p in ipairs(N[392]) do addUnique(q.starts,p) end;end end
-do local original=Q[105];if original then local q=copy(original);q.starts=copy(original.starts);Q[105]=q;for _,p in ipairs(N[10837]) do addUnique(q.starts,p) end;end end
-do local original=Q[106];if original then local q=copy(original);q.starts=copy(original.starts);Q[106]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[251]) do addUnique(q.starts,p) end;end end
-do local original=Q[107];if original then local q=copy(original);q.starts=copy(original.starts);Q[107]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[248]) do addUnique(q.starts,p) end;end end
-do local original=Q[109];if original then local q=copy(original);q.starts=copy(original.starts);Q[109]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[233]) do addUnique(q.starts,p) end;for _,p in ipairs(N[237]) do addUnique(q.starts,p) end;for _,p in ipairs(N[240]) do addUnique(q.starts,p) end;for _,p in ipairs(N[261]) do addUnique(q.starts,p) end;for _,p in ipairs(N[294]) do addUnique(q.starts,p) end;for _,p in ipairs(N[963]) do addUnique(q.starts,p) end;end end
-do local original=Q[110];if original then local q=copy(original);q.starts=copy(original.starts);Q[110]=q;for _,p in ipairs(N[7724]) do addUnique(q.starts,p) end;end end
-do local original=Q[111];if original then local q=copy(original);q.starts=copy(original.starts);Q[111]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[252]) do addUnique(q.starts,p) end;end end
-do local original=Q[112];if original then local q=copy(original);q.starts=copy(original.starts);Q[112]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[253]) do addUnique(q.starts,p) end;end end
-do local original=Q[113];if original then local q=copy(original);q.starts=copy(original.starts);Q[113]=q;for _,p in ipairs(N[5594]) do addUnique(q.starts,p) end;end end
-do local original=Q[114];if original then local q=copy(original);q.starts=copy(original.starts);Q[114]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[253]) do addUnique(q.starts,p) end;end end
-do local original=Q[115];if original then local q=copy(original);q.starts=copy(original.starts);Q[115]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[382]) do addUnique(q.starts,p) end;end end
-do local original=Q[116];if original then local q=copy(original);q.starts=copy(original.starts);Q[116]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[346]) do addUnique(q.starts,p) end;end end
-do local original=Q[117];if original then local q=copy(original);q.starts=copy(original.starts);Q[117]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[239]) do addUnique(q.starts,p) end;end end
-do local original=Q[118];if original then local q=copy(original);q.starts=copy(original.starts);Q[118]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[415]) do addUnique(q.starts,p) end;end end
-do local original=Q[119];if original then local q=copy(original);q.starts=copy(original.starts);Q[119]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[514]) do addUnique(q.starts,p) end;end end
-do local original=Q[120];if original then local q=copy(original);q.starts=copy(original.starts);Q[120]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[344]) do addUnique(q.starts,p) end;end end
-do local original=Q[121];if original then local q=copy(original);q.starts=copy(original.starts);Q[121]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[466]) do addUnique(q.starts,p) end;end end
-do local original=Q[122];if original then local q=copy(original);q.starts=copy(original.starts);Q[122]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[415]) do addUnique(q.starts,p) end;end end
-do local original=Q[124];if original then local q=copy(original);q.starts=copy(original.starts);Q[124]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[415]) do addUnique(q.starts,p) end;end end
-do local original=Q[125];if original then local q=copy(original);q.starts=copy(original.starts);Q[125]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[341]) do addUnique(q.starts,p) end;end end
-do local original=Q[126];if original then local q=copy(original);q.starts=copy(original.starts);Q[126]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[415]) do addUnique(q.starts,p) end;end end
-do local original=Q[127];if original then local q=copy(original);q.starts=copy(original.starts);Q[127]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[381]) do addUnique(q.starts,p) end;end end
-do local original=Q[128];if original then local q=copy(original);q.starts=copy(original.starts);Q[128]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[903]) do addUnique(q.starts,p) end;end end
-do local original=Q[129];if original then local q=copy(original);q.starts=copy(original.starts);Q[129]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[379]) do addUnique(q.starts,p) end;end end
-do local original=Q[130];if original then local q=copy(original);q.starts=copy(original.starts);Q[130]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[464]) do addUnique(q.starts,p) end;end end
-do local original=Q[131];if original then local q=copy(original);q.starts=copy(original.starts);Q[131]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[342]) do addUnique(q.starts,p) end;end end
-do local original=Q[132];if original then local q=copy(original);q.starts=copy(original.starts);Q[132]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[266]) do addUnique(q.starts,p) end;end end
-do local original=Q[133];if original then local q=copy(original);q.starts=copy(original.starts);Q[133]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[289]) do addUnique(q.starts,p) end;end end
-do local original=Q[134];if original then local q=copy(original);q.starts=copy(original.starts);Q[134]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[289]) do addUnique(q.starts,p) end;end end
-do local original=Q[135];if original then local q=copy(original);q.starts=copy(original.starts);Q[135]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[234]) do addUnique(q.starts,p) end;end end
-do local original=Q[141];if original then local q=copy(original);q.starts=copy(original.starts);Q[141]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[332]) do addUnique(q.starts,p) end;end end
-do local original=Q[142];if original then local q=copy(original);q.starts=copy(original.starts);Q[142]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[234]) do addUnique(q.starts,p) end;end end
-do local original=Q[143];if original then local q=copy(original);q.starts=copy(original.starts);Q[143]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[344]) do addUnique(q.starts,p) end;end end
-do local original=Q[144];if original then local q=copy(original);q.starts=copy(original.starts);Q[144]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[234]) do addUnique(q.starts,p) end;end end
-do local original=Q[145];if original then local q=copy(original);q.starts=copy(original.starts);Q[145]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[344]) do addUnique(q.starts,p) end;end end
-do local original=Q[146];if original then local q=copy(original);q.starts=copy(original.starts);Q[146]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[263]) do addUnique(q.starts,p) end;end end
-do local original=Q[147];if original then local q=copy(original);q.starts=copy(original.starts);Q[147]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[240]) do addUnique(q.starts,p) end;end end
-do local original=Q[148];if original then local q=copy(original);q.starts=copy(original.starts);Q[148]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={165};for _,p in ipairs(N[289]) do addUnique(q.starts,p) end;end end
-do local original=Q[149];if original then local q=copy(original);q.starts=copy(original.starts);Q[149]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[265]) do addUnique(q.starts,p) end;end end
-do local original=Q[150];if original then local q=copy(original);q.starts=copy(original.starts);Q[150]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[381]) do addUnique(q.starts,p) end;end end
-do local original=Q[151];if original then local q=copy(original);q.starts=copy(original.starts);Q[151]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[238]) do addUnique(q.starts,p) end;end end
-do local original=Q[152];if original then local q=copy(original);q.starts=copy(original.starts);Q[152]=q;for _,p in ipairs(N[392]) do addUnique(q.starts,p) end;end end
-do local original=Q[153];if original then local q=copy(original);q.starts=copy(original.starts);Q[153]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[878]) do addUnique(q.starts,p) end;end end
-do local original=Q[154];if original then local q=copy(original);q.starts=copy(original.starts);Q[154]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[302]) do addUnique(q.starts,p) end;end end
-do local original=Q[155];if original then local q=copy(original);q.starts=copy(original.starts);Q[155]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[467]) do addUnique(q.starts,p) end;end end
-do local original=Q[156];if original then local q=copy(original);q.starts=copy(original.starts);Q[156]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[273]) do addUnique(q.starts,p) end;end end
-do local original=Q[157];if original then local q=copy(original);q.starts=copy(original.starts);Q[157]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[265]) do addUnique(q.starts,p) end;end end
-do local original=Q[158];if original then local q=copy(original);q.starts=copy(original.starts);Q[158]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[289]) do addUnique(q.starts,p) end;end end
-do local original=Q[159];if original then local q=copy(original);q.starts=copy(original.starts);Q[159]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[273]) do addUnique(q.starts,p) end;end end
-do local original=Q[160];if original then local q=copy(original);q.starts=copy(original.starts);Q[160]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[289]) do addUnique(q.starts,p) end;end end
-do local original=Q[161];if original then local q=copy(original);q.starts=copy(original.starts);Q[161]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1093]) do addUnique(q.starts,p) end;end end
-do local original=Q[163];if original then local q=copy(original);q.starts=copy(original.starts);Q[163]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[633]) do addUnique(q.starts,p) end;end end
-do local original=Q[164];if original then local q=copy(original);q.starts=copy(original.starts);Q[164]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[633]) do addUnique(q.starts,p) end;end end
-do local original=Q[165];if original then local q=copy(original);q.starts=copy(original.starts);Q[165]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[633]) do addUnique(q.starts,p) end;end end
-do local original=Q[170];if original then local q=copy(original);q.starts=copy(original.starts);Q[170]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[713]) do addUnique(q.starts,p) end;end end
-do local original=Q[173];if original then local q=copy(original);q.starts=copy(original.starts);Q[173]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[663]) do addUnique(q.starts,p) end;end end
-do local original=Q[174];if original then local q=copy(original);q.starts=copy(original.starts);Q[174]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[276]) do addUnique(q.starts,p) end;end end
-do local original=Q[175];if original then local q=copy(original);q.starts=copy(original.starts);Q[175]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[276]) do addUnique(q.starts,p) end;end end
-do local original=Q[177];if original then local q=copy(original);q.starts=copy(original.starts);Q[177]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[302]) do addUnique(q.starts,p) end;end end
-do local original=Q[179];if original then local q=copy(original);q.starts=copy(original.starts);Q[179]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[181];if original then local q=copy(original);q.starts=copy(original.starts);Q[181]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[276]) do addUnique(q.starts,p) end;end end
-do local original=Q[182];if original then local q=copy(original);q.starts=copy(original.starts);Q[182]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[786]) do addUnique(q.starts,p) end;end end
-do local original=Q[183];if original then local q=copy(original);q.starts=copy(original.starts);Q[183]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[714]) do addUnique(q.starts,p) end;end end
-do local original=Q[185];if original then local q=copy(original);q.starts=copy(original.starts);Q[185]=q;for _,p in ipairs(N[717]) do addUnique(q.starts,p) end;end end
-do local original=Q[186];if original then local q=copy(original);q.starts=copy(original.starts);Q[186]=q;for _,p in ipairs(N[717]) do addUnique(q.starts,p) end;end end
-do local original=Q[187];if original then local q=copy(original);q.starts=copy(original.starts);Q[187]=q;for _,p in ipairs(N[717]) do addUnique(q.starts,p) end;end end
-do local original=Q[188];if original then local q=copy(original);q.starts=copy(original.starts);Q[188]=q;for _,p in ipairs(N[717]) do addUnique(q.starts,p) end;end end
-do local original=Q[189];if original then local q=copy(original);q.starts=copy(original.starts);Q[189]=q;for _,p in ipairs(N[737]) do addUnique(q.starts,p) end;end end
-do local original=Q[190];if original then local q=copy(original);q.starts=copy(original.starts);Q[190]=q;for _,p in ipairs(N[718]) do addUnique(q.starts,p) end;end end
-do local original=Q[191];if original then local q=copy(original);q.starts=copy(original.starts);Q[191]=q;for _,p in ipairs(N[718]) do addUnique(q.starts,p) end;end end
-do local original=Q[192];if original then local q=copy(original);q.starts=copy(original.starts);Q[192]=q;for _,p in ipairs(N[718]) do addUnique(q.starts,p) end;end end
-do local original=Q[193];if original then local q=copy(original);q.starts=copy(original.starts);Q[193]=q;for _,p in ipairs(N[718]) do addUnique(q.starts,p) end;end end
-do local original=Q[194];if original then local q=copy(original);q.starts=copy(original.starts);Q[194]=q;for _,p in ipairs(N[715]) do addUnique(q.starts,p) end;end end
-do local original=Q[195];if original then local q=copy(original);q.starts=copy(original.starts);Q[195]=q;for _,p in ipairs(N[715]) do addUnique(q.starts,p) end;end end
-do local original=Q[196];if original then local q=copy(original);q.starts=copy(original.starts);Q[196]=q;for _,p in ipairs(N[715]) do addUnique(q.starts,p) end;end end
-do local original=Q[197];if original then local q=copy(original);q.starts=copy(original.starts);Q[197]=q;for _,p in ipairs(N[715]) do addUnique(q.starts,p) end;end end
-do local original=Q[198];if original then local q=copy(original);q.starts=copy(original.starts);Q[198]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[773]) do addUnique(q.starts,p) end;end end
-do local original=Q[200];if original then local q=copy(original);q.starts=copy(original.starts);Q[200]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[469]) do addUnique(q.starts,p) end;end end
-do local original=Q[201];if original then local q=copy(original);q.starts=copy(original.starts);Q[201]=q;for _,p in ipairs(N[773]) do addUnique(q.starts,p) end;end end
-do local original=Q[202];if original then local q=copy(original);q.starts=copy(original.starts);Q[202]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[469]) do addUnique(q.starts,p) end;end end
-do local original=Q[203];if original then local q=copy(original);q.starts=copy(original.starts);Q[203]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[733]) do addUnique(q.starts,p) end;end end
-do local original=Q[204];if original then local q=copy(original);q.starts=copy(original.starts);Q[204]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[733]) do addUnique(q.starts,p) end;end end
-do local original=Q[205];if original then local q=copy(original);q.starts=copy(original.starts);Q[205]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[739]) do addUnique(q.starts,p) end;end end
-do local original=Q[206];if original then local q=copy(original);q.starts=copy(original.starts);Q[206]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[739]) do addUnique(q.starts,p) end;end end
-do local original=Q[207];if original then local q=copy(original);q.starts=copy(original.starts);Q[207]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[739]) do addUnique(q.starts,p) end;end end
-do local original=Q[208];if original then local q=copy(original);q.starts=copy(original.starts);Q[208]=q;for _,p in ipairs(N[715]) do addUnique(q.starts,p) end;end end
-do local original=Q[209];if original then local q=copy(original);q.starts=copy(original.starts);Q[209]=q;for _,p in ipairs(N[737]) do addUnique(q.starts,p) end;end end
-do local original=Q[210];if original then local q=copy(original);q.starts=copy(original.starts);Q[210]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[770]) do addUnique(q.starts,p) end;end end
-do local original=Q[211];if original then local q=copy(original);q.starts=copy(original.starts);Q[211]=q;for _,p in ipairs(N[10838]) do addUnique(q.starts,p) end;end end
-do local original=Q[212];if original then local q=copy(original);q.starts=copy(original.starts);Q[212]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1141]) do addUnique(q.starts,p) end;end end
-do local original=Q[213];if original then local q=copy(original);q.starts=copy(original.starts);Q[213]=q;for _,p in ipairs(N[737]) do addUnique(q.starts,p) end;end end
-do local original=Q[215];if original then local q=copy(original);q.starts=copy(original.starts);Q[215]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[738]) do addUnique(q.starts,p) end;end end
-do local original=Q[216];if original then local q=copy(original);q.starts=copy(original.starts);Q[216]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12757]) do addUnique(q.starts,p) end;end end
-do local original=Q[217];if original then local q=copy(original);q.starts=copy(original.starts);Q[217]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1092]) do addUnique(q.starts,p) end;end end
-do local original=Q[218];if original then local q=copy(original);q.starts=copy(original.starts);Q[218]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[786]) do addUnique(q.starts,p) end;end end
-do local original=Q[219];if original then local q=copy(original);q.starts=copy(original.starts);Q[219]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[349]) do addUnique(q.starts,p) end;end end
-do local original=Q[220];if original then local q=copy(original);q.starts=copy(original.starts);Q[220]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5899]) do addUnique(q.starts,p) end;end end
-do local original=Q[221];if original then local q=copy(original);q.starts=copy(original.starts);Q[221]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[663]) do addUnique(q.starts,p) end;end end
-do local original=Q[222];if original then local q=copy(original);q.starts=copy(original.starts);Q[222]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[663]) do addUnique(q.starts,p) end;end end
-do local original=Q[223];if original then local q=copy(original);q.starts=copy(original.starts);Q[223]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[663]) do addUnique(q.starts,p) end;end end
-do local original=Q[224];if original then local q=copy(original);q.starts=copy(original.starts);Q[224]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1089]) do addUnique(q.starts,p) end;end end
-do local original=Q[226];if original then local q=copy(original);q.starts=copy(original.starts);Q[226]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[893]) do addUnique(q.starts,p) end;end end
-do local original=Q[227];if original then local q=copy(original);q.starts=copy(original.starts);Q[227]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[268]) do addUnique(q.starts,p) end;end end
-do local original=Q[228];if original then local q=copy(original);q.starts=copy(original.starts);Q[228]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[264]) do addUnique(q.starts,p) end;end end
-do local original=Q[229];if original then local q=copy(original);q.starts=copy(original.starts);Q[229]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[264]) do addUnique(q.starts,p) end;end end
-do local original=Q[232];if original then local q=copy(original);q.starts=copy(original.starts);Q[232]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5204]) do addUnique(q.starts,p) end;end end
-do local original=Q[233];if original then local q=copy(original);q.starts=copy(original.starts);Q[233]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[234];if original then local q=copy(original);q.starts=copy(original.starts);Q[234]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[714]) do addUnique(q.starts,p) end;end end
-do local original=Q[235];if original then local q=copy(original);q.starts=copy(original.starts);Q[235]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10880]) do addUnique(q.starts,p) end;end end
-do local original=Q[237];if original then local q=copy(original);q.starts=copy(original.starts);Q[237]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1091]) do addUnique(q.starts,p) end;end end
-do local original=Q[238];if original then local q=copy(original);q.starts=copy(original.starts);Q[238]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7683]) do addUnique(q.starts,p) end;end end
-do local original=Q[239];if original then local q=copy(original);q.starts=copy(original.starts);Q[239]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[240]) do addUnique(q.starts,p) end;end end
-do local original=Q[240];if original then local q=copy(original);q.starts=copy(original.starts);Q[240]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[272]) do addUnique(q.starts,p) end;end end
-do local original=Q[243];if original then local q=copy(original);q.starts=copy(original.starts);Q[243]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5204]) do addUnique(q.starts,p) end;end end
-do local original=Q[244];if original then local q=copy(original);q.starts=copy(original.starts);Q[244]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[464]) do addUnique(q.starts,p) end;end end
-do local original=Q[245];if original then local q=copy(original);q.starts=copy(original.starts);Q[245]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[888]) do addUnique(q.starts,p) end;end end
-do local original=Q[246];if original then local q=copy(original);q.starts=copy(original.starts);Q[246]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1070]) do addUnique(q.starts,p) end;end end
-do local original=Q[247];if original then local q=copy(original);q.starts=copy(original.starts);Q[247]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12696]) do addUnique(q.starts,p) end;end end
-do local original=Q[250];if original then local q=copy(original);q.starts=copy(original.starts);Q[250]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1093]) do addUnique(q.starts,p) end;end end
-do local original=Q[251];if original then local q=copy(original);q.starts=copy(original.starts);Q[251]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[263]) do addUnique(q.starts,p) end;end end
-do local original=Q[252];if original then local q=copy(original);q.starts=copy(original.starts);Q[252]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[268]) do addUnique(q.starts,p) end;end end
-do local original=Q[253];if original then local q=copy(original);q.starts=copy(original.starts);Q[253]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[263]) do addUnique(q.starts,p) end;end end
-do local original=Q[255];if original then local q=copy(original);q.starts=copy(original.starts);Q[255]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1139]) do addUnique(q.starts,p) end;end end
-do local original=Q[257];if original then local q=copy(original);q.starts=copy(original.starts);Q[257]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1187]) do addUnique(q.starts,p) end;end end
-do local original=Q[258];if original then local q=copy(original);q.starts=copy(original.starts);Q[258]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1187]) do addUnique(q.starts,p) end;end end
-do local original=Q[261];if original then local q=copy(original);q.starts=copy(original.starts);Q[261]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={6141};for _,p in ipairs(N[1182]) do addUnique(q.starts,p) end;end end
-do local original=Q[262];if original then local q=copy(original);q.starts=copy(original.starts);Q[262]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[311]) do addUnique(q.starts,p) end;end end
-do local original=Q[263];if original then local q=copy(original);q.starts=copy(original.starts);Q[263]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1090]) do addUnique(q.starts,p) end;end end
-do local original=Q[264];if original then local q=copy(original);q.starts=copy(original.starts);Q[264]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5543]) do addUnique(q.starts,p) end;end end
-do local original=Q[265];if original then local q=copy(original);q.starts=copy(original.starts);Q[265]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[265]) do addUnique(q.starts,p) end;end end
-do local original=Q[266];if original then local q=copy(original);q.starts=copy(original.starts);Q[266]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[267]) do addUnique(q.starts,p) end;end end
-do local original=Q[267];if original then local q=copy(original);q.starts=copy(original.starts);Q[267]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1092]) do addUnique(q.starts,p) end;end end
-do local original=Q[268];if original then local q=copy(original);q.starts=copy(original.starts);Q[268]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[288]) do addUnique(q.starts,p) end;end end
-do local original=Q[269];if original then local q=copy(original);q.starts=copy(original.starts);Q[269]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[311]) do addUnique(q.starts,p) end;end end
-do local original=Q[270];if original then local q=copy(original);q.starts=copy(original.starts);Q[270]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1212]) do addUnique(q.starts,p) end;end end
-do local original=Q[271];if original then local q=copy(original);q.starts=copy(original.starts);Q[271]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1156]) do addUnique(q.starts,p) end;end end
-do local original=Q[273];if original then local q=copy(original);q.starts=copy(original.starts);Q[273]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1105]) do addUnique(q.starts,p) end;end end
-do local original=Q[274];if original then local q=copy(original);q.starts=copy(original.starts);Q[274]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1073]) do addUnique(q.starts,p) end;end end
-do local original=Q[275];if original then local q=copy(original);q.starts=copy(original.starts);Q[275]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1244]) do addUnique(q.starts,p) end;end end
-do local original=Q[276];if original then local q=copy(original);q.starts=copy(original.starts);Q[276]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={463};for _,p in ipairs(N[1244]) do addUnique(q.starts,p) end;end end
-do local original=Q[277];if original then local q=copy(original);q.starts=copy(original.starts);Q[277]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1244]) do addUnique(q.starts,p) end;end end
-do local original=Q[278];if original then local q=copy(original);q.starts=copy(original.starts);Q[278]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1093]) do addUnique(q.starts,p) end;end end
-do local original=Q[279];if original then local q=copy(original);q.starts=copy(original.starts);Q[279]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1242]) do addUnique(q.starts,p) end;end end
-do local original=Q[280];if original then local q=copy(original);q.starts=copy(original.starts);Q[280]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1093]) do addUnique(q.starts,p) end;end end
-do local original=Q[281];if original then local q=copy(original);q.starts=copy(original.starts);Q[281]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1242]) do addUnique(q.starts,p) end;end end
-do local original=Q[282];if original then local q=copy(original);q.starts=copy(original.starts);Q[282]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={287};for _,p in ipairs(N[786]) do addUnique(q.starts,p) end;end end
-do local original=Q[287];if original then local q=copy(original);q.starts=copy(original.starts);Q[287]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1252]) do addUnique(q.starts,p) end;end end
-do local original=Q[288];if original then local q=copy(original);q.starts=copy(original.starts);Q[288]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1239]) do addUnique(q.starts,p) end;end end
-do local original=Q[289];if original then local q=copy(original);q.starts=copy(original.starts);Q[289]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1239]) do addUnique(q.starts,p) end;end end
-do local original=Q[290];if original then local q=copy(original);q.starts=copy(original.starts);Q[290]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1239]) do addUnique(q.starts,p) end;end end
-do local original=Q[291];if original then local q=copy(original);q.starts=copy(original.starts);Q[291]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1252]) do addUnique(q.starts,p) end;end end
-do local original=Q[293];if original then local q=copy(original);q.starts=copy(original.starts);Q[293]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1217]) do addUnique(q.starts,p) end;end end
-do local original=Q[294];if original then local q=copy(original);q.starts=copy(original.starts);Q[294]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1078]) do addUnique(q.starts,p) end;end end
-do local original=Q[295];if original then local q=copy(original);q.starts=copy(original.starts);Q[295]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1078]) do addUnique(q.starts,p) end;end end
-do local original=Q[296];if original then local q=copy(original);q.starts=copy(original.starts);Q[296]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1078]) do addUnique(q.starts,p) end;end end
-do local original=Q[297];if original then local q=copy(original);q.starts=copy(original.starts);Q[297]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={436};for _,p in ipairs(N[1345]) do addUnique(q.starts,p) end;end end
-do local original=Q[298];if original then local q=copy(original);q.starts=copy(original.starts);Q[298]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1344]) do addUnique(q.starts,p) end;end end
-do local original=Q[299];if original then local q=copy(original);q.starts=copy(original.starts);Q[299]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1077]) do addUnique(q.starts,p) end;end end
-do local original=Q[301];if original then local q=copy(original);q.starts=copy(original.starts);Q[301]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1105]) do addUnique(q.starts,p) end;end end
-do local original=Q[302];if original then local q=copy(original);q.starts=copy(original.starts);Q[302]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1356]) do addUnique(q.starts,p) end;end end
-do local original=Q[303];if original then local q=copy(original);q.starts=copy(original.starts);Q[303]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1074]) do addUnique(q.starts,p) end;end end
-do local original=Q[304];if original then local q=copy(original);q.starts=copy(original.starts);Q[304]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1071]) do addUnique(q.starts,p) end;end end
-do local original=Q[305];if original then local q=copy(original);q.starts=copy(original.starts);Q[305]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={98461};for _,p in ipairs(N[2096]) do addUnique(q.starts,p) end;end end
-do local original=Q[306];if original then local q=copy(original);q.starts=copy(original.starts);Q[306]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1076]) do addUnique(q.starts,p) end;end end
-do local original=Q[307];if original then local q=copy(original);q.starts=copy(original.starts);Q[307]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1343]) do addUnique(q.starts,p) end;end end
-do local original=Q[308];if original then local q=copy(original);q.starts=copy(original.starts);Q[308]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1373]) do addUnique(q.starts,p) end;end end
-do local original=Q[309];if original then local q=copy(original);q.starts=copy(original.starts);Q[309]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1379]) do addUnique(q.starts,p) end;end end
-do local original=Q[310];if original then local q=copy(original);q.starts=copy(original.starts);Q[310]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1375]) do addUnique(q.starts,p) end;end end
-do local original=Q[312];if original then local q=copy(original);q.starts=copy(original.starts);Q[312]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1266]) do addUnique(q.starts,p) end;end end
-do local original=Q[313];if original then local q=copy(original);q.starts=copy(original.starts);Q[313]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1377]) do addUnique(q.starts,p) end;end end
-do local original=Q[314];if original then local q=copy(original);q.starts=copy(original.starts);Q[314]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1265]) do addUnique(q.starts,p) end;end end
-do local original=Q[315];if original then local q=copy(original);q.starts=copy(original.starts);Q[315]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1374]) do addUnique(q.starts,p) end;end end
-do local original=Q[317];if original then local q=copy(original);q.starts=copy(original.starts);Q[317]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1378]) do addUnique(q.starts,p) end;end end
-do local original=Q[318];if original then local q=copy(original);q.starts=copy(original.starts);Q[318]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1378]) do addUnique(q.starts,p) end;end end
-do local original=Q[319];if original then local q=copy(original);q.starts=copy(original.starts);Q[319]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1374]) do addUnique(q.starts,p) end;end end
-do local original=Q[320];if original then local q=copy(original);q.starts=copy(original.starts);Q[320]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1374]) do addUnique(q.starts,p) end;end end
-do local original=Q[321];if original then local q=copy(original);q.starts=copy(original.starts);Q[321]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1217]) do addUnique(q.starts,p) end;end end
-do local original=Q[322];if original then local q=copy(original);q.starts=copy(original.starts);Q[322]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1217]) do addUnique(q.starts,p) end;end end
-do local original=Q[323];if original then local q=copy(original);q.starts=copy(original.starts);Q[323]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[311]) do addUnique(q.starts,p) end;end end
-do local original=Q[325];if original then local q=copy(original);q.starts=copy(original.starts);Q[325]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1416]) do addUnique(q.starts,p) end;end end
-do local original=Q[330];if original then local q=copy(original);q.starts=copy(original.starts);Q[330]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[469]) do addUnique(q.starts,p) end;end end
-do local original=Q[331];if original then local q=copy(original);q.starts=copy(original.starts);Q[331]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1422]) do addUnique(q.starts,p) end;end end
-do local original=Q[332];if original then local q=copy(original);q.starts=copy(original.starts);Q[332]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1432]) do addUnique(q.starts,p) end;end end
-do local original=Q[333];if original then local q=copy(original);q.starts=copy(original.starts);Q[333]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1427]) do addUnique(q.starts,p) end;end end
-do local original=Q[334];if original then local q=copy(original);q.starts=copy(original.starts);Q[334]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1428]) do addUnique(q.starts,p) end;end end
-do local original=Q[335];if original then local q=copy(original);q.starts=copy(original.starts);Q[335]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1435]) do addUnique(q.starts,p) end;end end
-do local original=Q[336];if original then local q=copy(original);q.starts=copy(original.starts);Q[336]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1435]) do addUnique(q.starts,p) end;end end
-do local original=Q[338];if original then local q=copy(original);q.starts=copy(original.starts);Q[338]=q;for _,p in ipairs(N[716]) do addUnique(q.starts,p) end;end end
-do local original=Q[339];if original then local q=copy(original);q.starts=copy(original.starts);Q[339]=q;for _,p in ipairs(N[716]) do addUnique(q.starts,p) end;end end
-do local original=Q[340];if original then local q=copy(original);q.starts=copy(original.starts);Q[340]=q;for _,p in ipairs(N[716]) do addUnique(q.starts,p) end;end end
-do local original=Q[341];if original then local q=copy(original);q.starts=copy(original.starts);Q[341]=q;for _,p in ipairs(N[716]) do addUnique(q.starts,p) end;end end
-do local original=Q[342];if original then local q=copy(original);q.starts=copy(original.starts);Q[342]=q;for _,p in ipairs(N[716]) do addUnique(q.starts,p) end;end end
-do local original=Q[343];if original then local q=copy(original);q.starts=copy(original.starts);Q[343]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1444]) do addUnique(q.starts,p) end;end end
-do local original=Q[344];if original then local q=copy(original);q.starts=copy(original.starts);Q[344]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1440]) do addUnique(q.starts,p) end;end end
-do local original=Q[345];if original then local q=copy(original);q.starts=copy(original.starts);Q[345]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[951]) do addUnique(q.starts,p) end;end end
-do local original=Q[346];if original then local q=copy(original);q.starts=copy(original.starts);Q[346]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[951]) do addUnique(q.starts,p) end;end end
-do local original=Q[347];if original then local q=copy(original);q.starts=copy(original.starts);Q[347]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[341]) do addUnique(q.starts,p) end;end end
-do local original=Q[348];if original then local q=copy(original);q.starts=copy(original.starts);Q[348]=q;for _,p in ipairs(N[2486]) do addUnique(q.starts,p) end;end end
-do local original=Q[349];if original then local q=copy(original);q.starts=copy(original.starts);Q[349]=q;for _,p in ipairs(N[1449]) do addUnique(q.starts,p) end;end end
-do local original=Q[350];if original then local q=copy(original);q.starts=copy(original.starts);Q[350]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[332]) do addUnique(q.starts,p) end;end end
-do local original=Q[353];if original then local q=copy(original);q.starts=copy(original.starts);Q[353]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={1097};for _,p in ipairs(N[1416]) do addUnique(q.starts,p) end;end end
-do local original=Q[354];if original then local q=copy(original);q.starts=copy(original.starts);Q[354]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1500]) do addUnique(q.starts,p) end;end end
-do local original=Q[355];if original then local q=copy(original);q.starts=copy(original.starts);Q[355]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1500]) do addUnique(q.starts,p) end;end end
-do local original=Q[356];if original then local q=copy(original);q.starts=copy(original.starts);Q[356]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1495]) do addUnique(q.starts,p) end;end end
-do local original=Q[357];if original then local q=copy(original);q.starts=copy(original.starts);Q[357]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1498]) do addUnique(q.starts,p) end;end end
-do local original=Q[358];if original then local q=copy(original);q.starts=copy(original.starts);Q[358]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1499]) do addUnique(q.starts,p) end;end end
-do local original=Q[359];if original then local q=copy(original);q.starts=copy(original.starts);Q[359]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1499]) do addUnique(q.starts,p) end;end end
-do local original=Q[360];if original then local q=copy(original);q.starts=copy(original.starts);Q[360]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1495]) do addUnique(q.starts,p) end;end end
-do local original=Q[362];if original then local q=copy(original);q.starts=copy(original.starts);Q[362]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1500]) do addUnique(q.starts,p) end;end end
-do local original=Q[363];if original then local q=copy(original);q.starts=copy(original.starts);Q[363]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};for _,p in ipairs(N[1568]) do addUnique(q.starts,p) end;end end
-do local original=Q[364];if original then local q=copy(original);q.starts=copy(original.starts);Q[364]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={363};for _,p in ipairs(N[1569]) do addUnique(q.starts,p) end;end end
-do local original=Q[365];if original then local q=copy(original);q.starts=copy(original.starts);Q[365]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1519]) do addUnique(q.starts,p) end;end end
-do local original=Q[366];if original then local q=copy(original);q.starts=copy(original.starts);Q[366]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1498]) do addUnique(q.starts,p) end;end end
-do local original=Q[367];if original then local q=copy(original);q.starts=copy(original.starts);Q[367]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1518]) do addUnique(q.starts,p) end;end end
-do local original=Q[368];if original then local q=copy(original);q.starts=copy(original.starts);Q[368]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1518]) do addUnique(q.starts,p) end;end end
-do local original=Q[369];if original then local q=copy(original);q.starts=copy(original.starts);Q[369]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1518]) do addUnique(q.starts,p) end;end end
-do local original=Q[370];if original then local q=copy(original);q.starts=copy(original.starts);Q[370]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1515]) do addUnique(q.starts,p) end;end end
-do local original=Q[371];if original then local q=copy(original);q.starts=copy(original.starts);Q[371]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1515]) do addUnique(q.starts,p) end;end end
-do local original=Q[372];if original then local q=copy(original);q.starts=copy(original.starts);Q[372]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1515]) do addUnique(q.starts,p) end;end end
-do local original=Q[374];if original then local q=copy(original);q.starts=copy(original.starts);Q[374]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1652]) do addUnique(q.starts,p) end;end end
-do local original=Q[375];if original then local q=copy(original);q.starts=copy(original.starts);Q[375]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1521]) do addUnique(q.starts,p) end;end end
-do local original=Q[376];if original then local q=copy(original);q.starts=copy(original.starts);Q[376]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1661]) do addUnique(q.starts,p) end;end end
-do local original=Q[379];if original then local q=copy(original);q.starts=copy(original.starts);Q[379]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7407]) do addUnique(q.starts,p) end;end end
-do local original=Q[380];if original then local q=copy(original);q.starts=copy(original.starts);Q[380]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1570]) do addUnique(q.starts,p) end;end end
-do local original=Q[381];if original then local q=copy(original);q.starts=copy(original.starts);Q[381]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1570]) do addUnique(q.starts,p) end;end end
-do local original=Q[382];if original then local q=copy(original);q.starts=copy(original.starts);Q[382]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1570]) do addUnique(q.starts,p) end;end end
-do local original=Q[383];if original then local q=copy(original);q.starts=copy(original.starts);Q[383]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1570]) do addUnique(q.starts,p) end;end end
-do local original=Q[384];if original then local q=copy(original);q.starts=copy(original.starts);Q[384]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1267]) do addUnique(q.starts,p) end;end end
-do local original=Q[385];if original then local q=copy(original);q.starts=copy(original.starts);Q[385]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1154]) do addUnique(q.starts,p) end;end end
-do local original=Q[392];if original then local q=copy(original);q.starts=copy(original.starts);Q[392]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1719]) do addUnique(q.starts,p) end;end end
-do local original=Q[393];if original then local q=copy(original);q.starts=copy(original.starts);Q[393]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1646]) do addUnique(q.starts,p) end;end end
-do local original=Q[394];if original then local q=copy(original);q.starts=copy(original.starts);Q[394]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[482]) do addUnique(q.starts,p) end;end end
-do local original=Q[395];if original then local q=copy(original);q.starts=copy(original.starts);Q[395]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[332]) do addUnique(q.starts,p) end;end end
-do local original=Q[396];if original then local q=copy(original);q.starts=copy(original.starts);Q[396]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1646]) do addUnique(q.starts,p) end;end end
-do local original=Q[397];if original then local q=copy(original);q.starts=copy(original.starts);Q[397]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=256;for _,p in ipairs(N[1435]) do addUnique(q.starts,p) end;end end
-do local original=Q[399];if original then local q=copy(original);q.starts=copy(original.starts);Q[399]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1646]) do addUnique(q.starts,p) end;end end
-do local original=Q[400];if original then local q=copy(original);q.starts=copy(original.starts);Q[400]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1872]) do addUnique(q.starts,p) end;end end
-do local original=Q[401];if original then local q=copy(original);q.starts=copy(original.starts);Q[401]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[268]) do addUnique(q.starts,p) end;end end
-do local original=Q[404];if original then local q=copy(original);q.starts=copy(original.starts);Q[404]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1496]) do addUnique(q.starts,p) end;end end
-do local original=Q[405];if original then local q=copy(original);q.starts=copy(original.starts);Q[405]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1499]) do addUnique(q.starts,p) end;end end
-do local original=Q[407];if original then local q=copy(original);q.starts=copy(original.starts);Q[407]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1518]) do addUnique(q.starts,p) end;end end
-do local original=Q[408];if original then local q=copy(original);q.starts=copy(original.starts);Q[408]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1499]) do addUnique(q.starts,p) end;end end
-do local original=Q[409];if original then local q=copy(original);q.starts=copy(original.starts);Q[409]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1497]) do addUnique(q.starts,p) end;end end
-do local original=Q[411];if original then local q=copy(original);q.starts=copy(original.starts);Q[411]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1497]) do addUnique(q.starts,p) end;end end
-do local original=Q[412];if original then local q=copy(original);q.starts=copy(original.starts);Q[412]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1269]) do addUnique(q.starts,p) end;end end
-do local original=Q[413];if original then local q=copy(original);q.starts=copy(original.starts);Q[413]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1374]) do addUnique(q.starts,p) end;end end
-do local original=Q[414];if original then local q=copy(original);q.starts=copy(original.starts);Q[414]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1959]) do addUnique(q.starts,p) end;end end
-do local original=Q[415];if original then local q=copy(original);q.starts=copy(original.starts);Q[415]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1872]) do addUnique(q.starts,p) end;end end
-do local original=Q[416];if original then local q=copy(original);q.starts=copy(original.starts);Q[416]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1340]) do addUnique(q.starts,p) end;end end
-do local original=Q[418];if original then local q=copy(original);q.starts=copy(original.starts);Q[418]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1963]) do addUnique(q.starts,p) end;end end
-do local original=Q[419];if original then local q=copy(original);q.starts=copy(original.starts);Q[419]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1960]) do addUnique(q.starts,p) end;end end
-do local original=Q[420];if original then local q=copy(original);q.starts=copy(original.starts);Q[420]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={287};for _,p in ipairs(N[1965]) do addUnique(q.starts,p) end;end end
-do local original=Q[421];if original then local q=copy(original);q.starts=copy(original.starts);Q[421]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1938]) do addUnique(q.starts,p) end;end end
-do local original=Q[422];if original then local q=copy(original);q.starts=copy(original.starts);Q[422]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1938]) do addUnique(q.starts,p) end;end end
-do local original=Q[423];if original then local q=copy(original);q.starts=copy(original.starts);Q[423]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1938]) do addUnique(q.starts,p) end;end end
-do local original=Q[424];if original then local q=copy(original);q.starts=copy(original.starts);Q[424]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1938]) do addUnique(q.starts,p) end;end end
-do local original=Q[425];if original then local q=copy(original);q.starts=copy(original.starts);Q[425]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1950]) do addUnique(q.starts,p) end;end end
-do local original=Q[426];if original then local q=copy(original);q.starts=copy(original.starts);Q[426]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1496]) do addUnique(q.starts,p) end;end end
-do local original=Q[427];if original then local q=copy(original);q.starts=copy(original.starts);Q[427]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1515]) do addUnique(q.starts,p) end;end end
-do local original=Q[428];if original then local q=copy(original);q.starts=copy(original.starts);Q[428]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1952]) do addUnique(q.starts,p) end;end end
-do local original=Q[429];if original then local q=copy(original);q.starts=copy(original.starts);Q[429]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={428};for _,p in ipairs(N[1950]) do addUnique(q.starts,p) end;end end
-do local original=Q[430];if original then local q=copy(original);q.starts=copy(original.starts);Q[430]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1937]) do addUnique(q.starts,p) end;end end
-do local original=Q[432];if original then local q=copy(original);q.starts=copy(original.starts);Q[432]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1254]) do addUnique(q.starts,p) end;end end
-do local original=Q[434];if original then local q=copy(original);q.starts=copy(original.starts);Q[434]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7766]) do addUnique(q.starts,p) end;end end
-do local original=Q[435];if original then local q=copy(original);q.starts=copy(original.starts);Q[435]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1978]) do addUnique(q.starts,p) end;end end
-do local original=Q[436];if original then local q=copy(original);q.starts=copy(original.starts);Q[436]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1105]) do addUnique(q.starts,p) end;end end
-do local original=Q[437];if original then local q=copy(original);q.starts=copy(original.starts);Q[437]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1952]) do addUnique(q.starts,p) end;end end
-do local original=Q[438];if original then local q=copy(original);q.starts=copy(original.starts);Q[438]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1952]) do addUnique(q.starts,p) end;end end
-do local original=Q[440];if original then local q=copy(original);q.starts=copy(original.starts);Q[440]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1952]) do addUnique(q.starts,p) end;end end
-do local original=Q[441];if original then local q=copy(original);q.starts=copy(original.starts);Q[441]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1499]) do addUnique(q.starts,p) end;end end
-do local original=Q[442];if original then local q=copy(original);q.starts=copy(original.starts);Q[442]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1952]) do addUnique(q.starts,p) end;end end
-do local original=Q[443];if original then local q=copy(original);q.starts=copy(original.starts);Q[443]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1952]) do addUnique(q.starts,p) end;end end
-do local original=Q[444];if original then local q=copy(original);q.starts=copy(original.starts);Q[444]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1937]) do addUnique(q.starts,p) end;end end
-do local original=Q[445];if original then local q=copy(original);q.starts=copy(original.starts);Q[445]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1518]) do addUnique(q.starts,p) end;end end
-do local original=Q[446];if original then local q=copy(original);q.starts=copy(original.starts);Q[446]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1498]) do addUnique(q.starts,p) end;end end
-do local original=Q[447];if original then local q=copy(original);q.starts=copy(original.starts);Q[447]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1937]) do addUnique(q.starts,p) end;end end
-do local original=Q[448];if original then local q=copy(original);q.starts=copy(original.starts);Q[448]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1937]) do addUnique(q.starts,p) end;end end
-do local original=Q[449];if original then local q=copy(original);q.starts=copy(original.starts);Q[449]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1950]) do addUnique(q.starts,p) end;end end
-do local original=Q[450];if original then local q=copy(original);q.starts=copy(original.starts);Q[450]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2055]) do addUnique(q.starts,p) end;end end
-do local original=Q[451];if original then local q=copy(original);q.starts=copy(original.starts);Q[451]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1937]) do addUnique(q.starts,p) end;end end
-do local original=Q[452];if original then local q=copy(original);q.starts=copy(original.starts);Q[452]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2058]) do addUnique(q.starts,p) end;end end
-do local original=Q[453];if original then local q=copy(original);q.starts=copy(original.starts);Q[453]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[273]) do addUnique(q.starts,p) end;end end
-do local original=Q[454];if original then local q=copy(original);q.starts=copy(original.starts);Q[454]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2057]) do addUnique(q.starts,p) end;end end
-do local original=Q[455];if original then local q=copy(original);q.starts=copy(original.starts);Q[455]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={468};for _,p in ipairs(N[1342]) do addUnique(q.starts,p) end;end end
-do local original=Q[456];if original then local q=copy(original);q.starts=copy(original.starts);Q[456]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2079]) do addUnique(q.starts,p) end;end end
-do local original=Q[457];if original then local q=copy(original);q.starts=copy(original.starts);Q[457]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2079]) do addUnique(q.starts,p) end;end end
-do local original=Q[458];if original then local q=copy(original);q.starts=copy(original.starts);Q[458]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2077]) do addUnique(q.starts,p) end;end end
-do local original=Q[459];if original then local q=copy(original);q.starts=copy(original.starts);Q[459]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1992]) do addUnique(q.starts,p) end;end end
-do local original=Q[463];if original then local q=copy(original);q.starts=copy(original.starts);Q[463]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1239]) do addUnique(q.starts,p) end;end end
-do local original=Q[464];if original then local q=copy(original);q.starts=copy(original.starts);Q[464]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2104]) do addUnique(q.starts,p) end;end end
-do local original=Q[465];if original then local q=copy(original);q.starts=copy(original.starts);Q[465]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2104]) do addUnique(q.starts,p) end;end end
-do local original=Q[466];if original then local q=copy(original);q.starts=copy(original.starts);Q[466]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={467};for _,p in ipairs(N[1377]) do addUnique(q.starts,p) end;end end
-do local original=Q[467];if original then local q=copy(original);q.starts=copy(original.starts);Q[467]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1340]) do addUnique(q.starts,p) end;for _,p in ipairs(N[2092]) do addUnique(q.starts,p) end;end end
-do local original=Q[468];if original then local q=copy(original);q.starts=copy(original.starts);Q[468]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1340]) do addUnique(q.starts,p) end;end end
-do local original=Q[469];if original then local q=copy(original);q.starts=copy(original.starts);Q[469]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2093]) do addUnique(q.starts,p) end;end end
-do local original=Q[470];if original then local q=copy(original);q.starts=copy(original.starts);Q[470]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2111]) do addUnique(q.starts,p) end;end end
-do local original=Q[471];if original then local q=copy(original);q.starts=copy(original.starts);Q[471]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2094]) do addUnique(q.starts,p) end;end end
-do local original=Q[472];if original then local q=copy(original);q.starts=copy(original.starts);Q[472]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2097]) do addUnique(q.starts,p) end;end end
-do local original=Q[473];if original then local q=copy(original);q.starts=copy(original.starts);Q[473]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={455};for _,p in ipairs(N[2086]) do addUnique(q.starts,p) end;end end
-do local original=Q[475];if original then local q=copy(original);q.starts=copy(original.starts);Q[475]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2078]) do addUnique(q.starts,p) end;end end
-do local original=Q[476];if original then local q=copy(original);q.starts=copy(original.starts);Q[476]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2107]) do addUnique(q.starts,p) end;end end
-do local original=Q[479];if original then local q=copy(original);q.starts=copy(original.starts);Q[479]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2121]) do addUnique(q.starts,p) end;end end
-do local original=Q[480];if original then local q=copy(original);q.starts=copy(original.starts);Q[480]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2121]) do addUnique(q.starts,p) end;end end
-do local original=Q[481];if original then local q=copy(original);q.starts=copy(original.starts);Q[481]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2121]) do addUnique(q.starts,p) end;end end
-do local original=Q[482];if original then local q=copy(original);q.starts=copy(original.starts);Q[482]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1938]) do addUnique(q.starts,p) end;end end
-do local original=Q[483];if original then local q=copy(original);q.starts=copy(original.starts);Q[483]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2078]) do addUnique(q.starts,p) end;end end
-do local original=Q[484];if original then local q=copy(original);q.starts=copy(original.starts);Q[484]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={469};for _,p in ipairs(N[2094]) do addUnique(q.starts,p) end;end end
-do local original=Q[486];if original then local q=copy(original);q.starts=copy(original.starts);Q[486]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2078]) do addUnique(q.starts,p) end;end end
-do local original=Q[487];if original then local q=copy(original);q.starts=copy(original.starts);Q[487]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2151]) do addUnique(q.starts,p) end;end end
-do local original=Q[488];if original then local q=copy(original);q.starts=copy(original.starts);Q[488]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2150]) do addUnique(q.starts,p) end;end end
-do local original=Q[489];if original then local q=copy(original);q.starts=copy(original.starts);Q[489]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2083]) do addUnique(q.starts,p) end;end end
-do local original=Q[490];if original then local q=copy(original);q.starts=copy(original.starts);Q[490]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=8;q.minLevel=5;for _,p in ipairs(N[2155]) do addUnique(q.starts,p) end;end end
-do local original=Q[492];if original then local q=copy(original);q.starts=copy(original.starts);Q[492]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1518]) do addUnique(q.starts,p) end;end end
-do local original=Q[493];if original then local q=copy(original);q.starts=copy(original.starts);Q[493]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1937]) do addUnique(q.starts,p) end;end end
-do local original=Q[494];if original then local q=copy(original);q.starts=copy(original.starts);Q[494]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2214]) do addUnique(q.starts,p) end;end end
-do local original=Q[495];if original then local q=copy(original);q.starts=copy(original.starts);Q[495]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2227]) do addUnique(q.starts,p) end;end end
-do local original=Q[496];if original then local q=copy(original);q.starts=copy(original.starts);Q[496]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2216]) do addUnique(q.starts,p) end;end end
-do local original=Q[498];if original then local q=copy(original);q.starts=copy(original.starts);Q[498]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2229]) do addUnique(q.starts,p) end;end end
-do local original=Q[499];if original then local q=copy(original);q.starts=copy(original.starts);Q[499]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2216]) do addUnique(q.starts,p) end;end end
-do local original=Q[500];if original then local q=copy(original);q.starts=copy(original.starts);Q[500]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2263]) do addUnique(q.starts,p) end;end end
-do local original=Q[501];if original then local q=copy(original);q.starts=copy(original.starts);Q[501]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={499};for _,p in ipairs(N[2216]) do addUnique(q.starts,p) end;end end
-do local original=Q[502];if original then local q=copy(original);q.starts=copy(original.starts);Q[502]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2216]) do addUnique(q.starts,p) end;end end
-do local original=Q[503];if original then local q=copy(original);q.starts=copy(original.starts);Q[503]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2229]) do addUnique(q.starts,p) end;end end
-do local original=Q[504];if original then local q=copy(original);q.starts=copy(original.starts);Q[504]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2263]) do addUnique(q.starts,p) end;end end
-do local original=Q[505];if original then local q=copy(original);q.starts=copy(original.starts);Q[505]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2276]) do addUnique(q.starts,p) end;end end
-do local original=Q[506];if original then local q=copy(original);q.starts=copy(original.starts);Q[506]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2316]) do addUnique(q.starts,p) end;end end
-do local original=Q[507];if original then local q=copy(original);q.starts=copy(original.starts);Q[507]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2229]) do addUnique(q.starts,p) end;end end
-do local original=Q[508];if original then local q=copy(original);q.starts=copy(original.starts);Q[508]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2317]) do addUnique(q.starts,p) end;end end
-do local original=Q[509];if original then local q=copy(original);q.starts=copy(original.starts);Q[509]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={502};for _,p in ipairs(N[2216]) do addUnique(q.starts,p) end;end end
-do local original=Q[512];if original then local q=copy(original);q.starts=copy(original.starts);Q[512]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2276]) do addUnique(q.starts,p) end;end end
-do local original=Q[513];if original then local q=copy(original);q.starts=copy(original.starts);Q[513]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2216]) do addUnique(q.starts,p) end;end end
-do local original=Q[514];if original then local q=copy(original);q.starts=copy(original.starts);Q[514]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2277]) do addUnique(q.starts,p) end;end end
-do local original=Q[515];if original then local q=copy(original);q.starts=copy(original.starts);Q[515]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2055]) do addUnique(q.starts,p) end;end end
-do local original=Q[516];if original then local q=copy(original);q.starts=copy(original.starts);Q[516]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2121]) do addUnique(q.starts,p) end;end end
-do local original=Q[517];if original then local q=copy(original);q.starts=copy(original.starts);Q[517]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2216]) do addUnique(q.starts,p) end;end end
-do local original=Q[518];if original then local q=copy(original);q.starts=copy(original.starts);Q[518]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={495};for _,p in ipairs(N[2278]) do addUnique(q.starts,p) end;end end
-do local original=Q[519];if original then local q=copy(original);q.starts=copy(original.starts);Q[519]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2278]) do addUnique(q.starts,p) end;end end
-do local original=Q[520];if original then local q=copy(original);q.starts=copy(original.starts);Q[520]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2278]) do addUnique(q.starts,p) end;end end
-do local original=Q[521];if original then local q=copy(original);q.starts=copy(original.starts);Q[521]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2278]) do addUnique(q.starts,p) end;end end
-do local original=Q[523];if original then local q=copy(original);q.starts=copy(original.starts);Q[523]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2276]) do addUnique(q.starts,p) end;end end
-do local original=Q[525];if original then local q=copy(original);q.starts=copy(original.starts);Q[525]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1356]) do addUnique(q.starts,p) end;end end
-do local original=Q[526];if original then local q=copy(original);q.starts=copy(original.starts);Q[526]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={324};for _,p in ipairs(N[1217]) do addUnique(q.starts,p) end;end end
-do local original=Q[527];if original then local q=copy(original);q.starts=copy(original.starts);Q[527]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2215]) do addUnique(q.starts,p) end;end end
-do local original=Q[528];if original then local q=copy(original);q.starts=copy(original.starts);Q[528]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2215]) do addUnique(q.starts,p) end;end end
-do local original=Q[529];if original then local q=copy(original);q.starts=copy(original.starts);Q[529]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2215]) do addUnique(q.starts,p) end;end end
-do local original=Q[530];if original then local q=copy(original);q.starts=copy(original.starts);Q[530]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2050]) do addUnique(q.starts,p) end;end end
-do local original=Q[531];if original then local q=copy(original);q.starts=copy(original.starts);Q[531]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1187]) do addUnique(q.starts,p) end;end end
-do local original=Q[532];if original then local q=copy(original);q.starts=copy(original.starts);Q[532]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2215]) do addUnique(q.starts,p) end;end end
-do local original=Q[533];if original then local q=copy(original);q.starts=copy(original.starts);Q[533]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2229]) do addUnique(q.starts,p) end;end end
-do local original=Q[535];if original then local q=copy(original);q.starts=copy(original.starts);Q[535]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2333]) do addUnique(q.starts,p) end;end end
-do local original=Q[536];if original then local q=copy(original);q.starts=copy(original.starts);Q[536]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestGroup={98219};for _,p in ipairs(N[2228]) do addUnique(q.starts,p) end;end end
-do local original=Q[537];if original then local q=copy(original);q.starts=copy(original.starts);Q[537]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2276]) do addUnique(q.starts,p) end;end end
-do local original=Q[538];if original then local q=copy(original);q.starts=copy(original.starts);Q[538]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1440]) do addUnique(q.starts,p) end;end end
-do local original=Q[539];if original then local q=copy(original);q.starts=copy(original.starts);Q[539]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2215]) do addUnique(q.starts,p) end;end end
-do local original=Q[540];if original then local q=copy(original);q.starts=copy(original.starts);Q[540]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2277]) do addUnique(q.starts,p) end;end end
-do local original=Q[541];if original then local q=copy(original);q.starts=copy(original.starts);Q[541]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2215]) do addUnique(q.starts,p) end;end end
-do local original=Q[542];if original then local q=copy(original);q.starts=copy(original.starts);Q[542]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2277]) do addUnique(q.starts,p) end;end end
-do local original=Q[543];if original then local q=copy(original);q.starts=copy(original.starts);Q[543]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2285]) do addUnique(q.starts,p) end;end end
-do local original=Q[544];if original then local q=copy(original);q.starts=copy(original.starts);Q[544]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2410]) do addUnique(q.starts,p) end;end end
-do local original=Q[545];if original then local q=copy(original);q.starts=copy(original.starts);Q[545]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2410]) do addUnique(q.starts,p) end;end end
-do local original=Q[546];if original then local q=copy(original);q.starts=copy(original.starts);Q[546]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2418]) do addUnique(q.starts,p) end;end end
-do local original=Q[547];if original then local q=copy(original);q.starts=copy(original.starts);Q[547]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2419]) do addUnique(q.starts,p) end;end end
-do local original=Q[550];if original then local q=copy(original);q.starts=copy(original.starts);Q[550]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2215]) do addUnique(q.starts,p) end;end end
-do local original=Q[552];if original then local q=copy(original);q.starts=copy(original.starts);Q[552]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2429]) do addUnique(q.starts,p) end;end end
-do local original=Q[553];if original then local q=copy(original);q.starts=copy(original.starts);Q[553]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2429]) do addUnique(q.starts,p) end;end end
-do local original=Q[554];if original then local q=copy(original);q.starts=copy(original.starts);Q[554]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2277]) do addUnique(q.starts,p) end;end end
-do local original=Q[555];if original then local q=copy(original);q.starts=copy(original.starts);Q[555]=q;for _,p in ipairs(N[2430]) do addUnique(q.starts,p) end;end end
-do local original=Q[556];if original then local q=copy(original);q.starts=copy(original.starts);Q[556]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2437]) do addUnique(q.starts,p) end;end end
-do local original=Q[557];if original then local q=copy(original);q.starts=copy(original.starts);Q[557]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2437]) do addUnique(q.starts,p) end;end end
-do local original=Q[559];if original then local q=copy(original);q.starts=copy(original.starts);Q[559]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2228]) do addUnique(q.starts,p) end;end end
-do local original=Q[560];if original then local q=copy(original);q.starts=copy(original.starts);Q[560]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2228]) do addUnique(q.starts,p) end;end end
-do local original=Q[561];if original then local q=copy(original);q.starts=copy(original.starts);Q[561]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2263]) do addUnique(q.starts,p) end;end end
-do local original=Q[562];if original then local q=copy(original);q.starts=copy(original.starts);Q[562]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2228]) do addUnique(q.starts,p) end;end end
-do local original=Q[563];if original then local q=copy(original);q.starts=copy(original.starts);Q[563]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2228]) do addUnique(q.starts,p) end;end end
-do local original=Q[564];if original then local q=copy(original);q.starts=copy(original.starts);Q[564]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2382]) do addUnique(q.starts,p) end;end end
-do local original=Q[565];if original then local q=copy(original);q.starts=copy(original.starts);Q[565]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2438]) do addUnique(q.starts,p) end;end end
-do local original=Q[568];if original then local q=copy(original);q.starts=copy(original.starts);Q[568]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2464]) do addUnique(q.starts,p) end;end end
-do local original=Q[569];if original then local q=copy(original);q.starts=copy(original.starts);Q[569]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2464]) do addUnique(q.starts,p) end;end end
-do local original=Q[570];if original then local q=copy(original);q.starts=copy(original.starts);Q[570]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2465]) do addUnique(q.starts,p) end;end end
-do local original=Q[571];if original then local q=copy(original);q.starts=copy(original.starts);Q[571]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2465]) do addUnique(q.starts,p) end;end end
-do local original=Q[572];if original then local q=copy(original);q.starts=copy(original.starts);Q[572]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2465]) do addUnique(q.starts,p) end;end end
-do local original=Q[573];if original then local q=copy(original);q.starts=copy(original.starts);Q[573]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2465]) do addUnique(q.starts,p) end;end end
-do local original=Q[574];if original then local q=copy(original);q.starts=copy(original.starts);Q[574]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[733]) do addUnique(q.starts,p) end;end end
-do local original=Q[575];if original then local q=copy(original);q.starts=copy(original.starts);Q[575]=q;for _,p in ipairs(N[2495]) do addUnique(q.starts,p) end;end end
-do local original=Q[576];if original then local q=copy(original);q.starts=copy(original.starts);Q[576]=q;for _,p in ipairs(N[2493]) do addUnique(q.starts,p) end;end end
-do local original=Q[577];if original then local q=copy(original);q.starts=copy(original.starts);Q[577]=q;for _,p in ipairs(N[2495]) do addUnique(q.starts,p) end;end end
-do local original=Q[578];if original then local q=copy(original);q.starts=copy(original.starts);Q[578]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2496]) do addUnique(q.starts,p) end;end end
-do local original=Q[579];if original then local q=copy(original);q.starts=copy(original.starts);Q[579]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2504]) do addUnique(q.starts,p) end;end end
-do local original=Q[580];if original then local q=copy(original);q.starts=copy(original.starts);Q[580]=q;for _,p in ipairs(N[2491]) do addUnique(q.starts,p) end;end end
-do local original=Q[581];if original then local q=copy(original);q.starts=copy(original.starts);Q[581]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2497]) do addUnique(q.starts,p) end;end end
-do local original=Q[582];if original then local q=copy(original);q.starts=copy(original.starts);Q[582]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2497]) do addUnique(q.starts,p) end;end end
-do local original=Q[583];if original then local q=copy(original);q.starts=copy(original.starts);Q[583]=q;for _,p in ipairs(N[716]) do addUnique(q.starts,p) end;end end
-do local original=Q[584];if original then local q=copy(original);q.starts=copy(original.starts);Q[584]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2497]) do addUnique(q.starts,p) end;end end
-do local original=Q[587];if original then local q=copy(original);q.starts=copy(original.starts);Q[587]=q;for _,p in ipairs(N[2488]) do addUnique(q.starts,p) end;end end
-do local original=Q[589];if original then local q=copy(original);q.starts=copy(original.starts);Q[589]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2519]) do addUnique(q.starts,p) end;end end
-do local original=Q[590];if original then local q=copy(original);q.starts=copy(original.starts);Q[590]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[6784]) do addUnique(q.starts,p) end;end end
-do local original=Q[591];if original then local q=copy(original);q.starts=copy(original.starts);Q[591]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2519]) do addUnique(q.starts,p) end;end end
-do local original=Q[592];if original then local q=copy(original);q.starts=copy(original.starts);Q[592]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2519]) do addUnique(q.starts,p) end;end end
-do local original=Q[593];if original then local q=copy(original);q.starts=copy(original.starts);Q[593]=q;for _,p in ipairs(N[2530]) do addUnique(q.starts,p) end;end end
-do local original=Q[595];if original then local q=copy(original);q.starts=copy(original.starts);Q[595]=q;for _,p in ipairs(N[2490]) do addUnique(q.starts,p) end;end end
-do local original=Q[596];if original then local q=copy(original);q.starts=copy(original.starts);Q[596]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2519]) do addUnique(q.starts,p) end;end end
-do local original=Q[598];if original then local q=copy(original);q.starts=copy(original.starts);Q[598]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2519]) do addUnique(q.starts,p) end;end end
-do local original=Q[599];if original then local q=copy(original);q.starts=copy(original.starts);Q[599]=q;for _,p in ipairs(N[2490]) do addUnique(q.starts,p) end;end end
-do local original=Q[600];if original then local q=copy(original);q.starts=copy(original.starts);Q[600]=q;for _,p in ipairs(N[2498]) do addUnique(q.starts,p) end;end end
-do local original=Q[601];if original then local q=copy(original);q.starts=copy(original.starts);Q[601]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2496]) do addUnique(q.starts,p) end;end end
-do local original=Q[602];if original then local q=copy(original);q.starts=copy(original.starts);Q[602]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2496]) do addUnique(q.starts,p) end;end end
-do local original=Q[603];if original then local q=copy(original);q.starts=copy(original.starts);Q[603]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2543]) do addUnique(q.starts,p) end;end end
-do local original=Q[604];if original then local q=copy(original);q.starts=copy(original.starts);Q[604]=q;for _,p in ipairs(N[2487]) do addUnique(q.starts,p) end;end end
-do local original=Q[605];if original then local q=copy(original);q.starts=copy(original.starts);Q[605]=q;for _,p in ipairs(N[2498]) do addUnique(q.starts,p) end;end end
-do local original=Q[606];if original then local q=copy(original);q.starts=copy(original.starts);Q[606]=q;for _,p in ipairs(N[2501]) do addUnique(q.starts,p) end;end end
-do local original=Q[607];if original then local q=copy(original);q.starts=copy(original.starts);Q[607]=q;for _,p in ipairs(N[2502]) do addUnique(q.starts,p) end;end end
-do local original=Q[608];if original then local q=copy(original);q.starts=copy(original.starts);Q[608]=q;for _,p in ipairs(N[2487]) do addUnique(q.starts,p) end;end end
-do local original=Q[609];if original then local q=copy(original);q.starts=copy(original.starts);Q[609]=q;for _,p in ipairs(N[2501]) do addUnique(q.starts,p) end;end end
-do local original=Q[610];if original then local q=copy(original);q.starts=copy(original.starts);Q[610]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2542]) do addUnique(q.starts,p) end;end end
-do local original=Q[611];if original then local q=copy(original);q.starts=copy(original.starts);Q[611]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2542]) do addUnique(q.starts,p) end;end end
-do local original=Q[613];if original then local q=copy(original);q.starts=copy(original.starts);Q[613]=q;for _,p in ipairs(N[2501]) do addUnique(q.starts,p) end;end end
-do local original=Q[616];if original then local q=copy(original);q.starts=copy(original.starts);Q[616]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[773]) do addUnique(q.starts,p) end;end end
-do local original=Q[617];if original then local q=copy(original);q.starts=copy(original.starts);Q[617]=q;for _,p in ipairs(N[2494]) do addUnique(q.starts,p) end;end end
-do local original=Q[621];if original then local q=copy(original);q.starts=copy(original.starts);Q[621]=q;for _,p in ipairs(N[2498]) do addUnique(q.starts,p) end;end end
-do local original=Q[622];if original then local q=copy(original);q.starts=copy(original.starts);Q[622]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[773]) do addUnique(q.starts,p) end;end end
-do local original=Q[623];if original then local q=copy(original);q.starts=copy(original.starts);Q[623]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2494]) do addUnique(q.starts,p) end;end end
-do local original=Q[627];if original then local q=copy(original);q.starts=copy(original.starts);Q[627]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[773]) do addUnique(q.starts,p) end;end end
-do local original=Q[628];if original then local q=copy(original);q.starts=copy(original.starts);Q[628]=q;for _,p in ipairs(N[2495]) do addUnique(q.starts,p) end;end end
-do local original=Q[629];if original then local q=copy(original);q.starts=copy(original.starts);Q[629]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2519]) do addUnique(q.starts,p) end;end end
-do local original=Q[630];if original then local q=copy(original);q.starts=copy(original.starts);Q[630]=q;for _,p in ipairs(N[2634]) do addUnique(q.starts,p) end;end end
-do local original=Q[631];if original then local q=copy(original);q.starts=copy(original.starts);Q[631]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1075]) do addUnique(q.starts,p) end;end end
-do local original=Q[633];if original then local q=copy(original);q.starts=copy(original.starts);Q[633]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1075]) do addUnique(q.starts,p) end;end end
-do local original=Q[634];if original then local q=copy(original);q.starts=copy(original.starts);Q[634]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1075]) do addUnique(q.starts,p) end;end end
-do local original=Q[638];if original then local q=copy(original);q.starts=copy(original.starts);Q[638]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2497]) do addUnique(q.starts,p) end;end end
-do local original=Q[639];if original then local q=copy(original);q.starts=copy(original.starts);Q[639]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={638};for _,p in ipairs(N[2703]) do addUnique(q.starts,p) end;end end
-do local original=Q[640];if original then local q=copy(original);q.starts=copy(original.starts);Q[640]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2703]) do addUnique(q.starts,p) end;end end
-do local original=Q[641];if original then local q=copy(original);q.starts=copy(original.starts);Q[641]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2706]) do addUnique(q.starts,p) end;end end
-do local original=Q[643];if original then local q=copy(original);q.starts=copy(original.starts);Q[643]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2703]) do addUnique(q.starts,p) end;end end
-do local original=Q[644];if original then local q=copy(original);q.starts=copy(original.starts);Q[644]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2703]) do addUnique(q.starts,p) end;end end
-do local original=Q[647];if original then local q=copy(original);q.starts=copy(original.starts);Q[647]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2696]) do addUnique(q.starts,p) end;end end
-do local original=Q[648];if original then local q=copy(original);q.starts=copy(original.starts);Q[648]=q;for _,p in ipairs(N[7784]) do addUnique(q.starts,p) end;end end
-do local original=Q[649];if original then local q=copy(original);q.starts=copy(original.starts);Q[649]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[6986]) do addUnique(q.starts,p) end;end end
-do local original=Q[650];if original then local q=copy(original);q.starts=copy(original.starts);Q[650]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[6987]) do addUnique(q.starts,p) end;end end
-do local original=Q[655];if original then local q=copy(original);q.starts=copy(original.starts);Q[655]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2792]) do addUnique(q.starts,p) end;end end
-do local original=Q[656];if original then local q=copy(original);q.starts=copy(original.starts);Q[656]=q;for _,p in ipairs(N[2785]) do addUnique(q.starts,p) end;end end
-do local original=Q[657];if original then local q=copy(original);q.starts=copy(original.starts);Q[657]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2712]) do addUnique(q.starts,p) end;end end
-do local original=Q[658];if original then local q=copy(original);q.starts=copy(original.starts);Q[658]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2712]) do addUnique(q.starts,p) end;end end
-do local original=Q[659];if original then local q=copy(original);q.starts=copy(original.starts);Q[659]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2711]) do addUnique(q.starts,p) end;end end
-do local original=Q[660];if original then local q=copy(original);q.starts=copy(original.starts);Q[660]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2713]) do addUnique(q.starts,p) end;end end
-do local original=Q[661];if original then local q=copy(original);q.starts=copy(original.starts);Q[661]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2712]) do addUnique(q.starts,p) end;end end
-do local original=Q[662];if original then local q=copy(original);q.starts=copy(original.starts);Q[662]=q;for _,p in ipairs(N[2767]) do addUnique(q.starts,p) end;end end
-do local original=Q[663];if original then local q=copy(original);q.starts=copy(original.starts);Q[663]=q;for _,p in ipairs(N[2766]) do addUnique(q.starts,p) end;end end
-do local original=Q[664];if original then local q=copy(original);q.starts=copy(original.starts);Q[664]=q;for _,p in ipairs(N[2769]) do addUnique(q.starts,p) end;end end
-do local original=Q[665];if original then local q=copy(original);q.starts=copy(original.starts);Q[665]=q;for _,p in ipairs(N[2768]) do addUnique(q.starts,p) end;end end
-do local original=Q[666];if original then local q=copy(original);q.starts=copy(original.starts);Q[666]=q;for _,p in ipairs(N[2774]) do addUnique(q.starts,p) end;end end
-do local original=Q[667];if original then local q=copy(original);q.starts=copy(original.starts);Q[667]=q;for _,p in ipairs(N[2610]) do addUnique(q.starts,p) end;end end
-do local original=Q[668];if original then local q=copy(original);q.starts=copy(original.starts);Q[668]=q;for _,p in ipairs(N[2774]) do addUnique(q.starts,p) end;end end
-do local original=Q[669];if original then local q=copy(original);q.starts=copy(original.starts);Q[669]=q;for _,p in ipairs(N[2610]) do addUnique(q.starts,p) end;end end
-do local original=Q[670];if original then local q=copy(original);q.starts=copy(original.starts);Q[670]=q;for _,p in ipairs(N[2487]) do addUnique(q.starts,p) end;end end
-do local original=Q[671];if original then local q=copy(original);q.starts=copy(original.starts);Q[671]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2706]) do addUnique(q.starts,p) end;end end
-do local original=Q[672];if original then local q=copy(original);q.starts=copy(original.starts);Q[672]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2706]) do addUnique(q.starts,p) end;end end
-do local original=Q[673];if original then local q=copy(original);q.starts=copy(original.starts);Q[673]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2706]) do addUnique(q.starts,p) end;end end
-do local original=Q[674];if original then local q=copy(original);q.starts=copy(original.starts);Q[674]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2706]) do addUnique(q.starts,p) end;end end
-do local original=Q[675];if original then local q=copy(original);q.starts=copy(original.starts);Q[675]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2792]) do addUnique(q.starts,p) end;end end
-do local original=Q[676];if original then local q=copy(original);q.starts=copy(original.starts);Q[676]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={677};for _,p in ipairs(N[2770]) do addUnique(q.starts,p) end;end end
-do local original=Q[677];if original then local q=copy(original);q.starts=copy(original.starts);Q[677]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2771]) do addUnique(q.starts,p) end;end end
-do local original=Q[678];if original then local q=copy(original);q.starts=copy(original.starts);Q[678]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2771]) do addUnique(q.starts,p) end;end end
-do local original=Q[679];if original then local q=copy(original);q.starts=copy(original.starts);Q[679]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2771]) do addUnique(q.starts,p) end;end end
-do local original=Q[680];if original then local q=copy(original);q.starts=copy(original.starts);Q[680]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2772]) do addUnique(q.starts,p) end;end end
-do local original=Q[681];if original then local q=copy(original);q.starts=copy(original.starts);Q[681]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2700]) do addUnique(q.starts,p) end;end end
-do local original=Q[682];if original then local q=copy(original);q.starts=copy(original.starts);Q[682]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2700]) do addUnique(q.starts,p) end;end end
-do local original=Q[683];if original then local q=copy(original);q.starts=copy(original.starts);Q[683]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2695]) do addUnique(q.starts,p) end;end end
-do local original=Q[686];if original then local q=copy(original);q.starts=copy(original.starts);Q[686]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2784]) do addUnique(q.starts,p) end;end end
-do local original=Q[689];if original then local q=copy(original);q.starts=copy(original.starts);Q[689]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2790]) do addUnique(q.starts,p) end;end end
-do local original=Q[690];if original then local q=copy(original);q.starts=copy(original.starts);Q[690]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2708]) do addUnique(q.starts,p) end;end end
-do local original=Q[691];if original then local q=copy(original);q.starts=copy(original.starts);Q[691]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={690};for _,p in ipairs(N[2788]) do addUnique(q.starts,p) end;end end
-do local original=Q[692];if original then local q=copy(original);q.starts=copy(original.starts);Q[692]=q;for _,p in ipairs(N[2785]) do addUnique(q.starts,p) end;end end
-do local original=Q[693];if original then local q=copy(original);q.starts=copy(original.starts);Q[693]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2789]) do addUnique(q.starts,p) end;end end
-do local original=Q[695];if original then local q=copy(original);q.starts=copy(original.starts);Q[695]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2788]) do addUnique(q.starts,p) end;end end
-do local original=Q[696];if original then local q=copy(original);q.starts=copy(original.starts);Q[696]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2789]) do addUnique(q.starts,p) end;end end
-do local original=Q[697];if original then local q=copy(original);q.starts=copy(original.starts);Q[697]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2789]) do addUnique(q.starts,p) end;end end
-do local original=Q[698];if original then local q=copy(original);q.starts=copy(original.starts);Q[698]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5591]) do addUnique(q.starts,p) end;end end
-do local original=Q[699];if original then local q=copy(original);q.starts=copy(original.starts);Q[699]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5592]) do addUnique(q.starts,p) end;end end
-do local original=Q[700];if original then local q=copy(original);q.starts=copy(original.starts);Q[700]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2790]) do addUnique(q.starts,p) end;end end
-do local original=Q[701];if original then local q=copy(original);q.starts=copy(original.starts);Q[701]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2706]) do addUnique(q.starts,p) end;end end
-do local original=Q[702];if original then local q=copy(original);q.starts=copy(original.starts);Q[702]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2706]) do addUnique(q.starts,p) end;end end
-do local original=Q[703];if original then local q=copy(original);q.starts=copy(original.starts);Q[703]=q;for _,p in ipairs(N[2817]) do addUnique(q.starts,p) end;end end
-do local original=Q[704];if original then local q=copy(original);q.starts=copy(original.starts);Q[704]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1344]) do addUnique(q.starts,p) end;end end
-do local original=Q[705];if original then local q=copy(original);q.starts=copy(original.starts);Q[705]=q;for _,p in ipairs(N[2817]) do addUnique(q.starts,p) end;end end
-do local original=Q[706];if original then local q=copy(original);q.starts=copy(original.starts);Q[706]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2860]) do addUnique(q.starts,p) end;end end
-do local original=Q[707];if original then local q=copy(original);q.starts=copy(original.starts);Q[707]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1356]) do addUnique(q.starts,p) end;end end
-do local original=Q[710];if original then local q=copy(original);q.starts=copy(original.starts);Q[710]=q;for _,p in ipairs(N[2921]) do addUnique(q.starts,p) end;end end
-do local original=Q[711];if original then local q=copy(original);q.starts=copy(original.starts);Q[711]=q;for _,p in ipairs(N[2921]) do addUnique(q.starts,p) end;end end
-do local original=Q[712];if original then local q=copy(original);q.starts=copy(original.starts);Q[712]=q;for _,p in ipairs(N[2921]) do addUnique(q.starts,p) end;end end
-do local original=Q[713];if original then local q=copy(original);q.starts=copy(original.starts);Q[713]=q;for _,p in ipairs(N[2921]) do addUnique(q.starts,p) end;end end
-do local original=Q[714];if original then local q=copy(original);q.starts=copy(original.starts);Q[714]=q;for _,p in ipairs(N[2921]) do addUnique(q.starts,p) end;end end
-do local original=Q[715];if original then local q=copy(original);q.starts=copy(original.starts);Q[715]=q;for _,p in ipairs(N[2920]) do addUnique(q.starts,p) end;end end
-do local original=Q[716];if original then local q=copy(original);q.starts=copy(original.starts);Q[716]=q;for _,p in ipairs(N[2920]) do addUnique(q.starts,p) end;end end
-do local original=Q[717];if original then local q=copy(original);q.starts=copy(original.starts);Q[717]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2888]) do addUnique(q.starts,p) end;end end
-do local original=Q[718];if original then local q=copy(original);q.starts=copy(original.starts);Q[718]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2860]) do addUnique(q.starts,p) end;end end
-do local original=Q[719];if original then local q=copy(original);q.starts=copy(original.starts);Q[719]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2910]) do addUnique(q.starts,p) end;end end
-do local original=Q[721];if original then local q=copy(original);q.starts=copy(original.starts);Q[721]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2910]) do addUnique(q.starts,p) end;end end
-do local original=Q[722];if original then local q=copy(original);q.starts=copy(original.starts);Q[722]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2909]) do addUnique(q.starts,p) end;end end
-do local original=Q[723];if original then local q=copy(original);q.starts=copy(original.starts);Q[723]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2909]) do addUnique(q.starts,p) end;end end
-do local original=Q[724];if original then local q=copy(original);q.starts=copy(original.starts);Q[724]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2910]) do addUnique(q.starts,p) end;end end
-do local original=Q[725];if original then local q=copy(original);q.starts=copy(original.starts);Q[725]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2916]) do addUnique(q.starts,p) end;end end
-do local original=Q[726];if original then local q=copy(original);q.starts=copy(original.starts);Q[726]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2918]) do addUnique(q.starts,p) end;end end
-do local original=Q[727];if original then local q=copy(original);q.starts=copy(original.starts);Q[727]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2785]) do addUnique(q.starts,p) end;end end
-do local original=Q[728];if original then local q=copy(original);q.starts=copy(original.starts);Q[728]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2785]) do addUnique(q.starts,p) end;end end
-do local original=Q[729];if original then local q=copy(original);q.starts=copy(original.starts);Q[729]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={730};for _,p in ipairs(N[2913]) do addUnique(q.starts,p) end;end end
-do local original=Q[730];if original then local q=copy(original);q.starts=copy(original.starts);Q[730]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2912]) do addUnique(q.starts,p) end;end end
-do local original=Q[731];if original then local q=copy(original);q.starts=copy(original.starts);Q[731]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2917]) do addUnique(q.starts,p) end;end end
-do local original=Q[732];if original then local q=copy(original);q.starts=copy(original.starts);Q[732]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2888]) do addUnique(q.starts,p) end;end end
-do local original=Q[733];if original then local q=copy(original);q.starts=copy(original.starts);Q[733]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2860]) do addUnique(q.starts,p) end;end end
-do local original=Q[734];if original then local q=copy(original);q.starts=copy(original.starts);Q[734]=q;for _,p in ipairs(N[2921]) do addUnique(q.starts,p) end;end end
-do local original=Q[735];if original then local q=copy(original);q.starts=copy(original.starts);Q[735]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2786]) do addUnique(q.starts,p) end;end end
-do local original=Q[736];if original then local q=copy(original);q.starts=copy(original.starts);Q[736]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2934]) do addUnique(q.starts,p) end;end end
-do local original=Q[738];if original then local q=copy(original);q.starts=copy(original.starts);Q[738]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1344]) do addUnique(q.starts,p) end;end end
-do local original=Q[741];if original then local q=copy(original);q.starts=copy(original.starts);Q[741]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2913]) do addUnique(q.starts,p) end;end end
-do local original=Q[742];if original then local q=copy(original);q.starts=copy(original.starts);Q[742]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10881]) do addUnique(q.starts,p) end;end end
-do local original=Q[743];if original then local q=copy(original);q.starts=copy(original.starts);Q[743]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2985]) do addUnique(q.starts,p) end;end end
-do local original=Q[744];if original then local q=copy(original);q.starts=copy(original.starts);Q[744]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2987]) do addUnique(q.starts,p) end;end end
-do local original=Q[745];if original then local q=copy(original);q.starts=copy(original.starts);Q[745]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2993]) do addUnique(q.starts,p) end;end end
-do local original=Q[746];if original then local q=copy(original);q.starts=copy(original.starts);Q[746]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2993]) do addUnique(q.starts,p) end;end end
-do local original=Q[747];if original then local q=copy(original);q.starts=copy(original.starts);Q[747]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2980]) do addUnique(q.starts,p) end;end end
-do local original=Q[748];if original then local q=copy(original);q.starts=copy(original.starts);Q[748]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};for _,p in ipairs(N[2948]) do addUnique(q.starts,p) end;end end
-do local original=Q[749];if original then local q=copy(original);q.starts=copy(original.starts);Q[749]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2988]) do addUnique(q.starts,p) end;end end
-do local original=Q[750];if original then local q=copy(original);q.starts=copy(original.starts);Q[750]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2980]) do addUnique(q.starts,p) end;end end
-do local original=Q[752];if original then local q=copy(original);q.starts=copy(original.starts);Q[752]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2981]) do addUnique(q.starts,p) end;end end
-do local original=Q[753];if original then local q=copy(original);q.starts=copy(original.starts);Q[753]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2991]) do addUnique(q.starts,p) end;end end
-do local original=Q[754];if original then local q=copy(original);q.starts=copy(original.starts);Q[754]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};for _,p in ipairs(N[2948]) do addUnique(q.starts,p) end;end end
-do local original=Q[755];if original then local q=copy(original);q.starts=copy(original.starts);Q[755]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2981]) do addUnique(q.starts,p) end;end end
-do local original=Q[756];if original then local q=copy(original);q.starts=copy(original.starts);Q[756]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};for _,p in ipairs(N[2948]) do addUnique(q.starts,p) end;end end
-do local original=Q[757];if original then local q=copy(original);q.starts=copy(original.starts);Q[757]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2982]) do addUnique(q.starts,p) end;end end
-do local original=Q[758];if original then local q=copy(original);q.starts=copy(original.starts);Q[758]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};for _,p in ipairs(N[2948]) do addUnique(q.starts,p) end;end end
-do local original=Q[759];if original then local q=copy(original);q.starts=copy(original.starts);Q[759]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};for _,p in ipairs(N[2948]) do addUnique(q.starts,p) end;end end
-do local original=Q[760];if original then local q=copy(original);q.starts=copy(original.starts);Q[760]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};for _,p in ipairs(N[2948]) do addUnique(q.starts,p) end;end end
-do local original=Q[761];if original then local q=copy(original);q.starts=copy(original.starts);Q[761]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2947]) do addUnique(q.starts,p) end;end end
-do local original=Q[762];if original then local q=copy(original);q.starts=copy(original.starts);Q[762]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2916]) do addUnique(q.starts,p) end;end end
-do local original=Q[763];if original then local q=copy(original);q.starts=copy(original.starts);Q[763]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2981]) do addUnique(q.starts,p) end;end end
-do local original=Q[764];if original then local q=copy(original);q.starts=copy(original.starts);Q[764]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2988]) do addUnique(q.starts,p) end;end end
-do local original=Q[765];if original then local q=copy(original);q.starts=copy(original.starts);Q[765]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2988]) do addUnique(q.starts,p) end;end end
-do local original=Q[766];if original then local q=copy(original);q.starts=copy(original.starts);Q[766]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3055]) do addUnique(q.starts,p) end;end end
-do local original=Q[767];if original then local q=copy(original);q.starts=copy(original.starts);Q[767]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2993]) do addUnique(q.starts,p) end;end end
-do local original=Q[768];if original then local q=copy(original);q.starts=copy(original.starts);Q[768]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3050]) do addUnique(q.starts,p) end;end end
-do local original=Q[769];if original then local q=copy(original);q.starts=copy(original.starts);Q[769]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3050]) do addUnique(q.starts,p) end;end end
-do local original=Q[771];if original then local q=copy(original);q.starts=copy(original.starts);Q[771]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3054]) do addUnique(q.starts,p) end;end end
-do local original=Q[772];if original then local q=copy(original);q.starts=copy(original.starts);Q[772]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3054]) do addUnique(q.starts,p) end;end end
-do local original=Q[775];if original then local q=copy(original);q.starts=copy(original.starts);Q[775]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2994]) do addUnique(q.starts,p) end;end end
-do local original=Q[776];if original then local q=copy(original);q.starts=copy(original.starts);Q[776]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3057]) do addUnique(q.starts,p) end;end end
-do local original=Q[777];if original then local q=copy(original);q.starts=copy(original.starts);Q[777]=q;for _,p in ipairs(N[2920]) do addUnique(q.starts,p) end;end end
-do local original=Q[778];if original then local q=copy(original);q.starts=copy(original.starts);Q[778]=q;for _,p in ipairs(N[2921]) do addUnique(q.starts,p) end;end end
-do local original=Q[780];if original then local q=copy(original);q.starts=copy(original.starts);Q[780]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2980]) do addUnique(q.starts,p) end;end end
-do local original=Q[782];if original then local q=copy(original);q.starts=copy(original.starts);Q[782]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1068]) do addUnique(q.starts,p) end;end end
-do local original=Q[783];if original then local q=copy(original);q.starts=copy(original.starts);Q[783]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[823]) do addUnique(q.starts,p) end;end end
-do local original=Q[784];if original then local q=copy(original);q.starts=copy(original.starts);Q[784]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3139]) do addUnique(q.starts,p) end;end end
-do local original=Q[786];if original then local q=copy(original);q.starts=copy(original.starts);Q[786]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestGroup={785};for _,p in ipairs(N[3140]) do addUnique(q.starts,p) end;end end
-do local original=Q[788];if original then local q=copy(original);q.starts=copy(original.starts);Q[788]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={4641};for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[789];if original then local q=copy(original);q.starts=copy(original.starts);Q[789]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[790];if original then local q=copy(original);q.starts=copy(original.starts);Q[790]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3287]) do addUnique(q.starts,p) end;end end
-do local original=Q[791];if original then local q=copy(original);q.starts=copy(original.starts);Q[791]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3147]) do addUnique(q.starts,p) end;end end
-do local original=Q[792];if original then local q=copy(original);q.starts=copy(original.starts);Q[792]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=7935;for _,p in ipairs(N[3145]) do addUnique(q.starts,p) end;end end
-do local original=Q[793];if original then local q=copy(original);q.starts=copy(original.starts);Q[793]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1068]) do addUnique(q.starts,p) end;end end
-do local original=Q[794];if original then local q=copy(original);q.starts=copy(original.starts);Q[794]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestGroup={792,1499};for _,p in ipairs(N[3145]) do addUnique(q.starts,p) end;end end
-do local original=Q[804];if original then local q=copy(original);q.starts=copy(original.starts);Q[804]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3287]) do addUnique(q.starts,p) end;end end
-do local original=Q[805];if original then local q=copy(original);q.starts=copy(original.starts);Q[805]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3145]) do addUnique(q.starts,p) end;end end
-do local original=Q[806];if original then local q=copy(original);q.starts=copy(original.starts);Q[806]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3142]) do addUnique(q.starts,p) end;end end
-do local original=Q[808];if original then local q=copy(original);q.starts=copy(original.starts);Q[808]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={805};for _,p in ipairs(N[3188]) do addUnique(q.starts,p) end;end end
-do local original=Q[809];if original then local q=copy(original);q.starts=copy(original.starts);Q[809]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3216]) do addUnique(q.starts,p) end;end end
-do local original=Q[812];if original then local q=copy(original);q.starts=copy(original.starts);Q[812]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3190]) do addUnique(q.starts,p) end;end end
-do local original=Q[813];if original then local q=copy(original);q.starts=copy(original.starts);Q[813]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3189]) do addUnique(q.starts,p) end;end end
-do local original=Q[815];if original then local q=copy(original);q.starts=copy(original.starts);Q[815]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3191]) do addUnique(q.starts,p) end;end end
-do local original=Q[816];if original then local q=copy(original);q.starts=copy(original.starts);Q[816]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3193]) do addUnique(q.starts,p) end;end end
-do local original=Q[817];if original then local q=copy(original);q.starts=copy(original.starts);Q[817]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3194]) do addUnique(q.starts,p) end;end end
-do local original=Q[818];if original then local q=copy(original);q.starts=copy(original.starts);Q[818]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3304]) do addUnique(q.starts,p) end;end end
-do local original=Q[821];if original then local q=copy(original);q.starts=copy(original.starts);Q[821]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3292]) do addUnique(q.starts,p) end;end end
-do local original=Q[822];if original then local q=copy(original);q.starts=copy(original.starts);Q[822]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3292]) do addUnique(q.starts,p) end;end end
-do local original=Q[823];if original then local q=copy(original);q.starts=copy(original.starts);Q[823]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={805};for _,p in ipairs(N[3188]) do addUnique(q.starts,p) end;end end
-do local original=Q[824];if original then local q=copy(original);q.starts=copy(original.starts);Q[824]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12737]) do addUnique(q.starts,p) end;end end
-do local original=Q[825];if original then local q=copy(original);q.starts=copy(original.starts);Q[825]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3139]) do addUnique(q.starts,p) end;end end
-do local original=Q[826];if original then local q=copy(original);q.starts=copy(original.starts);Q[826]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={805};for _,p in ipairs(N[3188]) do addUnique(q.starts,p) end;end end
-do local original=Q[827];if original then local q=copy(original);q.starts=copy(original.starts);Q[827]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3208]) do addUnique(q.starts,p) end;end end
-do local original=Q[828];if original then local q=copy(original);q.starts=copy(original.starts);Q[828]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3142]) do addUnique(q.starts,p) end;end end
-do local original=Q[829];if original then local q=copy(original);q.starts=copy(original.starts);Q[829]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3208]) do addUnique(q.starts,p) end;end end
-do local original=Q[831];if original then local q=copy(original);q.starts=copy(original.starts);Q[831]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3139]) do addUnique(q.starts,p) end;end end
-do local original=Q[833];if original then local q=copy(original);q.starts=copy(original.starts);Q[833]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3233]) do addUnique(q.starts,p) end;end end
-do local original=Q[834];if original then local q=copy(original);q.starts=copy(original.starts);Q[834]=q;for _,p in ipairs(N[3293]) do addUnique(q.starts,p) end;end end
-do local original=Q[835];if original then local q=copy(original);q.starts=copy(original.starts);Q[835]=q;for _,p in ipairs(N[3293]) do addUnique(q.starts,p) end;end end
-do local original=Q[836];if original then local q=copy(original);q.starts=copy(original.starts);Q[836]=q;for _,p in ipairs(N[7806]) do addUnique(q.starts,p) end;end end
-do local original=Q[837];if original then local q=copy(original);q.starts=copy(original.starts);Q[837]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3139]) do addUnique(q.starts,p) end;end end
-do local original=Q[840];if original then local q=copy(original);q.starts=copy(original.starts);Q[840]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3336]) do addUnique(q.starts,p) end;end end
-do local original=Q[841];if original then local q=copy(original);q.starts=copy(original.starts);Q[841]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7407]) do addUnique(q.starts,p) end;end end
-do local original=Q[842];if original then local q=copy(original);q.starts=copy(original.starts);Q[842]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3337]) do addUnique(q.starts,p) end;end end
-do local original=Q[843];if original then local q=copy(original);q.starts=copy(original.starts);Q[843]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3341]) do addUnique(q.starts,p) end;end end
-do local original=Q[844];if original then local q=copy(original);q.starts=copy(original.starts);Q[844]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={860};for _,p in ipairs(N[3338]) do addUnique(q.starts,p) end;end end
-do local original=Q[845];if original then local q=copy(original);q.starts=copy(original.starts);Q[845]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3338]) do addUnique(q.starts,p) end;end end
-do local original=Q[846];if original then local q=copy(original);q.starts=copy(original.starts);Q[846]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3341]) do addUnique(q.starts,p) end;end end
-do local original=Q[847];if original then local q=copy(original);q.starts=copy(original.starts);Q[847]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2792]) do addUnique(q.starts,p) end;end end
-do local original=Q[848];if original then local q=copy(original);q.starts=copy(original.starts);Q[848]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3390]) do addUnique(q.starts,p) end;end end
-do local original=Q[849];if original then local q=copy(original);q.starts=copy(original.starts);Q[849]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3341]) do addUnique(q.starts,p) end;end end
-do local original=Q[850];if original then local q=copy(original);q.starts=copy(original.starts);Q[850]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3389]) do addUnique(q.starts,p) end;end end
-do local original=Q[851];if original then local q=copy(original);q.starts=copy(original.starts);Q[851]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3389]) do addUnique(q.starts,p) end;end end
-do local original=Q[852];if original then local q=copy(original);q.starts=copy(original.starts);Q[852]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3389]) do addUnique(q.starts,p) end;end end
-do local original=Q[853];if original then local q=copy(original);q.starts=copy(original.starts);Q[853]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3390]) do addUnique(q.starts,p) end;end end
-do local original=Q[854];if original then local q=copy(original);q.starts=copy(original.starts);Q[854]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};for _,p in ipairs(N[3418]) do addUnique(q.starts,p) end;end end
-do local original=Q[855];if original then local q=copy(original);q.starts=copy(original.starts);Q[855]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3389]) do addUnique(q.starts,p) end;end end
-do local original=Q[857];if original then local q=copy(original);q.starts=copy(original.starts);Q[857]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3421]) do addUnique(q.starts,p) end;end end
-do local original=Q[858];if original then local q=copy(original);q.starts=copy(original.starts);Q[858]=q;for _,p in ipairs(N[3439]) do addUnique(q.starts,p) end;end end
-do local original=Q[860];if original then local q=copy(original);q.starts=copy(original.starts);Q[860]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3441]) do addUnique(q.starts,p) end;end end
-do local original=Q[861];if original then local q=copy(original);q.starts=copy(original.starts);Q[861]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={844,860};for _,p in ipairs(N[3052]) do addUnique(q.starts,p) end;end end
-do local original=Q[862];if original then local q=copy(original);q.starts=copy(original.starts);Q[862]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3443]) do addUnique(q.starts,p) end;end end
-do local original=Q[863];if original then local q=copy(original);q.starts=copy(original.starts);Q[863]=q;for _,p in ipairs(N[3439]) do addUnique(q.starts,p) end;end end
-do local original=Q[864];if original then local q=copy(original);q.starts=copy(original.starts);Q[864]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7407]) do addUnique(q.starts,p) end;end end
-do local original=Q[865];if original then local q=copy(original);q.starts=copy(original.starts);Q[865]=q;for _,p in ipairs(N[3446]) do addUnique(q.starts,p) end;end end
-do local original=Q[866];if original then local q=copy(original);q.starts=copy(original.starts);Q[866]=q;for _,p in ipairs(N[3446]) do addUnique(q.starts,p) end;end end
-do local original=Q[867];if original then local q=copy(original);q.starts=copy(original.starts);Q[867]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3449]) do addUnique(q.starts,p) end;end end
-do local original=Q[868];if original then local q=copy(original);q.starts=copy(original.starts);Q[868]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3428]) do addUnique(q.starts,p) end;end end
-do local original=Q[869];if original then local q=copy(original);q.starts=copy(original.starts);Q[869]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3464]) do addUnique(q.starts,p) end;end end
-do local original=Q[870];if original then local q=copy(original);q.starts=copy(original.starts);Q[870]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={886};for _,p in ipairs(N[3448]) do addUnique(q.starts,p) end;end end
-do local original=Q[871];if original then local q=copy(original);q.starts=copy(original.starts);Q[871]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={854};for _,p in ipairs(N[3429]) do addUnique(q.starts,p) end;end end
-do local original=Q[872];if original then local q=copy(original);q.starts=copy(original.starts);Q[872]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3429]) do addUnique(q.starts,p) end;end end
-do local original=Q[873];if original then local q=copy(original);q.starts=copy(original.starts);Q[873]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3388]) do addUnique(q.starts,p) end;end end
-do local original=Q[874];if original then local q=copy(original);q.starts=copy(original.starts);Q[874]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3387]) do addUnique(q.starts,p) end;end end
-do local original=Q[875];if original then local q=copy(original);q.starts=copy(original.starts);Q[875]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3449]) do addUnique(q.starts,p) end;end end
-do local original=Q[876];if original then local q=copy(original);q.starts=copy(original.starts);Q[876]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3449]) do addUnique(q.starts,p) end;end end
-do local original=Q[877];if original then local q=copy(original);q.starts=copy(original.starts);Q[877]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3448]) do addUnique(q.starts,p) end;end end
-do local original=Q[878];if original then local q=copy(original);q.starts=copy(original.starts);Q[878]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3430]) do addUnique(q.starts,p) end;end end
-do local original=Q[879];if original then local q=copy(original);q.starts=copy(original.starts);Q[879]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3430]) do addUnique(q.starts,p) end;end end
-do local original=Q[880];if original then local q=copy(original);q.starts=copy(original.starts);Q[880]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3448]) do addUnique(q.starts,p) end;end end
-do local original=Q[881];if original then local q=copy(original);q.starts=copy(original.starts);Q[881]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3338]) do addUnique(q.starts,p) end;end end
-do local original=Q[882];if original then local q=copy(original);q.starts=copy(original.starts);Q[882]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3387]) do addUnique(q.starts,p) end;end end
-do local original=Q[886];if original then local q=copy(original);q.starts=copy(original.starts);Q[886]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5769]) do addUnique(q.starts,p) end;end end
-do local original=Q[887];if original then local q=copy(original);q.starts=copy(original.starts);Q[887]=q;for _,p in ipairs(N[3391]) do addUnique(q.starts,p) end;end end
-do local original=Q[888];if original then local q=copy(original);q.starts=copy(original.starts);Q[888]=q;for _,p in ipairs(N[3391]) do addUnique(q.starts,p) end;end end
-do local original=Q[889];if original then local q=copy(original);q.starts=copy(original.starts);Q[889]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3430]) do addUnique(q.starts,p) end;end end
-do local original=Q[890];if original then local q=copy(original);q.starts=copy(original.starts);Q[890]=q;for _,p in ipairs(N[3391]) do addUnique(q.starts,p) end;end end
-do local original=Q[891];if original then local q=copy(original);q.starts=copy(original.starts);Q[891]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3339]) do addUnique(q.starts,p) end;end end
-do local original=Q[892];if original then local q=copy(original);q.starts=copy(original.starts);Q[892]=q;for _,p in ipairs(N[3453]) do addUnique(q.starts,p) end;end end
-do local original=Q[893];if original then local q=copy(original);q.starts=copy(original.starts);Q[893]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3433]) do addUnique(q.starts,p) end;end end
-do local original=Q[894];if original then local q=copy(original);q.starts=copy(original.starts);Q[894]=q;for _,p in ipairs(N[3442]) do addUnique(q.starts,p) end;end end
-do local original=Q[896];if original then local q=copy(original);q.starts=copy(original.starts);Q[896]=q;for _,p in ipairs(N[3453]) do addUnique(q.starts,p) end;end end
-do local original=Q[898];if original then local q=copy(original);q.starts=copy(original.starts);Q[898]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3465]) do addUnique(q.starts,p) end;end end
-do local original=Q[899];if original then local q=copy(original);q.starts=copy(original.starts);Q[899]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3432]) do addUnique(q.starts,p) end;end end
-do local original=Q[903];if original then local q=copy(original);q.starts=copy(original.starts);Q[903]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3338]) do addUnique(q.starts,p) end;end end
-do local original=Q[905];if original then local q=copy(original);q.starts=copy(original.starts);Q[905]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3338]) do addUnique(q.starts,p) end;end end
-do local original=Q[906];if original then local q=copy(original);q.starts=copy(original.starts);Q[906]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3430]) do addUnique(q.starts,p) end;end end
-do local original=Q[907];if original then local q=copy(original);q.starts=copy(original.starts);Q[907]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3387]) do addUnique(q.starts,p) end;end end
-do local original=Q[913];if original then local q=copy(original);q.starts=copy(original.starts);Q[913]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3387]) do addUnique(q.starts,p) end;end end
-do local original=Q[916];if original then local q=copy(original);q.starts=copy(original.starts);Q[916]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2082]) do addUnique(q.starts,p) end;end end
-do local original=Q[917];if original then local q=copy(original);q.starts=copy(original.starts);Q[917]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2082]) do addUnique(q.starts,p) end;end end
-do local original=Q[918];if original then local q=copy(original);q.starts=copy(original.starts);Q[918]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={997};for _,p in ipairs(N[2080]) do addUnique(q.starts,p) end;end end
-do local original=Q[919];if original then local q=copy(original);q.starts=copy(original.starts);Q[919]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={997};for _,p in ipairs(N[2080]) do addUnique(q.starts,p) end;end end
-do local original=Q[920];if original then local q=copy(original);q.starts=copy(original.starts);Q[920]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2082]) do addUnique(q.starts,p) end;end end
-do local original=Q[921];if original then local q=copy(original);q.starts=copy(original.starts);Q[921]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3514]) do addUnique(q.starts,p) end;end end
-do local original=Q[922];if original then local q=copy(original);q.starts=copy(original.starts);Q[922]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2080]) do addUnique(q.starts,p) end;end end
-do local original=Q[923];if original then local q=copy(original);q.starts=copy(original.starts);Q[923]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3517]) do addUnique(q.starts,p) end;end end
-do local original=Q[924];if original then local q=copy(original);q.starts=copy(original.starts);Q[924]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3521]) do addUnique(q.starts,p) end;end end
-do local original=Q[928];if original then local q=copy(original);q.starts=copy(original.starts);Q[928]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3514]) do addUnique(q.starts,p) end;end end
-do local original=Q[929];if original then local q=copy(original);q.starts=copy(original.starts);Q[929]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3515]) do addUnique(q.starts,p) end;end end
-do local original=Q[932];if original then local q=copy(original);q.starts=copy(original.starts);Q[932]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3567]) do addUnique(q.starts,p) end;end end
-do local original=Q[933];if original then local q=copy(original);q.starts=copy(original.starts);Q[933]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3515]) do addUnique(q.starts,p) end;end end
-do local original=Q[935];if original then local q=copy(original);q.starts=copy(original.starts);Q[935]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3515]) do addUnique(q.starts,p) end;end end
-do local original=Q[936];if original then local q=copy(original);q.starts=copy(original.starts);Q[936]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[6929]) do addUnique(q.starts,p) end;end end
-do local original=Q[937];if original then local q=copy(original);q.starts=copy(original.starts);Q[937]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3519]) do addUnique(q.starts,p) end;end end
-do local original=Q[938];if original then local q=copy(original);q.starts=copy(original.starts);Q[938]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3568]) do addUnique(q.starts,p) end;end end
-do local original=Q[941];if original then local q=copy(original);q.starts=copy(original.starts);Q[941]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2080]) do addUnique(q.starts,p) end;end end
-do local original=Q[942];if original then local q=copy(original);q.starts=copy(original.starts);Q[942]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2912]) do addUnique(q.starts,p) end;end end
-do local original=Q[943];if original then local q=copy(original);q.starts=copy(original.starts);Q[943]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2911]) do addUnique(q.starts,p) end;end end
-do local original=Q[945];if original then local q=copy(original);q.starts=copy(original.starts);Q[945]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3584]) do addUnique(q.starts,p) end;end end
-do local original=Q[947];if original then local q=copy(original);q.starts=copy(original.starts);Q[947]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3583]) do addUnique(q.starts,p) end;end end
-do local original=Q[948];if original then local q=copy(original);q.starts=copy(original.starts);Q[948]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3583]) do addUnique(q.starts,p) end;end end
-do local original=Q[951];if original then local q=copy(original);q.starts=copy(original.starts);Q[951]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3616]) do addUnique(q.starts,p) end;end end
-do local original=Q[952];if original then local q=copy(original);q.starts=copy(original.starts);Q[952]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3516]) do addUnique(q.starts,p) end;end end
-do local original=Q[953];if original then local q=copy(original);q.starts=copy(original.starts);Q[953]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3639]) do addUnique(q.starts,p) end;end end
-do local original=Q[954];if original then local q=copy(original);q.starts=copy(original.starts);Q[954]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3649]) do addUnique(q.starts,p) end;end end
-do local original=Q[955];if original then local q=copy(original);q.starts=copy(original.starts);Q[955]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3650]) do addUnique(q.starts,p) end;end end
-do local original=Q[956];if original then local q=copy(original);q.starts=copy(original.starts);Q[956]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3650]) do addUnique(q.starts,p) end;end end
-do local original=Q[957];if original then local q=copy(original);q.starts=copy(original.starts);Q[957]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3650]) do addUnique(q.starts,p) end;end end
-do local original=Q[958];if original then local q=copy(original);q.starts=copy(original.starts);Q[958]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3649]) do addUnique(q.starts,p) end;end end
-do local original=Q[959];if original then local q=copy(original);q.starts=copy(original.starts);Q[959]=q;for _,p in ipairs(N[3665]) do addUnique(q.starts,p) end;end end
-do local original=Q[960];if original then local q=copy(original);q.starts=copy(original.starts);Q[960]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3616]) do addUnique(q.starts,p) end;end end
-do local original=Q[961];if original then local q=copy(original);q.starts=copy(original.starts);Q[961]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3616]) do addUnique(q.starts,p) end;end end
-do local original=Q[963];if original then local q=copy(original);q.starts=copy(original.starts);Q[963]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3644]) do addUnique(q.starts,p) end;end end
-do local original=Q[965];if original then local q=copy(original);q.starts=copy(original.starts);Q[965]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3657]) do addUnique(q.starts,p) end;end end
-do local original=Q[966];if original then local q=copy(original);q.starts=copy(original.starts);Q[966]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3661]) do addUnique(q.starts,p) end;end end
-do local original=Q[967];if original then local q=copy(original);q.starts=copy(original.starts);Q[967]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3661]) do addUnique(q.starts,p) end;end end
-do local original=Q[969];if original then local q=copy(original);q.starts=copy(original.starts);Q[969]=q;for _,p in ipairs(N[10307]) do addUnique(q.starts,p) end;end end
-do local original=Q[970];if original then local q=copy(original);q.starts=copy(original.starts);Q[970]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3663]) do addUnique(q.starts,p) end;end end
-do local original=Q[972];if original then local q=copy(original);q.starts=copy(original.starts);Q[972]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;q.preQuestSingle={220};for _,p in ipairs(N[5901]) do addUnique(q.starts,p) end;end end
-do local original=Q[973];if original then local q=copy(original);q.starts=copy(original.starts);Q[973]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3663]) do addUnique(q.starts,p) end;end end
-do local original=Q[974];if original then local q=copy(original);q.starts=copy(original.starts);Q[974]=q;for _,p in ipairs(N[10302]) do addUnique(q.starts,p) end;end end
-do local original=Q[975];if original then local q=copy(original);q.starts=copy(original.starts);Q[975]=q;for _,p in ipairs(N[10307]) do addUnique(q.starts,p) end;end end
-do local original=Q[976];if original then local q=copy(original);q.starts=copy(original.starts);Q[976]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4484]) do addUnique(q.starts,p) end;end end
-do local original=Q[977];if original then local q=copy(original);q.starts=copy(original.starts);Q[977]=q;for _,p in ipairs(N[10305]) do addUnique(q.starts,p) end;end end
-do local original=Q[978];if original then local q=copy(original);q.starts=copy(original.starts);Q[978]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7916]) do addUnique(q.starts,p) end;end end
-do local original=Q[979];if original then local q=copy(original);q.starts=copy(original.starts);Q[979]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7916]) do addUnique(q.starts,p) end;end end
-do local original=Q[980];if original then local q=copy(original);q.starts=copy(original.starts);Q[980]=q;for _,p in ipairs(N[10302]) do addUnique(q.starts,p) end;end end
-do local original=Q[981];if original then local q=copy(original);q.starts=copy(original.starts);Q[981]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3661]) do addUnique(q.starts,p) end;end end
-do local original=Q[982];if original then local q=copy(original);q.starts=copy(original.starts);Q[982]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={97894};for _,p in ipairs(N[6301]) do addUnique(q.starts,p) end;end end
-do local original=Q[983];if original then local q=copy(original);q.starts=copy(original.starts);Q[983]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3666]) do addUnique(q.starts,p) end;end end
-do local original=Q[984];if original then local q=copy(original);q.starts=copy(original.starts);Q[984]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3693]) do addUnique(q.starts,p) end;end end
-do local original=Q[985];if original then local q=copy(original);q.starts=copy(original.starts);Q[985]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3693]) do addUnique(q.starts,p) end;end end
-do local original=Q[986];if original then local q=copy(original);q.starts=copy(original.starts);Q[986]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3693]) do addUnique(q.starts,p) end;end end
-do local original=Q[990];if original then local q=copy(original);q.starts=copy(original.starts);Q[990]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3694]) do addUnique(q.starts,p) end;end end
-do local original=Q[991];if original then local q=copy(original);q.starts=copy(original.starts);Q[991]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3691]) do addUnique(q.starts,p) end;end end
-do local original=Q[992];if original then local q=copy(original);q.starts=copy(original.starts);Q[992]=q;for _,p in ipairs(N[7724]) do addUnique(q.starts,p) end;end end
-do local original=Q[993];if original then local q=copy(original);q.starts=copy(original.starts);Q[993]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3693]) do addUnique(q.starts,p) end;end end
-do local original=Q[994];if original then local q=copy(original);q.starts=copy(original.starts);Q[994]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={995};for _,p in ipairs(N[3692]) do addUnique(q.starts,p) end;end end
-do local original=Q[995];if original then local q=copy(original);q.starts=copy(original.starts);Q[995]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={994};for _,p in ipairs(N[3692]) do addUnique(q.starts,p) end;end end
-do local original=Q[997];if original then local q=copy(original);q.starts=copy(original.starts);Q[997]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2083]) do addUnique(q.starts,p) end;end end
-do local original=Q[1000];if original then local q=copy(original);q.starts=copy(original.starts);Q[1000]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={1004,1018};for _,p in ipairs(N[10881]) do addUnique(q.starts,p) end;end end
-do local original=Q[1004];if original then local q=copy(original);q.starts=copy(original.starts);Q[1004]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={1000,1018};for _,p in ipairs(N[10879]) do addUnique(q.starts,p) end;end end
-do local original=Q[1007];if original then local q=copy(original);q.starts=copy(original.starts);Q[1007]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3846]) do addUnique(q.starts,p) end;end end
-do local original=Q[1008];if original then local q=copy(original);q.starts=copy(original.starts);Q[1008]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3845]) do addUnique(q.starts,p) end;end end
-do local original=Q[1009];if original then local q=copy(original);q.starts=copy(original.starts);Q[1009]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3846]) do addUnique(q.starts,p) end;end end
-do local original=Q[1010];if original then local q=copy(original);q.starts=copy(original.starts);Q[1010]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3847]) do addUnique(q.starts,p) end;end end
-do local original=Q[1011];if original then local q=copy(original);q.starts=copy(original.starts);Q[1011]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={4581};for _,p in ipairs(N[3848]) do addUnique(q.starts,p) end;end end
-do local original=Q[1012];if original then local q=copy(original);q.starts=copy(original.starts);Q[1012]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3848]) do addUnique(q.starts,p) end;end end
-do local original=Q[1015];if original then local q=copy(original);q.starts=copy(original.starts);Q[1015]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={1019,1047};for _,p in ipairs(N[2198]) do addUnique(q.starts,p) end;end end
-do local original=Q[1016];if original then local q=copy(original);q.starts=copy(original.starts);Q[1016]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3885]) do addUnique(q.starts,p) end;end end
-do local original=Q[1017];if original then local q=copy(original);q.starts=copy(original.starts);Q[1017]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3885]) do addUnique(q.starts,p) end;end end
-do local original=Q[1018];if original then local q=copy(original);q.starts=copy(original.starts);Q[1018]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={1000,1004};for _,p in ipairs(N[10880]) do addUnique(q.starts,p) end;end end
-do local original=Q[1019];if original then local q=copy(original);q.starts=copy(original.starts);Q[1019]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={1015,1047};for _,p in ipairs(N[10877]) do addUnique(q.starts,p) end;end end
-do local original=Q[1020];if original then local q=copy(original);q.starts=copy(original.starts);Q[1020]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3847]) do addUnique(q.starts,p) end;end end
-do local original=Q[1021];if original then local q=copy(original);q.starts=copy(original.starts);Q[1021]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3901]) do addUnique(q.starts,p) end;end end
-do local original=Q[1022];if original then local q=copy(original);q.starts=copy(original.starts);Q[1022]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3880]) do addUnique(q.starts,p) end;end end
-do local original=Q[1023];if original then local q=copy(original);q.starts=copy(original.starts);Q[1023]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3891]) do addUnique(q.starts,p) end;end end
-do local original=Q[1024];if original then local q=copy(original);q.starts=copy(original.starts);Q[1024]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3691]) do addUnique(q.starts,p) end;end end
-do local original=Q[1025];if original then local q=copy(original);q.starts=copy(original.starts);Q[1025]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3691]) do addUnique(q.starts,p) end;end end
-do local original=Q[1026];if original then local q=copy(original);q.starts=copy(original.starts);Q[1026]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3916]) do addUnique(q.starts,p) end;end end
-do local original=Q[1027];if original then local q=copy(original);q.starts=copy(original.starts);Q[1027]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3916]) do addUnique(q.starts,p) end;end end
-do local original=Q[1028];if original then local q=copy(original);q.starts=copy(original.starts);Q[1028]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3916]) do addUnique(q.starts,p) end;end end
-do local original=Q[1029];if original then local q=copy(original);q.starts=copy(original.starts);Q[1029]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3916]) do addUnique(q.starts,p) end;end end
-do local original=Q[1030];if original then local q=copy(original);q.starts=copy(original.starts);Q[1030]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3691]) do addUnique(q.starts,p) end;end end
-do local original=Q[1031];if original then local q=copy(original);q.starts=copy(original.starts);Q[1031]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3920]) do addUnique(q.starts,p) end;end end
-do local original=Q[1032];if original then local q=copy(original);q.starts=copy(original.starts);Q[1032]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3901]) do addUnique(q.starts,p) end;end end
-do local original=Q[1033];if original then local q=copy(original);q.starts=copy(original.starts);Q[1033]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3894]) do addUnique(q.starts,p) end;end end
-do local original=Q[1034];if original then local q=copy(original);q.starts=copy(original.starts);Q[1034]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3894]) do addUnique(q.starts,p) end;end end
-do local original=Q[1035];if original then local q=copy(original);q.starts=copy(original.starts);Q[1035]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3894]) do addUnique(q.starts,p) end;end end
-do local original=Q[1036];if original then local q=copy(original);q.starts=copy(original.starts);Q[1036]=q;for _,p in ipairs(N[2545]) do addUnique(q.starts,p) end;end end
-do local original=Q[1037];if original then local q=copy(original);q.starts=copy(original.starts);Q[1037]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3880]) do addUnique(q.starts,p) end;end end
-do local original=Q[1038];if original then local q=copy(original);q.starts=copy(original.starts);Q[1038]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8026]) do addUnique(q.starts,p) end;end end
-do local original=Q[1039];if original then local q=copy(original);q.starts=copy(original.starts);Q[1039]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8026]) do addUnique(q.starts,p) end;end end
-do local original=Q[1040];if original then local q=copy(original);q.starts=copy(original.starts);Q[1040]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3453]) do addUnique(q.starts,p) end;end end
-do local original=Q[1041];if original then local q=copy(original);q.starts=copy(original.starts);Q[1041]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3945]) do addUnique(q.starts,p) end;end end
-do local original=Q[1042];if original then local q=copy(original);q.starts=copy(original.starts);Q[1042]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[267]) do addUnique(q.starts,p) end;end end
-do local original=Q[1043];if original then local q=copy(original);q.starts=copy(original.starts);Q[1043]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[661]) do addUnique(q.starts,p) end;end end
-do local original=Q[1044];if original then local q=copy(original);q.starts=copy(original.starts);Q[1044]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[661]) do addUnique(q.starts,p) end;end end
-do local original=Q[1045];if original then local q=copy(original);q.starts=copy(original.starts);Q[1045]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3897]) do addUnique(q.starts,p) end;end end
-do local original=Q[1046];if original then local q=copy(original);q.starts=copy(original.starts);Q[1046]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3897]) do addUnique(q.starts,p) end;end end
-do local original=Q[1047];if original then local q=copy(original);q.starts=copy(original.starts);Q[1047]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={1015,1019};for _,p in ipairs(N[10878]) do addUnique(q.starts,p) end;end end
-do local original=Q[1052];if original then local q=copy(original);q.starts=copy(original.starts);Q[1052]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1182]) do addUnique(q.starts,p) end;end end
-do local original=Q[1054];if original then local q=copy(original);q.starts=copy(original.starts);Q[1054]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3691]) do addUnique(q.starts,p) end;end end
-do local original=Q[1056];if original then local q=copy(original);q.starts=copy(original.starts);Q[1056]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3996]) do addUnique(q.starts,p) end;end end
-do local original=Q[1057];if original then local q=copy(original);q.starts=copy(original.starts);Q[1057]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={1056};for _,p in ipairs(N[3994]) do addUnique(q.starts,p) end;end end
-do local original=Q[1058];if original then local q=copy(original);q.starts=copy(original.starts);Q[1058]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3995]) do addUnique(q.starts,p) end;end end
-do local original=Q[1059];if original then local q=copy(original);q.starts=copy(original.starts);Q[1059]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3994]) do addUnique(q.starts,p) end;end end
-do local original=Q[1060];if original then local q=copy(original);q.starts=copy(original.starts);Q[1060]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3449]) do addUnique(q.starts,p) end;end end
-do local original=Q[1061];if original then local q=copy(original);q.starts=copy(original.starts);Q[1061]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4047]) do addUnique(q.starts,p) end;end end
-do local original=Q[1062];if original then local q=copy(original);q.starts=copy(original.starts);Q[1062]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={1061};for _,p in ipairs(N[4049]) do addUnique(q.starts,p) end;end end
-do local original=Q[1063];if original then local q=copy(original);q.starts=copy(original.starts);Q[1063]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4049]) do addUnique(q.starts,p) end;end end
-do local original=Q[1064];if original then local q=copy(original);q.starts=copy(original.starts);Q[1064]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4046]) do addUnique(q.starts,p) end;end end
-do local original=Q[1065];if original then local q=copy(original);q.starts=copy(original.starts);Q[1065]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3419]) do addUnique(q.starts,p) end;end end
-do local original=Q[1066];if original then local q=copy(original);q.starts=copy(original.starts);Q[1066]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2216]) do addUnique(q.starts,p) end;end end
-do local original=Q[1067];if original then local q=copy(original);q.starts=copy(original.starts);Q[1067]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2216]) do addUnique(q.starts,p) end;end end
-do local original=Q[1068];if original then local q=copy(original);q.starts=copy(original.starts);Q[1068]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4049]) do addUnique(q.starts,p) end;end end
-do local original=Q[1069];if original then local q=copy(original);q.starts=copy(original.starts);Q[1069]=q;for _,p in ipairs(N[3446]) do addUnique(q.starts,p) end;end end
-do local original=Q[1070];if original then local q=copy(original);q.starts=copy(original.starts);Q[1070]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4079]) do addUnique(q.starts,p) end;end end
-do local original=Q[1071];if original then local q=copy(original);q.starts=copy(original.starts);Q[1071]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4077]) do addUnique(q.starts,p) end;end end
-do local original=Q[1072];if original then local q=copy(original);q.starts=copy(original.starts);Q[1072]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4077]) do addUnique(q.starts,p) end;end end
-do local original=Q[1073];if original then local q=copy(original);q.starts=copy(original.starts);Q[1073]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4081]) do addUnique(q.starts,p) end;end end
-do local original=Q[1074];if original then local q=copy(original);q.starts=copy(original.starts);Q[1074]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4081]) do addUnique(q.starts,p) end;end end
-do local original=Q[1075];if original then local q=copy(original);q.starts=copy(original.starts);Q[1075]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4077]) do addUnique(q.starts,p) end;end end
-do local original=Q[1076];if original then local q=copy(original);q.starts=copy(original.starts);Q[1076]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4078]) do addUnique(q.starts,p) end;end end
-do local original=Q[1077];if original then local q=copy(original);q.starts=copy(original.starts);Q[1077]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4078]) do addUnique(q.starts,p) end;end end
-do local original=Q[1078];if original then local q=copy(original);q.starts=copy(original.starts);Q[1078]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4078]) do addUnique(q.starts,p) end;end end
-do local original=Q[1079];if original then local q=copy(original);q.starts=copy(original.starts);Q[1079]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4077]) do addUnique(q.starts,p) end;end end
-do local original=Q[1080];if original then local q=copy(original);q.starts=copy(original.starts);Q[1080]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4077]) do addUnique(q.starts,p) end;end end
-do local original=Q[1081];if original then local q=copy(original);q.starts=copy(original.starts);Q[1081]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4079]) do addUnique(q.starts,p) end;end end
-do local original=Q[1082];if original then local q=copy(original);q.starts=copy(original.starts);Q[1082]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4080]) do addUnique(q.starts,p) end;end end
-do local original=Q[1083];if original then local q=copy(original);q.starts=copy(original.starts);Q[1083]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4080]) do addUnique(q.starts,p) end;end end
-do local original=Q[1084];if original then local q=copy(original);q.starts=copy(original.starts);Q[1084]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4080]) do addUnique(q.starts,p) end;end end
-do local original=Q[1085];if original then local q=copy(original);q.starts=copy(original.starts);Q[1085]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={1070};for _,p in ipairs(N[4080]) do addUnique(q.starts,p) end;end end
-do local original=Q[1086];if original then local q=copy(original);q.starts=copy(original.starts);Q[1086]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3419]) do addUnique(q.starts,p) end;end end
-do local original=Q[1087];if original then local q=copy(original);q.starts=copy(original.starts);Q[1087]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4198]) do addUnique(q.starts,p) end;end end
-do local original=Q[1088];if original then local q=copy(original);q.starts=copy(original.starts);Q[1088]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4198]) do addUnique(q.starts,p) end;end end
-do local original=Q[1090];if original then local q=copy(original);q.starts=copy(original.starts);Q[1090]=q;for _,p in ipairs(N[4276]) do addUnique(q.starts,p) end;end end
-do local original=Q[1091];if original then local q=copy(original);q.starts=copy(original.starts);Q[1091]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4077]) do addUnique(q.starts,p) end;end end
-do local original=Q[1092];if original then local q=copy(original);q.starts=copy(original.starts);Q[1092]=q;for _,p in ipairs(N[4276]) do addUnique(q.starts,p) end;end end
-do local original=Q[1093];if original then local q=copy(original);q.starts=copy(original.starts);Q[1093]=q;q.preQuestSingle={1483};for _,p in ipairs(N[4201]) do addUnique(q.starts,p) end;end end
-do local original=Q[1094];if original then local q=copy(original);q.starts=copy(original.starts);Q[1094]=q;for _,p in ipairs(N[4201]) do addUnique(q.starts,p) end;end end
-do local original=Q[1095];if original then local q=copy(original);q.starts=copy(original.starts);Q[1095]=q;for _,p in ipairs(N[3442]) do addUnique(q.starts,p) end;end end
-do local original=Q[1096];if original then local q=copy(original);q.starts=copy(original.starts);Q[1096]=q;for _,p in ipairs(N[4201]) do addUnique(q.starts,p) end;end end
-do local original=Q[1097];if original then local q=copy(original);q.starts=copy(original.starts);Q[1097]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[514]) do addUnique(q.starts,p) end;end end
-do local original=Q[1103];if original then local q=copy(original);q.starts=copy(original.starts);Q[1103]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[7007]) do addUnique(q.starts,p) end;end end
-do local original=Q[1104];if original then local q=copy(original);q.starts=copy(original.starts);Q[1104]=q;for _,p in ipairs(N[4454]) do addUnique(q.starts,p) end;end end
-do local original=Q[1105];if original then local q=copy(original);q.starts=copy(original.starts);Q[1105]=q;for _,p in ipairs(N[4453]) do addUnique(q.starts,p) end;end end
-do local original=Q[1106];if original then local q=copy(original);q.starts=copy(original.starts);Q[1106]=q;q.preQuestGroup={1104,1105};for _,p in ipairs(N[4454]) do addUnique(q.starts,p) end;end end
-do local original=Q[1107];if original then local q=copy(original);q.starts=copy(original.starts);Q[1107]=q;for _,p in ipairs(N[4453]) do addUnique(q.starts,p) end;end end
-do local original=Q[1108];if original then local q=copy(original);q.starts=copy(original.starts);Q[1108]=q;for _,p in ipairs(N[4618]) do addUnique(q.starts,p) end;end end
-do local original=Q[1110];if original then local q=copy(original);q.starts=copy(original.starts);Q[1110]=q;for _,p in ipairs(N[4452]) do addUnique(q.starts,p) end;end end
-do local original=Q[1111];if original then local q=copy(original);q.starts=copy(original.starts);Q[1111]=q;for _,p in ipairs(N[4452]) do addUnique(q.starts,p) end;end end
-do local original=Q[1112];if original then local q=copy(original);q.starts=copy(original.starts);Q[1112]=q;for _,p in ipairs(N[3453]) do addUnique(q.starts,p) end;end end
-do local original=Q[1114];if original then local q=copy(original);q.starts=copy(original.starts);Q[1114]=q;for _,p in ipairs(N[4452]) do addUnique(q.starts,p) end;end end
-do local original=Q[1115];if original then local q=copy(original);q.starts=copy(original.starts);Q[1115]=q;for _,p in ipairs(N[4452]) do addUnique(q.starts,p) end;end end
-do local original=Q[1116];if original then local q=copy(original);q.starts=copy(original.starts);Q[1116]=q;for _,p in ipairs(N[773]) do addUnique(q.starts,p) end;end end
-do local original=Q[1117];if original then local q=copy(original);q.starts=copy(original.starts);Q[1117]=q;for _,p in ipairs(N[773]) do addUnique(q.starts,p) end;end end
-do local original=Q[1118];if original then local q=copy(original);q.starts=copy(original.starts);Q[1118]=q;for _,p in ipairs(N[4452]) do addUnique(q.starts,p) end;end end
-do local original=Q[1119];if original then local q=copy(original);q.starts=copy(original.starts);Q[1119]=q;for _,p in ipairs(N[2498]) do addUnique(q.starts,p) end;end end
-do local original=Q[1120];if original then local q=copy(original);q.starts=copy(original.starts);Q[1120]=q;for _,p in ipairs(N[4452]) do addUnique(q.starts,p) end;end end
-do local original=Q[1121];if original then local q=copy(original);q.starts=copy(original.starts);Q[1121]=q;for _,p in ipairs(N[4452]) do addUnique(q.starts,p) end;end end
-do local original=Q[1122];if original then local q=copy(original);q.starts=copy(original.starts);Q[1122]=q;q.preQuestGroup={1120,1121};for _,p in ipairs(N[4452]) do addUnique(q.starts,p) end;end end
-do local original=Q[1123];if original then local q=copy(original);q.starts=copy(original.starts);Q[1123]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestGroup={1000,1004,1018};for _,p in ipairs(N[5769]) do addUnique(q.starts,p) end;end end
-do local original=Q[1124];if original then local q=copy(original);q.starts=copy(original.starts);Q[1124]=q;q.preQuestGroup={1123,6762};for _,p in ipairs(N[11801]) do addUnique(q.starts,p) end;end end
-do local original=Q[1125];if original then local q=copy(original);q.starts=copy(original.starts);Q[1125]=q;for _,p in ipairs(N[13220]) do addUnique(q.starts,p) end;end end
-do local original=Q[1126];if original then local q=copy(original);q.starts=copy(original.starts);Q[1126]=q;for _,p in ipairs(N[13220]) do addUnique(q.starts,p) end;end end
-do local original=Q[1130];if original then local q=copy(original);q.starts=copy(original.starts);Q[1130]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3387]) do addUnique(q.starts,p) end;end end
-do local original=Q[1131];if original then local q=copy(original);q.starts=copy(original.starts);Q[1131]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3441]) do addUnique(q.starts,p) end;end end
-do local original=Q[1132];if original then local q=copy(original);q.starts=copy(original.starts);Q[1132]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4455]) do addUnique(q.starts,p) end;end end
-do local original=Q[1133];if original then local q=copy(original);q.starts=copy(original.starts);Q[1133]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4456]) do addUnique(q.starts,p) end;end end
-do local original=Q[1134];if original then local q=copy(original);q.starts=copy(original.starts);Q[1134]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3845]) do addUnique(q.starts,p) end;end end
-do local original=Q[1135];if original then local q=copy(original);q.starts=copy(original.starts);Q[1135]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4456]) do addUnique(q.starts,p) end;end end
-do local original=Q[1136];if original then local q=copy(original);q.starts=copy(original.starts);Q[1136]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3441]) do addUnique(q.starts,p) end;end end
-do local original=Q[1137];if original then local q=copy(original);q.starts=copy(original.starts);Q[1137]=q;for _,p in ipairs(N[4618]) do addUnique(q.starts,p) end;end end
-do local original=Q[1138];if original then local q=copy(original);q.starts=copy(original.starts);Q[1138]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10216]) do addUnique(q.starts,p) end;end end
-do local original=Q[1140];if original then local q=copy(original);q.starts=copy(original.starts);Q[1140]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3663]) do addUnique(q.starts,p) end;end end
-do local original=Q[1141];if original then local q=copy(original);q.starts=copy(original.starts);Q[1141]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10216]) do addUnique(q.starts,p) end;end end
-do local original=Q[1143];if original then local q=copy(original);q.starts=copy(original.starts);Q[1143]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3661]) do addUnique(q.starts,p) end;end end
-do local original=Q[1145];if original then local q=copy(original);q.starts=copy(original.starts);Q[1145]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3428]) do addUnique(q.starts,p) end;end end
-do local original=Q[1146];if original then local q=copy(original);q.starts=copy(original.starts);Q[1146]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4485]) do addUnique(q.starts,p) end;end end
-do local original=Q[1147];if original then local q=copy(original);q.starts=copy(original.starts);Q[1147]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4483]) do addUnique(q.starts,p) end;end end
-do local original=Q[1149];if original then local q=copy(original);q.starts=copy(original.starts);Q[1149]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2986]) do addUnique(q.starts,p) end;end end
-do local original=Q[1150];if original then local q=copy(original);q.starts=copy(original.starts);Q[1150]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2986]) do addUnique(q.starts,p) end;end end
-do local original=Q[1151];if original then local q=copy(original);q.starts=copy(original.starts);Q[1151]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2986]) do addUnique(q.starts,p) end;end end
-do local original=Q[1152];if original then local q=copy(original);q.starts=copy(original.starts);Q[1152]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2986]) do addUnique(q.starts,p) end;end end
-do local original=Q[1153];if original then local q=copy(original);q.starts=copy(original.starts);Q[1153]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3433]) do addUnique(q.starts,p) end;end end
-do local original=Q[1154];if original then local q=copy(original);q.starts=copy(original.starts);Q[1154]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4489]) do addUnique(q.starts,p) end;end end
-do local original=Q[1159];if original then local q=copy(original);q.starts=copy(original.starts);Q[1159]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4489]) do addUnique(q.starts,p) end;end end
-do local original=Q[1164];if original then local q=copy(original);q.starts=copy(original.starts);Q[1164]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4486]) do addUnique(q.starts,p) end;end end
-do local original=Q[1166];if original then local q=copy(original);q.starts=copy(original.starts);Q[1166]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4500]) do addUnique(q.starts,p) end;end end
-do local original=Q[1167];if original then local q=copy(original);q.starts=copy(original.starts);Q[1167]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3663]) do addUnique(q.starts,p) end;end end
-do local original=Q[1168];if original then local q=copy(original);q.starts=copy(original.starts);Q[1168]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4502]) do addUnique(q.starts,p) end;end end
-do local original=Q[1169];if original then local q=copy(original);q.starts=copy(original.starts);Q[1169]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4501]) do addUnique(q.starts,p) end;end end
-do local original=Q[1170];if original then local q=copy(original);q.starts=copy(original.starts);Q[1170]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4501]) do addUnique(q.starts,p) end;end end
-do local original=Q[1171];if original then local q=copy(original);q.starts=copy(original.starts);Q[1171]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4500]) do addUnique(q.starts,p) end;end end
-do local original=Q[1172];if original then local q=copy(original);q.starts=copy(original.starts);Q[1172]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4501]) do addUnique(q.starts,p) end;end end
-do local original=Q[1173];if original then local q=copy(original);q.starts=copy(original.starts);Q[1173]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4500]) do addUnique(q.starts,p) end;end end
-do local original=Q[1175];if original then local q=copy(original);q.starts=copy(original.starts);Q[1175]=q;for _,p in ipairs(N[4629]) do addUnique(q.starts,p) end;end end
-do local original=Q[1176];if original then local q=copy(original);q.starts=copy(original.starts);Q[1176]=q;for _,p in ipairs(N[4630]) do addUnique(q.starts,p) end;end end
-do local original=Q[1177];if original then local q=copy(original);q.starts=copy(original.starts);Q[1177]=q;for _,p in ipairs(N[4503]) do addUnique(q.starts,p) end;end end
-do local original=Q[1178];if original then local q=copy(original);q.starts=copy(original.starts);Q[1178]=q;for _,p in ipairs(N[4630]) do addUnique(q.starts,p) end;end end
-do local original=Q[1179];if original then local q=copy(original);q.starts=copy(original.starts);Q[1179]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2092]) do addUnique(q.starts,p) end;end end
-do local original=Q[1180];if original then local q=copy(original);q.starts=copy(original.starts);Q[1180]=q;for _,p in ipairs(N[3391]) do addUnique(q.starts,p) end;end end
-do local original=Q[1181];if original then local q=copy(original);q.starts=copy(original.starts);Q[1181]=q;for _,p in ipairs(N[4631]) do addUnique(q.starts,p) end;end end
-do local original=Q[1182];if original then local q=copy(original);q.starts=copy(original.starts);Q[1182]=q;for _,p in ipairs(N[2496]) do addUnique(q.starts,p) end;end end
-do local original=Q[1183];if original then local q=copy(original);q.starts=copy(original.starts);Q[1183]=q;for _,p in ipairs(N[2496]) do addUnique(q.starts,p) end;end end
-do local original=Q[1184];if original then local q=copy(original);q.starts=copy(original.starts);Q[1184]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3428]) do addUnique(q.starts,p) end;end end
-do local original=Q[1185];if original then local q=copy(original);q.starts=copy(original.starts);Q[1185]=q;for _,p in ipairs(N[11939]) do addUnique(q.starts,p) end;end end
-do local original=Q[1186];if original then local q=copy(original);q.starts=copy(original.starts);Q[1186]=q;for _,p in ipairs(N[4630]) do addUnique(q.starts,p) end;end end
-do local original=Q[1187];if original then local q=copy(original);q.starts=copy(original.starts);Q[1187]=q;for _,p in ipairs(N[4706]) do addUnique(q.starts,p) end;end end
-do local original=Q[1188];if original then local q=copy(original);q.starts=copy(original.starts);Q[1188]=q;for _,p in ipairs(N[4706]) do addUnique(q.starts,p) end;end end
-do local original=Q[1189];if original then local q=copy(original);q.starts=copy(original.starts);Q[1189]=q;for _,p in ipairs(N[4708]) do addUnique(q.starts,p) end;end end
-do local original=Q[1190];if original then local q=copy(original);q.starts=copy(original.starts);Q[1190]=q;for _,p in ipairs(N[4630]) do addUnique(q.starts,p) end;end end
-do local original=Q[1191];if original then local q=copy(original);q.starts=copy(original.starts);Q[1191]=q;q.exclusiveTo={1190};for _,p in ipairs(N[4709]) do addUnique(q.starts,p) end;end end
-do local original=Q[1192];if original then local q=copy(original);q.starts=copy(original.starts);Q[1192]=q;for _,p in ipairs(N[4630]) do addUnique(q.starts,p) end;end end
-do local original=Q[1195];if original then local q=copy(original);q.starts=copy(original.starts);Q[1195]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4721]) do addUnique(q.starts,p) end;end end
-do local original=Q[1196];if original then local q=copy(original);q.starts=copy(original.starts);Q[1196]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4721]) do addUnique(q.starts,p) end;end end
-do local original=Q[1197];if original then local q=copy(original);q.starts=copy(original.starts);Q[1197]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4722]) do addUnique(q.starts,p) end;end end
-do local original=Q[1201];if original then local q=copy(original);q.starts=copy(original.starts);Q[1201]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4791]) do addUnique(q.starts,p) end;end end
-do local original=Q[1202];if original then local q=copy(original);q.starts=copy(original.starts);Q[1202]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4791]) do addUnique(q.starts,p) end;end end
-do local original=Q[1203];if original then local q=copy(original);q.starts=copy(original.starts);Q[1203]=q;for _,p in ipairs(N[4792]) do addUnique(q.starts,p) end;end end
-do local original=Q[1204];if original then local q=copy(original);q.starts=copy(original.starts);Q[1204]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={1260};for _,p in ipairs(N[4794]) do addUnique(q.starts,p) end;end end
-do local original=Q[1205];if original then local q=copy(original);q.starts=copy(original.starts);Q[1205]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3441]) do addUnique(q.starts,p) end;end end
-do local original=Q[1206];if original then local q=copy(original);q.starts=copy(original.starts);Q[1206]=q;for _,p in ipairs(N[4792]) do addUnique(q.starts,p) end;end end
-do local original=Q[1218];if original then local q=copy(original);q.starts=copy(original.starts);Q[1218]=q;for _,p in ipairs(N[4792]) do addUnique(q.starts,p) end;end end
-do local original=Q[1220];if original then local q=copy(original);q.starts=copy(original.starts);Q[1220]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4947]) do addUnique(q.starts,p) end;end end
-do local original=Q[1240];if original then local q=copy(original);q.starts=copy(original.starts);Q[1240]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4791]) do addUnique(q.starts,p) end;end end
-do local original=Q[1241];if original then local q=copy(original);q.starts=copy(original.starts);Q[1241]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4960]) do addUnique(q.starts,p) end;end end
-do local original=Q[1242];if original then local q=copy(original);q.starts=copy(original.starts);Q[1242]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4959]) do addUnique(q.starts,p) end;end end
-do local original=Q[1243];if original then local q=copy(original);q.starts=copy(original.starts);Q[1243]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[482]) do addUnique(q.starts,p) end;end end
-do local original=Q[1244];if original then local q=copy(original);q.starts=copy(original.starts);Q[1244]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[840]) do addUnique(q.starts,p) end;end end
-do local original=Q[1245];if original then local q=copy(original);q.starts=copy(original.starts);Q[1245]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[840]) do addUnique(q.starts,p) end;end end
-do local original=Q[1246];if original then local q=copy(original);q.starts=copy(original.starts);Q[1246]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[482]) do addUnique(q.starts,p) end;end end
-do local original=Q[1247];if original then local q=copy(original);q.starts=copy(original.starts);Q[1247]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4961]) do addUnique(q.starts,p) end;end end
-do local original=Q[1248];if original then local q=copy(original);q.starts=copy(original.starts);Q[1248]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[482]) do addUnique(q.starts,p) end;end end
-do local original=Q[1249];if original then local q=copy(original);q.starts=copy(original.starts);Q[1249]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4963]) do addUnique(q.starts,p) end;end end
-do local original=Q[1250];if original then local q=copy(original);q.starts=copy(original.starts);Q[1250]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4962]) do addUnique(q.starts,p) end;end end
-do local original=Q[1258];if original then local q=copy(original);q.starts=copy(original.starts);Q[1258]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4794]) do addUnique(q.starts,p) end;end end
-do local original=Q[1259];if original then local q=copy(original);q.starts=copy(original.starts);Q[1259]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4944]) do addUnique(q.starts,p) end;end end
-do local original=Q[1260];if original then local q=copy(original);q.starts=copy(original.starts);Q[1260]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1141]) do addUnique(q.starts,p) end;end end
-do local original=Q[1262];if original then local q=copy(original);q.starts=copy(original.starts);Q[1262]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4791]) do addUnique(q.starts,p) end;end end
-do local original=Q[1264];if original then local q=copy(original);q.starts=copy(original.starts);Q[1264]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4963]) do addUnique(q.starts,p) end;end end
-do local original=Q[1265];if original then local q=copy(original);q.starts=copy(original.starts);Q[1265]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4964]) do addUnique(q.starts,p) end;end end
-do local original=Q[1266];if original then local q=copy(original);q.starts=copy(original.starts);Q[1266]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4967]) do addUnique(q.starts,p) end;end end
-do local original=Q[1271];if original then local q=copy(original);q.starts=copy(original.starts);Q[1271]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1141]) do addUnique(q.starts,p) end;end end
-do local original=Q[1273];if original then local q=copy(original);q.starts=copy(original.starts);Q[1273]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4983]) do addUnique(q.starts,p) end;end end
-do local original=Q[1274];if original then local q=copy(original);q.starts=copy(original.starts);Q[1274]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4982]) do addUnique(q.starts,p) end;end end
-do local original=Q[1276];if original then local q=copy(original);q.starts=copy(original.starts);Q[1276]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4926]) do addUnique(q.starts,p) end;end end
-do local original=Q[1282];if original then local q=copy(original);q.starts=copy(original.starts);Q[1282]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={1302};for _,p in ipairs(N[4921]) do addUnique(q.starts,p) end;end end
-do local original=Q[1285];if original then local q=copy(original);q.starts=copy(original.starts);Q[1285]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4948]) do addUnique(q.starts,p) end;end end
-do local original=Q[1286];if original then local q=copy(original);q.starts=copy(original.starts);Q[1286]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4944]) do addUnique(q.starts,p) end;end end
-do local original=Q[1287];if original then local q=copy(original);q.starts=copy(original.starts);Q[1287]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5089]) do addUnique(q.starts,p) end;end end
-do local original=Q[1301];if original then local q=copy(original);q.starts=copy(original.starts);Q[1301]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5081]) do addUnique(q.starts,p) end;end end
-do local original=Q[1302];if original then local q=copy(original);q.starts=copy(original.starts);Q[1302]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={1282};q.preQuestSingle={1301};for _,p in ipairs(N[5082]) do addUnique(q.starts,p) end;end end
-do local original=Q[1319];if original then local q=copy(original);q.starts=copy(original.starts);Q[1319]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4944]) do addUnique(q.starts,p) end;end end
-do local original=Q[1320];if original then local q=copy(original);q.starts=copy(original.starts);Q[1320]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4941]) do addUnique(q.starts,p) end;end end
-do local original=Q[1321];if original then local q=copy(original);q.starts=copy(original.starts);Q[1321]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4926]) do addUnique(q.starts,p) end;end end
-do local original=Q[1322];if original then local q=copy(original);q.starts=copy(original.starts);Q[1322]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5087]) do addUnique(q.starts,p) end;end end
-do local original=Q[1323];if original then local q=copy(original);q.starts=copy(original.starts);Q[1323]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5087]) do addUnique(q.starts,p) end;end end
-do local original=Q[1324];if original then local q=copy(original);q.starts=copy(original.starts);Q[1324]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4966]) do addUnique(q.starts,p) end;end end
-do local original=Q[1338];if original then local q=copy(original);q.starts=copy(original.starts);Q[1338]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={1339};for _,p in ipairs(N[1343]) do addUnique(q.starts,p) end;end end
-do local original=Q[1339];if original then local q=copy(original);q.starts=copy(original.starts);Q[1339]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1340]) do addUnique(q.starts,p) end;end end
-do local original=Q[1358];if original then local q=copy(original);q.starts=copy(original.starts);Q[1358]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5204]) do addUnique(q.starts,p) end;end end
-do local original=Q[1359];if original then local q=copy(original);q.starts=copy(original.starts);Q[1359]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1937]) do addUnique(q.starts,p) end;end end
-do local original=Q[1361];if original then local q=copy(original);q.starts=copy(original.starts);Q[1361]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2229]) do addUnique(q.starts,p) end;end end
-do local original=Q[1362];if original then local q=copy(original);q.starts=copy(original.starts);Q[1362]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={1361};for _,p in ipairs(N[3389]) do addUnique(q.starts,p) end;end end
-do local original=Q[1363];if original then local q=copy(original);q.starts=copy(original.starts);Q[1363]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[338]) do addUnique(q.starts,p) end;end end
-do local original=Q[1364];if original then local q=copy(original);q.starts=copy(original.starts);Q[1364]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={1363};for _,p in ipairs(N[5386]) do addUnique(q.starts,p) end;end end
-do local original=Q[1365];if original then local q=copy(original);q.starts=copy(original.starts);Q[1365]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5395]) do addUnique(q.starts,p) end;end end
-do local original=Q[1366];if original then local q=copy(original);q.starts=copy(original.starts);Q[1366]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5395]) do addUnique(q.starts,p) end;end end
-do local original=Q[1367];if original then local q=copy(original);q.starts=copy(original.starts);Q[1367]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5412]) do addUnique(q.starts,p) end;end end
-do local original=Q[1368];if original then local q=copy(original);q.starts=copy(original.starts);Q[1368]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5412]) do addUnique(q.starts,p) end;end end
-do local original=Q[1369];if original then local q=copy(original);q.starts=copy(original.starts);Q[1369]=q;q.preQuestGroup={1367,1386};for _,p in ipairs(N[5398]) do addUnique(q.starts,p) end;end end
-do local original=Q[1370];if original then local q=copy(original);q.starts=copy(original.starts);Q[1370]=q;q.preQuestSingle={1384};for _,p in ipairs(N[5397]) do addUnique(q.starts,p) end;end end
-do local original=Q[1371];if original then local q=copy(original);q.starts=copy(original.starts);Q[1371]=q;for _,p in ipairs(N[5398]) do addUnique(q.starts,p) end;end end
-do local original=Q[1372];if original then local q=copy(original);q.starts=copy(original.starts);Q[1372]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5418]) do addUnique(q.starts,p) end;end end
-do local original=Q[1373];if original then local q=copy(original);q.starts=copy(original.starts);Q[1373]=q;for _,p in ipairs(N[5397]) do addUnique(q.starts,p) end;end end
-do local original=Q[1382];if original then local q=copy(original);q.starts=copy(original.starts);Q[1382]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5396]) do addUnique(q.starts,p) end;end end
-do local original=Q[1383];if original then local q=copy(original);q.starts=copy(original.starts);Q[1383]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5414]) do addUnique(q.starts,p) end;end end
-do local original=Q[1384];if original then local q=copy(original);q.starts=copy(original.starts);Q[1384]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5397]) do addUnique(q.starts,p) end;end end
-do local original=Q[1385];if original then local q=copy(original);q.starts=copy(original.starts);Q[1385]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5396]) do addUnique(q.starts,p) end;end end
-do local original=Q[1386];if original then local q=copy(original);q.starts=copy(original.starts);Q[1386]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5398]) do addUnique(q.starts,p) end;end end
-do local original=Q[1387];if original then local q=copy(original);q.starts=copy(original.starts);Q[1387]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5752]) do addUnique(q.starts,p) end;end end
-do local original=Q[1388];if original then local q=copy(original);q.starts=copy(original.starts);Q[1388]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5414]) do addUnique(q.starts,p) end;end end
-do local original=Q[1389];if original then local q=copy(original);q.starts=copy(original.starts);Q[1389]=q;for _,p in ipairs(N[1776]) do addUnique(q.starts,p) end;end end
-do local original=Q[1391];if original then local q=copy(original);q.starts=copy(original.starts);Q[1391]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5418]) do addUnique(q.starts,p) end;end end
-do local original=Q[1394];if original then local q=copy(original);q.starts=copy(original.starts);Q[1394]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4488]) do addUnique(q.starts,p) end;end end
-do local original=Q[1395];if original then local q=copy(original);q.starts=copy(original.starts);Q[1395]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={1477};for _,p in ipairs(N[5464]) do addUnique(q.starts,p) end;end end
-do local original=Q[1396];if original then local q=copy(original);q.starts=copy(original.starts);Q[1396]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5476]) do addUnique(q.starts,p) end;end end
-do local original=Q[1398];if original then local q=copy(original);q.starts=copy(original.starts);Q[1398]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5476]) do addUnique(q.starts,p) end;end end
-do local original=Q[1418];if original then local q=copy(original);q.starts=copy(original.starts);Q[1418]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1442]) do addUnique(q.starts,p) end;end end
-do local original=Q[1419];if original then local q=copy(original);q.starts=copy(original.starts);Q[1419]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5394]) do addUnique(q.starts,p) end;end end
-do local original=Q[1420];if original then local q=copy(original);q.starts=copy(original.starts);Q[1420]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={1418};for _,p in ipairs(N[5394]) do addUnique(q.starts,p) end;end end
-do local original=Q[1421];if original then local q=copy(original);q.starts=copy(original.starts);Q[1421]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5476]) do addUnique(q.starts,p) end;end end
-do local original=Q[1422];if original then local q=copy(original);q.starts=copy(original.starts);Q[1422]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5592]) do addUnique(q.starts,p) end;end end
-do local original=Q[1424];if original then local q=copy(original);q.starts=copy(original.starts);Q[1424]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1443]) do addUnique(q.starts,p) end;end end
-do local original=Q[1425];if original then local q=copy(original);q.starts=copy(original.starts);Q[1425]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5476]) do addUnique(q.starts,p) end;end end
-do local original=Q[1426];if original then local q=copy(original);q.starts=copy(original.starts);Q[1426]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5593]) do addUnique(q.starts,p) end;end end
-do local original=Q[1427];if original then local q=copy(original);q.starts=copy(original.starts);Q[1427]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5593]) do addUnique(q.starts,p) end;end end
-do local original=Q[1428];if original then local q=copy(original);q.starts=copy(original.starts);Q[1428]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5593]) do addUnique(q.starts,p) end;end end
-do local original=Q[1429];if original then local q=copy(original);q.starts=copy(original.starts);Q[1429]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1443]) do addUnique(q.starts,p) end;end end
-do local original=Q[1430];if original then local q=copy(original);q.starts=copy(original.starts);Q[1430]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5591]) do addUnique(q.starts,p) end;end end
-do local original=Q[1431];if original then local q=copy(original);q.starts=copy(original.starts);Q[1431]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5639]) do addUnique(q.starts,p) end;end end
-do local original=Q[1432];if original then local q=copy(original);q.starts=copy(original.starts);Q[1432]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5640]) do addUnique(q.starts,p) end;end end
-do local original=Q[1433];if original then local q=copy(original);q.starts=copy(original.starts);Q[1433]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5641]) do addUnique(q.starts,p) end;end end
-do local original=Q[1434];if original then local q=copy(original);q.starts=copy(original.starts);Q[1434]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={1432};for _,p in ipairs(N[5641]) do addUnique(q.starts,p) end;end end
-do local original=Q[1435];if original then local q=copy(original);q.starts=copy(original.starts);Q[1435]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4498]) do addUnique(q.starts,p) end;end end
-do local original=Q[1436];if original then local q=copy(original);q.starts=copy(original.starts);Q[1436]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5641]) do addUnique(q.starts,p) end;end end
-do local original=Q[1437];if original then local q=copy(original);q.starts=copy(original.starts);Q[1437]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5642]) do addUnique(q.starts,p) end;end end
-do local original=Q[1438];if original then local q=copy(original);q.starts=copy(original.starts);Q[1438]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5642]) do addUnique(q.starts,p) end;end end
-do local original=Q[1439];if original then local q=copy(original);q.starts=copy(original.starts);Q[1439]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5644]) do addUnique(q.starts,p) end;end end
-do local original=Q[1440];if original then local q=copy(original);q.starts=copy(original.starts);Q[1440]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5644]) do addUnique(q.starts,p) end;end end
-do local original=Q[1442];if original then local q=copy(original);q.starts=copy(original.starts);Q[1442]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.preQuestSingle={1653};for _,p in ipairs(N[3649]) do addUnique(q.starts,p) end;end end
-do local original=Q[1444];if original then local q=copy(original);q.starts=copy(original.starts);Q[1444]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5598]) do addUnique(q.starts,p) end;end end
-do local original=Q[1447];if original then local q=copy(original);q.starts=copy(original.starts);Q[1447]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4961]) do addUnique(q.starts,p) end;end end
-do local original=Q[1448];if original then local q=copy(original);q.starts=copy(original.starts);Q[1448]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5384]) do addUnique(q.starts,p) end;end end
-do local original=Q[1449];if original then local q=copy(original);q.starts=copy(original.starts);Q[1449]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5384]) do addUnique(q.starts,p) end;end end
-do local original=Q[1450];if original then local q=copy(original);q.starts=copy(original.starts);Q[1450]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5635]) do addUnique(q.starts,p) end;end end
-do local original=Q[1451];if original then local q=copy(original);q.starts=copy(original.starts);Q[1451]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5636]) do addUnique(q.starts,p) end;end end
-do local original=Q[1452];if original then local q=copy(original);q.starts=copy(original.starts);Q[1452]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5634]) do addUnique(q.starts,p) end;end end
-do local original=Q[1453];if original then local q=copy(original);q.starts=copy(original.starts);Q[1453]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5637]) do addUnique(q.starts,p) end;end end
-do local original=Q[1454];if original then local q=copy(original);q.starts=copy(original.starts);Q[1454]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5638]) do addUnique(q.starts,p) end;end end
-do local original=Q[1456];if original then local q=copy(original);q.starts=copy(original.starts);Q[1456]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5638]) do addUnique(q.starts,p) end;end end
-do local original=Q[1457];if original then local q=copy(original);q.starts=copy(original.starts);Q[1457]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5638]) do addUnique(q.starts,p) end;end end
-do local original=Q[1458];if original then local q=copy(original);q.starts=copy(original.starts);Q[1458]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5638]) do addUnique(q.starts,p) end;end end
-do local original=Q[1459];if original then local q=copy(original);q.starts=copy(original.starts);Q[1459]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5638]) do addUnique(q.starts,p) end;end end
-do local original=Q[1462];if original then local q=copy(original);q.starts=copy(original.starts);Q[1462]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.exclusiveTo={1463};q.preQuestSingle={1519};for _,p in ipairs(N[5888]) do addUnique(q.starts,p) end;end end
-do local original=Q[1463];if original then local q=copy(original);q.starts=copy(original.starts);Q[1463]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.preQuestSingle={1516};for _,p in ipairs(N[5887]) do addUnique(q.starts,p) end;end end
-do local original=Q[1464];if original then local q=copy(original);q.starts=copy(original.starts);Q[1464]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.preQuestSingle={1525};for _,p in ipairs(N[5900]) do addUnique(q.starts,p) end;end end
-do local original=Q[1466];if original then local q=copy(original);q.starts=copy(original.starts);Q[1466]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5638]) do addUnique(q.starts,p) end;end end
-do local original=Q[1467];if original then local q=copy(original);q.starts=copy(original.starts);Q[1467]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5638]) do addUnique(q.starts,p) end;end end
-do local original=Q[1469];if original then local q=copy(original);q.starts=copy(original.starts);Q[1469]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5634]) do addUnique(q.starts,p) end;end end
-do local original=Q[1470];if original then local q=copy(original);q.starts=copy(original.starts);Q[1470]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=256;for _,p in ipairs(N[5667]) do addUnique(q.starts,p) end;end end
-do local original=Q[1471];if original then local q=copy(original);q.starts=copy(original.starts);Q[1471]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;q.exclusiveTo={1504};for _,p in ipairs(N[5675]) do addUnique(q.starts,p) end;end end
-do local original=Q[1472];if original then local q=copy(original);q.starts=copy(original.starts);Q[1472]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;q.exclusiveTo={1507};for _,p in ipairs(N[5675]) do addUnique(q.starts,p) end;end end
-do local original=Q[1473];if original then local q=copy(original);q.starts=copy(original.starts);Q[1473]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;q.exclusiveTo={1501};q.preQuestSingle={1478};for _,p in ipairs(N[5675]) do addUnique(q.starts,p) end;end end
-do local original=Q[1474];if original then local q=copy(original);q.starts=copy(original.starts);Q[1474]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;q.exclusiveTo={1513};for _,p in ipairs(N[5675]) do addUnique(q.starts,p) end;end end
-do local original=Q[1476];if original then local q=copy(original);q.starts=copy(original.starts);Q[1476]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;for _,p in ipairs(N[5693]) do addUnique(q.starts,p) end;end end
-do local original=Q[1477];if original then local q=copy(original);q.starts=copy(original.starts);Q[1477]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5694]) do addUnique(q.starts,p) end;end end
-do local original=Q[1478];if original then local q=copy(original);q.starts=copy(original.starts);Q[1478]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;q.exclusiveTo={1506};for _,p in ipairs(N[5724]) do addUnique(q.starts,p) end;end end
-do local original=Q[1481];if original then local q=copy(original);q.starts=copy(original.starts);Q[1481]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4498]) do addUnique(q.starts,p) end;end end
-do local original=Q[1482];if original then local q=copy(original);q.starts=copy(original.starts);Q[1482]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4498]) do addUnique(q.starts,p) end;end end
-do local original=Q[1483];if original then local q=copy(original);q.starts=copy(original.starts);Q[1483]=q;for _,p in ipairs(N[3442]) do addUnique(q.starts,p) end;end end
-do local original=Q[1484];if original then local q=copy(original);q.starts=copy(original.starts);Q[1484]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4498]) do addUnique(q.starts,p) end;end end
-do local original=Q[1485];if original then local q=copy(original);q.starts=copy(original.starts);Q[1485]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;for _,p in ipairs(N[5765]) do addUnique(q.starts,p) end;end end
-do local original=Q[1488];if original then local q=copy(original);q.starts=copy(original.starts);Q[1488]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5641]) do addUnique(q.starts,p) end;end end
-do local original=Q[1492];if original then local q=copy(original);q.starts=copy(original.starts);Q[1492]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3390]) do addUnique(q.starts,p) end;end end
-do local original=Q[1498];if original then local q=copy(original);q.starts=copy(original.starts);Q[1498]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[5810]) do addUnique(q.starts,p) end;end end
-do local original=Q[1499];if original then local q=copy(original);q.starts=copy(original.starts);Q[1499]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;for _,p in ipairs(N[5765]) do addUnique(q.starts,p) end;end end
-do local original=Q[1501];if original then local q=copy(original);q.starts=copy(original.starts);Q[1501]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5,8};q.requiredClasses=256;q.exclusiveTo={1473};q.preQuestSingle={1506};for _,p in ipairs(N[5875]) do addUnique(q.starts,p) end;end end
-do local original=Q[1502];if original then local q=copy(original);q.starts=copy(original.starts);Q[1502]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[5810]) do addUnique(q.starts,p) end;end end
-do local original=Q[1503];if original then local q=copy(original);q.starts=copy(original.starts);Q[1503]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[5878]) do addUnique(q.starts,p) end;end end
-do local original=Q[1504];if original then local q=copy(original);q.starts=copy(original.starts);Q[1504]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5,8};q.requiredClasses=256;q.exclusiveTo={1471};for _,p in ipairs(N[5875]) do addUnique(q.starts,p) end;end end
-do local original=Q[1505];if original then local q=copy(original);q.starts=copy(original.starts);Q[1505]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;q.exclusiveTo={1502,1819};for _,p in ipairs(N[3063]) do addUnique(q.starts,p) end;for _,p in ipairs(N[3354]) do addUnique(q.starts,p) end;end end
-do local original=Q[1506];if original then local q=copy(original);q.starts=copy(original.starts);Q[1506]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5,8};q.requiredClasses=256;q.exclusiveTo={1478};for _,p in ipairs(N[3294]) do addUnique(q.starts,p) end;end end
-do local original=Q[1507];if original then local q=copy(original);q.starts=copy(original.starts);Q[1507]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;q.exclusiveTo={1472};for _,p in ipairs(N[5875]) do addUnique(q.starts,p) end;end end
-do local original=Q[1508];if original then local q=copy(original);q.starts=copy(original.starts);Q[1508]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;for _,p in ipairs(N[5909]) do addUnique(q.starts,p) end;end end
-do local original=Q[1509];if original then local q=copy(original);q.starts=copy(original.starts);Q[1509]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;for _,p in ipairs(N[5910]) do addUnique(q.starts,p) end;end end
-do local original=Q[1510];if original then local q=copy(original);q.starts=copy(original.starts);Q[1510]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;for _,p in ipairs(N[3464]) do addUnique(q.starts,p) end;end end
-do local original=Q[1511];if original then local q=copy(original);q.starts=copy(original.starts);Q[1511]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;for _,p in ipairs(N[4197]) do addUnique(q.starts,p) end;end end
-do local original=Q[1512];if original then local q=copy(original);q.starts=copy(original.starts);Q[1512]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;for _,p in ipairs(N[5908]) do addUnique(q.starts,p) end;end end
-do local original=Q[1513];if original then local q=copy(original);q.starts=copy(original.starts);Q[1513]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;q.exclusiveTo={1474};for _,p in ipairs(N[5875]) do addUnique(q.starts,p) end;end end
-do local original=Q[1515];if original then local q=copy(original);q.starts=copy(original.starts);Q[1515]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;for _,p in ipairs(N[5911]) do addUnique(q.starts,p) end;end end
-do local original=Q[1516];if original then local q=copy(original);q.starts=copy(original.starts);Q[1516]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.exclusiveTo={1519};for _,p in ipairs(N[5887]) do addUnique(q.starts,p) end;end end
-do local original=Q[1517];if original then local q=copy(original);q.starts=copy(original.starts);Q[1517]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.exclusiveTo={1520};for _,p in ipairs(N[5887]) do addUnique(q.starts,p) end;end end
-do local original=Q[1518];if original then local q=copy(original);q.starts=copy(original.starts);Q[1518]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.exclusiveTo={1521};for _,p in ipairs(N[5891]) do addUnique(q.starts,p) end;end end
-do local original=Q[1519];if original then local q=copy(original);q.starts=copy(original.starts);Q[1519]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.exclusiveTo={1516};for _,p in ipairs(N[5888]) do addUnique(q.starts,p) end;end end
-do local original=Q[1520];if original then local q=copy(original);q.starts=copy(original.starts);Q[1520]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.exclusiveTo={1517};for _,p in ipairs(N[5888]) do addUnique(q.starts,p) end;end end
-do local original=Q[1521];if original then local q=copy(original);q.starts=copy(original.starts);Q[1521]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.exclusiveTo={1518};for _,p in ipairs(N[5891]) do addUnique(q.starts,p) end;end end
-do local original=Q[1522];if original then local q=copy(original);q.starts=copy(original.starts);Q[1522]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5892]) do addUnique(q.starts,p) end;end end
-do local original=Q[1524];if original then local q=copy(original);q.starts=copy(original.starts);Q[1524]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;q.preQuestGroup={1522,1523,2983,2984};for _,p in ipairs(N[5907]) do addUnique(q.starts,p) end;end end
-do local original=Q[1525];if original then local q=copy(original);q.starts=copy(original.starts);Q[1525]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5900]) do addUnique(q.starts,p) end;end end
-do local original=Q[1526];if original then local q=copy(original);q.starts=copy(original.starts);Q[1526]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5900]) do addUnique(q.starts,p) end;end end
-do local original=Q[1528];if original then local q=copy(original);q.starts=copy(original.starts);Q[1528]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5892]) do addUnique(q.starts,p) end;end end
-do local original=Q[1529];if original then local q=copy(original);q.starts=copy(original.starts);Q[1529]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5906]) do addUnique(q.starts,p) end;end end
-do local original=Q[1530];if original then local q=copy(original);q.starts=copy(original.starts);Q[1530]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;q.preQuestGroup={1528,1529,2985,2986};for _,p in ipairs(N[5901]) do addUnique(q.starts,p) end;end end
-do local original=Q[1531];if original then local q=copy(original);q.starts=copy(original.starts);Q[1531]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5892]) do addUnique(q.starts,p) end;end end
-do local original=Q[1532];if original then local q=copy(original);q.starts=copy(original.starts);Q[1532]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5906]) do addUnique(q.starts,p) end;end end
-do local original=Q[1534];if original then local q=copy(original);q.starts=copy(original.starts);Q[1534]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5899]) do addUnique(q.starts,p) end;end end
-do local original=Q[1535];if original then local q=copy(original);q.starts=copy(original.starts);Q[1535]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5899]) do addUnique(q.starts,p) end;end end
-do local original=Q[1536];if original then local q=copy(original);q.starts=copy(original.starts);Q[1536]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[5899]) do addUnique(q.starts,p) end;end end
-do local original=Q[1559];if original then local q=copy(original);q.starts=copy(original.starts);Q[1559]=q;for _,p in ipairs(N[2817]) do addUnique(q.starts,p) end;end end
-do local original=Q[1560];if original then local q=copy(original);q.starts=copy(original.starts);Q[1560]=q;for _,p in ipairs(N[5955]) do addUnique(q.starts,p) end;end end
-do local original=Q[1578];if original then local q=copy(original);q.starts=copy(original.starts);Q[1578]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6031]) do addUnique(q.starts,p) end;end end
-do local original=Q[1579];if original then local q=copy(original);q.starts=copy(original.starts);Q[1579]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3666]) do addUnique(q.starts,p) end;end end
-do local original=Q[1580];if original then local q=copy(original);q.starts=copy(original.starts);Q[1580]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3666]) do addUnique(q.starts,p) end;end end
-do local original=Q[1581];if original then local q=copy(original);q.starts=copy(original.starts);Q[1581]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2083]) do addUnique(q.starts,p) end;end end
-do local original=Q[1582];if original then local q=copy(original);q.starts=copy(original.starts);Q[1582]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6034]) do addUnique(q.starts,p) end;end end
-do local original=Q[1598];if original then local q=copy(original);q.starts=copy(original.starts);Q[1598]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=256;q.exclusiveTo={1599};for _,p in ipairs(N[459]) do addUnique(q.starts,p) end;end end
-do local original=Q[1599];if original then local q=copy(original);q.starts=copy(original.starts);Q[1599]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=256;q.exclusiveTo={1598};for _,p in ipairs(N[460]) do addUnique(q.starts,p) end;end end
-do local original=Q[1618];if original then local q=copy(original);q.starts=copy(original.starts);Q[1618]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6031]) do addUnique(q.starts,p) end;end end
-do local original=Q[1638];if original then local q=copy(original);q.starts=copy(original.starts);Q[1638]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;q.exclusiveTo={1678,1679,1684};for _,p in ipairs(N[913]) do addUnique(q.starts,p) end;for _,p in ipairs(N[5480]) do addUnique(q.starts,p) end;end end
-do local original=Q[1639];if original then local q=copy(original);q.starts=copy(original.starts);Q[1639]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[6089]) do addUnique(q.starts,p) end;end end
-do local original=Q[1640];if original then local q=copy(original);q.starts=copy(original.starts);Q[1640]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[6090]) do addUnique(q.starts,p) end;end end
-do local original=Q[1641];if original then local q=copy(original);q.starts=copy(original.starts);Q[1641]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=2;q.exclusiveTo={1787};q.preQuestGroup={2998,3681};for _,p in ipairs(N[6171]) do addUnique(q.starts,p) end;end end
-do local original=Q[1643];if original then local q=copy(original);q.starts=copy(original.starts);Q[1643]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=2;for _,p in ipairs(N[6171]) do addUnique(q.starts,p) end;end end
-do local original=Q[1644];if original then local q=copy(original);q.starts=copy(original.starts);Q[1644]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=2;for _,p in ipairs(N[6174]) do addUnique(q.starts,p) end;end end
-do local original=Q[1645];if original then local q=copy(original);q.starts=copy(original.starts);Q[1645]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;q.exclusiveTo={1646};q.preQuestGroup={2997,2999,3000};for _,p in ipairs(N[6179]) do addUnique(q.starts,p) end;end end
-do local original=Q[1647];if original then local q=copy(original);q.starts=copy(original.starts);Q[1647]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;for _,p in ipairs(N[6179]) do addUnique(q.starts,p) end;end end
-do local original=Q[1648];if original then local q=copy(original);q.starts=copy(original.starts);Q[1648]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;for _,p in ipairs(N[6175]) do addUnique(q.starts,p) end;end end
-do local original=Q[1650];if original then local q=copy(original);q.starts=copy(original.starts);Q[1650]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[6171]) do addUnique(q.starts,p) end;end end
-do local original=Q[1651];if original then local q=copy(original);q.starts=copy(original.starts);Q[1651]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[6182]) do addUnique(q.starts,p) end;end end
-do local original=Q[1653];if original then local q=copy(original);q.starts=copy(original.starts);Q[1653]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[6171]) do addUnique(q.starts,p) end;end end
-do local original=Q[1654];if original then local q=copy(original);q.starts=copy(original.starts);Q[1654]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[6181]) do addUnique(q.starts,p) end;end end
-do local original=Q[1655];if original then local q=copy(original);q.starts=copy(original.starts);Q[1655]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[6241]) do addUnique(q.starts,p) end;end end
-do local original=Q[1656];if original then local q=copy(original);q.starts=copy(original.starts);Q[1656]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[6775]) do addUnique(q.starts,p) end;end end
-do local original=Q[1661];if original then local q=copy(original);q.starts=copy(original.starts);Q[1661]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.preQuestGroup={4485,4486};for _,p in ipairs(N[6171]) do addUnique(q.starts,p) end;end end
-do local original=Q[1665];if original then local q=copy(original);q.starts=copy(original.starts);Q[1665]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[6090]) do addUnique(q.starts,p) end;end end
-do local original=Q[1666];if original then local q=copy(original);q.starts=copy(original.starts);Q[1666]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[6089]) do addUnique(q.starts,p) end;end end
-do local original=Q[1667];if original then local q=copy(original);q.starts=copy(original.starts);Q[1667]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[294]) do addUnique(q.starts,p) end;end end
-do local original=Q[1678];if original then local q=copy(original);q.starts=copy(original.starts);Q[1678]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[6114]) do addUnique(q.starts,p) end;end end
-do local original=Q[1679];if original then local q=copy(original);q.starts=copy(original.starts);Q[1679]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;q.exclusiveTo={1638,1678,1684};for _,p in ipairs(N[1229]) do addUnique(q.starts,p) end;end end
-do local original=Q[1680];if original then local q=copy(original);q.starts=copy(original.starts);Q[1680]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[6114]) do addUnique(q.starts,p) end;end end
-do local original=Q[1681];if original then local q=copy(original);q.starts=copy(original.starts);Q[1681]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[6031]) do addUnique(q.starts,p) end;end end
-do local original=Q[1682];if original then local q=copy(original);q.starts=copy(original.starts);Q[1682]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[6031]) do addUnique(q.starts,p) end;end end
-do local original=Q[1683];if original then local q=copy(original);q.starts=copy(original.starts);Q[1683]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[4088]) do addUnique(q.starts,p) end;end end
-do local original=Q[1684];if original then local q=copy(original);q.starts=copy(original.starts);Q[1684]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;q.exclusiveTo={1638,1678,1679};for _,p in ipairs(N[2151]) do addUnique(q.starts,p) end;for _,p in ipairs(N[3598]) do addUnique(q.starts,p) end;for _,p in ipairs(N[3657]) do addUnique(q.starts,p) end;end end
-do local original=Q[1685];if original then local q=copy(original);q.starts=copy(original.starts);Q[1685]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=256;q.exclusiveTo={1715};for _,p in ipairs(N[6121]) do addUnique(q.starts,p) end;end end
-do local original=Q[1686];if original then local q=copy(original);q.starts=copy(original.starts);Q[1686]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[4088]) do addUnique(q.starts,p) end;end end
-do local original=Q[1688];if original then local q=copy(original);q.starts=copy(original.starts);Q[1688]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=256;q.preQuestGroup={1685,1715};for _,p in ipairs(N[6122]) do addUnique(q.starts,p) end;end end
-do local original=Q[1689];if original then local q=copy(original);q.starts=copy(original.starts);Q[1689]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=256;for _,p in ipairs(N[6122]) do addUnique(q.starts,p) end;end end
-do local original=Q[1690];if original then local q=copy(original);q.starts=copy(original.starts);Q[1690]=q;for _,p in ipairs(N[7407]) do addUnique(q.starts,p) end;end end
-do local original=Q[1691];if original then local q=copy(original);q.starts=copy(original.starts);Q[1691]=q;for _,p in ipairs(N[7407]) do addUnique(q.starts,p) end;end end
-do local original=Q[1692];if original then local q=copy(original);q.starts=copy(original.starts);Q[1692]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[4088]) do addUnique(q.starts,p) end;end end
-do local original=Q[1693];if original then local q=copy(original);q.starts=copy(original.starts);Q[1693]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[6142]) do addUnique(q.starts,p) end;end end
-do local original=Q[1698];if original then local q=copy(original);q.starts=copy(original.starts);Q[1698]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[5479]) do addUnique(q.starts,p) end;for _,p in ipairs(N[7315]) do addUnique(q.starts,p) end;end end
-do local original=Q[1699];if original then local q=copy(original);q.starts=copy(original.starts);Q[1699]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;q.preQuestSingle={1698};for _,p in ipairs(N[6166]) do addUnique(q.starts,p) end;end end
-do local original=Q[1700];if original then local q=copy(original);q.starts=copy(original.starts);Q[1700]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=1;for _,p in ipairs(N[5413]) do addUnique(q.starts,p) end;end end
-do local original=Q[1701];if original then local q=copy(original);q.starts=copy(original.starts);Q[1701]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[5413]) do addUnique(q.starts,p) end;end end
-do local original=Q[1702];if original then local q=copy(original);q.starts=copy(original.starts);Q[1702]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[6166]) do addUnique(q.starts,p) end;end end
-do local original=Q[1703];if original then local q=copy(original);q.starts=copy(original.starts);Q[1703]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=1;for _,p in ipairs(N[5413]) do addUnique(q.starts,p) end;end end
-do local original=Q[1704];if original then local q=copy(original);q.starts=copy(original.starts);Q[1704]=q;q.requiredRaces=nil;q.requiredRaceIDs={3,7};q.requiredClasses=1;for _,p in ipairs(N[5413]) do addUnique(q.starts,p) end;end end
-do local original=Q[1705];if original then local q=copy(original);q.starts=copy(original.starts);Q[1705]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;q.preQuestSingle={1700};for _,p in ipairs(N[1416]) do addUnique(q.starts,p) end;end end
-do local original=Q[1706];if original then local q=copy(original);q.starts=copy(original.starts);Q[1706]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[1416]) do addUnique(q.starts,p) end;end end
-do local original=Q[1707];if original then local q=copy(original);q.starts=copy(original.starts);Q[1707]=q;for _,p in ipairs(N[7408]) do addUnique(q.starts,p) end;end end
-do local original=Q[1708];if original then local q=copy(original);q.starts=copy(original.starts);Q[1708]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;q.preQuestSingle={1704};for _,p in ipairs(N[6169]) do addUnique(q.starts,p) end;end end
-do local original=Q[1709];if original then local q=copy(original);q.starts=copy(original.starts);Q[1709]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[6169]) do addUnique(q.starts,p) end;end end
-do local original=Q[1710];if original then local q=copy(original);q.starts=copy(original.starts);Q[1710]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;q.preQuestSingle={1703};for _,p in ipairs(N[6142]) do addUnique(q.starts,p) end;end end
-do local original=Q[1711];if original then local q=copy(original);q.starts=copy(original.starts);Q[1711]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[6142]) do addUnique(q.starts,p) end;end end
-do local original=Q[1712];if original then local q=copy(original);q.starts=copy(original.starts);Q[1712]=q;q.requiredClasses=1;for _,p in ipairs(N[6176]) do addUnique(q.starts,p) end;end end
-do local original=Q[1713];if original then local q=copy(original);q.starts=copy(original.starts);Q[1713]=q;q.requiredClasses=1;for _,p in ipairs(N[6176]) do addUnique(q.starts,p) end;end end
-do local original=Q[1715];if original then local q=copy(original);q.starts=copy(original.starts);Q[1715]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=256;q.exclusiveTo={1685};for _,p in ipairs(N[6120]) do addUnique(q.starts,p) end;end end
-do local original=Q[1716];if original then local q=copy(original);q.starts=copy(original.starts);Q[1716]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=256;q.preQuestSingle={1717};for _,p in ipairs(N[6122]) do addUnique(q.starts,p) end;end end
-do local original=Q[1717];if original then local q=copy(original);q.starts=copy(original.starts);Q[1717]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=256;for _,p in ipairs(N[6120]) do addUnique(q.starts,p) end;end end
-do local original=Q[1719];if original then local q=copy(original);q.starts=copy(original.starts);Q[1719]=q;q.requiredClasses=1;for _,p in ipairs(N[6236]) do addUnique(q.starts,p) end;end end
-do local original=Q[1738];if original then local q=copy(original);q.starts=copy(original.starts);Q[1738]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=256;for _,p in ipairs(N[6244]) do addUnique(q.starts,p) end;end end
-do local original=Q[1739];if original then local q=copy(original);q.starts=copy(original.starts);Q[1739]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=256;for _,p in ipairs(N[6122]) do addUnique(q.starts,p) end;end end
-do local original=Q[1778];if original then local q=copy(original);q.starts=copy(original.starts);Q[1778]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;for _,p in ipairs(N[6175]) do addUnique(q.starts,p) end;end end
-do local original=Q[1779];if original then local q=copy(original);q.starts=copy(original.starts);Q[1779]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;for _,p in ipairs(N[6179]) do addUnique(q.starts,p) end;end end
-do local original=Q[1780];if original then local q=copy(original);q.starts=copy(original.starts);Q[1780]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=2;for _,p in ipairs(N[6174]) do addUnique(q.starts,p) end;end end
-do local original=Q[1781];if original then local q=copy(original);q.starts=copy(original.starts);Q[1781]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=2;for _,p in ipairs(N[6171]) do addUnique(q.starts,p) end;end end
-do local original=Q[1782];if original then local q=copy(original);q.starts=copy(original.starts);Q[1782]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1;for _,p in ipairs(N[5413]) do addUnique(q.starts,p) end;end end
-do local original=Q[1783];if original then local q=copy(original);q.starts=copy(original.starts);Q[1783]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;for _,p in ipairs(N[6178]) do addUnique(q.starts,p) end;end end
-do local original=Q[1784];if original then local q=copy(original);q.starts=copy(original.starts);Q[1784]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;for _,p in ipairs(N[6177]) do addUnique(q.starts,p) end;end end
-do local original=Q[1785];if original then local q=copy(original);q.starts=copy(original.starts);Q[1785]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;for _,p in ipairs(N[6178]) do addUnique(q.starts,p) end;end end
-do local original=Q[1786];if original then local q=copy(original);q.starts=copy(original.starts);Q[1786]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=2;for _,p in ipairs(N[6173]) do addUnique(q.starts,p) end;end end
-do local original=Q[1787];if original then local q=copy(original);q.starts=copy(original.starts);Q[1787]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=2;for _,p in ipairs(N[6172]) do addUnique(q.starts,p) end;end end
-do local original=Q[1788];if original then local q=copy(original);q.starts=copy(original.starts);Q[1788]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=2;for _,p in ipairs(N[6173]) do addUnique(q.starts,p) end;end end
-do local original=Q[1789];if original then local q=copy(original);q.starts=copy(original.starts);Q[1789]=q;for _,p in ipairs(N[6179]) do addUnique(q.starts,p) end;end end
-do local original=Q[1790];if original then local q=copy(original);q.starts=copy(original.starts);Q[1790]=q;for _,p in ipairs(N[6171]) do addUnique(q.starts,p) end;end end
-do local original=Q[1791];if original then local q=copy(original);q.starts=copy(original.starts);Q[1791]=q;q.requiredClasses=1;for _,p in ipairs(N[6236]) do addUnique(q.starts,p) end;end end
-do local original=Q[1792];if original then local q=copy(original);q.starts=copy(original.starts);Q[1792]=q;q.requiredClasses=1;for _,p in ipairs(N[6176]) do addUnique(q.starts,p) end;end end
-do local original=Q[1793];if original then local q=copy(original);q.starts=copy(original.starts);Q[1793]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=2;for _,p in ipairs(N[6171]) do addUnique(q.starts,p) end;end end
-do local original=Q[1794];if original then local q=copy(original);q.starts=copy(original.starts);Q[1794]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;for _,p in ipairs(N[5149]) do addUnique(q.starts,p) end;end end
-do local original=Q[1795];if original then local q=copy(original);q.starts=copy(original.starts);Q[1795]=q;q.requiredClasses=256;for _,p in ipairs(N[6251]) do addUnique(q.starts,p) end;end end
-do local original=Q[1796];if original then local q=copy(original);q.starts=copy(original.starts);Q[1796]=q;q.requiredClasses=256;q.preQuestGroup={4736,4737,4738,4739};for _,p in ipairs(N[6266]) do addUnique(q.starts,p) end;end end
-do local original=Q[1798];if original then local q=copy(original);q.starts=copy(original.starts);Q[1798]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=256;for _,p in ipairs(N[6122]) do addUnique(q.starts,p) end;end end
-do local original=Q[1799];if original then local q=copy(original);q.starts=copy(original.starts);Q[1799]=q;q.requiredClasses=256;q.preQuestGroup={4965,4967,4968,4969};for _,p in ipairs(N[6266]) do addUnique(q.starts,p) end;end end
-do local original=Q[1802];if original then local q=copy(original);q.starts=copy(original.starts);Q[1802]=q;for _,p in ipairs(N[6294]) do addUnique(q.starts,p) end;end end
-do local original=Q[1803];if original then local q=copy(original);q.starts=copy(original.starts);Q[1803]=q;for _,p in ipairs(N[6293]) do addUnique(q.starts,p) end;end end
-do local original=Q[1804];if original then local q=copy(original);q.starts=copy(original.starts);Q[1804]=q;for _,p in ipairs(N[6294]) do addUnique(q.starts,p) end;end end
-do local original=Q[1805];if original then local q=copy(original);q.starts=copy(original.starts);Q[1805]=q;for _,p in ipairs(N[6293]) do addUnique(q.starts,p) end;end end
-do local original=Q[1806];if original then local q=copy(original);q.starts=copy(original.starts);Q[1806]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[6181]) do addUnique(q.starts,p) end;end end
-do local original=Q[1818];if original then local q=copy(original);q.starts=copy(original.starts);Q[1818]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;q.exclusiveTo={1502};for _,p in ipairs(N[2131]) do addUnique(q.starts,p) end;end end
-do local original=Q[1819];if original then local q=copy(original);q.starts=copy(original.starts);Q[1819]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;q.exclusiveTo={1502};for _,p in ipairs(N[1496]) do addUnique(q.starts,p) end;end end
-do local original=Q[1820];if original then local q=copy(original);q.starts=copy(original.starts);Q[1820]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[1496]) do addUnique(q.starts,p) end;end end
-do local original=Q[1821];if original then local q=copy(original);q.starts=copy(original.starts);Q[1821]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[1500]) do addUnique(q.starts,p) end;end end
-do local original=Q[1822];if original then local q=copy(original);q.starts=copy(original.starts);Q[1822]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[1500]) do addUnique(q.starts,p) end;end end
-do local original=Q[1823];if original then local q=copy(original);q.starts=copy(original.starts);Q[1823]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[3354]) do addUnique(q.starts,p) end;end end
-do local original=Q[1824];if original then local q=copy(original);q.starts=copy(original.starts);Q[1824]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;q.preQuestSingle={1823};for _,p in ipairs(N[6394]) do addUnique(q.starts,p) end;end end
-do local original=Q[1825];if original then local q=copy(original);q.starts=copy(original.starts);Q[1825]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[6394]) do addUnique(q.starts,p) end;end end
-do local original=Q[1838];if original then local q=copy(original);q.starts=copy(original.starts);Q[1838]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[5878]) do addUnique(q.starts,p) end;end end
-do local original=Q[1839];if original then local q=copy(original);q.starts=copy(original.starts);Q[1839]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[5878]) do addUnique(q.starts,p) end;end end
-do local original=Q[1840];if original then local q=copy(original);q.starts=copy(original.starts);Q[1840]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[5878]) do addUnique(q.starts,p) end;end end
-do local original=Q[1841];if original then local q=copy(original);q.starts=copy(original.starts);Q[1841]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[5878]) do addUnique(q.starts,p) end;end end
-do local original=Q[1842];if original then local q=copy(original);q.starts=copy(original.starts);Q[1842]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;q.preQuestSingle={1839};for _,p in ipairs(N[6408]) do addUnique(q.starts,p) end;end end
-do local original=Q[1843];if original then local q=copy(original);q.starts=copy(original.starts);Q[1843]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[6408]) do addUnique(q.starts,p) end;end end
-do local original=Q[1844];if original then local q=copy(original);q.starts=copy(original.starts);Q[1844]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;q.preQuestSingle={1840};for _,p in ipairs(N[6410]) do addUnique(q.starts,p) end;end end
-do local original=Q[1845];if original then local q=copy(original);q.starts=copy(original.starts);Q[1845]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[6410]) do addUnique(q.starts,p) end;end end
-do local original=Q[1846];if original then local q=copy(original);q.starts=copy(original.starts);Q[1846]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;q.preQuestSingle={1841};for _,p in ipairs(N[6411]) do addUnique(q.starts,p) end;end end
-do local original=Q[1847];if original then local q=copy(original);q.starts=copy(original.starts);Q[1847]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[6411]) do addUnique(q.starts,p) end;end end
-do local original=Q[1848];if original then local q=copy(original);q.starts=copy(original.starts);Q[1848]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1;for _,p in ipairs(N[5878]) do addUnique(q.starts,p) end;end end
-do local original=Q[1858];if original then local q=copy(original);q.starts=copy(original.starts);Q[1858]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,8};q.requiredClasses=8;for _,p in ipairs(N[6446]) do addUnique(q.starts,p) end;end end
-do local original=Q[1859];if original then local q=copy(original);q.starts=copy(original.starts);Q[1859]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,8};q.requiredClasses=8;for _,p in ipairs(N[3170]) do addUnique(q.starts,p) end;end end
-do local original=Q[1860];if original then local q=copy(original);q.starts=copy(original.starts);Q[1860]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=128;q.exclusiveTo={1879};for _,p in ipairs(N[328]) do addUnique(q.starts,p) end;end end
-do local original=Q[1861];if original then local q=copy(original);q.starts=copy(original.starts);Q[1861]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=128;q.exclusiveTo={1880};for _,p in ipairs(N[5497]) do addUnique(q.starts,p) end;end end
-do local original=Q[1878];if original then local q=copy(original);q.starts=copy(original.starts);Q[1878]=q;for _,p in ipairs(N[7408]) do addUnique(q.starts,p) end;end end
-do local original=Q[1879];if original then local q=copy(original);q.starts=copy(original.starts);Q[1879]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=128;q.exclusiveTo={1860};for _,p in ipairs(N[1228]) do addUnique(q.starts,p) end;end end
-do local original=Q[1880];if original then local q=copy(original);q.starts=copy(original.starts);Q[1880]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=128;q.exclusiveTo={1861};for _,p in ipairs(N[5144]) do addUnique(q.starts,p) end;end end
-do local original=Q[1881];if original then local q=copy(original);q.starts=copy(original.starts);Q[1881]=q;q.requiredRaces=nil;q.requiredRaceIDs={5,8};q.requiredClasses=128;q.exclusiveTo={1883};for _,p in ipairs(N[2128]) do addUnique(q.starts,p) end;end end
-do local original=Q[1882];if original then local q=copy(original);q.starts=copy(original.starts);Q[1882]=q;q.requiredRaces=nil;q.requiredRaceIDs={5,8};q.requiredClasses=128;q.preQuestGroup={1881,1883};for _,p in ipairs(N[4568]) do addUnique(q.starts,p) end;end end
-do local original=Q[1883];if original then local q=copy(original);q.starts=copy(original.starts);Q[1883]=q;q.requiredRaces=nil;q.requiredRaceIDs={5,8};q.requiredClasses=128;q.exclusiveTo={1881};for _,p in ipairs(N[7311]) do addUnique(q.starts,p) end;end end
-do local original=Q[1884];if original then local q=copy(original);q.starts=copy(original.starts);Q[1884]=q;q.requiredRaces=nil;q.requiredRaceIDs={5,8};q.requiredClasses=128;q.preQuestGroup={1881,1883};for _,p in ipairs(N[5880]) do addUnique(q.starts,p) end;end end
-do local original=Q[1885];if original then local q=copy(original);q.starts=copy(original.starts);Q[1885]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=8;for _,p in ipairs(N[2130]) do addUnique(q.starts,p) end;end end
-do local original=Q[1886];if original then local q=copy(original);q.starts=copy(original.starts);Q[1886]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=8;for _,p in ipairs(N[6467]) do addUnique(q.starts,p) end;end end
-do local original=Q[1898];if original then local q=copy(original);q.starts=copy(original.starts);Q[1898]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=8;for _,p in ipairs(N[6467]) do addUnique(q.starts,p) end;end end
-do local original=Q[1899];if original then local q=copy(original);q.starts=copy(original.starts);Q[1899]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=8;for _,p in ipairs(N[6522]) do addUnique(q.starts,p) end;end end
-do local original=Q[1919];if original then local q=copy(original);q.starts=copy(original.starts);Q[1919]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=128;for _,p in ipairs(N[7312]) do addUnique(q.starts,p) end;end end
-do local original=Q[1920];if original then local q=copy(original);q.starts=copy(original.starts);Q[1920]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=128;q.preQuestSingle={1919};for _,p in ipairs(N[5497]) do addUnique(q.starts,p) end;end end
-do local original=Q[1921];if original then local q=copy(original);q.starts=copy(original.starts);Q[1921]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=128;for _,p in ipairs(N[5497]) do addUnique(q.starts,p) end;end end
-do local original=Q[1938];if original then local q=copy(original);q.starts=copy(original.starts);Q[1938]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=128;q.preQuestSingle={1939};for _,p in ipairs(N[5694]) do addUnique(q.starts,p) end;end end
-do local original=Q[1939];if original then local q=copy(original);q.starts=copy(original.starts);Q[1939]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=128;for _,p in ipairs(N[5497]) do addUnique(q.starts,p) end;end end
-do local original=Q[1940];if original then local q=copy(original);q.starts=copy(original.starts);Q[1940]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=128;for _,p in ipairs(N[5694]) do addUnique(q.starts,p) end;end end
-do local original=Q[1941];if original then local q=copy(original);q.starts=copy(original.starts);Q[1941]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,7};q.requiredClasses=128;for _,p in ipairs(N[1309]) do addUnique(q.starts,p) end;end end
-do local original=Q[1942];if original then local q=copy(original);q.starts=copy(original.starts);Q[1942]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=128;for _,p in ipairs(N[1309]) do addUnique(q.starts,p) end;end end
-do local original=Q[1943];if original then local q=copy(original);q.starts=copy(original.starts);Q[1943]=q;q.requiredRaces=nil;q.requiredRaceIDs={5,8};q.requiredClasses=128;for _,p in ipairs(N[4568]) do addUnique(q.starts,p) end;end end
-do local original=Q[1944];if original then local q=copy(original);q.starts=copy(original.starts);Q[1944]=q;q.requiredRaces=nil;q.requiredRaceIDs={5,8};q.requiredClasses=128;q.preQuestSingle={1943};for _,p in ipairs(N[5885]) do addUnique(q.starts,p) end;end end
-do local original=Q[1945];if original then local q=copy(original);q.starts=copy(original.starts);Q[1945]=q;q.requiredRaces=nil;q.requiredRaceIDs={5,8};q.requiredClasses=128;for _,p in ipairs(N[5885]) do addUnique(q.starts,p) end;end end
-do local original=Q[1946];if original then local q=copy(original);q.starts=copy(original.starts);Q[1946]=q;q.requiredRaces=nil;q.requiredRaceIDs={5,8};q.requiredClasses=128;for _,p in ipairs(N[3484]) do addUnique(q.starts,p) end;end end
-do local original=Q[1947];if original then local q=copy(original);q.starts=copy(original.starts);Q[1947]=q;q.requiredClasses=128;for _,p in ipairs(N[5497]) do addUnique(q.starts,p) end;for _,p in ipairs(N[5885]) do addUnique(q.starts,p) end;end end
-do local original=Q[1948];if original then local q=copy(original);q.starts=copy(original.starts);Q[1948]=q;q.requiredClasses=128;q.preQuestSingle={1951};for _,p in ipairs(N[6546]) do addUnique(q.starts,p) end;end end
-do local original=Q[1949];if original then local q=copy(original);q.starts=copy(original.starts);Q[1949]=q;q.requiredClasses=128;for _,p in ipairs(N[6546]) do addUnique(q.starts,p) end;end end
-do local original=Q[1950];if original then local q=copy(original);q.starts=copy(original.starts);Q[1950]=q;q.requiredClasses=128;for _,p in ipairs(N[6548]) do addUnique(q.starts,p) end;end end
-do local original=Q[1952];if original then local q=copy(original);q.starts=copy(original.starts);Q[1952]=q;q.requiredClasses=128;for _,p in ipairs(N[6546]) do addUnique(q.starts,p) end;end end
-do local original=Q[1953];if original then local q=copy(original);q.starts=copy(original.starts);Q[1953]=q;q.requiredClasses=128;for _,p in ipairs(N[4568]) do addUnique(q.starts,p) end;for _,p in ipairs(N[5144]) do addUnique(q.starts,p) end;for _,p in ipairs(N[5497]) do addUnique(q.starts,p) end;end end
-do local original=Q[1954];if original then local q=copy(original);q.starts=copy(original.starts);Q[1954]=q;q.requiredClasses=128;for _,p in ipairs(N[6546]) do addUnique(q.starts,p) end;end end
-do local original=Q[1955];if original then local q=copy(original);q.starts=copy(original.starts);Q[1955]=q;q.requiredClasses=128;for _,p in ipairs(N[6546]) do addUnique(q.starts,p) end;end end
-do local original=Q[1957];if original then local q=copy(original);q.starts=copy(original.starts);Q[1957]=q;q.requiredClasses=128;for _,p in ipairs(N[6546]) do addUnique(q.starts,p) end;end end
-do local original=Q[1958];if original then local q=copy(original);q.starts=copy(original.starts);Q[1958]=q;q.requiredClasses=128;for _,p in ipairs(N[6546]) do addUnique(q.starts,p) end;end end
-do local original=Q[1959];if original then local q=copy(original);q.starts=copy(original.starts);Q[1959]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=128;for _,p in ipairs(N[7311]) do addUnique(q.starts,p) end;end end
-do local original=Q[1960];if original then local q=copy(original);q.starts=copy(original.starts);Q[1960]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=128;q.preQuestSingle={1959};for _,p in ipairs(N[4568]) do addUnique(q.starts,p) end;end end
-do local original=Q[1961];if original then local q=copy(original);q.starts=copy(original.starts);Q[1961]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=128;for _,p in ipairs(N[4568]) do addUnique(q.starts,p) end;end end
-do local original=Q[1963];if original then local q=copy(original);q.starts=copy(original.starts);Q[1963]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,8};q.requiredClasses=8;for _,p in ipairs(N[6446]) do addUnique(q.starts,p) end;end end
-do local original=Q[1978];if original then local q=copy(original);q.starts=copy(original.starts);Q[1978]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=8;for _,p in ipairs(N[6467]) do addUnique(q.starts,p) end;end end
-do local original=Q[1998];if original then local q=copy(original);q.starts=copy(original.starts);Q[1998]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=8;for _,p in ipairs(N[6467]) do addUnique(q.starts,p) end;end end
-do local original=Q[1999];if original then local q=copy(original);q.starts=copy(original.starts);Q[1999]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=8;for _,p in ipairs(N[6467]) do addUnique(q.starts,p) end;end end
-do local original=Q[2038];if original then local q=copy(original);q.starts=copy(original.starts);Q[2038]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={2039};for _,p in ipairs(N[6577]) do addUnique(q.starts,p) end;end end
-do local original=Q[2039];if original then local q=copy(original);q.starts=copy(original.starts);Q[2039]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6569]) do addUnique(q.starts,p) end;end end
-do local original=Q[2041];if original then local q=copy(original);q.starts=copy(original.starts);Q[2041]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6569]) do addUnique(q.starts,p) end;end end
-do local original=Q[2078];if original then local q=copy(original);q.starts=copy(original.starts);Q[2078]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6667]) do addUnique(q.starts,p) end;end end
-do local original=Q[2098];if original then local q=copy(original);q.starts=copy(original.starts);Q[2098]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6667]) do addUnique(q.starts,p) end;end end
-do local original=Q[2118];if original then local q=copy(original);q.starts=copy(original.starts);Q[2118]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3701]) do addUnique(q.starts,p) end;end end
-do local original=Q[2138];if original then local q=copy(original);q.starts=copy(original.starts);Q[2138]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3701]) do addUnique(q.starts,p) end;end end
-do local original=Q[2139];if original then local q=copy(original);q.starts=copy(original.starts);Q[2139]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3701]) do addUnique(q.starts,p) end;end end
-do local original=Q[2158];if original then local q=copy(original);q.starts=copy(original.starts);Q[2158]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6774]) do addUnique(q.starts,p) end;end end
-do local original=Q[2159];if original then local q=copy(original);q.starts=copy(original.starts);Q[2159]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6780]) do addUnique(q.starts,p) end;end end
-do local original=Q[2160];if original then local q=copy(original);q.starts=copy(original.starts);Q[2160]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6782]) do addUnique(q.starts,p) end;end end
-do local original=Q[2161];if original then local q=copy(original);q.starts=copy(original.starts);Q[2161]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[6786]) do addUnique(q.starts,p) end;end end
-do local original=Q[2178];if original then local q=copy(original);q.starts=copy(original.starts);Q[2178]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3702]) do addUnique(q.starts,p) end;end end
-do local original=Q[2203];if original then local q=copy(original);q.starts=copy(original.starts);Q[2203]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[6868]) do addUnique(q.starts,p) end;end end
-do local original=Q[2205];if original then local q=copy(original);q.starts=copy(original.starts);Q[2205]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;for _,p in ipairs(N[917]) do addUnique(q.starts,p) end;end end
-do local original=Q[2206];if original then local q=copy(original);q.starts=copy(original.starts);Q[2206]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;q.preQuestSingle={2205};for _,p in ipairs(N[332]) do addUnique(q.starts,p) end;end end
-do local original=Q[2218];if original then local q=copy(original);q.starts=copy(original.starts);Q[2218]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;for _,p in ipairs(N[1234]) do addUnique(q.starts,p) end;end end
-do local original=Q[2238];if original then local q=copy(original);q.starts=copy(original.starts);Q[2238]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;q.preQuestSingle={2218};for _,p in ipairs(N[5165]) do addUnique(q.starts,p) end;end end
-do local original=Q[2239];if original then local q=copy(original);q.starts=copy(original.starts);Q[2239]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;for _,p in ipairs(N[6886]) do addUnique(q.starts,p) end;end end
-do local original=Q[2241];if original then local q=copy(original);q.starts=copy(original.starts);Q[2241]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;for _,p in ipairs(N[3599]) do addUnique(q.starts,p) end;end end
-do local original=Q[2242];if original then local q=copy(original);q.starts=copy(original.starts);Q[2242]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;q.preQuestSingle={2241};for _,p in ipairs(N[4163]) do addUnique(q.starts,p) end;end end
-do local original=Q[2258];if original then local q=copy(original);q.starts=copy(original.starts);Q[2258]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[6868]) do addUnique(q.starts,p) end;end end
-do local original=Q[2259];if original then local q=copy(original);q.starts=copy(original.starts);Q[2259]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;q.preQuestSingle={2241};for _,p in ipairs(N[3599]) do addUnique(q.starts,p) end;end end
-do local original=Q[2260];if original then local q=copy(original);q.starts=copy(original.starts);Q[2260]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;q.preQuestSingle={2259};for _,p in ipairs(N[4214]) do addUnique(q.starts,p) end;end end
-do local original=Q[2281];if original then local q=copy(original);q.starts=copy(original.starts);Q[2281]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;q.preQuestGroup={2260,2298,2300};for _,p in ipairs(N[6946]) do addUnique(q.starts,p) end;end end
-do local original=Q[2282];if original then local q=copy(original);q.starts=copy(original.starts);Q[2282]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;for _,p in ipairs(N[6966]) do addUnique(q.starts,p) end;end end
-do local original=Q[2298];if original then local q=copy(original);q.starts=copy(original.starts);Q[2298]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;q.preQuestSingle={2299};for _,p in ipairs(N[5165]) do addUnique(q.starts,p) end;end end
-do local original=Q[2299];if original then local q=copy(original);q.starts=copy(original.starts);Q[2299]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;q.preQuestSingle={2218};for _,p in ipairs(N[1234]) do addUnique(q.starts,p) end;end end
-do local original=Q[2300];if original then local q=copy(original);q.starts=copy(original.starts);Q[2300]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;q.preQuestSingle={2205};for _,p in ipairs(N[917]) do addUnique(q.starts,p) end;end end
-do local original=Q[2359];if original then local q=copy(original);q.starts=copy(original.starts);Q[2359]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;for _,p in ipairs(N[7024]) do addUnique(q.starts,p) end;end end
-do local original=Q[2360];if original then local q=copy(original);q.starts=copy(original.starts);Q[2360]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;for _,p in ipairs(N[332]) do addUnique(q.starts,p) end;end end
-do local original=Q[2378];if original then local q=copy(original);q.starts=copy(original.starts);Q[2378]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=8;q.exclusiveTo={2380};for _,p in ipairs(N[6467]) do addUnique(q.starts,p) end;end end
-do local original=Q[2379];if original then local q=copy(original);q.starts=copy(original.starts);Q[2379]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=8;q.preQuestSingle={2378};for _,p in ipairs(N[3401]) do addUnique(q.starts,p) end;end end
-do local original=Q[2380];if original then local q=copy(original);q.starts=copy(original.starts);Q[2380]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=8;q.exclusiveTo={2378};for _,p in ipairs(N[3170]) do addUnique(q.starts,p) end;end end
-do local original=Q[2381];if original then local q=copy(original);q.starts=copy(original.starts);Q[2381]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=8;for _,p in ipairs(N[7161]) do addUnique(q.starts,p) end;end end
-do local original=Q[2382];if original then local q=copy(original);q.starts=copy(original.starts);Q[2382]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=8;for _,p in ipairs(N[3402]) do addUnique(q.starts,p) end;end end
-do local original=Q[2383];if original then local q=copy(original);q.starts=copy(original.starts);Q[2383]=q;q.requiredRaces=nil;q.requiredRaceIDs={2};q.requiredClasses=1;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[2438];if original then local q=copy(original);q.starts=copy(original.starts);Q[2438]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3567]) do addUnique(q.starts,p) end;end end
-do local original=Q[2458];if original then local q=copy(original);q.starts=copy(original.starts);Q[2458]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=8;for _,p in ipairs(N[3401]) do addUnique(q.starts,p) end;end end
-do local original=Q[2459];if original then local q=copy(original);q.starts=copy(original.starts);Q[2459]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3567]) do addUnique(q.starts,p) end;end end
-do local original=Q[2460];if original then local q=copy(original);q.starts=copy(original.starts);Q[2460]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=8;q.preQuestSingle={2380};for _,p in ipairs(N[3401]) do addUnique(q.starts,p) end;end end
-do local original=Q[2478];if original then local q=copy(original);q.starts=copy(original.starts);Q[2478]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=8;for _,p in ipairs(N[7233]) do addUnique(q.starts,p) end;end end
-do local original=Q[2479];if original then local q=copy(original);q.starts=copy(original.starts);Q[2479]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=8;for _,p in ipairs(N[3401]) do addUnique(q.starts,p) end;end end
-do local original=Q[2480];if original then local q=copy(original);q.starts=copy(original.starts);Q[2480]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=8;for _,p in ipairs(N[2391]) do addUnique(q.starts,p) end;end end
-do local original=Q[2498];if original then local q=copy(original);q.starts=copy(original.starts);Q[2498]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3517]) do addUnique(q.starts,p) end;end end
-do local original=Q[2499];if original then local q=copy(original);q.starts=copy(original.starts);Q[2499]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2080]) do addUnique(q.starts,p) end;end end
-do local original=Q[2500];if original then local q=copy(original);q.starts=copy(original.starts);Q[2500]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1470]) do addUnique(q.starts,p) end;end end
-do local original=Q[2501];if original then local q=copy(original);q.starts=copy(original.starts);Q[2501]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1470]) do addUnique(q.starts,p) end;end end
-do local original=Q[2518];if original then local q=copy(original);q.starts=copy(original.starts);Q[2518]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={2519};for _,p in ipairs(N[7313]) do addUnique(q.starts,p) end;end end
-do local original=Q[2519];if original then local q=copy(original);q.starts=copy(original.starts);Q[2519]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={98391};for _,p in ipairs(N[7316]) do addUnique(q.starts,p) end;end end
-do local original=Q[2520];if original then local q=copy(original);q.starts=copy(original.starts);Q[2520]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7313]) do addUnique(q.starts,p) end;end end
-do local original=Q[2541];if original then local q=copy(original);q.starts=copy(original.starts);Q[2541]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7317]) do addUnique(q.starts,p) end;end end
-do local original=Q[2561];if original then local q=copy(original);q.starts=copy(original.starts);Q[2561]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7317]) do addUnique(q.starts,p) end;end end
-do local original=Q[2581];if original then local q=copy(original);q.starts=copy(original.starts);Q[2581]=q;for _,p in ipairs(N[7505]) do addUnique(q.starts,p) end;end end
-do local original=Q[2582];if original then local q=copy(original);q.starts=copy(original.starts);Q[2582]=q;for _,p in ipairs(N[7505]) do addUnique(q.starts,p) end;end end
-do local original=Q[2583];if original then local q=copy(original);q.starts=copy(original.starts);Q[2583]=q;for _,p in ipairs(N[7505]) do addUnique(q.starts,p) end;end end
-do local original=Q[2584];if original then local q=copy(original);q.starts=copy(original.starts);Q[2584]=q;for _,p in ipairs(N[7505]) do addUnique(q.starts,p) end;end end
-do local original=Q[2585];if original then local q=copy(original);q.starts=copy(original.starts);Q[2585]=q;for _,p in ipairs(N[7505]) do addUnique(q.starts,p) end;end end
-do local original=Q[2586];if original then local q=copy(original);q.starts=copy(original.starts);Q[2586]=q;for _,p in ipairs(N[7505]) do addUnique(q.starts,p) end;end end
-do local original=Q[2601];if original then local q=copy(original);q.starts=copy(original.starts);Q[2601]=q;for _,p in ipairs(N[7506]) do addUnique(q.starts,p) end;end end
-do local original=Q[2602];if original then local q=copy(original);q.starts=copy(original.starts);Q[2602]=q;for _,p in ipairs(N[7506]) do addUnique(q.starts,p) end;end end
-do local original=Q[2603];if original then local q=copy(original);q.starts=copy(original.starts);Q[2603]=q;for _,p in ipairs(N[7506]) do addUnique(q.starts,p) end;end end
-do local original=Q[2604];if original then local q=copy(original);q.starts=copy(original.starts);Q[2604]=q;for _,p in ipairs(N[7506]) do addUnique(q.starts,p) end;end end
-do local original=Q[2605];if original then local q=copy(original);q.starts=copy(original.starts);Q[2605]=q;for _,p in ipairs(N[7564]) do addUnique(q.starts,p) end;end end
-do local original=Q[2606];if original then local q=copy(original);q.starts=copy(original.starts);Q[2606]=q;for _,p in ipairs(N[7564]) do addUnique(q.starts,p) end;end end
-do local original=Q[2607];if original then local q=copy(original);q.starts=copy(original.starts);Q[2607]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;for _,p in ipairs(N[332]) do addUnique(q.starts,p) end;end end
-do local original=Q[2608];if original then local q=copy(original);q.starts=copy(original.starts);Q[2608]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;for _,p in ipairs(N[7207]) do addUnique(q.starts,p) end;end end
-do local original=Q[2609];if original then local q=copy(original);q.starts=copy(original.starts);Q[2609]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=8;for _,p in ipairs(N[7207]) do addUnique(q.starts,p) end;end end
-do local original=Q[2621];if original then local q=copy(original);q.starts=copy(original.starts);Q[2621]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7572]) do addUnique(q.starts,p) end;end end
-do local original=Q[2622];if original then local q=copy(original);q.starts=copy(original.starts);Q[2622]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7623]) do addUnique(q.starts,p) end;end end
-do local original=Q[2623];if original then local q=copy(original);q.starts=copy(original.starts);Q[2623]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7643]) do addUnique(q.starts,p) end;end end
-do local original=Q[2641];if original then local q=copy(original);q.starts=copy(original.starts);Q[2641]=q;for _,p in ipairs(N[7583]) do addUnique(q.starts,p) end;end end
-do local original=Q[2661];if original then local q=copy(original);q.starts=copy(original.starts);Q[2661]=q;for _,p in ipairs(N[7583]) do addUnique(q.starts,p) end;end end
-do local original=Q[2662];if original then local q=copy(original);q.starts=copy(original.starts);Q[2662]=q;for _,p in ipairs(N[7564]) do addUnique(q.starts,p) end;end end
-do local original=Q[2681];if original then local q=copy(original);q.starts=copy(original.starts);Q[2681]=q;for _,p in ipairs(N[7572]) do addUnique(q.starts,p) end;end end
-do local original=Q[2702];if original then local q=copy(original);q.starts=copy(original.starts);Q[2702]=q;for _,p in ipairs(N[7572]) do addUnique(q.starts,p) end;end end
-do local original=Q[2721];if original then local q=copy(original);q.starts=copy(original.starts);Q[2721]=q;for _,p in ipairs(N[7572]) do addUnique(q.starts,p) end;end end
-do local original=Q[2742];if original then local q=copy(original);q.starts=copy(original.starts);Q[2742]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7780]) do addUnique(q.starts,p) end;end end
-do local original=Q[2743];if original then local q=copy(original);q.starts=copy(original.starts);Q[2743]=q;for _,p in ipairs(N[7729]) do addUnique(q.starts,p) end;end end
-do local original=Q[2744];if original then local q=copy(original);q.starts=copy(original.starts);Q[2744]=q;for _,p in ipairs(N[7572]) do addUnique(q.starts,p) end;end end
-do local original=Q[2745];if original then local q=copy(original);q.starts=copy(original.starts);Q[2745]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[482]) do addUnique(q.starts,p) end;end end
-do local original=Q[2746];if original then local q=copy(original);q.starts=copy(original.starts);Q[2746]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7766]) do addUnique(q.starts,p) end;end end
-do local original=Q[2747];if original then local q=copy(original);q.starts=copy(original.starts);Q[2747]=q;for _,p in ipairs(N[7763]) do addUnique(q.starts,p) end;end end
-do local original=Q[2748];if original then local q=copy(original);q.starts=copy(original.starts);Q[2748]=q;for _,p in ipairs(N[7763]) do addUnique(q.starts,p) end;end end
-do local original=Q[2749];if original then local q=copy(original);q.starts=copy(original.starts);Q[2749]=q;for _,p in ipairs(N[7763]) do addUnique(q.starts,p) end;end end
-do local original=Q[2750];if original then local q=copy(original);q.starts=copy(original.starts);Q[2750]=q;for _,p in ipairs(N[7763]) do addUnique(q.starts,p) end;end end
-do local original=Q[2751];if original then local q=copy(original);q.starts=copy(original.starts);Q[2751]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7790]) do addUnique(q.starts,p) end;end end
-do local original=Q[2752];if original then local q=copy(original);q.starts=copy(original.starts);Q[2752]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7790]) do addUnique(q.starts,p) end;end end
-do local original=Q[2753];if original then local q=copy(original);q.starts=copy(original.starts);Q[2753]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7790]) do addUnique(q.starts,p) end;end end
-do local original=Q[2754];if original then local q=copy(original);q.starts=copy(original.starts);Q[2754]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7790]) do addUnique(q.starts,p) end;end end
-do local original=Q[2755];if original then local q=copy(original);q.starts=copy(original.starts);Q[2755]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7790]) do addUnique(q.starts,p) end;end end
-do local original=Q[2756];if original then local q=copy(original);q.starts=copy(original.starts);Q[2756]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7792]) do addUnique(q.starts,p) end;end end
-do local original=Q[2757];if original then local q=copy(original);q.starts=copy(original.starts);Q[2757]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7793]) do addUnique(q.starts,p) end;end end
-do local original=Q[2758];if original then local q=copy(original);q.starts=copy(original.starts);Q[2758]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7798]) do addUnique(q.starts,p) end;end end
-do local original=Q[2759];if original then local q=copy(original);q.starts=copy(original.starts);Q[2759]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7798]) do addUnique(q.starts,p) end;end end
-do local original=Q[2760];if original then local q=copy(original);q.starts=copy(original.starts);Q[2760]=q;q.preQuestGroup={2757,2759};for _,p in ipairs(N[7794]) do addUnique(q.starts,p) end;end end
-do local original=Q[2761];if original then local q=copy(original);q.starts=copy(original.starts);Q[2761]=q;for _,p in ipairs(N[7802]) do addUnique(q.starts,p) end;end end
-do local original=Q[2762];if original then local q=copy(original);q.starts=copy(original.starts);Q[2762]=q;for _,p in ipairs(N[7802]) do addUnique(q.starts,p) end;end end
-do local original=Q[2763];if original then local q=copy(original);q.starts=copy(original.starts);Q[2763]=q;for _,p in ipairs(N[7802]) do addUnique(q.starts,p) end;end end
-do local original=Q[2764];if original then local q=copy(original);q.starts=copy(original.starts);Q[2764]=q;q.preQuestGroup={2761,2762,2763};for _,p in ipairs(N[7802]) do addUnique(q.starts,p) end;end end
-do local original=Q[2765];if original then local q=copy(original);q.starts=copy(original.starts);Q[2765]=q;for _,p in ipairs(N[7802]) do addUnique(q.starts,p) end;end end
-do local original=Q[2767];if original then local q=copy(original);q.starts=copy(original.starts);Q[2767]=q;for _,p in ipairs(N[7807]) do addUnique(q.starts,p) end;end end
-do local original=Q[2771];if original then local q=copy(original);q.starts=copy(original.starts);Q[2771]=q;for _,p in ipairs(N[7804]) do addUnique(q.starts,p) end;end end
-do local original=Q[2772];if original then local q=copy(original);q.starts=copy(original.starts);Q[2772]=q;for _,p in ipairs(N[7804]) do addUnique(q.starts,p) end;end end
-do local original=Q[2773];if original then local q=copy(original);q.starts=copy(original.starts);Q[2773]=q;for _,p in ipairs(N[7804]) do addUnique(q.starts,p) end;end end
-do local original=Q[2783];if original then local q=copy(original);q.starts=copy(original.starts);Q[2783]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7826]) do addUnique(q.starts,p) end;end end
-do local original=Q[2784];if original then local q=copy(original);q.starts=copy(original.starts);Q[2784]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7572]) do addUnique(q.starts,p) end;end end
-do local original=Q[2801];if original then local q=copy(original);q.starts=copy(original.starts);Q[2801]=q;for _,p in ipairs(N[7572]) do addUnique(q.starts,p) end;end end
-do local original=Q[2821];if original then local q=copy(original);q.starts=copy(original.starts);Q[2821]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7852]) do addUnique(q.starts,p) end;end end
-do local original=Q[2822];if original then local q=copy(original);q.starts=copy(original.starts);Q[2822]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7854]) do addUnique(q.starts,p) end;end end
-do local original=Q[2844];if original then local q=copy(original);q.starts=copy(original.starts);Q[2844]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7765]) do addUnique(q.starts,p) end;end end
-do local original=Q[2845];if original then local q=copy(original);q.starts=copy(original.starts);Q[2845]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7774]) do addUnique(q.starts,p) end;end end
-do local original=Q[2847];if original then local q=copy(original);q.starts=copy(original.starts);Q[2847]=q;for _,p in ipairs(N[7852]) do addUnique(q.starts,p) end;end end
-do local original=Q[2848];if original then local q=copy(original);q.starts=copy(original.starts);Q[2848]=q;for _,p in ipairs(N[7852]) do addUnique(q.starts,p) end;end end
-do local original=Q[2849];if original then local q=copy(original);q.starts=copy(original.starts);Q[2849]=q;for _,p in ipairs(N[7852]) do addUnique(q.starts,p) end;end end
-do local original=Q[2850];if original then local q=copy(original);q.starts=copy(original.starts);Q[2850]=q;for _,p in ipairs(N[7852]) do addUnique(q.starts,p) end;end end
-do local original=Q[2851];if original then local q=copy(original);q.starts=copy(original.starts);Q[2851]=q;for _,p in ipairs(N[7852]) do addUnique(q.starts,p) end;end end
-do local original=Q[2852];if original then local q=copy(original);q.starts=copy(original.starts);Q[2852]=q;for _,p in ipairs(N[7852]) do addUnique(q.starts,p) end;end end
-do local original=Q[2854];if original then local q=copy(original);q.starts=copy(original.starts);Q[2854]=q;for _,p in ipairs(N[7854]) do addUnique(q.starts,p) end;end end
-do local original=Q[2855];if original then local q=copy(original);q.starts=copy(original.starts);Q[2855]=q;for _,p in ipairs(N[7854]) do addUnique(q.starts,p) end;end end
-do local original=Q[2856];if original then local q=copy(original);q.starts=copy(original.starts);Q[2856]=q;for _,p in ipairs(N[7854]) do addUnique(q.starts,p) end;end end
-do local original=Q[2857];if original then local q=copy(original);q.starts=copy(original.starts);Q[2857]=q;for _,p in ipairs(N[7854]) do addUnique(q.starts,p) end;end end
-do local original=Q[2858];if original then local q=copy(original);q.starts=copy(original.starts);Q[2858]=q;for _,p in ipairs(N[7854]) do addUnique(q.starts,p) end;end end
-do local original=Q[2859];if original then local q=copy(original);q.starts=copy(original.starts);Q[2859]=q;for _,p in ipairs(N[7854]) do addUnique(q.starts,p) end;end end
-do local original=Q[2862];if original then local q=copy(original);q.starts=copy(original.starts);Q[2862]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7875]) do addUnique(q.starts,p) end;end end
-do local original=Q[2863];if original then local q=copy(original);q.starts=copy(original.starts);Q[2863]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7875]) do addUnique(q.starts,p) end;end end
-do local original=Q[2864];if original then local q=copy(original);q.starts=copy(original.starts);Q[2864]=q;for _,p in ipairs(N[773]) do addUnique(q.starts,p) end;end end
-do local original=Q[2866];if original then local q=copy(original);q.starts=copy(original.starts);Q[2866]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3936]) do addUnique(q.starts,p) end;end end
-do local original=Q[2869];if original then local q=copy(original);q.starts=copy(original.starts);Q[2869]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7877]) do addUnique(q.starts,p) end;end end
-do local original=Q[2870];if original then local q=copy(original);q.starts=copy(original.starts);Q[2870]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7877]) do addUnique(q.starts,p) end;end end
-do local original=Q[2871];if original then local q=copy(original);q.starts=copy(original.starts);Q[2871]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7877]) do addUnique(q.starts,p) end;end end
-do local original=Q[2872];if original then local q=copy(original);q.starts=copy(original.starts);Q[2872]=q;for _,p in ipairs(N[2501]) do addUnique(q.starts,p) end;end end
-do local original=Q[2873];if original then local q=copy(original);q.starts=copy(original.starts);Q[2873]=q;for _,p in ipairs(N[7881]) do addUnique(q.starts,p) end;end end
-do local original=Q[2874];if original then local q=copy(original);q.starts=copy(original.starts);Q[2874]=q;for _,p in ipairs(N[7881]) do addUnique(q.starts,p) end;end end
-do local original=Q[2877];if original then local q=copy(original);q.starts=copy(original.starts);Q[2877]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7884]) do addUnique(q.starts,p) end;end end
-do local original=Q[2879];if original then local q=copy(original);q.starts=copy(original.starts);Q[2879]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7764]) do addUnique(q.starts,p) end;end end
-do local original=Q[2880];if original then local q=copy(original);q.starts=copy(original.starts);Q[2880]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7884]) do addUnique(q.starts,p) end;end end
-do local original=Q[2881];if original then local q=copy(original);q.starts=copy(original.starts);Q[2881]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7884]) do addUnique(q.starts,p) end;end end
-do local original=Q[2902];if original then local q=copy(original);q.starts=copy(original.starts);Q[2902]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7875]) do addUnique(q.starts,p) end;end end
-do local original=Q[2932];if original then local q=copy(original);q.starts=copy(original.starts);Q[2932]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2497]) do addUnique(q.starts,p) end;end end
-do local original=Q[2934];if original then local q=copy(original);q.starts=copy(original.starts);Q[2934]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2216]) do addUnique(q.starts,p) end;end end
-do local original=Q[2935];if original then local q=copy(original);q.starts=copy(original.starts);Q[2935]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2216]) do addUnique(q.starts,p) end;end end
-do local original=Q[2937];if original then local q=copy(original);q.starts=copy(original.starts);Q[2937]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3188]) do addUnique(q.starts,p) end;end end
-do local original=Q[2938];if original then local q=copy(original);q.starts=copy(original.starts);Q[2938]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2216]) do addUnique(q.starts,p) end;end end
-do local original=Q[2939];if original then local q=copy(original);q.starts=copy(original.starts);Q[2939]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7764]) do addUnique(q.starts,p) end;end end
-do local original=Q[2941];if original then local q=copy(original);q.starts=copy(original.starts);Q[2941]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7907]) do addUnique(q.starts,p) end;end end
-do local original=Q[2943];if original then local q=copy(original);q.starts=copy(original.starts);Q[2943]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7907]) do addUnique(q.starts,p) end;end end
-do local original=Q[2944];if original then local q=copy(original);q.starts=copy(original.starts);Q[2944]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7763]) do addUnique(q.starts,p) end;end end
-do local original=Q[2969];if original then local q=copy(original);q.starts=copy(original.starts);Q[2969]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7956]) do addUnique(q.starts,p) end;end end
-do local original=Q[2970];if original then local q=copy(original);q.starts=copy(original.starts);Q[2970]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7957]) do addUnique(q.starts,p) end;end end
-do local original=Q[2972];if original then local q=copy(original);q.starts=copy(original.starts);Q[2972]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7957]) do addUnique(q.starts,p) end;end end
-do local original=Q[2973];if original then local q=copy(original);q.starts=copy(original.starts);Q[2973]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4544]) do addUnique(q.starts,p) end;end end
-do local original=Q[2974];if original then local q=copy(original);q.starts=copy(original.starts);Q[2974]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4544]) do addUnique(q.starts,p) end;end end
-do local original=Q[2975];if original then local q=copy(original);q.starts=copy(original.starts);Q[2975]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={2981};for _,p in ipairs(N[7777]) do addUnique(q.starts,p) end;end end
-do local original=Q[2976];if original then local q=copy(original);q.starts=copy(original.starts);Q[2976]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4544]) do addUnique(q.starts,p) end;end end
-do local original=Q[2979];if original then local q=copy(original);q.starts=copy(original.starts);Q[2979]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7777]) do addUnique(q.starts,p) end;end end
-do local original=Q[2980];if original then local q=copy(original);q.starts=copy(original.starts);Q[2980]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7777]) do addUnique(q.starts,p) end;end end
-do local original=Q[2981];if original then local q=copy(original);q.starts=copy(original.starts);Q[2981]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4485]) do addUnique(q.starts,p) end;end end
-do local original=Q[2982];if original then local q=copy(original);q.starts=copy(original.starts);Q[2982]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7900]) do addUnique(q.starts,p) end;end end
-do local original=Q[2983];if original then local q=copy(original);q.starts=copy(original.starts);Q[2983]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[3173]) do addUnique(q.starts,p) end;end end
-do local original=Q[2984];if original then local q=copy(original);q.starts=copy(original.starts);Q[2984]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[3066]) do addUnique(q.starts,p) end;end end
-do local original=Q[2985];if original then local q=copy(original);q.starts=copy(original.starts);Q[2985]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[3173]) do addUnique(q.starts,p) end;end end
-do local original=Q[2986];if original then local q=copy(original);q.starts=copy(original.starts);Q[2986]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[3066]) do addUnique(q.starts,p) end;end end
-do local original=Q[2987];if original then local q=copy(original);q.starts=copy(original.starts);Q[2987]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8021]) do addUnique(q.starts,p) end;end end
-do local original=Q[2988];if original then local q=copy(original);q.starts=copy(original.starts);Q[2988]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5636]) do addUnique(q.starts,p) end;end end
-do local original=Q[2989];if original then local q=copy(original);q.starts=copy(original.starts);Q[2989]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5636]) do addUnique(q.starts,p) end;end end
-do local original=Q[2990];if original then local q=copy(original);q.starts=copy(original.starts);Q[2990]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5636]) do addUnique(q.starts,p) end;end end
-do local original=Q[2992];if original then local q=copy(original);q.starts=copy(original.starts);Q[2992]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8022]) do addUnique(q.starts,p) end;end end
-do local original=Q[2993];if original then local q=copy(original);q.starts=copy(original.starts);Q[2993]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8022]) do addUnique(q.starts,p) end;end end
-do local original=Q[2994];if original then local q=copy(original);q.starts=copy(original.starts);Q[2994]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5636]) do addUnique(q.starts,p) end;end end
-do local original=Q[2995];if original then local q=copy(original);q.starts=copy(original.starts);Q[2995]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7825]) do addUnique(q.starts,p) end;end end
-do local original=Q[2996];if original then local q=copy(original);q.starts=copy(original.starts);Q[2996]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;for _,p in ipairs(N[5875]) do addUnique(q.starts,p) end;end end
-do local original=Q[2997];if original then local q=copy(original);q.starts=copy(original.starts);Q[2997]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;for _,p in ipairs(N[1232]) do addUnique(q.starts,p) end;end end
-do local original=Q[2998];if original then local q=copy(original);q.starts=copy(original.starts);Q[2998]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=2;q.exclusiveTo={1787,3681};for _,p in ipairs(N[927]) do addUnique(q.starts,p) end;end end
-do local original=Q[2999];if original then local q=copy(original);q.starts=copy(original.starts);Q[2999]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;for _,p in ipairs(N[5149]) do addUnique(q.starts,p) end;end end
-do local original=Q[3000];if original then local q=copy(original);q.starts=copy(original.starts);Q[3000]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;for _,p in ipairs(N[928]) do addUnique(q.starts,p) end;end end
-do local original=Q[3001];if original then local q=copy(original);q.starts=copy(original.starts);Q[3001]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5};q.requiredClasses=256;for _,p in ipairs(N[5675]) do addUnique(q.starts,p) end;end end
-do local original=Q[3002];if original then local q=copy(original);q.starts=copy(original.starts);Q[3002]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7777]) do addUnique(q.starts,p) end;end end
-do local original=Q[3022];if original then local q=copy(original);q.starts=copy(original.starts);Q[3022]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7763]) do addUnique(q.starts,p) end;end end
-do local original=Q[3062];if original then local q=copy(original);q.starts=copy(original.starts);Q[3062]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7776]) do addUnique(q.starts,p) end;end end
-do local original=Q[3063];if original then local q=copy(original);q.starts=copy(original.starts);Q[3063]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7776]) do addUnique(q.starts,p) end;end end
-do local original=Q[3065];if original then local q=copy(original);q.starts=copy(original.starts);Q[3065]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.requiredClasses=1;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[3082];if original then local q=copy(original);q.starts=copy(original.starts);Q[3082]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.requiredClasses=4;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[3083];if original then local q=copy(original);q.starts=copy(original.starts);Q[3083]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.requiredClasses=8;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[3084];if original then local q=copy(original);q.starts=copy(original.starts);Q[3084]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.requiredClasses=64;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[3085];if original then local q=copy(original);q.starts=copy(original.starts);Q[3085]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.requiredClasses=16;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[3086];if original then local q=copy(original);q.starts=copy(original.starts);Q[3086]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.requiredClasses=128;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[3087];if original then local q=copy(original);q.starts=copy(original.starts);Q[3087]=q;q.requiredRaces=nil;q.requiredRaceIDs={2};q.requiredClasses=4;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[3088];if original then local q=copy(original);q.starts=copy(original.starts);Q[3088]=q;q.requiredRaces=nil;q.requiredRaceIDs={2};q.requiredClasses=8;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[3089];if original then local q=copy(original);q.starts=copy(original.starts);Q[3089]=q;q.requiredRaces=nil;q.requiredRaceIDs={2};q.requiredClasses=64;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[3090];if original then local q=copy(original);q.starts=copy(original.starts);Q[3090]=q;q.requiredRaces=nil;q.requiredRaceIDs={2};q.requiredClasses=256;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[3091];if original then local q=copy(original);q.starts=copy(original.starts);Q[3091]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=1;for _,p in ipairs(N[2980]) do addUnique(q.starts,p) end;end end
-do local original=Q[3092];if original then local q=copy(original);q.starts=copy(original.starts);Q[3092]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=4;for _,p in ipairs(N[2980]) do addUnique(q.starts,p) end;end end
-do local original=Q[3093];if original then local q=copy(original);q.starts=copy(original.starts);Q[3093]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=64;for _,p in ipairs(N[2980]) do addUnique(q.starts,p) end;end end
-do local original=Q[3094];if original then local q=copy(original);q.starts=copy(original.starts);Q[3094]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=1024;for _,p in ipairs(N[2980]) do addUnique(q.starts,p) end;end end
-do local original=Q[3095];if original then local q=copy(original);q.starts=copy(original.starts);Q[3095]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=1;for _,p in ipairs(N[1569]) do addUnique(q.starts,p) end;end end
-do local original=Q[3096];if original then local q=copy(original);q.starts=copy(original.starts);Q[3096]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=8;for _,p in ipairs(N[1569]) do addUnique(q.starts,p) end;end end
-do local original=Q[3097];if original then local q=copy(original);q.starts=copy(original.starts);Q[3097]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=16;for _,p in ipairs(N[1569]) do addUnique(q.starts,p) end;end end
-do local original=Q[3098];if original then local q=copy(original);q.starts=copy(original.starts);Q[3098]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=128;for _,p in ipairs(N[1569]) do addUnique(q.starts,p) end;end end
-do local original=Q[3099];if original then local q=copy(original);q.starts=copy(original.starts);Q[3099]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=256;for _,p in ipairs(N[1569]) do addUnique(q.starts,p) end;end end
-do local original=Q[3100];if original then local q=copy(original);q.starts=copy(original.starts);Q[3100]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=1;for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[3101];if original then local q=copy(original);q.starts=copy(original.starts);Q[3101]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=2;for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[3102];if original then local q=copy(original);q.starts=copy(original.starts);Q[3102]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=8;for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[3103];if original then local q=copy(original);q.starts=copy(original.starts);Q[3103]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=16;for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[3104];if original then local q=copy(original);q.starts=copy(original.starts);Q[3104]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=128;for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[3105];if original then local q=copy(original);q.starts=copy(original.starts);Q[3105]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=256;for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[3106];if original then local q=copy(original);q.starts=copy(original.starts);Q[3106]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=1;for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[3107];if original then local q=copy(original);q.starts=copy(original.starts);Q[3107]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=2;for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[3108];if original then local q=copy(original);q.starts=copy(original.starts);Q[3108]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=4;for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[3109];if original then local q=copy(original);q.starts=copy(original.starts);Q[3109]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=8;for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[3110];if original then local q=copy(original);q.starts=copy(original.starts);Q[3110]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=16;for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[3112];if original then local q=copy(original);q.starts=copy(original.starts);Q[3112]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.requiredClasses=1;for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[3113];if original then local q=copy(original);q.starts=copy(original.starts);Q[3113]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.requiredClasses=8;for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[3114];if original then local q=copy(original);q.starts=copy(original.starts);Q[3114]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.requiredClasses=128;for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[3115];if original then local q=copy(original);q.starts=copy(original.starts);Q[3115]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.requiredClasses=256;for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[3116];if original then local q=copy(original);q.starts=copy(original.starts);Q[3116]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=1;for _,p in ipairs(N[2079]) do addUnique(q.starts,p) end;end end
-do local original=Q[3117];if original then local q=copy(original);q.starts=copy(original.starts);Q[3117]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=4;for _,p in ipairs(N[2079]) do addUnique(q.starts,p) end;end end
-do local original=Q[3118];if original then local q=copy(original);q.starts=copy(original.starts);Q[3118]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=8;for _,p in ipairs(N[2079]) do addUnique(q.starts,p) end;end end
-do local original=Q[3119];if original then local q=copy(original);q.starts=copy(original.starts);Q[3119]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=16;for _,p in ipairs(N[2079]) do addUnique(q.starts,p) end;end end
-do local original=Q[3120];if original then local q=copy(original);q.starts=copy(original.starts);Q[3120]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=1024;for _,p in ipairs(N[2079]) do addUnique(q.starts,p) end;end end
-do local original=Q[3121];if original then local q=copy(original);q.starts=copy(original.starts);Q[3121]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8115]) do addUnique(q.starts,p) end;end end
-do local original=Q[3122];if original then local q=copy(original);q.starts=copy(original.starts);Q[3122]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3216]) do addUnique(q.starts,p) end;end end
-do local original=Q[3123];if original then local q=copy(original);q.starts=copy(original.starts);Q[3123]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8115]) do addUnique(q.starts,p) end;end end
-do local original=Q[3124];if original then local q=copy(original);q.starts=copy(original.starts);Q[3124]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8115]) do addUnique(q.starts,p) end;end end
-do local original=Q[3125];if original then local q=copy(original);q.starts=copy(original.starts);Q[3125]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8115]) do addUnique(q.starts,p) end;end end
-do local original=Q[3126];if original then local q=copy(original);q.starts=copy(original.starts);Q[3126]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8115]) do addUnique(q.starts,p) end;end end
-do local original=Q[3127];if original then local q=copy(original);q.starts=copy(original.starts);Q[3127]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8115]) do addUnique(q.starts,p) end;end end
-do local original=Q[3128];if original then local q=copy(original);q.starts=copy(original.starts);Q[3128]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8115]) do addUnique(q.starts,p) end;end end
-do local original=Q[3129];if original then local q=copy(original);q.starts=copy(original.starts);Q[3129]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8115]) do addUnique(q.starts,p) end;end end
-do local original=Q[3130];if original then local q=copy(original);q.starts=copy(original.starts);Q[3130]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3936]) do addUnique(q.starts,p) end;end end
-do local original=Q[3141];if original then local q=copy(original);q.starts=copy(original.starts);Q[3141]=q;for _,p in ipairs(N[7783]) do addUnique(q.starts,p) end;end end
-do local original=Q[3161];if original then local q=copy(original);q.starts=copy(original.starts);Q[3161]=q;for _,p in ipairs(N[7771]) do addUnique(q.starts,p) end;end end
-do local original=Q[3182];if original then local q=copy(original);q.starts=copy(original.starts);Q[3182]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3836]) do addUnique(q.starts,p) end;end end
-do local original=Q[3201];if original then local q=copy(original);q.starts=copy(original.starts);Q[3201]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8256]) do addUnique(q.starts,p) end;end end
-do local original=Q[3221];if original then local q=copy(original);q.starts=copy(original.starts);Q[3221]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1952]) do addUnique(q.starts,p) end;end end
-do local original=Q[3261];if original then local q=copy(original);q.starts=copy(original.starts);Q[3261]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3338]) do addUnique(q.starts,p) end;end end
-do local original=Q[3281];if original then local q=copy(original);q.starts=copy(original.starts);Q[3281]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3464]) do addUnique(q.starts,p) end;end end
-do local original=Q[3301];if original then local q=copy(original);q.starts=copy(original.starts);Q[3301]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3448]) do addUnique(q.starts,p) end;end end
-do local original=Q[3321];if original then local q=copy(original);q.starts=copy(original.starts);Q[3321]=q;q.preQuestGroup={2771,2772,2773};for _,p in ipairs(N[7804]) do addUnique(q.starts,p) end;end end
-do local original=Q[3361];if original then local q=copy(original);q.starts=copy(original.starts);Q[3361]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8416]) do addUnique(q.starts,p) end;end end
-do local original=Q[3362];if original then local q=copy(original);q.starts=copy(original.starts);Q[3362]=q;for _,p in ipairs(N[7876]) do addUnique(q.starts,p) end;end end
-do local original=Q[3364];if original then local q=copy(original);q.starts=copy(original.starts);Q[3364]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[12738]) do addUnique(q.starts,p) end;end end
-do local original=Q[3365];if original then local q=copy(original);q.starts=copy(original.starts);Q[3365]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[836]) do addUnique(q.starts,p) end;end end
-do local original=Q[3367];if original then local q=copy(original);q.starts=copy(original.starts);Q[3367]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8284]) do addUnique(q.starts,p) end;end end
-do local original=Q[3371];if original then local q=copy(original);q.starts=copy(original.starts);Q[3371]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8256]) do addUnique(q.starts,p) end;end end
-do local original=Q[3376];if original then local q=copy(original);q.starts=copy(original.starts);Q[3376]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3209]) do addUnique(q.starts,p) end;end end
-do local original=Q[3377];if original then local q=copy(original);q.starts=copy(original.starts);Q[3377]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8436]) do addUnique(q.starts,p) end;end end
-do local original=Q[3378];if original then local q=copy(original);q.starts=copy(original.starts);Q[3378]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8436]) do addUnique(q.starts,p) end;end end
-do local original=Q[3379];if original then local q=copy(original);q.starts=copy(original.starts);Q[3379]=q;for _,p in ipairs(N[8439]) do addUnique(q.starts,p) end;end end
-do local original=Q[3380];if original then local q=copy(original);q.starts=copy(original.starts);Q[3380]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8115]) do addUnique(q.starts,p) end;end end
-do local original=Q[3382];if original then local q=copy(original);q.starts=copy(original.starts);Q[3382]=q;for _,p in ipairs(N[8380]) do addUnique(q.starts,p) end;end end
-do local original=Q[3385];if original then local q=copy(original);q.starts=copy(original.starts);Q[3385]=q;for _,p in ipairs(N[8439]) do addUnique(q.starts,p) end;end end
-do local original=Q[3402];if original then local q=copy(original);q.starts=copy(original.starts);Q[3402]=q;for _,p in ipairs(N[8439]) do addUnique(q.starts,p) end;end end
-do local original=Q[3421];if original then local q=copy(original);q.starts=copy(original.starts);Q[3421]=q;for _,p in ipairs(N[8399]) do addUnique(q.starts,p) end;end end
-do local original=Q[3441];if original then local q=copy(original);q.starts=copy(original.starts);Q[3441]=q;for _,p in ipairs(N[8479]) do addUnique(q.starts,p) end;end end
-do local original=Q[3442];if original then local q=copy(original);q.starts=copy(original.starts);Q[3442]=q;for _,p in ipairs(N[8479]) do addUnique(q.starts,p) end;end end
-do local original=Q[3443];if original then local q=copy(original);q.starts=copy(original.starts);Q[3443]=q;for _,p in ipairs(N[8479]) do addUnique(q.starts,p) end;end end
-do local original=Q[3444];if original then local q=copy(original);q.starts=copy(original.starts);Q[3444]=q;q.preQuestGroup={3380,3445};for _,p in ipairs(N[7771]) do addUnique(q.starts,p) end;end end
-do local original=Q[3445];if original then local q=copy(original);q.starts=copy(original.starts);Q[3445]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7900]) do addUnique(q.starts,p) end;end end
-do local original=Q[3448];if original then local q=copy(original);q.starts=copy(original.starts);Q[3448]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2916]) do addUnique(q.starts,p) end;end end
-do local original=Q[3449];if original then local q=copy(original);q.starts=copy(original.starts);Q[3449]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8507]) do addUnique(q.starts,p) end;end end
-do local original=Q[3450];if original then local q=copy(original);q.starts=copy(original.starts);Q[3450]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8507]) do addUnique(q.starts,p) end;end end
-do local original=Q[3451];if original then local q=copy(original);q.starts=copy(original.starts);Q[3451]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8517]) do addUnique(q.starts,p) end;end end
-do local original=Q[3452];if original then local q=copy(original);q.starts=copy(original.starts);Q[3452]=q;for _,p in ipairs(N[8479]) do addUnique(q.starts,p) end;end end
-do local original=Q[3453];if original then local q=copy(original);q.starts=copy(original.starts);Q[3453]=q;for _,p in ipairs(N[8479]) do addUnique(q.starts,p) end;end end
-do local original=Q[3461];if original then local q=copy(original);q.starts=copy(original.starts);Q[3461]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8392]) do addUnique(q.starts,p) end;end end
-do local original=Q[3462];if original then local q=copy(original);q.starts=copy(original.starts);Q[3462]=q;for _,p in ipairs(N[8479]) do addUnique(q.starts,p) end;end end
-do local original=Q[3463];if original then local q=copy(original);q.starts=copy(original.starts);Q[3463]=q;for _,p in ipairs(N[8509]) do addUnique(q.starts,p) end;end end
-do local original=Q[3483];if original then local q=copy(original);q.starts=copy(original.starts);Q[3483]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8517]) do addUnique(q.starts,p) end;end end
-do local original=Q[3501];if original then local q=copy(original);q.starts=copy(original.starts);Q[3501]=q;for _,p in ipairs(N[7363]) do addUnique(q.starts,p) end;end end
-do local original=Q[3502];if original then local q=copy(original);q.starts=copy(original.starts);Q[3502]=q;for _,p in ipairs(N[7363]) do addUnique(q.starts,p) end;end end
-do local original=Q[3503];if original then local q=copy(original);q.starts=copy(original.starts);Q[3503]=q;for _,p in ipairs(N[8395]) do addUnique(q.starts,p) end;end end
-do local original=Q[3505];if original then local q=copy(original);q.starts=copy(original.starts);Q[3505]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8576]) do addUnique(q.starts,p) end;end end
-do local original=Q[3508];if original then local q=copy(original);q.starts=copy(original.starts);Q[3508]=q;for _,p in ipairs(N[7783]) do addUnique(q.starts,p) end;end end
-do local original=Q[3509];if original then local q=copy(original);q.starts=copy(original.starts);Q[3509]=q;for _,p in ipairs(N[7783]) do addUnique(q.starts,p) end;end end
-do local original=Q[3510];if original then local q=copy(original);q.starts=copy(original.starts);Q[3510]=q;for _,p in ipairs(N[6134]) do addUnique(q.starts,p) end;end end
-do local original=Q[3511];if original then local q=copy(original);q.starts=copy(original.starts);Q[3511]=q;for _,p in ipairs(N[6134]) do addUnique(q.starts,p) end;end end
-do local original=Q[3514];if original then local q=copy(original);q.starts=copy(original.starts);Q[3514]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8582]) do addUnique(q.starts,p) end;end end
-do local original=Q[3517];if original then local q=copy(original);q.starts=copy(original.starts);Q[3517]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8587]) do addUnique(q.starts,p) end;end end
-do local original=Q[3518];if original then local q=copy(original);q.starts=copy(original.starts);Q[3518]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8587]) do addUnique(q.starts,p) end;end end
-do local original=Q[3519];if original then local q=copy(original);q.starts=copy(original.starts);Q[3519]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8584]) do addUnique(q.starts,p) end;end end
-do local original=Q[3520];if original then local q=copy(original);q.starts=copy(original.starts);Q[3520]=q;for _,p in ipairs(N[8579]) do addUnique(q.starts,p) end;end end
-do local original=Q[3521];if original then local q=copy(original);q.starts=copy(original.starts);Q[3521]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8583]) do addUnique(q.starts,p) end;end end
-do local original=Q[3522];if original then local q=copy(original);q.starts=copy(original.starts);Q[3522]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8583]) do addUnique(q.starts,p) end;end end
-do local original=Q[3524];if original then local q=copy(original);q.starts=copy(original.starts);Q[3524]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10219]) do addUnique(q.starts,p) end;end end
-do local original=Q[3526];if original then local q=copy(original);q.starts=copy(original.starts);Q[3526]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={3629,3630,3632,3633,3634,3635,3637,4181};for _,p in ipairs(N[4586]) do addUnique(q.starts,p) end;end end
-do local original=Q[3541];if original then local q=copy(original);q.starts=copy(original.starts);Q[3541]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8587]) do addUnique(q.starts,p) end;end end
-do local original=Q[3542];if original then local q=copy(original);q.starts=copy(original.starts);Q[3542]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8587]) do addUnique(q.starts,p) end;end end
-do local original=Q[3561];if original then local q=copy(original);q.starts=copy(original.starts);Q[3561]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8587]) do addUnique(q.starts,p) end;end end
-do local original=Q[3562];if original then local q=copy(original);q.starts=copy(original.starts);Q[3562]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4046]) do addUnique(q.starts,p) end;end end
-do local original=Q[3563];if original then local q=copy(original);q.starts=copy(original.starts);Q[3563]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8659]) do addUnique(q.starts,p) end;end end
-do local original=Q[3564];if original then local q=copy(original);q.starts=copy(original.starts);Q[3564]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[6522]) do addUnique(q.starts,p) end;end end
-do local original=Q[3565];if original then local q=copy(original);q.starts=copy(original.starts);Q[3565]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8379]) do addUnique(q.starts,p) end;end end
-do local original=Q[3566];if original then local q=copy(original);q.starts=copy(original.starts);Q[3566]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8417]) do addUnique(q.starts,p) end;end end
-do local original=Q[3567];if original then local q=copy(original);q.starts=copy(original.starts);Q[3567]=q;for _,p in ipairs(N[7773]) do addUnique(q.starts,p) end;end end
-do local original=Q[3568];if original then local q=copy(original);q.starts=copy(original.starts);Q[3568]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8390]) do addUnique(q.starts,p) end;end end
-do local original=Q[3569];if original then local q=copy(original);q.starts=copy(original.starts);Q[3569]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8390]) do addUnique(q.starts,p) end;end end
-do local original=Q[3570];if original then local q=copy(original);q.starts=copy(original.starts);Q[3570]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8390]) do addUnique(q.starts,p) end;end end
-do local original=Q[3601];if original then local q=copy(original);q.starts=copy(original.starts);Q[3601]=q;for _,p in ipairs(N[8420]) do addUnique(q.starts,p) end;end end
-do local original=Q[3602];if original then local q=copy(original);q.starts=copy(original.starts);Q[3602]=q;for _,p in ipairs(N[7783]) do addUnique(q.starts,p) end;end end
-do local original=Q[3621];if original then local q=copy(original);q.starts=copy(original.starts);Q[3621]=q;for _,p in ipairs(N[7783]) do addUnique(q.starts,p) end;end end
-do local original=Q[3625];if original then local q=copy(original);q.starts=copy(original.starts);Q[3625]=q;for _,p in ipairs(N[7802]) do addUnique(q.starts,p) end;end end
-do local original=Q[3626];if original then local q=copy(original);q.starts=copy(original.starts);Q[3626]=q;for _,p in ipairs(N[7802]) do addUnique(q.starts,p) end;end end
-do local original=Q[3627];if original then local q=copy(original);q.starts=copy(original.starts);Q[3627]=q;for _,p in ipairs(N[7572]) do addUnique(q.starts,p) end;end end
-do local original=Q[3628];if original then local q=copy(original);q.starts=copy(original.starts);Q[3628]=q;for _,p in ipairs(N[7572]) do addUnique(q.starts,p) end;end end
-do local original=Q[3630];if original then local q=copy(original);q.starts=copy(original.starts);Q[3630]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={3526,3629,3632,3633,3634,3635,3637,4181};for _,p in ipairs(N[5518]) do addUnique(q.starts,p) end;end end
-do local original=Q[3631];if original then local q=copy(original);q.starts=copy(original.starts);Q[3631]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;for _,p in ipairs(N[3326]) do addUnique(q.starts,p) end;end end
-do local original=Q[3632];if original then local q=copy(original);q.starts=copy(original.starts);Q[3632]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={3526,3629,3630,3633,3634,3635,3637,4181};for _,p in ipairs(N[5174]) do addUnique(q.starts,p) end;end end
-do local original=Q[3633];if original then local q=copy(original);q.starts=copy(original.starts);Q[3633]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={3526,3629,3630,3632,3634,3635,3637,4181};for _,p in ipairs(N[3494]) do addUnique(q.starts,p) end;end end
-do local original=Q[3634];if original then local q=copy(original);q.starts=copy(original.starts);Q[3634]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={3526,3629,3630,3632,3633,3635,3637,4181};for _,p in ipairs(N[3494]) do addUnique(q.starts,p) end;end end
-do local original=Q[3635];if original then local q=copy(original);q.starts=copy(original.starts);Q[3635]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={3526,3629,3630,3632,3633,3634,3637,4181};for _,p in ipairs(N[4586]) do addUnique(q.starts,p) end;end end
-do local original=Q[3637];if original then local q=copy(original);q.starts=copy(original.starts);Q[3637]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={3526,3629,3630,3632,3633,3634,3635,4181};for _,p in ipairs(N[3494]) do addUnique(q.starts,p) end;end end
-do local original=Q[3638];if original then local q=copy(original);q.starts=copy(original.starts);Q[3638]=q;q.exclusiveTo={3640,3642};q.preQuestGroup={3526,3629,3633,4181};for _,p in ipairs(N[8126]) do addUnique(q.starts,p) end;end end
-do local original=Q[3639];if original then local q=copy(original);q.starts=copy(original.starts);Q[3639]=q;q.exclusiveTo={3641,3643};for _,p in ipairs(N[8126]) do addUnique(q.starts,p) end;end end
-do local original=Q[3640];if original then local q=copy(original);q.starts=copy(original.starts);Q[3640]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={3638,3642};q.preQuestGroup={3630};for _,p in ipairs(N[7944]) do addUnique(q.starts,p) end;end end
-do local original=Q[3641];if original then local q=copy(original);q.starts=copy(original.starts);Q[3641]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={3639,3643};for _,p in ipairs(N[7944]) do addUnique(q.starts,p) end;end end
-do local original=Q[3642];if original then local q=copy(original);q.starts=copy(original.starts);Q[3642]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={3638,3640};q.preQuestGroup={3635,3637};for _,p in ipairs(N[7406]) do addUnique(q.starts,p) end;end end
-do local original=Q[3643];if original then local q=copy(original);q.starts=copy(original.starts);Q[3643]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={3639,3641};for _,p in ipairs(N[7406]) do addUnique(q.starts,p) end;end end
-do local original=Q[3644];if original then local q=copy(original);q.starts=copy(original.starts);Q[3644]=q;for _,p in ipairs(N[8126]) do addUnique(q.starts,p) end;end end
-do local original=Q[3646];if original then local q=copy(original);q.starts=copy(original.starts);Q[3646]=q;for _,p in ipairs(N[8738]) do addUnique(q.starts,p) end;end end
-do local original=Q[3661];if original then local q=copy(original);q.starts=copy(original.starts);Q[3661]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7916]) do addUnique(q.starts,p) end;end end
-do local original=Q[3681];if original then local q=copy(original);q.starts=copy(original.starts);Q[3681]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=2;q.exclusiveTo={1787,2998};for _,p in ipairs(N[5149]) do addUnique(q.starts,p) end;end end
-do local original=Q[3721];if original then local q=copy(original);q.starts=copy(original.starts);Q[3721]=q;for _,p in ipairs(N[7406]) do addUnique(q.starts,p) end;end end
-do local original=Q[3741];if original then local q=copy(original);q.starts=copy(original.starts);Q[3741]=q;for _,p in ipairs(N[8965]) do addUnique(q.starts,p) end;end end
-do local original=Q[3761];if original then local q=copy(original);q.starts=copy(original.starts);Q[3761]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestGroup={936,3762,3784};for _,p in ipairs(N[5769]) do addUnique(q.starts,p) end;end end
-do local original=Q[3762];if original then local q=copy(original);q.starts=copy(original.starts);Q[3762]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[6746]) do addUnique(q.starts,p) end;end end
-do local original=Q[3763];if original then local q=copy(original);q.starts=copy(original.starts);Q[3763]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6735]) do addUnique(q.starts,p) end;end end
-do local original=Q[3764];if original then local q=copy(original);q.starts=copy(original.starts);Q[3764]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestGroup={3763,3789,3790};for _,p in ipairs(N[3516]) do addUnique(q.starts,p) end;end end
-do local original=Q[3781];if original then local q=copy(original);q.starts=copy(original.starts);Q[3781]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3516]) do addUnique(q.starts,p) end;end end
-do local original=Q[3782];if original then local q=copy(original);q.starts=copy(original.starts);Q[3782]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[5769]) do addUnique(q.starts,p) end;end end
-do local original=Q[3783];if original then local q=copy(original);q.starts=copy(original.starts);Q[3783]=q;for _,p in ipairs(N[10305]) do addUnique(q.starts,p) end;end end
-do local original=Q[3784];if original then local q=copy(original);q.starts=copy(original.starts);Q[3784]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[6741]) do addUnique(q.starts,p) end;end end
-do local original=Q[3785];if original then local q=copy(original);q.starts=copy(original.starts);Q[3785]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4217]) do addUnique(q.starts,p) end;end end
-do local original=Q[3786];if original then local q=copy(original);q.starts=copy(original.starts);Q[3786]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9087]) do addUnique(q.starts,p) end;end end
-do local original=Q[3787];if original then local q=copy(original);q.starts=copy(original.starts);Q[3787]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5566]) do addUnique(q.starts,p) end;end end
-do local original=Q[3788];if original then local q=copy(original);q.starts=copy(original.starts);Q[3788]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7736]) do addUnique(q.starts,p) end;end end
-do local original=Q[3789];if original then local q=copy(original);q.starts=copy(original.starts);Q[3789]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6740]) do addUnique(q.starts,p) end;end end
-do local original=Q[3790];if original then local q=copy(original);q.starts=copy(original.starts);Q[3790]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5111]) do addUnique(q.starts,p) end;end end
-do local original=Q[3791];if original then local q=copy(original);q.starts=copy(original.starts);Q[3791]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestGroup={3787,3788};for _,p in ipairs(N[7879]) do addUnique(q.starts,p) end;end end
-do local original=Q[3792];if original then local q=copy(original);q.starts=copy(original.starts);Q[3792]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7879]) do addUnique(q.starts,p) end;end end
-do local original=Q[3803];if original then local q=copy(original);q.starts=copy(original.starts);Q[3803]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4217]) do addUnique(q.starts,p) end;end end
-do local original=Q[3804];if original then local q=copy(original);q.starts=copy(original.starts);Q[3804]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9087]) do addUnique(q.starts,p) end;end end
-do local original=Q[3821];if original then local q=copy(original);q.starts=copy(original.starts);Q[3821]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9082]) do addUnique(q.starts,p) end;end end
-do local original=Q[3822];if original then local q=copy(original);q.starts=copy(original.starts);Q[3822]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9136]) do addUnique(q.starts,p) end;end end
-do local original=Q[3823];if original then local q=copy(original);q.starts=copy(original.starts);Q[3823]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9177]) do addUnique(q.starts,p) end;end end
-do local original=Q[3824];if original then local q=copy(original);q.starts=copy(original.starts);Q[3824]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9177]) do addUnique(q.starts,p) end;end end
-do local original=Q[3825];if original then local q=copy(original);q.starts=copy(original.starts);Q[3825]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9177]) do addUnique(q.starts,p) end;end end
-do local original=Q[3841];if original then local q=copy(original);q.starts=copy(original.starts);Q[3841]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7956]) do addUnique(q.starts,p) end;end end
-do local original=Q[3842];if original then local q=copy(original);q.starts=copy(original.starts);Q[3842]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9238]) do addUnique(q.starts,p) end;end end
-do local original=Q[3843];if original then local q=copy(original);q.starts=copy(original.starts);Q[3843]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9238]) do addUnique(q.starts,p) end;end end
-do local original=Q[3861];if original then local q=copy(original);q.starts=copy(original.starts);Q[3861]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[620]) do addUnique(q.starts,p) end;end end
-do local original=Q[3881];if original then local q=copy(original);q.starts=copy(original.starts);Q[3881]=q;for _,p in ipairs(N[9270]) do addUnique(q.starts,p) end;end end
-do local original=Q[3882];if original then local q=copy(original);q.starts=copy(original.starts);Q[3882]=q;for _,p in ipairs(N[9272]) do addUnique(q.starts,p) end;end end
-do local original=Q[3883];if original then local q=copy(original);q.starts=copy(original.starts);Q[3883]=q;for _,p in ipairs(N[9271]) do addUnique(q.starts,p) end;end end
-do local original=Q[3901];if original then local q=copy(original);q.starts=copy(original.starts);Q[3901]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1569]) do addUnique(q.starts,p) end;end end
-do local original=Q[3902];if original then local q=copy(original);q.starts=copy(original.starts);Q[3902]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1740]) do addUnique(q.starts,p) end;end end
-do local original=Q[3903];if original then local q=copy(original);q.starts=copy(original.starts);Q[3903]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[823]) do addUnique(q.starts,p) end;end end
-do local original=Q[3904];if original then local q=copy(original);q.starts=copy(original.starts);Q[3904]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9296]) do addUnique(q.starts,p) end;end end
-do local original=Q[3905];if original then local q=copy(original);q.starts=copy(original.starts);Q[3905]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9296]) do addUnique(q.starts,p) end;end end
-do local original=Q[3908];if original then local q=copy(original);q.starts=copy(original.starts);Q[3908]=q;for _,p in ipairs(N[8737]) do addUnique(q.starts,p) end;end end
-do local original=Q[3909];if original then local q=copy(original);q.starts=copy(original.starts);Q[3909]=q;for _,p in ipairs(N[9298]) do addUnique(q.starts,p) end;end end
-do local original=Q[3912];if original then local q=copy(original);q.starts=copy(original.starts);Q[3912]=q;for _,p in ipairs(N[9298]) do addUnique(q.starts,p) end;end end
-do local original=Q[3913];if original then local q=copy(original);q.starts=copy(original.starts);Q[3913]=q;for _,p in ipairs(N[9299]) do addUnique(q.starts,p) end;end end
-do local original=Q[3921];if original then local q=copy(original);q.starts=copy(original.starts);Q[3921]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3442]) do addUnique(q.starts,p) end;end end
-do local original=Q[3922];if original then local q=copy(original);q.starts=copy(original.starts);Q[3922]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9316]) do addUnique(q.starts,p) end;end end
-do local original=Q[3923];if original then local q=copy(original);q.starts=copy(original.starts);Q[3923]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9316]) do addUnique(q.starts,p) end;end end
-do local original=Q[3924];if original then local q=copy(original);q.starts=copy(original.starts);Q[3924]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9317]) do addUnique(q.starts,p) end;end end
-do local original=Q[3941];if original then local q=copy(original);q.starts=copy(original.starts);Q[3941]=q;for _,p in ipairs(N[8737]) do addUnique(q.starts,p) end;end end
-do local original=Q[3942];if original then local q=copy(original);q.starts=copy(original.starts);Q[3942]=q;for _,p in ipairs(N[9117]) do addUnique(q.starts,p) end;end end
-do local original=Q[3961];if original then local q=copy(original);q.starts=copy(original.starts);Q[3961]=q;for _,p in ipairs(N[9117]) do addUnique(q.starts,p) end;end end
-do local original=Q[3962];if original then local q=copy(original);q.starts=copy(original.starts);Q[3962]=q;for _,p in ipairs(N[8737]) do addUnique(q.starts,p) end;end end
-do local original=Q[4005];if original then local q=copy(original);q.starts=copy(original.starts);Q[4005]=q;for _,p in ipairs(N[9116]) do addUnique(q.starts,p) end;end end
-do local original=Q[4021];if original then local q=copy(original);q.starts=copy(original.starts);Q[4021]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3389]) do addUnique(q.starts,p) end;end end
-do local original=Q[4084];if original then local q=copy(original);q.starts=copy(original.starts);Q[4084]=q;for _,p in ipairs(N[9116]) do addUnique(q.starts,p) end;end end
-do local original=Q[4101];if original then local q=copy(original);q.starts=copy(original.starts);Q[4101]=q;for _,p in ipairs(N[9528]) do addUnique(q.starts,p) end;end end
-do local original=Q[4102];if original then local q=copy(original);q.starts=copy(original.starts);Q[4102]=q;for _,p in ipairs(N[9529]) do addUnique(q.starts,p) end;end end
-do local original=Q[4103];if original then local q=copy(original);q.starts=copy(original.starts);Q[4103]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9528]) do addUnique(q.starts,p) end;end end
-do local original=Q[4104];if original then local q=copy(original);q.starts=copy(original.starts);Q[4104]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9528]) do addUnique(q.starts,p) end;end end
-do local original=Q[4105];if original then local q=copy(original);q.starts=copy(original.starts);Q[4105]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9528]) do addUnique(q.starts,p) end;end end
-do local original=Q[4106];if original then local q=copy(original);q.starts=copy(original.starts);Q[4106]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9528]) do addUnique(q.starts,p) end;end end
-do local original=Q[4107];if original then local q=copy(original);q.starts=copy(original.starts);Q[4107]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9528]) do addUnique(q.starts,p) end;end end
-do local original=Q[4108];if original then local q=copy(original);q.starts=copy(original.starts);Q[4108]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9529]) do addUnique(q.starts,p) end;end end
-do local original=Q[4109];if original then local q=copy(original);q.starts=copy(original.starts);Q[4109]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9529]) do addUnique(q.starts,p) end;end end
-do local original=Q[4110];if original then local q=copy(original);q.starts=copy(original.starts);Q[4110]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9529]) do addUnique(q.starts,p) end;end end
-do local original=Q[4111];if original then local q=copy(original);q.starts=copy(original.starts);Q[4111]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9529]) do addUnique(q.starts,p) end;end end
-do local original=Q[4112];if original then local q=copy(original);q.starts=copy(original.starts);Q[4112]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9529]) do addUnique(q.starts,p) end;end end
-do local original=Q[4120];if original then local q=copy(original);q.starts=copy(original.starts);Q[4120]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7776]) do addUnique(q.starts,p) end;end end
-do local original=Q[4124];if original then local q=copy(original);q.starts=copy(original.starts);Q[4124]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7877]) do addUnique(q.starts,p) end;end end
-do local original=Q[4125];if original then local q=copy(original);q.starts=copy(original.starts);Q[4125]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7880]) do addUnique(q.starts,p) end;end end
-do local original=Q[4129];if original then local q=copy(original);q.starts=copy(original.starts);Q[4129]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7880]) do addUnique(q.starts,p) end;end end
-do local original=Q[4130];if original then local q=copy(original);q.starts=copy(original.starts);Q[4130]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7879]) do addUnique(q.starts,p) end;end end
-do local original=Q[4131];if original then local q=copy(original);q.starts=copy(original.starts);Q[4131]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7880]) do addUnique(q.starts,p) end;end end
-do local original=Q[4141];if original then local q=copy(original);q.starts=copy(original.starts);Q[4141]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9119]) do addUnique(q.starts,p) end;end end
-do local original=Q[4142];if original then local q=copy(original);q.starts=copy(original.starts);Q[4142]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9119]) do addUnique(q.starts,p) end;end end
-do local original=Q[4144];if original then local q=copy(original);q.starts=copy(original.starts);Q[4144]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9119]) do addUnique(q.starts,p) end;end end
-do local original=Q[4145];if original then local q=copy(original);q.starts=copy(original.starts);Q[4145]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9118]) do addUnique(q.starts,p) end;end end
-do local original=Q[4147];if original then local q=copy(original);q.starts=copy(original.starts);Q[4147]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9118]) do addUnique(q.starts,p) end;end end
-do local original=Q[4161];if original then local q=copy(original);q.starts=copy(original.starts);Q[4161]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[6286]) do addUnique(q.starts,p) end;end end
-do local original=Q[4243];if original then local q=copy(original);q.starts=copy(original.starts);Q[4243]=q;for _,p in ipairs(N[9618]) do addUnique(q.starts,p) end;end end
-do local original=Q[4244];if original then local q=copy(original);q.starts=copy(original.starts);Q[4244]=q;for _,p in ipairs(N[9623]) do addUnique(q.starts,p) end;end end
-do local original=Q[4245];if original then local q=copy(original);q.starts=copy(original.starts);Q[4245]=q;for _,p in ipairs(N[9623]) do addUnique(q.starts,p) end;end end
-do local original=Q[4261];if original then local q=copy(original);q.starts=copy(original.starts);Q[4261]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9598]) do addUnique(q.starts,p) end;end end
-do local original=Q[4266];if original then local q=copy(original);q.starts=copy(original.starts);Q[4266]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7880]) do addUnique(q.starts,p) end;end end
-do local original=Q[4267];if original then local q=copy(original);q.starts=copy(original.starts);Q[4267]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3936]) do addUnique(q.starts,p) end;end end
-do local original=Q[4283];if original then local q=copy(original);q.starts=copy(original.starts);Q[4283]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9177]) do addUnique(q.starts,p) end;end end
-do local original=Q[4284];if original then local q=copy(original);q.starts=copy(original.starts);Q[4284]=q;for _,p in ipairs(N[9117]) do addUnique(q.starts,p) end;end end
-do local original=Q[4285];if original then local q=copy(original);q.starts=copy(original.starts);Q[4285]=q;for _,p in ipairs(N[9117]) do addUnique(q.starts,p) end;end end
-do local original=Q[4287];if original then local q=copy(original);q.starts=copy(original.starts);Q[4287]=q;for _,p in ipairs(N[9117]) do addUnique(q.starts,p) end;end end
-do local original=Q[4288];if original then local q=copy(original);q.starts=copy(original.starts);Q[4288]=q;for _,p in ipairs(N[9117]) do addUnique(q.starts,p) end;end end
-do local original=Q[4289];if original then local q=copy(original);q.starts=copy(original.starts);Q[4289]=q;for _,p in ipairs(N[9619]) do addUnique(q.starts,p) end;end end
-do local original=Q[4290];if original then local q=copy(original);q.starts=copy(original.starts);Q[4290]=q;for _,p in ipairs(N[9619]) do addUnique(q.starts,p) end;end end
-do local original=Q[4291];if original then local q=copy(original);q.starts=copy(original.starts);Q[4291]=q;for _,p in ipairs(N[9619]) do addUnique(q.starts,p) end;end end
-do local original=Q[4292];if original then local q=copy(original);q.starts=copy(original.starts);Q[4292]=q;for _,p in ipairs(N[9619]) do addUnique(q.starts,p) end;end end
-do local original=Q[4293];if original then local q=copy(original);q.starts=copy(original.starts);Q[4293]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10136]) do addUnique(q.starts,p) end;end end
-do local original=Q[4294];if original then local q=copy(original);q.starts=copy(original.starts);Q[4294]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10136]) do addUnique(q.starts,p) end;end end
-do local original=Q[4296];if original then local q=copy(original);q.starts=copy(original.starts);Q[4296]=q;for _,p in ipairs(N[9536]) do addUnique(q.starts,p) end;end end
-do local original=Q[4297];if original then local q=copy(original);q.starts=copy(original.starts);Q[4297]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9660]) do addUnique(q.starts,p) end;end end
-do local original=Q[4298];if original then local q=copy(original);q.starts=copy(original.starts);Q[4298]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9660]) do addUnique(q.starts,p) end;end end
-do local original=Q[4300];if original then local q=copy(original);q.starts=copy(original.starts);Q[4300]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[8659]) do addUnique(q.starts,p) end;end end
-do local original=Q[4301];if original then local q=copy(original);q.starts=copy(original.starts);Q[4301]=q;for _,p in ipairs(N[9619]) do addUnique(q.starts,p) end;end end
-do local original=Q[4321];if original then local q=copy(original);q.starts=copy(original.starts);Q[4321]=q;for _,p in ipairs(N[9117]) do addUnique(q.starts,p) end;end end
-do local original=Q[4402];if original then local q=copy(original);q.starts=copy(original.starts);Q[4402]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9796]) do addUnique(q.starts,p) end;end end
-do local original=Q[4421];if original then local q=copy(original);q.starts=copy(original.starts);Q[4421]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9116]) do addUnique(q.starts,p) end;end end
-do local original=Q[4441];if original then local q=copy(original);q.starts=copy(original.starts);Q[4441]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9116]) do addUnique(q.starts,p) end;end end
-do local original=Q[4442];if original then local q=copy(original);q.starts=copy(original.starts);Q[4442]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9116]) do addUnique(q.starts,p) end;end end
-do local original=Q[4463];if original then local q=copy(original);q.starts=copy(original.starts);Q[4463]=q;for _,p in ipairs(N[9836]) do addUnique(q.starts,p) end;end end
-do local original=Q[4481];if original then local q=copy(original);q.starts=copy(original.starts);Q[4481]=q;for _,p in ipairs(N[9836]) do addUnique(q.starts,p) end;end end
-do local original=Q[4482];if original then local q=copy(original);q.starts=copy(original.starts);Q[4482]=q;for _,p in ipairs(N[9836]) do addUnique(q.starts,p) end;end end
-do local original=Q[4483];if original then local q=copy(original);q.starts=copy(original.starts);Q[4483]=q;for _,p in ipairs(N[9836]) do addUnique(q.starts,p) end;end end
-do local original=Q[4484];if original then local q=copy(original);q.starts=copy(original.starts);Q[4484]=q;for _,p in ipairs(N[9836]) do addUnique(q.starts,p) end;end end
-do local original=Q[4485];if original then local q=copy(original);q.starts=copy(original.starts);Q[4485]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[5491]) do addUnique(q.starts,p) end;end end
-do local original=Q[4486];if original then local q=copy(original);q.starts=copy(original.starts);Q[4486]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[5149]) do addUnique(q.starts,p) end;end end
-do local original=Q[4487];if original then local q=copy(original);q.starts=copy(original.starts);Q[4487]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=256;for _,p in ipairs(N[5172]) do addUnique(q.starts,p) end;end end
-do local original=Q[4488];if original then local q=copy(original);q.starts=copy(original.starts);Q[4488]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=256;for _,p in ipairs(N[461]) do addUnique(q.starts,p) end;end end
-do local original=Q[4489];if original then local q=copy(original);q.starts=copy(original.starts);Q[4489]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;for _,p in ipairs(N[4563]) do addUnique(q.starts,p) end;end end
-do local original=Q[4490];if original then local q=copy(original);q.starts=copy(original.starts);Q[4490]=q;q.requiredClasses=256;q.preQuestGroup={3631,4487,4488,4489};for _,p in ipairs(N[6251]) do addUnique(q.starts,p) end;end end
-do local original=Q[4491];if original then local q=copy(original);q.starts=copy(original.starts);Q[4491]=q;for _,p in ipairs(N[9999]) do addUnique(q.starts,p) end;end end
-do local original=Q[4492];if original then local q=copy(original);q.starts=copy(original.starts);Q[4492]=q;for _,p in ipairs(N[9997]) do addUnique(q.starts,p) end;end end
-do local original=Q[4493];if original then local q=copy(original);q.starts=copy(original.starts);Q[4493]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={162};for _,p in ipairs(N[7740]) do addUnique(q.starts,p) end;end end
-do local original=Q[4494];if original then local q=copy(original);q.starts=copy(original.starts);Q[4494]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={32};for _,p in ipairs(N[7010]) do addUnique(q.starts,p) end;end end
-do local original=Q[4495];if original then local q=copy(original);q.starts=copy(original.starts);Q[4495]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[8583]) do addUnique(q.starts,p) end;end end
-do local original=Q[4496];if original then local q=copy(original);q.starts=copy(original.starts);Q[4496]=q;q.preQuestGroup={4493,4494};for _,p in ipairs(N[5594]) do addUnique(q.starts,p) end;end end
-do local original=Q[4502];if original then local q=copy(original);q.starts=copy(original.starts);Q[4502]=q;for _,p in ipairs(N[8496]) do addUnique(q.starts,p) end;end end
-do local original=Q[4503];if original then local q=copy(original);q.starts=copy(original.starts);Q[4503]=q;for _,p in ipairs(N[9998]) do addUnique(q.starts,p) end;end end
-do local original=Q[4504];if original then local q=copy(original);q.starts=copy(original.starts);Q[4504]=q;for _,p in ipairs(N[7876]) do addUnique(q.starts,p) end;end end
-do local original=Q[4505];if original then local q=copy(original);q.starts=copy(original.starts);Q[4505]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={6605};for _,p in ipairs(N[9996]) do addUnique(q.starts,p) end;end end
-do local original=Q[4506];if original then local q=copy(original);q.starts=copy(original.starts);Q[4506]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9996]) do addUnique(q.starts,p) end;end end
-do local original=Q[4507];if original then local q=copy(original);q.starts=copy(original.starts);Q[4507]=q;for _,p in ipairs(N[5594]) do addUnique(q.starts,p) end;end end
-do local original=Q[4510];if original then local q=copy(original);q.starts=copy(original.starts);Q[4510]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7740]) do addUnique(q.starts,p) end;end end
-do local original=Q[4511];if original then local q=copy(original);q.starts=copy(original.starts);Q[4511]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7010]) do addUnique(q.starts,p) end;end end
-do local original=Q[4512];if original then local q=copy(original);q.starts=copy(original.starts);Q[4512]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9616]) do addUnique(q.starts,p) end;end end
-do local original=Q[4513];if original then local q=copy(original);q.starts=copy(original.starts);Q[4513]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9616]) do addUnique(q.starts,p) end;end end
-do local original=Q[4521];if original then local q=copy(original);q.starts=copy(original.starts);Q[4521]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10306]) do addUnique(q.starts,p) end;end end
-do local original=Q[4542];if original then local q=copy(original);q.starts=copy(original.starts);Q[4542]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10079]) do addUnique(q.starts,p) end;end end
-do local original=Q[4581];if original then local q=copy(original);q.starts=copy(original.starts);Q[4581]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3845]) do addUnique(q.starts,p) end;end end
-do local original=Q[4621];if original then local q=copy(original);q.starts=copy(original.starts);Q[4621]=q;q.preQuestSingle={1036};for _,p in ipairs(N[2546]) do addUnique(q.starts,p) end;end end
-do local original=Q[4641];if original then local q=copy(original);q.starts=copy(original.starts);Q[4641]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={787};for _,p in ipairs(N[10176]) do addUnique(q.starts,p) end;end end
-do local original=Q[4642];if original then local q=copy(original);q.starts=copy(original.starts);Q[4642]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10136]) do addUnique(q.starts,p) end;end end
-do local original=Q[4681];if original then local q=copy(original);q.starts=copy(original.starts);Q[4681]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10219]) do addUnique(q.starts,p) end;end end
-do local original=Q[4721];if original then local q=copy(original);q.starts=copy(original.starts);Q[4721]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10306]) do addUnique(q.starts,p) end;end end
-do local original=Q[4726];if original then local q=copy(original);q.starts=copy(original.starts);Q[4726]=q;for _,p in ipairs(N[10267]) do addUnique(q.starts,p) end;end end
-do local original=Q[4736];if original then local q=copy(original);q.starts=copy(original.starts);Q[4736]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=256;for _,p in ipairs(N[5172]) do addUnique(q.starts,p) end;end end
-do local original=Q[4737];if original then local q=copy(original);q.starts=copy(original.starts);Q[4737]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;for _,p in ipairs(N[3326]) do addUnique(q.starts,p) end;end end
-do local original=Q[4738];if original then local q=copy(original);q.starts=copy(original.starts);Q[4738]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=256;for _,p in ipairs(N[461]) do addUnique(q.starts,p) end;end end
-do local original=Q[4739];if original then local q=copy(original);q.starts=copy(original.starts);Q[4739]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;for _,p in ipairs(N[4563]) do addUnique(q.starts,p) end;end end
-do local original=Q[4741];if original then local q=copy(original);q.starts=copy(original.starts);Q[4741]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10306]) do addUnique(q.starts,p) end;end end
-do local original=Q[4761];if original then local q=copy(original);q.starts=copy(original.starts);Q[4761]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3693]) do addUnique(q.starts,p) end;end end
-do local original=Q[4762];if original then local q=copy(original);q.starts=copy(original.starts);Q[4762]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3649]) do addUnique(q.starts,p) end;end end
-do local original=Q[4763];if original then local q=copy(original);q.starts=copy(original.starts);Q[4763]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3649]) do addUnique(q.starts,p) end;end end
-do local original=Q[4767];if original then local q=copy(original);q.starts=copy(original.starts);Q[4767]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10377]) do addUnique(q.starts,p) end;end end
-do local original=Q[4770];if original then local q=copy(original);q.starts=copy(original.starts);Q[4770]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10427]) do addUnique(q.starts,p) end;end end
-do local original=Q[4781];if original then local q=copy(original);q.starts=copy(original.starts);Q[4781]=q;q.requiredClasses=256;for _,p in ipairs(N[6266]) do addUnique(q.starts,p) end;end end
-do local original=Q[4782];if original then local q=copy(original);q.starts=copy(original.starts);Q[4782]=q;q.requiredClasses=256;for _,p in ipairs(N[2670]) do addUnique(q.starts,p) end;end end
-do local original=Q[4783];if original then local q=copy(original);q.starts=copy(original.starts);Q[4783]=q;q.requiredClasses=256;for _,p in ipairs(N[6266]) do addUnique(q.starts,p) end;end end
-do local original=Q[4784];if original then local q=copy(original);q.starts=copy(original.starts);Q[4784]=q;q.requiredClasses=256;for _,p in ipairs(N[6266]) do addUnique(q.starts,p) end;end end
-do local original=Q[4785];if original then local q=copy(original);q.starts=copy(original.starts);Q[4785]=q;q.requiredClasses=256;for _,p in ipairs(N[2670]) do addUnique(q.starts,p) end;end end
-do local original=Q[4786];if original then local q=copy(original);q.starts=copy(original.starts);Q[4786]=q;q.requiredClasses=256;for _,p in ipairs(N[6266]) do addUnique(q.starts,p) end;end end
-do local original=Q[4801];if original then local q=copy(original);q.starts=copy(original.starts);Q[4801]=q;for _,p in ipairs(N[10307]) do addUnique(q.starts,p) end;end end
-do local original=Q[4802];if original then local q=copy(original);q.starts=copy(original.starts);Q[4802]=q;for _,p in ipairs(N[10307]) do addUnique(q.starts,p) end;end end
-do local original=Q[4803];if original then local q=copy(original);q.starts=copy(original.starts);Q[4803]=q;for _,p in ipairs(N[10307]) do addUnique(q.starts,p) end;end end
-do local original=Q[4804];if original then local q=copy(original);q.starts=copy(original.starts);Q[4804]=q;for _,p in ipairs(N[10307]) do addUnique(q.starts,p) end;end end
-do local original=Q[4805];if original then local q=copy(original);q.starts=copy(original.starts);Q[4805]=q;for _,p in ipairs(N[10307]) do addUnique(q.starts,p) end;end end
-do local original=Q[4806];if original then local q=copy(original);q.starts=copy(original.starts);Q[4806]=q;for _,p in ipairs(N[10307]) do addUnique(q.starts,p) end;end end
-do local original=Q[4807];if original then local q=copy(original);q.starts=copy(original.starts);Q[4807]=q;for _,p in ipairs(N[10307]) do addUnique(q.starts,p) end;end end
-do local original=Q[4808];if original then local q=copy(original);q.starts=copy(original.starts);Q[4808]=q;for _,p in ipairs(N[10267]) do addUnique(q.starts,p) end;end end
-do local original=Q[4810];if original then local q=copy(original);q.starts=copy(original.starts);Q[4810]=q;for _,p in ipairs(N[10468]) do addUnique(q.starts,p) end;end end
-do local original=Q[4811];if original then local q=copy(original);q.starts=copy(original.starts);Q[4811]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2930]) do addUnique(q.starts,p) end;end end
-do local original=Q[4812];if original then local q=copy(original);q.starts=copy(original.starts);Q[4812]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2930]) do addUnique(q.starts,p) end;end end
-do local original=Q[4821];if original then local q=copy(original);q.starts=copy(original.starts);Q[4821]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10539]) do addUnique(q.starts,p) end;end end
-do local original=Q[4841];if original then local q=copy(original);q.starts=copy(original.starts);Q[4841]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10537]) do addUnique(q.starts,p) end;end end
-do local original=Q[4842];if original then local q=copy(original);q.starts=copy(original.starts);Q[4842]=q;for _,p in ipairs(N[9298]) do addUnique(q.starts,p) end;end end
-do local original=Q[4861];if original then local q=copy(original);q.starts=copy(original.starts);Q[4861]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={6604};for _,p in ipairs(N[10301]) do addUnique(q.starts,p) end;end end
-do local original=Q[4865];if original then local q=copy(original);q.starts=copy(original.starts);Q[4865]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10539]) do addUnique(q.starts,p) end;end end
-do local original=Q[4883];if original then local q=copy(original);q.starts=copy(original.starts);Q[4883]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10306]) do addUnique(q.starts,p) end;end end
-do local original=Q[4901];if original then local q=copy(original);q.starts=copy(original.starts);Q[4901]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10300]) do addUnique(q.starts,p) end;end end
-do local original=Q[4902];if original then local q=copy(original);q.starts=copy(original.starts);Q[4902]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7916]) do addUnique(q.starts,p) end;end end
-do local original=Q[4904];if original then local q=copy(original);q.starts=copy(original.starts);Q[4904]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10646]) do addUnique(q.starts,p) end;end end
-do local original=Q[4906];if original then local q=copy(original);q.starts=copy(original.starts);Q[4906]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9116]) do addUnique(q.starts,p) end;end end
-do local original=Q[4921];if original then local q=copy(original);q.starts=copy(original.starts);Q[4921]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3432]) do addUnique(q.starts,p) end;end end
-do local original=Q[4961];if original then local q=copy(original);q.starts=copy(original.starts);Q[4961]=q;q.requiredClasses=256;for _,p in ipairs(N[6546]) do addUnique(q.starts,p) end;end end
-do local original=Q[4962];if original then local q=copy(original);q.starts=copy(original.starts);Q[4962]=q;q.requiredClasses=256;q.exclusiveTo={4963};for _,p in ipairs(N[6254]) do addUnique(q.starts,p) end;end end
-do local original=Q[4963];if original then local q=copy(original);q.starts=copy(original.starts);Q[4963]=q;q.requiredClasses=256;q.exclusiveTo={4962};for _,p in ipairs(N[6252]) do addUnique(q.starts,p) end;end end
-do local original=Q[4964];if original then local q=copy(original);q.starts=copy(original.starts);Q[4964]=q;q.requiredClasses=256;for _,p in ipairs(N[6266]) do addUnique(q.starts,p) end;end end
-do local original=Q[4965];if original then local q=copy(original);q.starts=copy(original.starts);Q[4965]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=256;for _,p in ipairs(N[5172]) do addUnique(q.starts,p) end;end end
-do local original=Q[4966];if original then local q=copy(original);q.starts=copy(original.starts);Q[4966]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10638]) do addUnique(q.starts,p) end;end end
-do local original=Q[4967];if original then local q=copy(original);q.starts=copy(original.starts);Q[4967]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;for _,p in ipairs(N[3326]) do addUnique(q.starts,p) end;end end
-do local original=Q[4968];if original then local q=copy(original);q.starts=copy(original.starts);Q[4968]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=256;for _,p in ipairs(N[461]) do addUnique(q.starts,p) end;end end
-do local original=Q[4969];if original then local q=copy(original);q.starts=copy(original.starts);Q[4969]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;for _,p in ipairs(N[4563]) do addUnique(q.starts,p) end;end end
-do local original=Q[4970];if original then local q=copy(original);q.starts=copy(original.starts);Q[4970]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10618]) do addUnique(q.starts,p) end;end end
-do local original=Q[4971];if original then local q=copy(original);q.starts=copy(original.starts);Q[4971]=q;for _,p in ipairs(N[10667]) do addUnique(q.starts,p) end;end end
-do local original=Q[4972];if original then local q=copy(original);q.starts=copy(original.starts);Q[4972]=q;for _,p in ipairs(N[10667]) do addUnique(q.starts,p) end;end end
-do local original=Q[4973];if original then local q=copy(original);q.starts=copy(original.starts);Q[4973]=q;for _,p in ipairs(N[10667]) do addUnique(q.starts,p) end;end end
-do local original=Q[4975];if original then local q=copy(original);q.starts=copy(original.starts);Q[4975]=q;q.requiredClasses=256;for _,p in ipairs(N[6266]) do addUnique(q.starts,p) end;end end
-do local original=Q[4976];if original then local q=copy(original);q.starts=copy(original.starts);Q[4976]=q;q.requiredClasses=256;for _,p in ipairs(N[6546]) do addUnique(q.starts,p) end;end end
-do local original=Q[4984];if original then local q=copy(original);q.starts=copy(original.starts);Q[4984]=q;for _,p in ipairs(N[10739]) do addUnique(q.starts,p) end;end end
-do local original=Q[4985];if original then local q=copy(original);q.starts=copy(original.starts);Q[4985]=q;for _,p in ipairs(N[10739]) do addUnique(q.starts,p) end;end end
-do local original=Q[5041];if original then local q=copy(original);q.starts=copy(original.starts);Q[5041]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3429]) do addUnique(q.starts,p) end;end end
-do local original=Q[5042];if original then local q=copy(original);q.starts=copy(original.starts);Q[5042]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3430]) do addUnique(q.starts,p) end;end end
-do local original=Q[5043];if original then local q=copy(original);q.starts=copy(original.starts);Q[5043]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3430]) do addUnique(q.starts,p) end;end end
-do local original=Q[5044];if original then local q=copy(original);q.starts=copy(original.starts);Q[5044]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3430]) do addUnique(q.starts,p) end;end end
-do local original=Q[5045];if original then local q=copy(original);q.starts=copy(original.starts);Q[5045]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3430]) do addUnique(q.starts,p) end;end end
-do local original=Q[5046];if original then local q=copy(original);q.starts=copy(original.starts);Q[5046]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3430]) do addUnique(q.starts,p) end;end end
-do local original=Q[5048];if original then local q=copy(original);q.starts=copy(original.starts);Q[5048]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10782]) do addUnique(q.starts,p) end;end end
-do local original=Q[5049];if original then local q=copy(original);q.starts=copy(original.starts);Q[5049]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10781]) do addUnique(q.starts,p) end;end end
-do local original=Q[5051];if original then local q=copy(original);q.starts=copy(original.starts);Q[5051]=q;for _,p in ipairs(N[10778]) do addUnique(q.starts,p) end;end end
-do local original=Q[5052];if original then local q=copy(original);q.starts=copy(original.starts);Q[5052]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3430]) do addUnique(q.starts,p) end;end end
-do local original=Q[5054];if original then local q=copy(original);q.starts=copy(original.starts);Q[5054]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10303]) do addUnique(q.starts,p) end;end end
-do local original=Q[5055];if original then local q=copy(original);q.starts=copy(original.starts);Q[5055]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10303]) do addUnique(q.starts,p) end;end end
-do local original=Q[5056];if original then local q=copy(original);q.starts=copy(original.starts);Q[5056]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10303]) do addUnique(q.starts,p) end;end end
-do local original=Q[5057];if original then local q=copy(original);q.starts=copy(original.starts);Q[5057]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10303]) do addUnique(q.starts,p) end;end end
-do local original=Q[5062];if original then local q=copy(original);q.starts=copy(original.starts);Q[5062]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10428]) do addUnique(q.starts,p) end;end end
-do local original=Q[5064];if original then local q=copy(original);q.starts=copy(original.starts);Q[5064]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10537]) do addUnique(q.starts,p) end;end end
-do local original=Q[5066];if original then local q=copy(original);q.starts=copy(original.starts);Q[5066]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[2198]) do addUnique(q.starts,p) end;end end
-do local original=Q[5082];if original then local q=copy(original);q.starts=copy(original.starts);Q[5082]=q;q.preQuestSingle={6603};for _,p in ipairs(N[9298]) do addUnique(q.starts,p) end;end end
-do local original=Q[5084];if original then local q=copy(original);q.starts=copy(original.starts);Q[5084]=q;for _,p in ipairs(N[9298]) do addUnique(q.starts,p) end;end end
-do local original=Q[5086];if original then local q=copy(original);q.starts=copy(original.starts);Q[5086]=q;for _,p in ipairs(N[9298]) do addUnique(q.starts,p) end;end end
-do local original=Q[5087];if original then local q=copy(original);q.starts=copy(original.starts);Q[5087]=q;for _,p in ipairs(N[9298]) do addUnique(q.starts,p) end;end end
-do local original=Q[5088];if original then local q=copy(original);q.starts=copy(original.starts);Q[5088]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4046]) do addUnique(q.starts,p) end;end end
-do local original=Q[5090];if original then local q=copy(original);q.starts=copy(original.starts);Q[5090]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10877]) do addUnique(q.starts,p) end;end end
-do local original=Q[5091];if original then local q=copy(original);q.starts=copy(original.starts);Q[5091]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10878]) do addUnique(q.starts,p) end;end end
-do local original=Q[5092];if original then local q=copy(original);q.starts=copy(original.starts);Q[5092]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestGroup={5066,5090,5091};for _,p in ipairs(N[10838]) do addUnique(q.starts,p) end;end end
-do local original=Q[5093];if original then local q=copy(original);q.starts=copy(original.starts);Q[5093]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10880]) do addUnique(q.starts,p) end;end end
-do local original=Q[5094];if original then local q=copy(original);q.starts=copy(original.starts);Q[5094]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10879]) do addUnique(q.starts,p) end;end end
-do local original=Q[5095];if original then local q=copy(original);q.starts=copy(original.starts);Q[5095]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10881]) do addUnique(q.starts,p) end;end end
-do local original=Q[5096];if original then local q=copy(original);q.starts=copy(original.starts);Q[5096]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestGroup={5093,5094,5095};for _,p in ipairs(N[10837]) do addUnique(q.starts,p) end;end end
-do local original=Q[5097];if original then local q=copy(original);q.starts=copy(original.starts);Q[5097]=q;for _,p in ipairs(N[10838]) do addUnique(q.starts,p) end;end end
-do local original=Q[5098];if original then local q=copy(original);q.starts=copy(original.starts);Q[5098]=q;for _,p in ipairs(N[10837]) do addUnique(q.starts,p) end;end end
-do local original=Q[5121];if original then local q=copy(original);q.starts=copy(original.starts);Q[5121]=q;for _,p in ipairs(N[9298]) do addUnique(q.starts,p) end;end end
-do local original=Q[5128];if original then local q=copy(original);q.starts=copy(original.starts);Q[5128]=q;for _,p in ipairs(N[9298]) do addUnique(q.starts,p) end;end end
-do local original=Q[5142];if original then local q=copy(original);q.starts=copy(original.starts);Q[5142]=q;q.exclusiveTo={5601};for _,p in ipairs(N[10927]) do addUnique(q.starts,p) end;end end
-do local original=Q[5149];if original then local q=copy(original);q.starts=copy(original.starts);Q[5149]=q;q.preQuestGroup={5142,5601};for _,p in ipairs(N[10926]) do addUnique(q.starts,p) end;end end
-do local original=Q[5150];if original then local q=copy(original);q.starts=copy(original.starts);Q[5150]=q;for _,p in ipairs(N[9274]) do addUnique(q.starts,p) end;end end
-do local original=Q[5151];if original then local q=copy(original);q.starts=copy(original.starts);Q[5151]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10941]) do addUnique(q.starts,p) end;end end
-do local original=Q[5152];if original then local q=copy(original);q.starts=copy(original.starts);Q[5152]=q;for _,p in ipairs(N[10926]) do addUnique(q.starts,p) end;end end
-do local original=Q[5153];if original then local q=copy(original);q.starts=copy(original.starts);Q[5153]=q;for _,p in ipairs(N[10927]) do addUnique(q.starts,p) end;end end
-do local original=Q[5154];if original then local q=copy(original);q.starts=copy(original.starts);Q[5154]=q;for _,p in ipairs(N[10667]) do addUnique(q.starts,p) end;end end
-do local original=Q[5155];if original then local q=copy(original);q.starts=copy(original.starts);Q[5155]=q;for _,p in ipairs(N[10922]) do addUnique(q.starts,p) end;end end
-do local original=Q[5156];if original then local q=copy(original);q.starts=copy(original.starts);Q[5156]=q;for _,p in ipairs(N[10921]) do addUnique(q.starts,p) end;end end
-do local original=Q[5157];if original then local q=copy(original);q.starts=copy(original.starts);Q[5157]=q;for _,p in ipairs(N[10922]) do addUnique(q.starts,p) end;end end
-do local original=Q[5158];if original then local q=copy(original);q.starts=copy(original.starts);Q[5158]=q;for _,p in ipairs(N[10922]) do addUnique(q.starts,p) end;end end
-do local original=Q[5159];if original then local q=copy(original);q.starts=copy(original.starts);Q[5159]=q;for _,p in ipairs(N[5901]) do addUnique(q.starts,p) end;end end
-do local original=Q[5163];if original then local q=copy(original);q.starts=copy(original.starts);Q[5163]=q;for _,p in ipairs(N[10305]) do addUnique(q.starts,p) end;end end
-do local original=Q[5165];if original then local q=copy(original);q.starts=copy(original.starts);Q[5165]=q;for _,p in ipairs(N[10922]) do addUnique(q.starts,p) end;end end
-do local original=Q[5168];if original then local q=copy(original);q.starts=copy(original.starts);Q[5168]=q;for _,p in ipairs(N[11063]) do addUnique(q.starts,p) end;end end
-do local original=Q[5181];if original then local q=copy(original);q.starts=copy(original.starts);Q[5181]=q;for _,p in ipairs(N[11063]) do addUnique(q.starts,p) end;end end
-do local original=Q[5201];if original then local q=copy(original);q.starts=copy(original.starts);Q[5201]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10618]) do addUnique(q.starts,p) end;end end
-do local original=Q[5203];if original then local q=copy(original);q.starts=copy(original.starts);Q[5203]=q;for _,p in ipairs(N[11016]) do addUnique(q.starts,p) end;end end
-do local original=Q[5204];if original then local q=copy(original);q.starts=copy(original.starts);Q[5204]=q;for _,p in ipairs(N[11019]) do addUnique(q.starts,p) end;end end
-do local original=Q[5206];if original then local q=copy(original);q.starts=copy(original.starts);Q[5206]=q;for _,p in ipairs(N[11063]) do addUnique(q.starts,p) end;end end
-do local original=Q[5210];if original then local q=copy(original);q.starts=copy(original.starts);Q[5210]=q;for _,p in ipairs(N[10667]) do addUnique(q.starts,p) end;end end
-do local original=Q[5211];if original then local q=copy(original);q.starts=copy(original.starts);Q[5211]=q;for _,p in ipairs(N[11063]) do addUnique(q.starts,p) end;end end
-do local original=Q[5215];if original then local q=copy(original);q.starts=copy(original.starts);Q[5215]=q;for _,p in ipairs(N[10838]) do addUnique(q.starts,p) end;end end
-do local original=Q[5216];if original then local q=copy(original);q.starts=copy(original.starts);Q[5216]=q;for _,p in ipairs(N[11053]) do addUnique(q.starts,p) end;end end
-do local original=Q[5219];if original then local q=copy(original);q.starts=copy(original.starts);Q[5219]=q;for _,p in ipairs(N[11053]) do addUnique(q.starts,p) end;end end
-do local original=Q[5222];if original then local q=copy(original);q.starts=copy(original.starts);Q[5222]=q;for _,p in ipairs(N[11053]) do addUnique(q.starts,p) end;end end
-do local original=Q[5225];if original then local q=copy(original);q.starts=copy(original.starts);Q[5225]=q;for _,p in ipairs(N[11053]) do addUnique(q.starts,p) end;end end
-do local original=Q[5228];if original then local q=copy(original);q.starts=copy(original.starts);Q[5228]=q;for _,p in ipairs(N[10837]) do addUnique(q.starts,p) end;end end
-do local original=Q[5229];if original then local q=copy(original);q.starts=copy(original.starts);Q[5229]=q;for _,p in ipairs(N[11055]) do addUnique(q.starts,p) end;end end
-do local original=Q[5231];if original then local q=copy(original);q.starts=copy(original.starts);Q[5231]=q;for _,p in ipairs(N[11055]) do addUnique(q.starts,p) end;end end
-do local original=Q[5233];if original then local q=copy(original);q.starts=copy(original.starts);Q[5233]=q;for _,p in ipairs(N[11055]) do addUnique(q.starts,p) end;end end
-do local original=Q[5235];if original then local q=copy(original);q.starts=copy(original.starts);Q[5235]=q;for _,p in ipairs(N[11055]) do addUnique(q.starts,p) end;end end
-do local original=Q[5237];if original then local q=copy(original);q.starts=copy(original.starts);Q[5237]=q;for _,p in ipairs(N[10838]) do addUnique(q.starts,p) end;end end
-do local original=Q[5238];if original then local q=copy(original);q.starts=copy(original.starts);Q[5238]=q;for _,p in ipairs(N[10837]) do addUnique(q.starts,p) end;end end
-do local original=Q[5241];if original then local q=copy(original);q.starts=copy(original.starts);Q[5241]=q;for _,p in ipairs(N[10926]) do addUnique(q.starts,p) end;end end
-do local original=Q[5242];if original then local q=copy(original);q.starts=copy(original.starts);Q[5242]=q;for _,p in ipairs(N[10922]) do addUnique(q.starts,p) end;end end
-do local original=Q[5244];if original then local q=copy(original);q.starts=copy(original.starts);Q[5244]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestGroup={5249,5250};for _,p in ipairs(N[11079]) do addUnique(q.starts,p) end;end end
-do local original=Q[5245];if original then local q=copy(original);q.starts=copy(original.starts);Q[5245]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10301]) do addUnique(q.starts,p) end;end end
-do local original=Q[5246];if original then local q=copy(original);q.starts=copy(original.starts);Q[5246]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10304]) do addUnique(q.starts,p) end;end end
-do local original=Q[5247];if original then local q=copy(original);q.starts=copy(original.starts);Q[5247]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10304]) do addUnique(q.starts,p) end;end end
-do local original=Q[5248];if original then local q=copy(original);q.starts=copy(original.starts);Q[5248]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10304]) do addUnique(q.starts,p) end;end end
-do local original=Q[5249];if original then local q=copy(original);q.starts=copy(original.starts);Q[5249]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10924]) do addUnique(q.starts,p) end;end end
-do local original=Q[5250];if original then local q=copy(original);q.starts=copy(original.starts);Q[5250]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7907]) do addUnique(q.starts,p) end;end end
-do local original=Q[5252];if original then local q=copy(original);q.starts=copy(original.starts);Q[5252]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10684]) do addUnique(q.starts,p) end;end end
-do local original=Q[5253];if original then local q=copy(original);q.starts=copy(original.starts);Q[5253]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[11079]) do addUnique(q.starts,p) end;end end
-do local original=Q[5261];if original then local q=copy(original);q.starts=copy(original.starts);Q[5261]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[823]) do addUnique(q.starts,p) end;end end
-do local original=Q[5305];if original then local q=copy(original);q.starts=copy(original.starts);Q[5305]=q;q.exclusiveTo={5306,5307};for _,p in ipairs(N[11191]) do addUnique(q.starts,p) end;end end
-do local original=Q[5306];if original then local q=copy(original);q.starts=copy(original.starts);Q[5306]=q;q.exclusiveTo={5305,5307};for _,p in ipairs(N[11192]) do addUnique(q.starts,p) end;end end
-do local original=Q[5307];if original then local q=copy(original);q.starts=copy(original.starts);Q[5307]=q;q.exclusiveTo={5305,5306};for _,p in ipairs(N[11193]) do addUnique(q.starts,p) end;end end
-do local original=Q[5321];if original then local q=copy(original);q.starts=copy(original.starts);Q[5321]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[11218]) do addUnique(q.starts,p) end;end end
-do local original=Q[5361];if original then local q=copy(original);q.starts=copy(original.starts);Q[5361]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10537]) do addUnique(q.starts,p) end;end end
-do local original=Q[5381];if original then local q=copy(original);q.starts=copy(original.starts);Q[5381]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11624]) do addUnique(q.starts,p) end;end end
-do local original=Q[5385];if original then local q=copy(original);q.starts=copy(original.starts);Q[5385]=q;for _,p in ipairs(N[11020]) do addUnique(q.starts,p) end;end end
-do local original=Q[5386];if original then local q=copy(original);q.starts=copy(original.starts);Q[5386]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11259]) do addUnique(q.starts,p) end;end end
-do local original=Q[5401];if original then local q=copy(original);q.starts=copy(original.starts);Q[5401]=q;for _,p in ipairs(N[10840]) do addUnique(q.starts,p) end;end end
-do local original=Q[5402];if original then local q=copy(original);q.starts=copy(original.starts);Q[5402]=q;for _,p in ipairs(N[10840]) do addUnique(q.starts,p) end;end end
-do local original=Q[5403];if original then local q=copy(original);q.starts=copy(original.starts);Q[5403]=q;for _,p in ipairs(N[10840]) do addUnique(q.starts,p) end;end end
-do local original=Q[5404];if original then local q=copy(original);q.starts=copy(original.starts);Q[5404]=q;for _,p in ipairs(N[10840]) do addUnique(q.starts,p) end;end end
-do local original=Q[5405];if original then local q=copy(original);q.starts=copy(original.starts);Q[5405]=q;for _,p in ipairs(N[10839]) do addUnique(q.starts,p) end;end end
-do local original=Q[5406];if original then local q=copy(original);q.starts=copy(original.starts);Q[5406]=q;for _,p in ipairs(N[10839]) do addUnique(q.starts,p) end;end end
-do local original=Q[5407];if original then local q=copy(original);q.starts=copy(original.starts);Q[5407]=q;for _,p in ipairs(N[10839]) do addUnique(q.starts,p) end;end end
-do local original=Q[5408];if original then local q=copy(original);q.starts=copy(original.starts);Q[5408]=q;for _,p in ipairs(N[10839]) do addUnique(q.starts,p) end;end end
-do local original=Q[5421];if original then local q=copy(original);q.starts=copy(original.starts);Q[5421]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11317]) do addUnique(q.starts,p) end;end end
-do local original=Q[5441];if original then local q=copy(original);q.starts=copy(original.starts);Q[5441]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11378]) do addUnique(q.starts,p) end;end end
-do local original=Q[5481];if original then local q=copy(original);q.starts=copy(original.starts);Q[5481]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10666]) do addUnique(q.starts,p) end;end end
-do local original=Q[5482];if original then local q=copy(original);q.starts=copy(original.starts);Q[5482]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10665]) do addUnique(q.starts,p) end;end end
-do local original=Q[5501];if original then local q=copy(original);q.starts=copy(original.starts);Q[5501]=q;for _,p in ipairs(N[11438]) do addUnique(q.starts,p) end;end end
-do local original=Q[5503];if original then local q=copy(original);q.starts=copy(original.starts);Q[5503]=q;for _,p in ipairs(N[11039]) do addUnique(q.starts,p) end;end end
-do local original=Q[5504];if original then local q=copy(original);q.starts=copy(original.starts);Q[5504]=q;for _,p in ipairs(N[10856]) do addUnique(q.starts,p) end;end end
-do local original=Q[5507];if original then local q=copy(original);q.starts=copy(original.starts);Q[5507]=q;for _,p in ipairs(N[10857]) do addUnique(q.starts,p) end;end end
-do local original=Q[5508];if original then local q=copy(original);q.starts=copy(original.starts);Q[5508]=q;for _,p in ipairs(N[11039]) do addUnique(q.starts,p) end;end end
-do local original=Q[5509];if original then local q=copy(original);q.starts=copy(original.starts);Q[5509]=q;for _,p in ipairs(N[11039]) do addUnique(q.starts,p) end;end end
-do local original=Q[5510];if original then local q=copy(original);q.starts=copy(original.starts);Q[5510]=q;for _,p in ipairs(N[11039]) do addUnique(q.starts,p) end;end end
-do local original=Q[5513];if original then local q=copy(original);q.starts=copy(original.starts);Q[5513]=q;for _,p in ipairs(N[11536]) do addUnique(q.starts,p) end;end end
-do local original=Q[5517];if original then local q=copy(original);q.starts=copy(original.starts);Q[5517]=q;q.exclusiveTo={5517,5521,5524};q.preQuestSingle={5513};for _,p in ipairs(N[11536]) do addUnique(q.starts,p) end;end end
-do local original=Q[5521];if original then local q=copy(original);q.starts=copy(original.starts);Q[5521]=q;q.preQuestSingle={5507};for _,p in ipairs(N[10857]) do addUnique(q.starts,p) end;end end
-do local original=Q[5524];if original then local q=copy(original);q.starts=copy(original.starts);Q[5524]=q;q.preQuestSingle={5504};for _,p in ipairs(N[10856]) do addUnique(q.starts,p) end;end end
-do local original=Q[5534];if original then local q=copy(original);q.starts=copy(original.starts);Q[5534]=q;for _,p in ipairs(N[8420]) do addUnique(q.starts,p) end;end end
-do local original=Q[5535];if original then local q=copy(original);q.starts=copy(original.starts);Q[5535]=q;for _,p in ipairs(N[11548]) do addUnique(q.starts,p) end;end end
-do local original=Q[5536];if original then local q=copy(original);q.starts=copy(original.starts);Q[5536]=q;for _,p in ipairs(N[11548]) do addUnique(q.starts,p) end;end end
-do local original=Q[5541];if original then local q=copy(original);q.starts=copy(original.starts);Q[5541]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1694]) do addUnique(q.starts,p) end;end end
-do local original=Q[5542];if original then local q=copy(original);q.starts=copy(original.starts);Q[5542]=q;for _,p in ipairs(N[1855]) do addUnique(q.starts,p) end;end end
-do local original=Q[5543];if original then local q=copy(original);q.starts=copy(original.starts);Q[5543]=q;for _,p in ipairs(N[1855]) do addUnique(q.starts,p) end;end end
-do local original=Q[5544];if original then local q=copy(original);q.starts=copy(original.starts);Q[5544]=q;for _,p in ipairs(N[1855]) do addUnique(q.starts,p) end;end end
-do local original=Q[5545];if original then local q=copy(original);q.starts=copy(original.starts);Q[5545]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10616]) do addUnique(q.starts,p) end;end end
-do local original=Q[5561];if original then local q=copy(original);q.starts=copy(original.starts);Q[5561]=q;for _,p in ipairs(N[11596]) do addUnique(q.starts,p) end;end end
-do local original=Q[5581];if original then local q=copy(original);q.starts=copy(original.starts);Q[5581]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11624]) do addUnique(q.starts,p) end;end end
-do local original=Q[5601];if original then local q=copy(original);q.starts=copy(original.starts);Q[5601]=q;q.exclusiveTo={5142};for _,p in ipairs(N[11629]) do addUnique(q.starts,p) end;end end
-do local original=Q[5621];if original then local q=copy(original);q.starts=copy(original.starts);Q[5621]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=16;for _,p in ipairs(N[3600]) do addUnique(q.starts,p) end;end end
-do local original=Q[5622];if original then local q=copy(original);q.starts=copy(original.starts);Q[5622]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=16;for _,p in ipairs(N[3595]) do addUnique(q.starts,p) end;end end
-do local original=Q[5623];if original then local q=copy(original);q.starts=copy(original.starts);Q[5623]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=16;for _,p in ipairs(N[375]) do addUnique(q.starts,p) end;end end
-do local original=Q[5624];if original then local q=copy(original);q.starts=copy(original.starts);Q[5624]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=16;for _,p in ipairs(N[377]) do addUnique(q.starts,p) end;end end
-do local original=Q[5625];if original then local q=copy(original);q.starts=copy(original.starts);Q[5625]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=16;for _,p in ipairs(N[1226]) do addUnique(q.starts,p) end;end end
-do local original=Q[5626];if original then local q=copy(original);q.starts=copy(original.starts);Q[5626]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=16;for _,p in ipairs(N[837]) do addUnique(q.starts,p) end;end end
-do local original=Q[5627];if original then local q=copy(original);q.starts=copy(original.starts);Q[5627]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=16;q.exclusiveTo={5628,5629,5630,5631,5632,5633};for _,p in ipairs(N[11401]) do addUnique(q.starts,p) end;end end
-do local original=Q[5628];if original then local q=copy(original);q.starts=copy(original.starts);Q[5628]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=16;q.exclusiveTo={5627,5629,5630,5631,5632,5633};for _,p in ipairs(N[377]) do addUnique(q.starts,p) end;end end
-do local original=Q[5629];if original then local q=copy(original);q.starts=copy(original.starts);Q[5629]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=16;q.exclusiveTo={5627,5628,5630,5631,5632,5633};for _,p in ipairs(N[3600]) do addUnique(q.starts,p) end;end end
-do local original=Q[5630];if original then local q=copy(original);q.starts=copy(original.starts);Q[5630]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=16;q.exclusiveTo={5627,5628,5629,5631,5632,5633};for _,p in ipairs(N[1226]) do addUnique(q.starts,p) end;end end
-do local original=Q[5631];if original then local q=copy(original);q.starts=copy(original.starts);Q[5631]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=16;q.exclusiveTo={5627,5628,5629,5630,5632,5633};for _,p in ipairs(N[5489]) do addUnique(q.starts,p) end;end end
-do local original=Q[5632];if original then local q=copy(original);q.starts=copy(original.starts);Q[5632]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=16;q.exclusiveTo={5627,5628,5629,5630,5631,5633};for _,p in ipairs(N[11397]) do addUnique(q.starts,p) end;end end
-do local original=Q[5633];if original then local q=copy(original);q.starts=copy(original.starts);Q[5633]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=16;q.exclusiveTo={5627,5628,5629,5630,5631,5632};for _,p in ipairs(N[5142]) do addUnique(q.starts,p) end;end end
-do local original=Q[5636];if original then local q=copy(original);q.starts=copy(original.starts);Q[5636]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=16;q.exclusiveTo={5634,5635,5637,5638,5639,5640};for _,p in ipairs(N[3600]) do addUnique(q.starts,p) end;end end
-do local original=Q[5638];if original then local q=copy(original);q.starts=copy(original.starts);Q[5638]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=16;q.exclusiveTo={5634,5635,5636,5637,5639,5640};for _,p in ipairs(N[11397]) do addUnique(q.starts,p) end;end end
-do local original=Q[5639];if original then local q=copy(original);q.starts=copy(original.starts);Q[5639]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=16;q.exclusiveTo={5634,5635,5636,5637,5638,5640};for _,p in ipairs(N[11406]) do addUnique(q.starts,p) end;end end
-do local original=Q[5640];if original then local q=copy(original);q.starts=copy(original.starts);Q[5640]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=16;q.exclusiveTo={5634,5635,5636,5637,5638,5639};q.level=10;q.minLevel=10;for _,p in ipairs(N[11401]) do addUnique(q.starts,p) end;end end
-do local original=Q[5642];if original then local q=copy(original);q.starts=copy(original.starts);Q[5642]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.requiredClasses=16;q.exclusiveTo={5643,5680};for _,p in ipairs(N[3044]) do addUnique(q.starts,p) end;end end
-do local original=Q[5648];if original then local q=copy(original);q.starts=copy(original.starts);Q[5648]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.requiredClasses=16;for _,p in ipairs(N[3706]) do addUnique(q.starts,p) end;end end
-do local original=Q[5649];if original then local q=copy(original);q.starts=copy(original.starts);Q[5649]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.requiredClasses=16;for _,p in ipairs(N[3707]) do addUnique(q.starts,p) end;end end
-do local original=Q[5650];if original then local q=copy(original);q.starts=copy(original.starts);Q[5650]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=16;for _,p in ipairs(N[2129]) do addUnique(q.starts,p) end;end end
-do local original=Q[5651];if original then local q=copy(original);q.starts=copy(original.starts);Q[5651]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=16;for _,p in ipairs(N[2123]) do addUnique(q.starts,p) end;end end
-do local original=Q[5652];if original then local q=copy(original);q.starts=copy(original.starts);Q[5652]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.requiredClasses=16;q.exclusiveTo={5654,5655,5656,5657};for _,p in ipairs(N[6018]) do addUnique(q.starts,p) end;end end
-do local original=Q[5660];if original then local q=copy(original);q.starts=copy(original.starts);Q[5660]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=16;q.exclusiveTo={5658,5661,5662,5663};for _,p in ipairs(N[3706]) do addUnique(q.starts,p) end;end end
-do local original=Q[5662];if original then local q=copy(original);q.starts=copy(original.starts);Q[5662]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=16;q.exclusiveTo={5658,5660,5661,5663};for _,p in ipairs(N[6018]) do addUnique(q.starts,p) end;end end
-do local original=Q[5673];if original then local q=copy(original);q.starts=copy(original.starts);Q[5673]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=16;q.exclusiveTo={5672,5675};for _,p in ipairs(N[376]) do addUnique(q.starts,p) end;end end
-do local original=Q[5675];if original then local q=copy(original);q.starts=copy(original.starts);Q[5675]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=16;q.exclusiveTo={5672,5673};for _,p in ipairs(N[11406]) do addUnique(q.starts,p) end;end end
-do local original=Q[5677];if original then local q=copy(original);q.starts=copy(original.starts);Q[5677]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=16;q.exclusiveTo={5676,5678};for _,p in ipairs(N[11406]) do addUnique(q.starts,p) end;end end
-do local original=Q[5678];if original then local q=copy(original);q.starts=copy(original.starts);Q[5678]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=16;q.exclusiveTo={5676,5677};q.level=20;q.minLevel=20;for _,p in ipairs(N[11401]) do addUnique(q.starts,p) end;end end
-do local original=Q[5713];if original then local q=copy(original);q.starts=copy(original.starts);Q[5713]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[11711]) do addUnique(q.starts,p) end;end end
-do local original=Q[5721];if original then local q=copy(original);q.starts=copy(original.starts);Q[5721]=q;for _,p in ipairs(N[10667]) do addUnique(q.starts,p) end;end end
-do local original=Q[5726];if original then local q=copy(original);q.starts=copy(original.starts);Q[5726]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4949]) do addUnique(q.starts,p) end;end end
-do local original=Q[5727];if original then local q=copy(original);q.starts=copy(original.starts);Q[5727]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4949]) do addUnique(q.starts,p) end;end end
-do local original=Q[5741];if original then local q=copy(original);q.starts=copy(original.starts);Q[5741]=q;for _,p in ipairs(N[11863]) do addUnique(q.starts,p) end;end end
-do local original=Q[5762];if original then local q=copy(original);q.starts=copy(original.starts);Q[5762]=q;for _,p in ipairs(N[4452]) do addUnique(q.starts,p) end;end end
-do local original=Q[5763];if original then local q=copy(original);q.starts=copy(original.starts);Q[5763]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11877]) do addUnique(q.starts,p) end;end end
-do local original=Q[5821];if original then local q=copy(original);q.starts=copy(original.starts);Q[5821]=q;for _,p in ipairs(N[11625]) do addUnique(q.starts,p) end;end end
-do local original=Q[5863];if original then local q=copy(original);q.starts=copy(original.starts);Q[5863]=q;for _,p in ipairs(N[11758]) do addUnique(q.starts,p) end;end end
-do local original=Q[5881];if original then local q=copy(original);q.starts=copy(original.starts);Q[5881]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11860]) do addUnique(q.starts,p) end;end end
-do local original=Q[5882];if original then local q=copy(original);q.starts=copy(original.starts);Q[5882]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9528]) do addUnique(q.starts,p) end;end end
-do local original=Q[5883];if original then local q=copy(original);q.starts=copy(original.starts);Q[5883]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9528]) do addUnique(q.starts,p) end;end end
-do local original=Q[5884];if original then local q=copy(original);q.starts=copy(original.starts);Q[5884]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9528]) do addUnique(q.starts,p) end;end end
-do local original=Q[5885];if original then local q=copy(original);q.starts=copy(original.starts);Q[5885]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9528]) do addUnique(q.starts,p) end;end end
-do local original=Q[5886];if original then local q=copy(original);q.starts=copy(original.starts);Q[5886]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[9528]) do addUnique(q.starts,p) end;end end
-do local original=Q[5887];if original then local q=copy(original);q.starts=copy(original.starts);Q[5887]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9529]) do addUnique(q.starts,p) end;end end
-do local original=Q[5888];if original then local q=copy(original);q.starts=copy(original.starts);Q[5888]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9529]) do addUnique(q.starts,p) end;end end
-do local original=Q[5889];if original then local q=copy(original);q.starts=copy(original.starts);Q[5889]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9529]) do addUnique(q.starts,p) end;end end
-do local original=Q[5890];if original then local q=copy(original);q.starts=copy(original.starts);Q[5890]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9529]) do addUnique(q.starts,p) end;end end
-do local original=Q[5891];if original then local q=copy(original);q.starts=copy(original.starts);Q[5891]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9529]) do addUnique(q.starts,p) end;end end
-do local original=Q[5901];if original then local q=copy(original);q.starts=copy(original.starts);Q[5901]=q;for _,p in ipairs(N[11615]) do addUnique(q.starts,p) end;end end
-do local original=Q[5903];if original then local q=copy(original);q.starts=copy(original.starts);Q[5903]=q;for _,p in ipairs(N[11616]) do addUnique(q.starts,p) end;end end
-do local original=Q[5921];if original then local q=copy(original);q.starts=copy(original.starts);Q[5921]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1024;q.preQuestGroup={5923,5924,5925};for _,p in ipairs(N[4217]) do addUnique(q.starts,p) end;end end
-do local original=Q[5922];if original then local q=copy(original);q.starts=copy(original.starts);Q[5922]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1024;q.preQuestGroup={5926,5927,5928};for _,p in ipairs(N[3033]) do addUnique(q.starts,p) end;end end
-do local original=Q[5923];if original then local q=copy(original);q.starts=copy(original.starts);Q[5923]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=1024;for _,p in ipairs(N[4218]) do addUnique(q.starts,p) end;end end
-do local original=Q[5924];if original then local q=copy(original);q.starts=copy(original.starts);Q[5924]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=1024;for _,p in ipairs(N[5505]) do addUnique(q.starts,p) end;end end
-do local original=Q[5925];if original then local q=copy(original);q.starts=copy(original.starts);Q[5925]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=1024;for _,p in ipairs(N[3602]) do addUnique(q.starts,p) end;end end
-do local original=Q[5926];if original then local q=copy(original);q.starts=copy(original.starts);Q[5926]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=1024;for _,p in ipairs(N[6746]) do addUnique(q.starts,p) end;end end
-do local original=Q[5927];if original then local q=copy(original);q.starts=copy(original.starts);Q[5927]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=1024;for _,p in ipairs(N[6929]) do addUnique(q.starts,p) end;end end
-do local original=Q[5928];if original then local q=copy(original);q.starts=copy(original.starts);Q[5928]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=1024;for _,p in ipairs(N[3064]) do addUnique(q.starts,p) end;end end
-do local original=Q[5931];if original then local q=copy(original);q.starts=copy(original.starts);Q[5931]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1024;for _,p in ipairs(N[11802]) do addUnique(q.starts,p) end;end end
-do local original=Q[5932];if original then local q=copy(original);q.starts=copy(original.starts);Q[5932]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1024;for _,p in ipairs(N[11802]) do addUnique(q.starts,p) end;end end
-do local original=Q[5941];if original then local q=copy(original);q.starts=copy(original.starts);Q[5941]=q;for _,p in ipairs(N[11063]) do addUnique(q.starts,p) end;end end
-do local original=Q[5943];if original then local q=copy(original);q.starts=copy(original.starts);Q[5943]=q;for _,p in ipairs(N[11626]) do addUnique(q.starts,p) end;end end
-do local original=Q[5961];if original then local q=copy(original);q.starts=copy(original.starts);Q[5961]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[10181]) do addUnique(q.starts,p) end;end end
-do local original=Q[5981];if original then local q=copy(original);q.starts=copy(original.starts);Q[5981]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[10618]) do addUnique(q.starts,p) end;end end
-do local original=Q[6001];if original then local q=copy(original);q.starts=copy(original.starts);Q[6001]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1024;for _,p in ipairs(N[4217]) do addUnique(q.starts,p) end;end end
-do local original=Q[6002];if original then local q=copy(original);q.starts=copy(original.starts);Q[6002]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1024;for _,p in ipairs(N[3033]) do addUnique(q.starts,p) end;end end
-do local original=Q[6004];if original then local q=copy(original);q.starts=copy(original.starts);Q[6004]=q;for _,p in ipairs(N[11610]) do addUnique(q.starts,p) end;end end
-do local original=Q[6021];if original then local q=copy(original);q.starts=copy(original.starts);Q[6021]=q;for _,p in ipairs(N[11038]) do addUnique(q.starts,p) end;end end
-do local original=Q[6022];if original then local q=copy(original);q.starts=copy(original.starts);Q[6022]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11878]) do addUnique(q.starts,p) end;end end
-do local original=Q[6023];if original then local q=copy(original);q.starts=copy(original.starts);Q[6023]=q;for _,p in ipairs(N[11610]) do addUnique(q.starts,p) end;end end
-do local original=Q[6025];if original then local q=copy(original);q.starts=copy(original.starts);Q[6025]=q;for _,p in ipairs(N[11610]) do addUnique(q.starts,p) end;end end
-do local original=Q[6026];if original then local q=copy(original);q.starts=copy(original.starts);Q[6026]=q;for _,p in ipairs(N[11033]) do addUnique(q.starts,p) end;end end
-do local original=Q[6027];if original then local q=copy(original);q.starts=copy(original.starts);Q[6027]=q;for _,p in ipairs(N[11863]) do addUnique(q.starts,p) end;end end
-do local original=Q[6030];if original then local q=copy(original);q.starts=copy(original.starts);Q[6030]=q;for _,p in ipairs(N[10431]) do addUnique(q.starts,p) end;end end
-do local original=Q[6031];if original then local q=copy(original);q.starts=copy(original.starts);Q[6031]=q;for _,p in ipairs(N[11557]) do addUnique(q.starts,p) end;end end
-do local original=Q[6032];if original then local q=copy(original);q.starts=copy(original.starts);Q[6032]=q;for _,p in ipairs(N[11557]) do addUnique(q.starts,p) end;end end
-do local original=Q[6041];if original then local q=copy(original);q.starts=copy(original.starts);Q[6041]=q;for _,p in ipairs(N[11033]) do addUnique(q.starts,p) end;end end
-do local original=Q[6042];if original then local q=copy(original);q.starts=copy(original.starts);Q[6042]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11878]) do addUnique(q.starts,p) end;end end
-do local original=Q[6061];if original then local q=copy(original);q.starts=copy(original.starts);Q[6061]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=4;q.preQuestGroup={6065,6066,6067};for _,p in ipairs(N[3065]) do addUnique(q.starts,p) end;end end
-do local original=Q[6062];if original then local q=copy(original);q.starts=copy(original.starts);Q[6062]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5,8};q.requiredClasses=4;q.preQuestGroup={6068,6069,6070};for _,p in ipairs(N[3171]) do addUnique(q.starts,p) end;end end
-do local original=Q[6063];if original then local q=copy(original);q.starts=copy(original.starts);Q[6063]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=4;q.preQuestGroup={6071,6072,6073,6721,6722};for _,p in ipairs(N[3601]) do addUnique(q.starts,p) end;end end
-do local original=Q[6064];if original then local q=copy(original);q.starts=copy(original.starts);Q[6064]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=4;q.preQuestGroup={6074,6075,6076};for _,p in ipairs(N[1231]) do addUnique(q.starts,p) end;end end
-do local original=Q[6065];if original then local q=copy(original);q.starts=copy(original.starts);Q[6065]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=4;for _,p in ipairs(N[3038]) do addUnique(q.starts,p) end;end end
-do local original=Q[6066];if original then local q=copy(original);q.starts=copy(original.starts);Q[6066]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=4;for _,p in ipairs(N[3061]) do addUnique(q.starts,p) end;end end
-do local original=Q[6067];if original then local q=copy(original);q.starts=copy(original.starts);Q[6067]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=4;for _,p in ipairs(N[3171]) do addUnique(q.starts,p) end;end end
-do local original=Q[6071];if original then local q=copy(original);q.starts=copy(original.starts);Q[6071]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=4;for _,p in ipairs(N[4146]) do addUnique(q.starts,p) end;end end
-do local original=Q[6073];if original then local q=copy(original);q.starts=copy(original.starts);Q[6073]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=4;for _,p in ipairs(N[4205]) do addUnique(q.starts,p) end;end end
-do local original=Q[6076];if original then local q=copy(original);q.starts=copy(original.starts);Q[6076]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=4;for _,p in ipairs(N[5515]) do addUnique(q.starts,p) end;end end
-do local original=Q[6081];if original then local q=copy(original);q.starts=copy(original.starts);Q[6081]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5,8};q.requiredClasses=4;for _,p in ipairs(N[3171]) do addUnique(q.starts,p) end;end end
-do local original=Q[6082];if original then local q=copy(original);q.starts=copy(original.starts);Q[6082]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5,8};q.requiredClasses=4;for _,p in ipairs(N[3171]) do addUnique(q.starts,p) end;end end
-do local original=Q[6083];if original then local q=copy(original);q.starts=copy(original.starts);Q[6083]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5,8};q.requiredClasses=4;for _,p in ipairs(N[3171]) do addUnique(q.starts,p) end;end end
-do local original=Q[6084];if original then local q=copy(original);q.starts=copy(original.starts);Q[6084]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=4;for _,p in ipairs(N[1231]) do addUnique(q.starts,p) end;end end
-do local original=Q[6085];if original then local q=copy(original);q.starts=copy(original.starts);Q[6085]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=4;for _,p in ipairs(N[1231]) do addUnique(q.starts,p) end;end end
-do local original=Q[6086];if original then local q=copy(original);q.starts=copy(original.starts);Q[6086]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=4;for _,p in ipairs(N[1231]) do addUnique(q.starts,p) end;end end
-do local original=Q[6087];if original then local q=copy(original);q.starts=copy(original.starts);Q[6087]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=4;for _,p in ipairs(N[3065]) do addUnique(q.starts,p) end;end end
-do local original=Q[6088];if original then local q=copy(original);q.starts=copy(original.starts);Q[6088]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=4;for _,p in ipairs(N[3065]) do addUnique(q.starts,p) end;end end
-do local original=Q[6089];if original then local q=copy(original);q.starts=copy(original.starts);Q[6089]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=4;for _,p in ipairs(N[3065]) do addUnique(q.starts,p) end;end end
-do local original=Q[6101];if original then local q=copy(original);q.starts=copy(original.starts);Q[6101]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=4;for _,p in ipairs(N[3601]) do addUnique(q.starts,p) end;end end
-do local original=Q[6102];if original then local q=copy(original);q.starts=copy(original.starts);Q[6102]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=4;for _,p in ipairs(N[3601]) do addUnique(q.starts,p) end;end end
-do local original=Q[6103];if original then local q=copy(original);q.starts=copy(original.starts);Q[6103]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=4;for _,p in ipairs(N[3601]) do addUnique(q.starts,p) end;end end
-do local original=Q[6121];if original then local q=copy(original);q.starts=copy(original.starts);Q[6121]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1024;q.preQuestGroup={5923,5924,5925};for _,p in ipairs(N[4217]) do addUnique(q.starts,p) end;end end
-do local original=Q[6122];if original then local q=copy(original);q.starts=copy(original.starts);Q[6122]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1024;for _,p in ipairs(N[11802]) do addUnique(q.starts,p) end;end end
-do local original=Q[6123];if original then local q=copy(original);q.starts=copy(original.starts);Q[6123]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1024;for _,p in ipairs(N[3702]) do addUnique(q.starts,p) end;end end
-do local original=Q[6124];if original then local q=copy(original);q.starts=copy(original.starts);Q[6124]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=1024;for _,p in ipairs(N[3702]) do addUnique(q.starts,p) end;end end
-do local original=Q[6126];if original then local q=copy(original);q.starts=copy(original.starts);Q[6126]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1024;q.preQuestGroup={5926,5927,5928};for _,p in ipairs(N[3033]) do addUnique(q.starts,p) end;end end
-do local original=Q[6127];if original then local q=copy(original);q.starts=copy(original.starts);Q[6127]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1024;for _,p in ipairs(N[11802]) do addUnique(q.starts,p) end;end end
-do local original=Q[6128];if original then local q=copy(original);q.starts=copy(original.starts);Q[6128]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1024;for _,p in ipairs(N[3448]) do addUnique(q.starts,p) end;end end
-do local original=Q[6129];if original then local q=copy(original);q.starts=copy(original.starts);Q[6129]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=1024;for _,p in ipairs(N[3448]) do addUnique(q.starts,p) end;end end
-do local original=Q[6132];if original then local q=copy(original);q.starts=copy(original.starts);Q[6132]=q;for _,p in ipairs(N[12277]) do addUnique(q.starts,p) end;end end
-do local original=Q[6133];if original then local q=copy(original);q.starts=copy(original.starts);Q[6133]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11878]) do addUnique(q.starts,p) end;end end
-do local original=Q[6134];if original then local q=copy(original);q.starts=copy(original.starts);Q[6134]=q;for _,p in ipairs(N[6019]) do addUnique(q.starts,p) end;end end
-do local original=Q[6135];if original then local q=copy(original);q.starts=copy(original.starts);Q[6135]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11878]) do addUnique(q.starts,p) end;end end
-do local original=Q[6136];if original then local q=copy(original);q.starts=copy(original.starts);Q[6136]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={6133};for _,p in ipairs(N[11878]) do addUnique(q.starts,p) end;end end
-do local original=Q[6141];if original then local q=copy(original);q.starts=copy(original.starts);Q[6141]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[12336]) do addUnique(q.starts,p) end;end end
-do local original=Q[6142];if original then local q=copy(original);q.starts=copy(original.starts);Q[6142]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12031]) do addUnique(q.starts,p) end;end end
-do local original=Q[6143];if original then local q=copy(original);q.starts=copy(original.starts);Q[6143]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12340]) do addUnique(q.starts,p) end;end end
-do local original=Q[6144];if original then local q=copy(original);q.starts=copy(original.starts);Q[6144]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestGroup={6135,6136};for _,p in ipairs(N[11878]) do addUnique(q.starts,p) end;end end
-do local original=Q[6145];if original then local q=copy(original);q.starts=copy(original.starts);Q[6145]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[2425]) do addUnique(q.starts,p) end;end end
-do local original=Q[6146];if original then local q=copy(original);q.starts=copy(original.starts);Q[6146]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11878]) do addUnique(q.starts,p) end;end end
-do local original=Q[6147];if original then local q=copy(original);q.starts=copy(original.starts);Q[6147]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11898]) do addUnique(q.starts,p) end;end end
-do local original=Q[6148];if original then local q=copy(original);q.starts=copy(original.starts);Q[6148]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11878]) do addUnique(q.starts,p) end;end end
-do local original=Q[6162];if original then local q=copy(original);q.starts=copy(original.starts);Q[6162]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[9620]) do addUnique(q.starts,p) end;end end
-do local original=Q[6164];if original then local q=copy(original);q.starts=copy(original.starts);Q[6164]=q;for _,p in ipairs(N[12384]) do addUnique(q.starts,p) end;end end
-do local original=Q[6181];if original then local q=copy(original);q.starts=copy(original.starts);Q[6181]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};for _,p in ipairs(N[491]) do addUnique(q.starts,p) end;end end
-do local original=Q[6182];if original then local q=copy(original);q.starts=copy(original.starts);Q[6182]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1748]) do addUnique(q.starts,p) end;end end
-do local original=Q[6183];if original then local q=copy(original);q.starts=copy(original.starts);Q[6183]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[332]) do addUnique(q.starts,p) end;end end
-do local original=Q[6184];if original then local q=copy(original);q.starts=copy(original.starts);Q[6184]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[332]) do addUnique(q.starts,p) end;end end
-do local original=Q[6185];if original then local q=copy(original);q.starts=copy(original.starts);Q[6185]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[12425]) do addUnique(q.starts,p) end;end end
-do local original=Q[6186];if original then local q=copy(original);q.starts=copy(original.starts);Q[6186]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[12425]) do addUnique(q.starts,p) end;end end
-do local original=Q[6187];if original then local q=copy(original);q.starts=copy(original.starts);Q[6187]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[1748]) do addUnique(q.starts,p) end;end end
-do local original=Q[6261];if original then local q=copy(original);q.starts=copy(original.starts);Q[6261]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};for _,p in ipairs(N[1323]) do addUnique(q.starts,p) end;end end
-do local original=Q[6281];if original then local q=copy(original);q.starts=copy(original.starts);Q[6281]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};for _,p in ipairs(N[523]) do addUnique(q.starts,p) end;end end
-do local original=Q[6282];if original then local q=copy(original);q.starts=copy(original.starts);Q[6282]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11860]) do addUnique(q.starts,p) end;end end
-do local original=Q[6283];if original then local q=copy(original);q.starts=copy(original.starts);Q[6283]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11860]) do addUnique(q.starts,p) end;end end
-do local original=Q[6285];if original then local q=copy(original);q.starts=copy(original.starts);Q[6285]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};for _,p in ipairs(N[352]) do addUnique(q.starts,p) end;end end
-do local original=Q[6301];if original then local q=copy(original);q.starts=copy(original.starts);Q[6301]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11864]) do addUnique(q.starts,p) end;end end
-do local original=Q[6321];if original then local q=copy(original);q.starts=copy(original.starts);Q[6321]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};for _,p in ipairs(N[6389]) do addUnique(q.starts,p) end;end end
-do local original=Q[6322];if original then local q=copy(original);q.starts=copy(original.starts);Q[6322]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};for _,p in ipairs(N[4556]) do addUnique(q.starts,p) end;end end
-do local original=Q[6323];if original then local q=copy(original);q.starts=copy(original.starts);Q[6323]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};for _,p in ipairs(N[2226]) do addUnique(q.starts,p) end;end end
-do local original=Q[6324];if original then local q=copy(original);q.starts=copy(original.starts);Q[6324]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};for _,p in ipairs(N[4551]) do addUnique(q.starts,p) end;end end
-do local original=Q[6341];if original then local q=copy(original);q.starts=copy(original.starts);Q[6341]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};for _,p in ipairs(N[10118]) do addUnique(q.starts,p) end;end end
-do local original=Q[6342];if original then local q=copy(original);q.starts=copy(original.starts);Q[6342]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};for _,p in ipairs(N[3838]) do addUnique(q.starts,p) end;end end
-do local original=Q[6344];if original then local q=copy(original);q.starts=copy(original.starts);Q[6344]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};for _,p in ipairs(N[4241]) do addUnique(q.starts,p) end;end end
-do local original=Q[6361];if original then local q=copy(original);q.starts=copy(original.starts);Q[6361]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};for _,p in ipairs(N[3483]) do addUnique(q.starts,p) end;end end
-do local original=Q[6362];if original then local q=copy(original);q.starts=copy(original.starts);Q[6362]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};for _,p in ipairs(N[3615]) do addUnique(q.starts,p) end;end end
-do local original=Q[6363];if original then local q=copy(original);q.starts=copy(original.starts);Q[6363]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};for _,p in ipairs(N[8359]) do addUnique(q.starts,p) end;end end
-do local original=Q[6364];if original then local q=copy(original);q.starts=copy(original.starts);Q[6364]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};for _,p in ipairs(N[2995]) do addUnique(q.starts,p) end;end end
-do local original=Q[6365];if original then local q=copy(original);q.starts=copy(original.starts);Q[6365]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,8};for _,p in ipairs(N[3489]) do addUnique(q.starts,p) end;end end
-do local original=Q[6381];if original then local q=copy(original);q.starts=copy(original.starts);Q[6381]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11864]) do addUnique(q.starts,p) end;end end
-do local original=Q[6382];if original then local q=copy(original);q.starts=copy(original.starts);Q[6382]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3387]) do addUnique(q.starts,p) end;end end
-do local original=Q[6383];if original then local q=copy(original);q.starts=copy(original.starts);Q[6383]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestGroup={235,742,6382};for _,p in ipairs(N[12696]) do addUnique(q.starts,p) end;end end
-do local original=Q[6384];if original then local q=copy(original);q.starts=copy(original.starts);Q[6384]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,8};for _,p in ipairs(N[3615]) do addUnique(q.starts,p) end;end end
-do local original=Q[6385];if original then local q=copy(original);q.starts=copy(original.starts);Q[6385]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,8};for _,p in ipairs(N[6929]) do addUnique(q.starts,p) end;end end
-do local original=Q[6386];if original then local q=copy(original);q.starts=copy(original.starts);Q[6386]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,8};for _,p in ipairs(N[3310]) do addUnique(q.starts,p) end;end end
-do local original=Q[6387];if original then local q=copy(original);q.starts=copy(original.starts);Q[6387]=q;q.requiredRaces=nil;q.requiredRaceIDs={3,7};for _,p in ipairs(N[1681]) do addUnique(q.starts,p) end;end end
-do local original=Q[6388];if original then local q=copy(original);q.starts=copy(original.starts);Q[6388]=q;q.requiredRaces=nil;q.requiredRaceIDs={3,7};for _,p in ipairs(N[4256]) do addUnique(q.starts,p) end;end end
-do local original=Q[6391];if original then local q=copy(original);q.starts=copy(original.starts);Q[6391]=q;q.requiredRaces=nil;q.requiredRaceIDs={3,7};for _,p in ipairs(N[1572]) do addUnique(q.starts,p) end;end end
-do local original=Q[6392];if original then local q=copy(original);q.starts=copy(original.starts);Q[6392]=q;q.requiredRaces=nil;q.requiredRaceIDs={3,7};for _,p in ipairs(N[1573]) do addUnique(q.starts,p) end;end end
-do local original=Q[6393];if original then local q=copy(original);q.starts=copy(original.starts);Q[6393]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11862]) do addUnique(q.starts,p) end;end end
-do local original=Q[6394];if original then local q=copy(original);q.starts=copy(original.starts);Q[6394]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11378]) do addUnique(q.starts,p) end;end end
-do local original=Q[6395];if original then local q=copy(original);q.starts=copy(original.starts);Q[6395]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[1661]) do addUnique(q.starts,p) end;end end
-do local original=Q[6401];if original then local q=copy(original);q.starts=copy(original.starts);Q[6401]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11857]) do addUnique(q.starts,p) end;end end
-do local original=Q[6421];if original then local q=copy(original);q.starts=copy(original.starts);Q[6421]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11861]) do addUnique(q.starts,p) end;end end
-do local original=Q[6441];if original then local q=copy(original);q.starts=copy(original.starts);Q[6441]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12724]) do addUnique(q.starts,p) end;end end
-do local original=Q[6442];if original then local q=copy(original);q.starts=copy(original.starts);Q[6442]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12719]) do addUnique(q.starts,p) end;end end
-do local original=Q[6461];if original then local q=copy(original);q.starts=copy(original.starts);Q[6461]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12816]) do addUnique(q.starts,p) end;end end
-do local original=Q[6462];if original then local q=copy(original);q.starts=copy(original.starts);Q[6462]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12721]) do addUnique(q.starts,p) end;end end
-do local original=Q[6481];if original then local q=copy(original);q.starts=copy(original.starts);Q[6481]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11861]) do addUnique(q.starts,p) end;end end
-do local original=Q[6482];if original then local q=copy(original);q.starts=copy(original.starts);Q[6482]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12818]) do addUnique(q.starts,p) end;end end
-do local original=Q[6503];if original then local q=copy(original);q.starts=copy(original.starts);Q[6503]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12867]) do addUnique(q.starts,p) end;end end
-do local original=Q[6504];if original then local q=copy(original);q.starts=copy(original.starts);Q[6504]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12718]) do addUnique(q.starts,p) end;end end
-do local original=Q[6523];if original then local q=copy(original);q.starts=copy(original.starts);Q[6523]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11856]) do addUnique(q.starts,p) end;end end
-do local original=Q[6541];if original then local q=copy(original);q.starts=copy(original.starts);Q[6541]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3429]) do addUnique(q.starts,p) end;end end
-do local original=Q[6542];if original then local q=copy(original);q.starts=copy(original.starts);Q[6542]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11821]) do addUnique(q.starts,p) end;end end
-do local original=Q[6543];if original then local q=copy(original);q.starts=copy(original.starts);Q[6543]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestGroup={6541,6542};for _,p in ipairs(N[8582]) do addUnique(q.starts,p) end;end end
-do local original=Q[6544];if original then local q=copy(original);q.starts=copy(original.starts);Q[6544]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12858]) do addUnique(q.starts,p) end;end end
-do local original=Q[6545];if original then local q=copy(original);q.starts=copy(original.starts);Q[6545]=q;for _,p in ipairs(N[12863]) do addUnique(q.starts,p) end;end end
-do local original=Q[6546];if original then local q=copy(original);q.starts=copy(original.starts);Q[6546]=q;for _,p in ipairs(N[12864]) do addUnique(q.starts,p) end;end end
-do local original=Q[6547];if original then local q=copy(original);q.starts=copy(original.starts);Q[6547]=q;for _,p in ipairs(N[12862]) do addUnique(q.starts,p) end;end end
-do local original=Q[6548];if original then local q=copy(original);q.starts=copy(original.starts);Q[6548]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11857]) do addUnique(q.starts,p) end;end end
-do local original=Q[6571];if original then local q=copy(original);q.starts=copy(original.starts);Q[6571]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11820]) do addUnique(q.starts,p) end;end end
-do local original=Q[6581];if original then local q=copy(original);q.starts=copy(original.starts);Q[6581]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12724]) do addUnique(q.starts,p) end;end end
-do local original=Q[6603];if original then local q=copy(original);q.starts=copy(original.starts);Q[6603]=q;for _,p in ipairs(N[11754]) do addUnique(q.starts,p) end;end end
-do local original=Q[6604];if original then local q=copy(original);q.starts=copy(original.starts);Q[6604]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[11755]) do addUnique(q.starts,p) end;end end
-do local original=Q[6605];if original then local q=copy(original);q.starts=copy(original.starts);Q[6605]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11755]) do addUnique(q.starts,p) end;end end
-do local original=Q[6607];if original then local q=copy(original);q.starts=copy(original.starts);Q[6607]=q;q.preQuestGroup={6608,6609};for _,p in ipairs(N[12919]) do addUnique(q.starts,p) end;end end
-do local original=Q[6608];if original then local q=copy(original);q.starts=copy(original.starts);Q[6608]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3332]) do addUnique(q.starts,p) end;end end
-do local original=Q[6609];if original then local q=copy(original);q.starts=copy(original.starts);Q[6609]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5161]) do addUnique(q.starts,p) end;end end
-do local original=Q[6610];if original then local q=copy(original);q.starts=copy(original.starts);Q[6610]=q;q.preQuestGroup={6611,6612};for _,p in ipairs(N[8125]) do addUnique(q.starts,p) end;end end
-do local original=Q[6611];if original then local q=copy(original);q.starts=copy(original.starts);Q[6611]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3399]) do addUnique(q.starts,p) end;end end
-do local original=Q[6612];if original then local q=copy(original);q.starts=copy(original.starts);Q[6612]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5159]) do addUnique(q.starts,p) end;end end
-do local original=Q[6621];if original then local q=copy(original);q.starts=copy(original.starts);Q[6621]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12757]) do addUnique(q.starts,p) end;end end
-do local original=Q[6622];if original then local q=copy(original);q.starts=copy(original.starts);Q[6622]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={6623};for _,p in ipairs(N[12920]) do addUnique(q.starts,p) end;end end
-do local original=Q[6623];if original then local q=copy(original);q.starts=copy(original.starts);Q[6623]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[3373]) do addUnique(q.starts,p) end;end end
-do local original=Q[6624];if original then local q=copy(original);q.starts=copy(original.starts);Q[6624]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.preQuestSingle={6625};for _,p in ipairs(N[12939]) do addUnique(q.starts,p) end;end end
-do local original=Q[6625];if original then local q=copy(original);q.starts=copy(original.starts);Q[6625]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[5150]) do addUnique(q.starts,p) end;end end
-do local original=Q[6627];if original then local q=copy(original);q.starts=copy(original.starts);Q[6627]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4489]) do addUnique(q.starts,p) end;end end
-do local original=Q[6628];if original then local q=copy(original);q.starts=copy(original.starts);Q[6628]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4488]) do addUnique(q.starts,p) end;end end
-do local original=Q[6629];if original then local q=copy(original);q.starts=copy(original.starts);Q[6629]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[11857]) do addUnique(q.starts,p) end;end end
-do local original=Q[6641];if original then local q=copy(original);q.starts=copy(original.starts);Q[6641]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[12717]) do addUnique(q.starts,p) end;end end
-do local original=Q[6701];if original then local q=copy(original);q.starts=copy(original.starts);Q[6701]=q;q.requiredClasses=8;for _,p in ipairs(N[6766]) do addUnique(q.starts,p) end;end end
-do local original=Q[6721];if original then local q=copy(original);q.starts=copy(original.starts);Q[6721]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=4;for _,p in ipairs(N[5117]) do addUnique(q.starts,p) end;end end
-do local original=Q[6761];if original then local q=copy(original);q.starts=copy(original.starts);Q[6761]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3516]) do addUnique(q.starts,p) end;end end
-do local original=Q[6762];if original then local q=copy(original);q.starts=copy(original.starts);Q[6762]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[4217]) do addUnique(q.starts,p) end;end end
-do local original=Q[6844];if original then local q=copy(original);q.starts=copy(original.starts);Q[6844]=q;for _,p in ipairs(N[13220]) do addUnique(q.starts,p) end;end end
-do local original=Q[6845];if original then local q=copy(original);q.starts=copy(original.starts);Q[6845]=q;for _,p in ipairs(N[11939]) do addUnique(q.starts,p) end;end end
-do local original=Q[7003];if original then local q=copy(original);q.starts=copy(original.starts);Q[7003]=q;for _,p in ipairs(N[14637]) do addUnique(q.starts,p) end;end end
-do local original=Q[7321];if original then local q=copy(original);q.starts=copy(original.starts);Q[7321]=q;for _,p in ipairs(N[2393]) do addUnique(q.starts,p) end;end end
-do local original=Q[7341];if original then local q=copy(original);q.starts=copy(original.starts);Q[7341]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14182]) do addUnique(q.starts,p) end;end end
-do local original=Q[7342];if original then local q=copy(original);q.starts=copy(original.starts);Q[7342]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14183]) do addUnique(q.starts,p) end;end end
-do local original=Q[7383];if original then local q=copy(original);q.starts=copy(original.starts);Q[7383]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[3515]) do addUnique(q.starts,p) end;end end
-do local original=Q[7541];if original then local q=copy(original);q.starts=copy(original.starts);Q[7541]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[4047]) do addUnique(q.starts,p) end;end end
-do local original=Q[7563];if original then local q=copy(original);q.starts=copy(original.starts);Q[7563]=q;q.requiredClasses=256;for _,p in ipairs(N[14436]) do addUnique(q.starts,p) end;end end
-do local original=Q[7564];if original then local q=copy(original);q.starts=copy(original.starts);Q[7564]=q;q.requiredClasses=256;for _,p in ipairs(N[14436]) do addUnique(q.starts,p) end;end end
-do local original=Q[7581];if original then local q=copy(original);q.starts=copy(original.starts);Q[7581]=q;q.requiredClasses=256;for _,p in ipairs(N[14463]) do addUnique(q.starts,p) end;end end
-do local original=Q[7582];if original then local q=copy(original);q.starts=copy(original.starts);Q[7582]=q;q.requiredClasses=256;for _,p in ipairs(N[14463]) do addUnique(q.starts,p) end;end end
-do local original=Q[7583];if original then local q=copy(original);q.starts=copy(original.starts);Q[7583]=q;q.requiredClasses=256;for _,p in ipairs(N[14463]) do addUnique(q.starts,p) end;end end
-do local original=Q[7601];if original then local q=copy(original);q.starts=copy(original.starts);Q[7601]=q;q.requiredClasses=256;for _,p in ipairs(N[14469]) do addUnique(q.starts,p) end;end end
-do local original=Q[7602];if original then local q=copy(original);q.starts=copy(original.starts);Q[7602]=q;q.requiredClasses=256;for _,p in ipairs(N[14470]) do addUnique(q.starts,p) end;end end
-do local original=Q[7603];if original then local q=copy(original);q.starts=copy(original.starts);Q[7603]=q;q.requiredClasses=256;for _,p in ipairs(N[14470]) do addUnique(q.starts,p) end;end end
-do local original=Q[7621];if original then local q=copy(original);q.starts=copy(original.starts);Q[7621]=q;q.requiredClasses=16;for _,p in ipairs(N[14494]) do addUnique(q.starts,p) end;end end
-do local original=Q[7622];if original then local q=copy(original);q.starts=copy(original.starts);Q[7622]=q;q.requiredClasses=16;q.preQuestSingle={7621};for _,p in ipairs(N[14494]) do addUnique(q.starts,p) end;end end
-do local original=Q[7623];if original then local q=copy(original);q.starts=copy(original.starts);Q[7623]=q;q.requiredClasses=256;q.preQuestSingle={7564};for _,p in ipairs(N[14437]) do addUnique(q.starts,p) end;end end
-do local original=Q[7624];if original then local q=copy(original);q.starts=copy(original.starts);Q[7624]=q;q.requiredClasses=256;for _,p in ipairs(N[9516]) do addUnique(q.starts,p) end;end end
-do local original=Q[7625];if original then local q=copy(original);q.starts=copy(original.starts);Q[7625]=q;q.requiredClasses=256;for _,p in ipairs(N[9516]) do addUnique(q.starts,p) end;end end
-do local original=Q[7626];if original then local q=copy(original);q.starts=copy(original.starts);Q[7626]=q;q.requiredClasses=256;for _,p in ipairs(N[14436]) do addUnique(q.starts,p) end;end end
-do local original=Q[7627];if original then local q=copy(original);q.starts=copy(original.starts);Q[7627]=q;q.requiredClasses=256;for _,p in ipairs(N[14436]) do addUnique(q.starts,p) end;end end
-do local original=Q[7628];if original then local q=copy(original);q.starts=copy(original.starts);Q[7628]=q;q.requiredClasses=256;for _,p in ipairs(N[14436]) do addUnique(q.starts,p) end;end end
-do local original=Q[7629];if original then local q=copy(original);q.starts=copy(original.starts);Q[7629]=q;q.requiredClasses=256;for _,p in ipairs(N[14437]) do addUnique(q.starts,p) end;end end
-do local original=Q[7630];if original then local q=copy(original);q.starts=copy(original.starts);Q[7630]=q;q.requiredClasses=256;for _,p in ipairs(N[14437]) do addUnique(q.starts,p) end;end end
-do local original=Q[7637];if original then local q=copy(original);q.starts=copy(original.starts);Q[7637]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.preQuestGroup={7638,7670};for _,p in ipairs(N[928]) do addUnique(q.starts,p) end;end end
-do local original=Q[7638];if original then local q=copy(original);q.starts=copy(original.starts);Q[7638]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[6171]) do addUnique(q.starts,p) end;end end
-do local original=Q[7639];if original then local q=copy(original);q.starts=copy(original.starts);Q[7639]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[11406]) do addUnique(q.starts,p) end;end end
-do local original=Q[7640];if original then local q=copy(original);q.starts=copy(original.starts);Q[7640]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[928]) do addUnique(q.starts,p) end;end end
-do local original=Q[7641];if original then local q=copy(original);q.starts=copy(original.starts);Q[7641]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[928]) do addUnique(q.starts,p) end;end end
-do local original=Q[7642];if original then local q=copy(original);q.starts=copy(original.starts);Q[7642]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[1416]) do addUnique(q.starts,p) end;end end
-do local original=Q[7645];if original then local q=copy(original);q.starts=copy(original.starts);Q[7645]=q;for _,p in ipairs(N[2357]) do addUnique(q.starts,p) end;end end
-do local original=Q[7646];if original then local q=copy(original);q.starts=copy(original.starts);Q[7646]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[928]) do addUnique(q.starts,p) end;end end
-do local original=Q[7648];if original then local q=copy(original);q.starts=copy(original.starts);Q[7648]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[1416]) do addUnique(q.starts,p) end;end end
-do local original=Q[7652];if original then local q=copy(original);q.starts=copy(original.starts);Q[7652]=q;for _,p in ipairs(N[14567]) do addUnique(q.starts,p) end;end end
-do local original=Q[7653];if original then local q=copy(original);q.starts=copy(original.starts);Q[7653]=q;for _,p in ipairs(N[14567]) do addUnique(q.starts,p) end;end end
-do local original=Q[7654];if original then local q=copy(original);q.starts=copy(original.starts);Q[7654]=q;for _,p in ipairs(N[14567]) do addUnique(q.starts,p) end;end end
-do local original=Q[7655];if original then local q=copy(original);q.starts=copy(original.starts);Q[7655]=q;for _,p in ipairs(N[14567]) do addUnique(q.starts,p) end;end end
-do local original=Q[7656];if original then local q=copy(original);q.starts=copy(original.starts);Q[7656]=q;for _,p in ipairs(N[14567]) do addUnique(q.starts,p) end;end end
-do local original=Q[7657];if original then local q=copy(original);q.starts=copy(original.starts);Q[7657]=q;for _,p in ipairs(N[14567]) do addUnique(q.starts,p) end;end end
-do local original=Q[7658];if original then local q=copy(original);q.starts=copy(original.starts);Q[7658]=q;for _,p in ipairs(N[14567]) do addUnique(q.starts,p) end;end end
-do local original=Q[7659];if original then local q=copy(original);q.starts=copy(original.starts);Q[7659]=q;for _,p in ipairs(N[14567]) do addUnique(q.starts,p) end;end end
-do local original=Q[7670];if original then local q=copy(original);q.starts=copy(original.starts);Q[7670]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=60;q.minLevel=60;for _,p in ipairs(N[5149]) do addUnique(q.starts,p) end;end end
-do local original=Q[7721];if original then local q=copy(original);q.starts=copy(original.starts);Q[7721]=q;for _,p in ipairs(N[14637]) do addUnique(q.starts,p) end;end end
-do local original=Q[7722];if original then local q=copy(original);q.starts=copy(original.starts);Q[7722]=q;for _,p in ipairs(N[14624]) do addUnique(q.starts,p) end;end end
-do local original=Q[7723];if original then local q=copy(original);q.starts=copy(original.starts);Q[7723]=q;for _,p in ipairs(N[14627]) do addUnique(q.starts,p) end;end end
-do local original=Q[7724];if original then local q=copy(original);q.starts=copy(original.starts);Q[7724]=q;for _,p in ipairs(N[14627]) do addUnique(q.starts,p) end;end end
-do local original=Q[7725];if original then local q=copy(original);q.starts=copy(original.starts);Q[7725]=q;for _,p in ipairs(N[14637]) do addUnique(q.starts,p) end;end end
-do local original=Q[7726];if original then local q=copy(original);q.starts=copy(original.starts);Q[7726]=q;for _,p in ipairs(N[14637]) do addUnique(q.starts,p) end;end end
-do local original=Q[7727];if original then local q=copy(original);q.starts=copy(original.starts);Q[7727]=q;for _,p in ipairs(N[14627]) do addUnique(q.starts,p) end;end end
-do local original=Q[7730];if original then local q=copy(original);q.starts=copy(original.starts);Q[7730]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7875]) do addUnique(q.starts,p) end;end end
-do local original=Q[7731];if original then local q=copy(original);q.starts=copy(original.starts);Q[7731]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7875]) do addUnique(q.starts,p) end;end end
-do local original=Q[7732];if original then local q=copy(original);q.starts=copy(original.starts);Q[7732]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7875]) do addUnique(q.starts,p) end;end end
-do local original=Q[7733];if original then local q=copy(original);q.starts=copy(original.starts);Q[7733]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[7852]) do addUnique(q.starts,p) end;end end
-do local original=Q[7734];if original then local q=copy(original);q.starts=copy(original.starts);Q[7734]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7854]) do addUnique(q.starts,p) end;end end
-do local original=Q[7790];if original then local q=copy(original);q.starts=copy(original.starts);Q[7790]=q;q.level=57;q.minLevel=53;for _,p in ipairs(N[270191]) do addUnique(q.starts,p) end;end end
-do local original=Q[7791];if original then local q=copy(original);q.starts=copy(original.starts);Q[7791]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14722]) do addUnique(q.starts,p) end;end end
-do local original=Q[7792];if original then local q=copy(original);q.starts=copy(original.starts);Q[7792]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14725]) do addUnique(q.starts,p) end;end end
-do local original=Q[7793];if original then local q=copy(original);q.starts=copy(original.starts);Q[7793]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14722]) do addUnique(q.starts,p) end;end end
-do local original=Q[7794];if original then local q=copy(original);q.starts=copy(original.starts);Q[7794]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14722]) do addUnique(q.starts,p) end;end end
-do local original=Q[7795];if original then local q=copy(original);q.starts=copy(original.starts);Q[7795]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14722]) do addUnique(q.starts,p) end;end end
-do local original=Q[7796];if original then local q=copy(original);q.starts=copy(original.starts);Q[7796]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14722]) do addUnique(q.starts,p) end;end end
-do local original=Q[7798];if original then local q=copy(original);q.starts=copy(original.starts);Q[7798]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14725]) do addUnique(q.starts,p) end;end end
-do local original=Q[7799];if original then local q=copy(original);q.starts=copy(original.starts);Q[7799]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14725]) do addUnique(q.starts,p) end;end end
-do local original=Q[7800];if original then local q=copy(original);q.starts=copy(original.starts);Q[7800]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14725]) do addUnique(q.starts,p) end;end end
-do local original=Q[7801];if original then local q=copy(original);q.starts=copy(original.starts);Q[7801]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14725]) do addUnique(q.starts,p) end;end end
-do local original=Q[7802];if original then local q=copy(original);q.starts=copy(original.starts);Q[7802]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14723]) do addUnique(q.starts,p) end;end end
-do local original=Q[7803];if original then local q=copy(original);q.starts=copy(original.starts);Q[7803]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14723]) do addUnique(q.starts,p) end;end end
-do local original=Q[7804];if original then local q=copy(original);q.starts=copy(original.starts);Q[7804]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14723]) do addUnique(q.starts,p) end;end end
-do local original=Q[7805];if original then local q=copy(original);q.starts=copy(original.starts);Q[7805]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14723]) do addUnique(q.starts,p) end;end end
-do local original=Q[7806];if original then local q=copy(original);q.starts=copy(original.starts);Q[7806]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14723]) do addUnique(q.starts,p) end;end end
-do local original=Q[7807];if original then local q=copy(original);q.starts=copy(original.starts);Q[7807]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14724]) do addUnique(q.starts,p) end;end end
-do local original=Q[7808];if original then local q=copy(original);q.starts=copy(original.starts);Q[7808]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14724]) do addUnique(q.starts,p) end;end end
-do local original=Q[7809];if original then local q=copy(original);q.starts=copy(original.starts);Q[7809]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14724]) do addUnique(q.starts,p) end;end end
-do local original=Q[7811];if original then local q=copy(original);q.starts=copy(original.starts);Q[7811]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14724]) do addUnique(q.starts,p) end;end end
-do local original=Q[7812];if original then local q=copy(original);q.starts=copy(original.starts);Q[7812]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[14724]) do addUnique(q.starts,p) end;end end
-do local original=Q[7813];if original then local q=copy(original);q.starts=copy(original.starts);Q[7813]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14729]) do addUnique(q.starts,p) end;end end
-do local original=Q[7814];if original then local q=copy(original);q.starts=copy(original.starts);Q[7814]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14729]) do addUnique(q.starts,p) end;end end
-do local original=Q[7815];if original then local q=copy(original);q.starts=copy(original.starts);Q[7815]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14740]) do addUnique(q.starts,p) end;end end
-do local original=Q[7816];if original then local q=copy(original);q.starts=copy(original.starts);Q[7816]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={7815};for _,p in ipairs(N[14740]) do addUnique(q.starts,p) end;end end
-do local original=Q[7817];if original then local q=copy(original);q.starts=copy(original.starts);Q[7817]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14729]) do addUnique(q.starts,p) end;end end
-do local original=Q[7818];if original then local q=copy(original);q.starts=copy(original.starts);Q[7818]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14729]) do addUnique(q.starts,p) end;end end
-do local original=Q[7819];if original then local q=copy(original);q.starts=copy(original.starts);Q[7819]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14729]) do addUnique(q.starts,p) end;end end
-do local original=Q[7820];if original then local q=copy(original);q.starts=copy(original.starts);Q[7820]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14728]) do addUnique(q.starts,p) end;end end
-do local original=Q[7821];if original then local q=copy(original);q.starts=copy(original.starts);Q[7821]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14728]) do addUnique(q.starts,p) end;end end
-do local original=Q[7822];if original then local q=copy(original);q.starts=copy(original.starts);Q[7822]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14728]) do addUnique(q.starts,p) end;end end
-do local original=Q[7823];if original then local q=copy(original);q.starts=copy(original.starts);Q[7823]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14728]) do addUnique(q.starts,p) end;end end
-do local original=Q[7824];if original then local q=copy(original);q.starts=copy(original.starts);Q[7824]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14726]) do addUnique(q.starts,p) end;end end
-do local original=Q[7825];if original then local q=copy(original);q.starts=copy(original.starts);Q[7825]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14728]) do addUnique(q.starts,p) end;end end
-do local original=Q[7826];if original then local q=copy(original);q.starts=copy(original.starts);Q[7826]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14726]) do addUnique(q.starts,p) end;end end
-do local original=Q[7827];if original then local q=copy(original);q.starts=copy(original.starts);Q[7827]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14726]) do addUnique(q.starts,p) end;end end
-do local original=Q[7828];if original then local q=copy(original);q.starts=copy(original.starts);Q[7828]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14741]) do addUnique(q.starts,p) end;end end
-do local original=Q[7829];if original then local q=copy(original);q.starts=copy(original.starts);Q[7829]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14741]) do addUnique(q.starts,p) end;end end
-do local original=Q[7830];if original then local q=copy(original);q.starts=copy(original.starts);Q[7830]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14741]) do addUnique(q.starts,p) end;end end
-do local original=Q[7831];if original then local q=copy(original);q.starts=copy(original.starts);Q[7831]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14726]) do addUnique(q.starts,p) end;end end
-do local original=Q[7832];if original then local q=copy(original);q.starts=copy(original.starts);Q[7832]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14726]) do addUnique(q.starts,p) end;end end
-do local original=Q[7833];if original then local q=copy(original);q.starts=copy(original.starts);Q[7833]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14727]) do addUnique(q.starts,p) end;end end
-do local original=Q[7834];if original then local q=copy(original);q.starts=copy(original.starts);Q[7834]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14727]) do addUnique(q.starts,p) end;end end
-do local original=Q[7835];if original then local q=copy(original);q.starts=copy(original.starts);Q[7835]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14727]) do addUnique(q.starts,p) end;end end
-do local original=Q[7836];if original then local q=copy(original);q.starts=copy(original.starts);Q[7836]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14727]) do addUnique(q.starts,p) end;end end
-do local original=Q[7837];if original then local q=copy(original);q.starts=copy(original.starts);Q[7837]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14727]) do addUnique(q.starts,p) end;end end
-do local original=Q[7838];if original then local q=copy(original);q.starts=copy(original.starts);Q[7838]=q;for _,p in ipairs(N[14508]) do addUnique(q.starts,p) end;end end
-do local original=Q[7839];if original then local q=copy(original);q.starts=copy(original.starts);Q[7839]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14737]) do addUnique(q.starts,p) end;end end
-do local original=Q[7840];if original then local q=copy(original);q.starts=copy(original.starts);Q[7840]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14731]) do addUnique(q.starts,p) end;end end
-do local original=Q[7841];if original then local q=copy(original);q.starts=copy(original.starts);Q[7841]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14738]) do addUnique(q.starts,p) end;end end
-do local original=Q[7842];if original then local q=copy(original);q.starts=copy(original.starts);Q[7842]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14738]) do addUnique(q.starts,p) end;end end
-do local original=Q[7843];if original then local q=copy(original);q.starts=copy(original.starts);Q[7843]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14738]) do addUnique(q.starts,p) end;end end
-do local original=Q[7844];if original then local q=copy(original);q.starts=copy(original.starts);Q[7844]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14739]) do addUnique(q.starts,p) end;end end
-do local original=Q[7845];if original then local q=copy(original);q.starts=copy(original.starts);Q[7845]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14736]) do addUnique(q.starts,p) end;end end
-do local original=Q[7846];if original then local q=copy(original);q.starts=copy(original.starts);Q[7846]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14757]) do addUnique(q.starts,p) end;end end
-do local original=Q[7847];if original then local q=copy(original);q.starts=copy(original.starts);Q[7847]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14757]) do addUnique(q.starts,p) end;end end
-do local original=Q[7849];if original then local q=copy(original);q.starts=copy(original.starts);Q[7849]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14741]) do addUnique(q.starts,p) end;end end
-do local original=Q[7850];if original then local q=copy(original);q.starts=copy(original.starts);Q[7850]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[14736]) do addUnique(q.starts,p) end;end end
-do local original=Q[8153];if original then local q=copy(original);q.starts=copy(original.starts);Q[8153]=q;q.requiredClasses=4;for _,p in ipairs(N[8405]) do addUnique(q.starts,p) end;end end
-do local original=Q[8231];if original then local q=copy(original);q.starts=copy(original.starts);Q[8231]=q;q.requiredClasses=4;for _,p in ipairs(N[8405]) do addUnique(q.starts,p) end;end end
-do local original=Q[8234];if original then local q=copy(original);q.starts=copy(original.starts);Q[8234]=q;q.requiredClasses=8;for _,p in ipairs(N[6768]) do addUnique(q.starts,p) end;end end
-do local original=Q[8235];if original then local q=copy(original);q.starts=copy(original.starts);Q[8235]=q;q.requiredClasses=8;for _,p in ipairs(N[8379]) do addUnique(q.starts,p) end;end end
-do local original=Q[8249];if original then local q=copy(original);q.starts=copy(original.starts);Q[8249]=q;for _,p in ipairs(N[6707]) do addUnique(q.starts,p) end;end end
-do local original=Q[8251];if original then local q=copy(original);q.starts=copy(original.starts);Q[8251]=q;q.requiredClasses=128;for _,p in ipairs(N[8379]) do addUnique(q.starts,p) end;end end
-do local original=Q[8252];if original then local q=copy(original);q.starts=copy(original.starts);Q[8252]=q;q.requiredClasses=128;for _,p in ipairs(N[8379]) do addUnique(q.starts,p) end;end end
-do local original=Q[8255];if original then local q=copy(original);q.starts=copy(original.starts);Q[8255]=q;q.requiredClasses=16;for _,p in ipairs(N[8405]) do addUnique(q.starts,p) end;end end
-do local original=Q[8256];if original then local q=copy(original);q.starts=copy(original.starts);Q[8256]=q;q.requiredClasses=16;for _,p in ipairs(N[8405]) do addUnique(q.starts,p) end;end end
-do local original=Q[8273];if original then local q=copy(original);q.starts=copy(original.starts);Q[8273]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[7825]) do addUnique(q.starts,p) end;end end
-do local original=Q[8275];if original then local q=copy(original);q.starts=copy(original.starts);Q[8275]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[15187]) do addUnique(q.starts,p) end;end end
-do local original=Q[8276];if original then local q=copy(original);q.starts=copy(original.starts);Q[8276]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[15188]) do addUnique(q.starts,p) end;end end
-do local original=Q[8277];if original then local q=copy(original);q.starts=copy(original.starts);Q[8277]=q;for _,p in ipairs(N[15189]) do addUnique(q.starts,p) end;end end
-do local original=Q[8278];if original then local q=copy(original);q.starts=copy(original.starts);Q[8278]=q;for _,p in ipairs(N[15189]) do addUnique(q.starts,p) end;end end
-do local original=Q[8279];if original then local q=copy(original);q.starts=copy(original.starts);Q[8279]=q;for _,p in ipairs(N[15194]) do addUnique(q.starts,p) end;end end
-do local original=Q[8280];if original then local q=copy(original);q.starts=copy(original.starts);Q[8280]=q;q.preQuestGroup={8275,8276};for _,p in ipairs(N[15191]) do addUnique(q.starts,p) end;end end
-do local original=Q[8281];if original then local q=copy(original);q.starts=copy(original.starts);Q[8281]=q;for _,p in ipairs(N[15191]) do addUnique(q.starts,p) end;end end
-do local original=Q[8282];if original then local q=copy(original);q.starts=copy(original.starts);Q[8282]=q;for _,p in ipairs(N[15190]) do addUnique(q.starts,p) end;end end
-do local original=Q[8284];if original then local q=copy(original);q.starts=copy(original.starts);Q[8284]=q;for _,p in ipairs(N[15183]) do addUnique(q.starts,p) end;end end
-do local original=Q[8285];if original then local q=copy(original);q.starts=copy(original.starts);Q[8285]=q;for _,p in ipairs(N[15183]) do addUnique(q.starts,p) end;end end
-do local original=Q[8287];if original then local q=copy(original);q.starts=copy(original.starts);Q[8287]=q;for _,p in ipairs(N[15194]) do addUnique(q.starts,p) end;end end
-do local original=Q[8304];if original then local q=copy(original);q.starts=copy(original.starts);Q[8304]=q;for _,p in ipairs(N[15181]) do addUnique(q.starts,p) end;end end
-do local original=Q[8306];if original then local q=copy(original);q.starts=copy(original.starts);Q[8306]=q;for _,p in ipairs(N[15181]) do addUnique(q.starts,p) end;end end
-do local original=Q[8307];if original then local q=copy(original);q.starts=copy(original.starts);Q[8307]=q;for _,p in ipairs(N[15174]) do addUnique(q.starts,p) end;end end
-do local original=Q[8309];if original then local q=copy(original);q.starts=copy(original.starts);Q[8309]=q;for _,p in ipairs(N[15170]) do addUnique(q.starts,p) end;end end
-do local original=Q[8310];if original then local q=copy(original);q.starts=copy(original.starts);Q[8310]=q;for _,p in ipairs(N[15171]) do addUnique(q.starts,p) end;end end
-do local original=Q[8314];if original then local q=copy(original);q.starts=copy(original.starts);Q[8314]=q;for _,p in ipairs(N[15170]) do addUnique(q.starts,p) end;end end
-do local original=Q[8315];if original then local q=copy(original);q.starts=copy(original.starts);Q[8315]=q;for _,p in ipairs(N[15183]) do addUnique(q.starts,p) end;end end
-do local original=Q[8316];if original then local q=copy(original);q.starts=copy(original.starts);Q[8316]=q;q.requiredClasses=1;for _,p in ipairs(N[15183]) do addUnique(q.starts,p) end;end end
-do local original=Q[8317];if original then local q=copy(original);q.starts=copy(original.starts);Q[8317]=q;for _,p in ipairs(N[15174]) do addUnique(q.starts,p) end;end end
-do local original=Q[8318];if original then local q=copy(original);q.starts=copy(original.starts);Q[8318]=q;for _,p in ipairs(N[15306]) do addUnique(q.starts,p) end;end end
-do local original=Q[8319];if original then local q=copy(original);q.starts=copy(original.starts);Q[8319]=q;for _,p in ipairs(N[15306]) do addUnique(q.starts,p) end;end end
-do local original=Q[8320];if original then local q=copy(original);q.starts=copy(original.starts);Q[8320]=q;for _,p in ipairs(N[15270]) do addUnique(q.starts,p) end;end end
-do local original=Q[8321];if original then local q=copy(original);q.starts=copy(original.starts);Q[8321]=q;for _,p in ipairs(N[15270]) do addUnique(q.starts,p) end;end end
-do local original=Q[8323];if original then local q=copy(original);q.starts=copy(original.starts);Q[8323]=q;for _,p in ipairs(N[15194]) do addUnique(q.starts,p) end;end end
-do local original=Q[8324];if original then local q=copy(original);q.starts=copy(original.starts);Q[8324]=q;for _,p in ipairs(N[15194]) do addUnique(q.starts,p) end;end end
-do local original=Q[8331];if original then local q=copy(original);q.starts=copy(original.starts);Q[8331]=q;for _,p in ipairs(N[15270]) do addUnique(q.starts,p) end;end end
-do local original=Q[8332];if original then local q=copy(original);q.starts=copy(original.starts);Q[8332]=q;for _,p in ipairs(N[15282]) do addUnique(q.starts,p) end;end end
-do local original=Q[8333];if original then local q=copy(original);q.starts=copy(original.starts);Q[8333]=q;for _,p in ipairs(N[15282]) do addUnique(q.starts,p) end;end end
-do local original=Q[8341];if original then local q=copy(original);q.starts=copy(original.starts);Q[8341]=q;q.preQuestSingle={8343};for _,p in ipairs(N[15282]) do addUnique(q.starts,p) end;end end
-do local original=Q[8342];if original then local q=copy(original);q.starts=copy(original.starts);Q[8342]=q;for _,p in ipairs(N[15282]) do addUnique(q.starts,p) end;end end
-do local original=Q[8343];if original then local q=copy(original);q.starts=copy(original.starts);Q[8343]=q;for _,p in ipairs(N[15270]) do addUnique(q.starts,p) end;end end
-do local original=Q[8348];if original then local q=copy(original);q.starts=copy(original.starts);Q[8348]=q;for _,p in ipairs(N[15306]) do addUnique(q.starts,p) end;end end
-do local original=Q[8349];if original then local q=copy(original);q.starts=copy(original.starts);Q[8349]=q;for _,p in ipairs(N[15282]) do addUnique(q.starts,p) end;end end
-do local original=Q[8351];if original then local q=copy(original);q.starts=copy(original.starts);Q[8351]=q;for _,p in ipairs(N[15282]) do addUnique(q.starts,p) end;end end
-do local original=Q[8352];if original then local q=copy(original);q.starts=copy(original.starts);Q[8352]=q;for _,p in ipairs(N[15306]) do addUnique(q.starts,p) end;end end
-do local original=Q[8361];if original then local q=copy(original);q.starts=copy(original.starts);Q[8361]=q;for _,p in ipairs(N[15306]) do addUnique(q.starts,p) end;end end
-do local original=Q[8362];if original then local q=copy(original);q.starts=copy(original.starts);Q[8362]=q;for _,p in ipairs(N[15306]) do addUnique(q.starts,p) end;end end
-do local original=Q[8363];if original then local q=copy(original);q.starts=copy(original.starts);Q[8363]=q;for _,p in ipairs(N[15306]) do addUnique(q.starts,p) end;end end
-do local original=Q[8364];if original then local q=copy(original);q.starts=copy(original.starts);Q[8364]=q;for _,p in ipairs(N[15306]) do addUnique(q.starts,p) end;end end
-do local original=Q[8365];if original then local q=copy(original);q.starts=copy(original.starts);Q[8365]=q;for _,p in ipairs(N[15165]) do addUnique(q.starts,p) end;end end
-do local original=Q[8366];if original then local q=copy(original);q.starts=copy(original.starts);Q[8366]=q;for _,p in ipairs(N[7882]) do addUnique(q.starts,p) end;end end
-do local original=Q[8376];if original then local q=copy(original);q.starts=copy(original.starts);Q[8376]=q;q.requiredClasses=2;for _,p in ipairs(N[15183]) do addUnique(q.starts,p) end;end end
-do local original=Q[8377];if original then local q=copy(original);q.starts=copy(original.starts);Q[8377]=q;q.requiredClasses=4;for _,p in ipairs(N[15183]) do addUnique(q.starts,p) end;end end
-do local original=Q[8378];if original then local q=copy(original);q.starts=copy(original.starts);Q[8378]=q;q.requiredClasses=8;for _,p in ipairs(N[15183]) do addUnique(q.starts,p) end;end end
-do local original=Q[8379];if original then local q=copy(original);q.starts=copy(original.starts);Q[8379]=q;q.requiredClasses=16;for _,p in ipairs(N[15183]) do addUnique(q.starts,p) end;end end
-do local original=Q[8380];if original then local q=copy(original);q.starts=copy(original.starts);Q[8380]=q;q.requiredClasses=64;for _,p in ipairs(N[15183]) do addUnique(q.starts,p) end;end end
-do local original=Q[8381];if original then local q=copy(original);q.starts=copy(original.starts);Q[8381]=q;q.requiredClasses=384;for _,p in ipairs(N[15183]) do addUnique(q.starts,p) end;end end
-do local original=Q[8382];if original then local q=copy(original);q.starts=copy(original.starts);Q[8382]=q;q.requiredClasses=1024;for _,p in ipairs(N[15183]) do addUnique(q.starts,p) end;end end
-do local original=Q[8410];if original then local q=copy(original);q.starts=copy(original.starts);Q[8410]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[3032]) do addUnique(q.starts,p) end;end end
-do local original=Q[8412];if original then local q=copy(original);q.starts=copy(original.starts);Q[8412]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;for _,p in ipairs(N[6176]) do addUnique(q.starts,p) end;end end
-do local original=Q[8414];if original then local q=copy(original);q.starts=copy(original.starts);Q[8414]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.preQuestSingle={8415};for _,p in ipairs(N[10838]) do addUnique(q.starts,p) end;end end
-do local original=Q[8415];if original then local q=copy(original);q.starts=copy(original.starts);Q[8415]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[928]) do addUnique(q.starts,p) end;end end
-do local original=Q[8416];if original then local q=copy(original);q.starts=copy(original.starts);Q[8416]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;for _,p in ipairs(N[1854]) do addUnique(q.starts,p) end;end end
-do local original=Q[8419];if original then local q=copy(original);q.starts=copy(original.starts);Q[8419]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;q.exclusiveTo={8420};for _,p in ipairs(N[461]) do addUnique(q.starts,p) end;for _,p in ipairs(N[3326]) do addUnique(q.starts,p) end;for _,p in ipairs(N[4563]) do addUnique(q.starts,p) end;end end
-do local original=Q[8420];if original then local q=copy(original);q.starts=copy(original.starts);Q[8420]=q;q.requiredClasses=256;q.exclusiveTo={8419};for _,p in ipairs(N[14470]) do addUnique(q.starts,p) end;end end
-do local original=Q[8421];if original then local q=copy(original);q.starts=copy(original.starts);Q[8421]=q;q.requiredClasses=256;q.preQuestGroup={8419,8420};for _,p in ipairs(N[14470]) do addUnique(q.starts,p) end;end end
-do local original=Q[8423];if original then local q=copy(original);q.starts=copy(original.starts);Q[8423]=q;q.requiredClasses=1;q.preQuestSingle={8417};for _,p in ipairs(N[7572]) do addUnique(q.starts,p) end;end end
-do local original=Q[8424];if original then local q=copy(original);q.starts=copy(original.starts);Q[8424]=q;q.requiredClasses=1;for _,p in ipairs(N[7572]) do addUnique(q.starts,p) end;end end
-do local original=Q[8460];if original then local q=copy(original);q.starts=copy(original.starts);Q[8460]=q;q.exclusiveTo={6131};for _,p in ipairs(N[11554]) do addUnique(q.starts,p) end;end end
-do local original=Q[8461];if original then local q=copy(original);q.starts=copy(original.starts);Q[8461]=q;for _,p in ipairs(N[15395]) do addUnique(q.starts,p) end;end end
-do local original=Q[8462];if original then local q=copy(original);q.starts=copy(original.starts);Q[8462]=q;for _,p in ipairs(N[11554]) do addUnique(q.starts,p) end;end end
-do local original=Q[8464];if original then local q=copy(original);q.starts=copy(original.starts);Q[8464]=q;for _,p in ipairs(N[11556]) do addUnique(q.starts,p) end;end end
-do local original=Q[8465];if original then local q=copy(original);q.starts=copy(original.starts);Q[8465]=q;for _,p in ipairs(N[15395]) do addUnique(q.starts,p) end;end end
-do local original=Q[8466];if original then local q=copy(original);q.starts=copy(original.starts);Q[8466]=q;for _,p in ipairs(N[11554]) do addUnique(q.starts,p) end;end end
-do local original=Q[8467];if original then local q=copy(original);q.starts=copy(original.starts);Q[8467]=q;for _,p in ipairs(N[15395]) do addUnique(q.starts,p) end;end end
-do local original=Q[8469];if original then local q=copy(original);q.starts=copy(original.starts);Q[8469]=q;for _,p in ipairs(N[11556]) do addUnique(q.starts,p) end;end end
-do local original=Q[8481];if original then local q=copy(original);q.starts=copy(original.starts);Q[8481]=q;for _,p in ipairs(N[11555]) do addUnique(q.starts,p) end;end end
-do local original=Q[8507];if original then local q=copy(original);q.starts=copy(original.starts);Q[8507]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[15540]) do addUnique(q.starts,p) end;end end
-do local original=Q[8508];if original then local q=copy(original);q.starts=copy(original.starts);Q[8508]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[15440]) do addUnique(q.starts,p) end;end end
-do local original=Q[8548];if original then local q=copy(original);q.starts=copy(original.starts);Q[8548]=q;q.preQuestSingle={8800};for _,p in ipairs(N[15176]) do addUnique(q.starts,p) end;end end
-do local original=Q[8551];if original then local q=copy(original);q.starts=copy(original.starts);Q[8551]=q;q.exclusiveTo={614};for _,p in ipairs(N[2500]) do addUnique(q.starts,p) end;end end
-do local original=Q[8553];if original then local q=copy(original);q.starts=copy(original.starts);Q[8553]=q;q.exclusiveTo={615};for _,p in ipairs(N[2500]) do addUnique(q.starts,p) end;end end
-do local original=Q[8554];if original then local q=copy(original);q.starts=copy(original.starts);Q[8554]=q;q.exclusiveTo={618};for _,p in ipairs(N[2594]) do addUnique(q.starts,p) end;end end
-do local original=Q[8572];if original then local q=copy(original);q.starts=copy(original.starts);Q[8572]=q;q.preQuestSingle={8800};for _,p in ipairs(N[15176]) do addUnique(q.starts,p) end;end end
-do local original=Q[8573];if original then local q=copy(original);q.starts=copy(original.starts);Q[8573]=q;q.preQuestSingle={8800};for _,p in ipairs(N[15176]) do addUnique(q.starts,p) end;end end
-do local original=Q[8574];if original then local q=copy(original);q.starts=copy(original.starts);Q[8574]=q;for _,p in ipairs(N[15176]) do addUnique(q.starts,p) end;end end
-do local original=Q[8731];if original then local q=copy(original);q.starts=copy(original.starts);Q[8731]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[15540]) do addUnique(q.starts,p) end;end end
-do local original=Q[8732];if original then local q=copy(original);q.starts=copy(original.starts);Q[8732]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[15612]) do addUnique(q.starts,p) end;end end
-do local original=Q[8798];if original then local q=copy(original);q.starts=copy(original.starts);Q[8798]=q;for _,p in ipairs(N[10305]) do addUnique(q.starts,p) end;end end
-do local original=Q[8800];if original then local q=copy(original);q.starts=copy(original.starts);Q[8800]=q;for _,p in ipairs(N[15540]) do addUnique(q.starts,p) end;end end
-do local original=Q[9023];if original then local q=copy(original);q.starts=copy(original.starts);Q[9023]=q;for _,p in ipairs(N[16091]) do addUnique(q.starts,p) end;end end
-do local original=Q[9051];if original then local q=copy(original);q.starts=copy(original.starts);Q[9051]=q;q.requiredClasses=1024;for _,p in ipairs(N[9619]) do addUnique(q.starts,p) end;end end
-do local original=Q[9052];if original then local q=copy(original);q.starts=copy(original.starts);Q[9052]=q;q.requiredClasses=1024;q.preQuestSingle={9063};for _,p in ipairs(N[9619]) do addUnique(q.starts,p) end;end end
-do local original=Q[9063];if original then local q=copy(original);q.starts=copy(original.starts);Q[9063]=q;q.requiredClasses=1024;for _,p in ipairs(N[3033]) do addUnique(q.starts,p) end;for _,p in ipairs(N[4218]) do addUnique(q.starts,p) end;for _,p in ipairs(N[12042]) do addUnique(q.starts,p) end;end end
-do local original=Q[9248];if original then local q=copy(original);q.starts=copy(original.starts);Q[9248]=q;for _,p in ipairs(N[15282]) do addUnique(q.starts,p) end;end end
-do local original=Q[9259];if original then local q=copy(original);q.starts=copy(original.starts);Q[9259]=q;for _,p in ipairs(N[16399]) do addUnique(q.starts,p) end;end end
-do local original=Q[9266];if original then local q=copy(original);q.starts=copy(original.starts);Q[9266]=q;for _,p in ipairs(N[16416]) do addUnique(q.starts,p) end;end end
-do local original=Q[9267];if original then local q=copy(original);q.starts=copy(original.starts);Q[9267]=q;for _,p in ipairs(N[16418]) do addUnique(q.starts,p) end;end end
-do local original=Q[9268];if original then local q=copy(original);q.starts=copy(original.starts);Q[9268]=q;for _,p in ipairs(N[16417]) do addUnique(q.starts,p) end;end end
-do local original=Q[9272];if original then local q=copy(original);q.starts=copy(original.starts);Q[9272]=q;for _,p in ipairs(N[2546]) do addUnique(q.starts,p) end;end end
-do local original=Q[9338];if original then local q=copy(original);q.starts=copy(original.starts);Q[9338]=q;for _,p in ipairs(N[15540]) do addUnique(q.starts,p) end;end end
-do local original=Q[9362];if original then local q=copy(original);q.starts=copy(original.starts);Q[9362]=q;q.requiredClasses=128;for _,p in ipairs(N[8379]) do addUnique(q.starts,p) end;end end
-do local original=Q[9364];if original then local q=copy(original);q.starts=copy(original.starts);Q[9364]=q;q.requiredClasses=128;for _,p in ipairs(N[8379]) do addUnique(q.starts,p) end;end end
-do local original=Q[9415];if original then local q=copy(original);q.starts=copy(original.starts);Q[9415]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[17082]) do addUnique(q.starts,p) end;end end
-do local original=Q[9416];if original then local q=copy(original);q.starts=copy(original.starts);Q[9416]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[17081]) do addUnique(q.starts,p) end;end end
-do local original=Q[9419];if original then local q=copy(original);q.starts=copy(original.starts);Q[9419]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[17080]) do addUnique(q.starts,p) end;end end
-do local original=Q[9422];if original then local q=copy(original);q.starts=copy(original.starts);Q[9422]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.preQuestSingle={9416};for _,p in ipairs(N[17079]) do addUnique(q.starts,p) end;end end
-do local original=Q[9664];if original then local q=copy(original);q.starts=copy(original.starts);Q[9664]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";for _,p in ipairs(N[17069]) do addUnique(q.starts,p) end;end end
-do local original=Q[9665];if original then local q=copy(original);q.starts=copy(original.starts);Q[9665]=q;q.requiredRaces=nil;q.requiredFaction="Horde";for _,p in ipairs(N[17072]) do addUnique(q.starts,p) end;end end
-do local original=Q[65593];if original then local q=copy(original);q.starts=copy(original.starts);Q[65593]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;q.exclusiveTo={65610};q.level=20;q.minLevel=20;q.preQuestSingle={1472};for _,p in ipairs(N[5675]) do addUnique(q.starts,p) end;end end
-do local original=Q[65597];if original then local q=copy(original);q.starts=copy(original.starts);Q[65597]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;q.exclusiveTo={65604};q.level=20;q.minLevel=20;q.preQuestSingle={65593};for _,p in ipairs(N[5675]) do addUnique(q.starts,p) end;end end
-do local original=Q[65601];if original then local q=copy(original);q.starts=copy(original.starts);Q[65601]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;q.level=20;q.minLevel=20;q.preQuestSingle={1507};for _,p in ipairs(N[5909]) do addUnique(q.starts,p) end;end end
-do local original=Q[65602];if original then local q=copy(original);q.starts=copy(original.starts);Q[65602]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=256;q.level=20;q.minLevel=20;q.preQuestSingle={1716};for _,p in ipairs(N[6122]) do addUnique(q.starts,p) end;end end
-do local original=Q[65603];if original then local q=copy(original);q.starts=copy(original.starts);Q[65603]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=256;q.level=20;q.minLevel=20;q.preQuestSingle={65602};for _,p in ipairs(N[6122]) do addUnique(q.starts,p) end;end end
-do local original=Q[65604];if original then local q=copy(original);q.starts=copy(original.starts);Q[65604]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;q.exclusiveTo={65597};q.level=20;q.minLevel=20;q.preQuestSingle={65610};for _,p in ipairs(N[5875]) do addUnique(q.starts,p) end;end end
-do local original=Q[65610];if original then local q=copy(original);q.starts=copy(original.starts);Q[65610]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=256;q.exclusiveTo={65593};q.level=20;q.minLevel=20;q.preQuestSingle={65601};for _,p in ipairs(N[3363]) do addUnique(q.starts,p) end;end end
-do local original=Q[76156];if original then local q=copy(original);q.starts=copy(original.starts);Q[76156]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8};q.requiredClasses=1089;q.level=10;q.minLevel=4;for _,p in ipairs(N[205729]) do addUnique(q.starts,p) end;end end
-do local original=Q[76160];if original then local q=copy(original);q.starts=copy(original.starts);Q[76160]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8};q.requiredClasses=1089;q.level=11;q.minLevel=4;q.preQuestSingle={76156};for _,p in ipairs(N[205729]) do addUnique(q.starts,p) end;end end
-do local original=Q[76240];if original then local q=copy(original);q.starts=copy(original.starts);Q[76240]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8};q.requiredClasses=1089;q.level=11;q.minLevel=4;q.preQuestSingle={76160};for _,p in ipairs(N[205729]) do addUnique(q.starts,p) end;end end
-do local original=Q[78089];if original then local q=copy(original);q.starts=copy(original.starts);Q[78089]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=30;q.minLevel=22;q.preQuestSingle={78088};for _,p in ipairs(N[3663]) do addUnique(q.starts,p) end;end end
-do local original=Q[78090];if original then local q=copy(original);q.starts=copy(original.starts);Q[78090]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=30;q.minLevel=22;q.preQuestSingle={78089};for _,p in ipairs(N[5492]) do addUnique(q.starts,p) end;end end
-do local original=Q[78091];if original then local q=copy(original);q.starts=copy(original.starts);Q[78091]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=30;q.minLevel=22;q.preQuestSingle={78090};for _,p in ipairs(N[5495]) do addUnique(q.starts,p) end;end end
-do local original=Q[78092];if original then local q=copy(original);q.starts=copy(original.starts);Q[78092]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=30;q.minLevel=22;q.preQuestSingle={78091};for _,p in ipairs(N[5495]) do addUnique(q.starts,p) end;end end
-do local original=Q[78830];if original then local q=copy(original);q.starts=copy(original.starts);Q[78830]=q;q.level=40;q.minLevel=26;q.preQuestSingle={78823};for _,p in ipairs(N[715]) do addUnique(q.starts,p) end;end end
-do local original=Q[79235];if original then local q=copy(original);q.starts=copy(original.starts);Q[79235]=q;q.level=40;q.minLevel=30;q.preQuestSingle={79229};for _,p in ipairs(N[11438]) do addUnique(q.starts,p) end;end end
-do local original=Q[79236];if original then local q=copy(original);q.starts=copy(original.starts);Q[79236]=q;q.level=40;q.minLevel=30;q.preQuestSingle={79235};for _,p in ipairs(N[215643]) do addUnique(q.starts,p) end;end end
-do local original=Q[79242];if original then local q=copy(original);q.starts=copy(original.starts);Q[79242]=q;q.level=40;q.minLevel=30;q.preQuestSingle={79236};for _,p in ipairs(N[215643]) do addUnique(q.starts,p) end;end end
-do local original=Q[79358];if original then local q=copy(original);q.starts=copy(original.starts);Q[79358]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=43;q.minLevel=30;q.preQuestSingle={96264};for _,p in ipairs(N[259023]) do addUnique(q.starts,p) end;end end
-do local original=Q[79360];if original then local q=copy(original);q.starts=copy(original.starts);Q[79360]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;q.level=33;q.minLevel=30;q.preQuestGroup={1531,1532,96136};for _,p in ipairs(N[4722]) do addUnique(q.starts,p) end;end end
-do local original=Q[79361];if original then local q=copy(original);q.starts=copy(original.starts);Q[79361]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;q.level=43;q.minLevel=30;q.preQuestSingle={79364};for _,p in ipairs(N[5905]) do addUnique(q.starts,p) end;end end
-do local original=Q[79362];if original then local q=copy(original);q.starts=copy(original.starts);Q[79362]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=25;q.minLevel=18;for _,p in ipairs(N[268]) do addUnique(q.starts,p) end;end end
-do local original=Q[79363];if original then local q=copy(original);q.starts=copy(original.starts);Q[79363]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=26;q.minLevel=18;for _,p in ipairs(N[268]) do addUnique(q.starts,p) end;end end
-do local original=Q[79364];if original then local q=copy(original);q.starts=copy(original.starts);Q[79364]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;q.level=33;q.minLevel=30;q.preQuestSingle={79360};for _,p in ipairs(N[4722]) do addUnique(q.starts,p) end;end end
-do local original=Q[79365];if original then local q=copy(original);q.starts=copy(original.starts);Q[79365]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;q.level=40;for _,p in ipairs(N[6176]) do addUnique(q.starts,p) end;end end
-do local original=Q[79366];if original then local q=copy(original);q.starts=copy(original.starts);Q[79366]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;q.level=40;q.minLevel=30;q.preQuestSingle={79361};for _,p in ipairs(N[4722]) do addUnique(q.starts,p) end;end end
-do local original=Q[79442];if original then local q=copy(original);q.starts=copy(original.starts);Q[79442]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,6,8,96};q.requiredClasses=64;q.level=40;q.minLevel=30;q.preQuestSingle={79366};for _,p in ipairs(N[4722]) do addUnique(q.starts,p) end;end end
-do local original=Q[79677];if original then local q=copy(original);q.starts=copy(original.starts);Q[79677]=q;q.level=40;q.minLevel=26;q.preQuestSingle={79624};for _,p in ipairs(N[217300]) do addUnique(q.starts,p) end;end end
-do local original=Q[79678];if original then local q=copy(original);q.starts=copy(original.starts);Q[79678]=q;q.level=40;q.minLevel=26;q.preQuestSingle={79677};for _,p in ipairs(N[217300]) do addUnique(q.starts,p) end;end end
-do local original=Q[79940];if original then local q=copy(original);q.starts=copy(original.starts);Q[79940]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=40;q.minLevel=35;q.preQuestSingle={79939};for _,p in ipairs(N[5492]) do addUnique(q.starts,p) end;end end
-do local original=Q[80411];if original then local q=copy(original);q.starts=copy(original.starts);Q[80411]=q;q.requiredClasses=8;q.level=50;q.minLevel=45;q.preQuestSingle={80526};for _,p in ipairs(N[6707]) do addUnique(q.starts,p) end;end end
-do local original=Q[80453];if original then local q=copy(original);q.starts=copy(original.starts);Q[80453]=q;q.requiredClasses=8;q.level=50;q.minLevel=45;q.preQuestSingle={80411};for _,p in ipairs(N[6707]) do addUnique(q.starts,p) end;end end
-do local original=Q[80454];if original then local q=copy(original);q.starts=copy(original.starts);Q[80454]=q;q.requiredClasses=8;q.level=50;q.minLevel=45;q.preQuestSingle={80453};for _,p in ipairs(N[6777]) do addUnique(q.starts,p) end;end end
-do local original=Q[80526];if original then local q=copy(original);q.starts=copy(original.starts);Q[80526]=q;q.requiredClasses=8;q.level=50;q.minLevel=45;for _,p in ipairs(N[6707]) do addUnique(q.starts,p) end;end end
-do local original=Q[81762];if original then local q=copy(original);q.starts=copy(original.starts);Q[81762]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=50;q.minLevel=45;q.preQuestSingle={79970};for _,p in ipairs(N[218160]) do addUnique(q.starts,p) end;end end
-do local original=Q[81764];if original then local q=copy(original);q.starts=copy(original.starts);Q[81764]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=50;q.minLevel=45;q.preQuestSingle={81762};for _,p in ipairs(N[5492]) do addUnique(q.starts,p) end;end end
-do local original=Q[81765];if original then local q=copy(original);q.starts=copy(original.starts);Q[81765]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=50;q.minLevel=45;q.preQuestSingle={81764};for _,p in ipairs(N[221575]) do addUnique(q.starts,p) end;end end
-do local original=Q[81790];if original then local q=copy(original);q.starts=copy(original.starts);Q[81790]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=2;q.level=53;q.minLevel=44;for _,p in ipairs(N[221636]) do addUnique(q.starts,p) end;end end
-do local original=Q[81885];if original then local q=copy(original);q.starts=copy(original.starts);Q[81885]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=2;q.level=53;q.minLevel=44;q.preQuestSingle={81790};for _,p in ipairs(N[221587]) do addUnique(q.starts,p) end;end end
-do local original=Q[81917];if original then local q=copy(original);q.starts=copy(original.starts);Q[81917]=q;q.level=54;q.minLevel=45;q.preQuestSingle={81900};for _,p in ipairs(N[7506]) do addUnique(q.starts,p) end;end end
-do local original=Q[81919];if original then local q=copy(original);q.starts=copy(original.starts);Q[81919]=q;q.requiredClasses=1028;q.level=54;q.minLevel=45;q.preQuestSingle={81917};for _,p in ipairs(N[7506]) do addUnique(q.starts,p) end;end end
-do local original=Q[81924];if original then local q=copy(original);q.starts=copy(original.starts);Q[81924]=q;q.requiredClasses=1024;q.level=50;q.minLevel=40;for _,p in ipairs(N[221985]) do addUnique(q.starts,p) end;end end
-do local original=Q[81944];if original then local q=copy(original);q.starts=copy(original.starts);Q[81944]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=2;q.level=53;q.minLevel=44;for _,p in ipairs(N[214529]) do addUnique(q.starts,p) end;end end
-do local original=Q[82135];if original then local q=copy(original);q.starts=copy(original.starts);Q[82135]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=2;q.level=53;q.minLevel=44;q.preQuestSingle={81885};for _,p in ipairs(N[221587]) do addUnique(q.starts,p) end;end end
-do local original=Q[84124];if original then local q=copy(original);q.starts=copy(original.starts);Q[84124]=q;q.requiredClasses=1;q.level=60;q.minLevel=55;for _,p in ipairs(N[208841]) do addUnique(q.starts,p) end;end end
-do local original=Q[84146];if original then local q=copy(original);q.starts=copy(original.starts);Q[84146]=q;q.level=60;q.minLevel=55;q.preQuestSingle={84138};for _,p in ipairs(N[228216]) do addUnique(q.starts,p) end;end end
-do local original=Q[84211];if original then local q=copy(original);q.starts=copy(original.starts);Q[84211]=q;q.level=60;q.minLevel=58;q.preQuestSingle={84146};for _,p in ipairs(N[218236]) do addUnique(q.starts,p) end;end end
-do local original=Q[84212];if original then local q=copy(original);q.starts=copy(original.starts);Q[84212]=q;q.level=60;q.minLevel=58;q.preQuestSingle={84211};for _,p in ipairs(N[228216]) do addUnique(q.starts,p) end;end end
-do local original=Q[84318];if original then local q=copy(original);q.starts=copy(original.starts);Q[84318]=q;q.requiredClasses=2;q.level=57;q.minLevel=54;for _,p in ipairs(N[228619]) do addUnique(q.starts,p) end;end end
-do local original=Q[84319];if original then local q=copy(original);q.starts=copy(original.starts);Q[84319]=q;q.requiredClasses=2;q.level=58;q.minLevel=54;q.preQuestSingle={84318};for _,p in ipairs(N[228619]) do addUnique(q.starts,p) end;end end
-do local original=Q[84330];if original then local q=copy(original);q.starts=copy(original.starts);Q[84330]=q;q.requiredClasses=2;q.level=59;q.minLevel=54;q.preQuestSingle={84319};for _,p in ipairs(N[228619]) do addUnique(q.starts,p) end;end end
-do local original=Q[84414];if original then local q=copy(original);q.starts=copy(original.starts);Q[84414]=q;q.requiredClasses=2;q.level=59;q.minLevel=54;q.preQuestSingle={84330};for _,p in ipairs(N[229018]) do addUnique(q.starts,p) end;end end
-do local original=Q[86574];if original then local q=copy(original);q.starts=copy(original.starts);Q[86574]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=24;q.minLevel=20;for _,p in ipairs(N[268925]) do addUnique(q.starts,p) end;end end
-do local original=Q[86576];if original then local q=copy(original);q.starts=copy(original.starts);Q[86576]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=26;q.minLevel=18;for _,p in ipairs(N[11860]) do addUnique(q.starts,p) end;end end
-do local original=Q[86577];if original then local q=copy(original);q.starts=copy(original.starts);Q[86577]=q;q.level=55;q.minLevel=48;for _,p in ipairs(N[10920]) do addUnique(q.starts,p) end;end end
-do local original=Q[86585];if original then local q=copy(original);q.starts=copy(original.starts);Q[86585]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=17;q.minLevel=10;for _,p in ipairs(N[269153]) do addUnique(q.starts,p) end;end end
-do local original=Q[86615];if original then local q=copy(original);q.starts=copy(original.starts);Q[86615]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=51;q.minLevel=40;for _,p in ipairs(N[270054]) do addUnique(q.starts,p) end;end end
-do local original=Q[86616];if original then local q=copy(original);q.starts=copy(original.starts);Q[86616]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=48;q.minLevel=45;for _,p in ipairs(N[270263]) do addUnique(q.starts,p) end;end end
-do local original=Q[86620];if original then local q=copy(original);q.starts=copy(original.starts);Q[86620]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=51;q.minLevel=40;for _,p in ipairs(N[5636]) do addUnique(q.starts,p) end;end end
-do local original=Q[86746];if original then local q=copy(original);q.starts=copy(original.starts);Q[86746]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=53;q.minLevel=47;for _,p in ipairs(N[235903]) do addUnique(q.starts,p) end;end end
-do local original=Q[86752];if original then local q=copy(original);q.starts=copy(original.starts);Q[86752]=q;q.level=53;q.minLevel=47;for _,p in ipairs(N[235903]) do addUnique(q.starts,p) end;end end
-do local original=Q[86757];if original then local q=copy(original);q.starts=copy(original.starts);Q[86757]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=30;q.minLevel=27;for _,p in ipairs(N[3955]) do addUnique(q.starts,p) end;end end
-do local original=Q[86758];if original then local q=copy(original);q.starts=copy(original.starts);Q[86758]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=16;q.minLevel=12;for _,p in ipairs(N[1154]) do addUnique(q.starts,p) end;end end
-do local original=Q[86776];if original then local q=copy(original);q.starts=copy(original.starts);Q[86776]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=30;q.minLevel=15;for _,p in ipairs(N[167]) do addUnique(q.starts,p) end;end end
-do local original=Q[86777];if original then local q=copy(original);q.starts=copy(original.starts);Q[86777]=q;q.level=53;q.minLevel=47;for _,p in ipairs(N[236770]) do addUnique(q.starts,p) end;end end
-do local original=Q[86784];if original then local q=copy(original);q.starts=copy(original.starts);Q[86784]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=7;q.minLevel=4;for _,p in ipairs(N[1742]) do addUnique(q.starts,p) end;end end
-do local original=Q[86791];if original then local q=copy(original);q.starts=copy(original.starts);Q[86791]=q;q.level=53;q.minLevel=47;q.preQuestSingle={86752};for _,p in ipairs(N[236573]) do addUnique(q.starts,p) end;end end
-do local original=Q[86792];if original then local q=copy(original);q.starts=copy(original.starts);Q[86792]=q;q.level=54;q.minLevel=47;for _,p in ipairs(N[236770]) do addUnique(q.starts,p) end;end end
-do local original=Q[86796];if original then local q=copy(original);q.starts=copy(original.starts);Q[86796]=q;q.level=54;q.minLevel=47;for _,p in ipairs(N[237007]) do addUnique(q.starts,p) end;end end
-do local original=Q[86797];if original then local q=copy(original);q.starts=copy(original.starts);Q[86797]=q;q.level=53;q.minLevel=47;q.preQuestSingle={86777};for _,p in ipairs(N[236770]) do addUnique(q.starts,p) end;end end
-do local original=Q[86798];if original then local q=copy(original);q.starts=copy(original.starts);Q[86798]=q;q.level=55;q.minLevel=47;q.preQuestSingle={86797};for _,p in ipairs(N[236573]) do addUnique(q.starts,p) end;end end
-do local original=Q[86799];if original then local q=copy(original);q.starts=copy(original.starts);Q[86799]=q;q.level=53;q.minLevel=47;for _,p in ipairs(N[235909]) do addUnique(q.starts,p) end;end end
-do local original=Q[86804];if original then local q=copy(original);q.starts=copy(original.starts);Q[86804]=q;q.level=53;q.minLevel=47;q.preQuestSingle={86799};for _,p in ipairs(N[235906]) do addUnique(q.starts,p) end;end end
-do local original=Q[86812];if original then local q=copy(original);q.starts=copy(original.starts);Q[86812]=q;q.level=53;q.minLevel=47;q.preQuestSingle={86927};for _,p in ipairs(N[235906]) do addUnique(q.starts,p) end;end end
-do local original=Q[86813];if original then local q=copy(original);q.starts=copy(original.starts);Q[86813]=q;q.level=53;q.minLevel=47;q.preQuestSingle={86812};for _,p in ipairs(N[235906]) do addUnique(q.starts,p) end;end end
-do local original=Q[86814];if original then local q=copy(original);q.starts=copy(original.starts);Q[86814]=q;q.level=55;q.minLevel=47;q.preQuestSingle={87346};for _,p in ipairs(N[11555]) do addUnique(q.starts,p) end;end end
-do local original=Q[87288];if original then local q=copy(original);q.starts=copy(original.starts);Q[87288]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=7;q.minLevel=4;for _,p in ipairs(N[3608]) do addUnique(q.starts,p) end;end end
-do local original=Q[87295];if original then local q=copy(original);q.starts=copy(original.starts);Q[87295]=q;q.level=52;q.minLevel=46;for _,p in ipairs(N[3546]) do addUnique(q.starts,p) end;end end
-do local original=Q[87346];if original then local q=copy(original);q.starts=copy(original.starts);Q[87346]=q;q.level=55;q.minLevel=47;q.preQuestSingle={86798};for _,p in ipairs(N[11555]) do addUnique(q.starts,p) end;end end
-do local original=Q[87491];if original then local q=copy(original);q.starts=copy(original.starts);Q[87491]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=30;q.minLevel=27;for _,p in ipairs(N[271481]) do addUnique(q.starts,p) end;end end
-do local original=Q[87492];if original then local q=copy(original);q.starts=copy(original.starts);Q[87492]=q;q.level=55;q.minLevel=50;for _,p in ipairs(N[9619]) do addUnique(q.starts,p) end;end end
-do local original=Q[87760];if original then local q=copy(original);q.starts=copy(original.starts);Q[87760]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=20;q.minLevel=15;for _,p in ipairs(N[10219]) do addUnique(q.starts,p) end;end end
-do local original=Q[88756];if original then local q=copy(original);q.starts=copy(original.starts);Q[88756]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=31;q.minLevel=27;for _,p in ipairs(N[1073]) do addUnique(q.starts,p) end;end end
-do local original=Q[88807];if original then local q=copy(original);q.starts=copy(original.starts);Q[88807]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=48;q.minLevel=45;for _,p in ipairs(N[239822]) do addUnique(q.starts,p) end;end end
-do local original=Q[88809];if original then local q=copy(original);q.starts=copy(original.starts);Q[88809]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=52;q.minLevel=45;for _,p in ipairs(N[239822]) do addUnique(q.starts,p) end;end end
-do local original=Q[88812];if original then local q=copy(original);q.starts=copy(original.starts);Q[88812]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=55;q.minLevel=47;for _,p in ipairs(N[239822]) do addUnique(q.starts,p) end;end end
-do local original=Q[88813];if original then local q=copy(original);q.starts=copy(original.starts);Q[88813]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=55;q.minLevel=47;q.preQuestGroup={88809,88812};for _,p in ipairs(N[239822]) do addUnique(q.starts,p) end;end end
-do local original=Q[88821];if original then local q=copy(original);q.starts=copy(original.starts);Q[88821]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=51;q.minLevel=47;for _,p in ipairs(N[239822]) do addUnique(q.starts,p) end;end end
-do local original=Q[88857];if original then local q=copy(original);q.starts=copy(original.starts);Q[88857]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=47;q.minLevel=45;for _,p in ipairs(N[222478]) do addUnique(q.starts,p) end;end end
-do local original=Q[88884];if original then local q=copy(original);q.starts=copy(original.starts);Q[88884]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=52;q.minLevel=47;q.preQuestSingle={88917};for _,p in ipairs(N[239831]) do addUnique(q.starts,p) end;end end
-do local original=Q[88917];if original then local q=copy(original);q.starts=copy(original.starts);Q[88917]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=52;q.minLevel=47;q.preQuestSingle={88821};for _,p in ipairs(N[239831]) do addUnique(q.starts,p) end;end end
-do local original=Q[89001];if original then local q=copy(original);q.starts=copy(original.starts);Q[89001]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=48;q.minLevel=45;for _,p in ipairs(N[240482]) do addUnique(q.starts,p) end;end end
-do local original=Q[89013];if original then local q=copy(original);q.starts=copy(original.starts);Q[89013]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=48;q.minLevel=45;for _,p in ipairs(N[240482]) do addUnique(q.starts,p) end;end end
-do local original=Q[89015];if original then local q=copy(original);q.starts=copy(original.starts);Q[89015]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=56;q.minLevel=50;for _,p in ipairs(N[240482]) do addUnique(q.starts,p) end;end end
-do local original=Q[89037];if original then local q=copy(original);q.starts=copy(original.starts);Q[89037]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=52;q.minLevel=47;q.preQuestSingle={88884};for _,p in ipairs(N[239831]) do addUnique(q.starts,p) end;end end
-do local original=Q[89038];if original then local q=copy(original);q.starts=copy(original.starts);Q[89038]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=55;q.minLevel=47;q.preQuestSingle={89037};for _,p in ipairs(N[239831]) do addUnique(q.starts,p) end;end end
-do local original=Q[89053];if original then local q=copy(original);q.starts=copy(original.starts);Q[89053]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=55;q.minLevel=47;q.preQuestSingle={89038};for _,p in ipairs(N[239831]) do addUnique(q.starts,p) end;end end
-do local original=Q[89228];if original then local q=copy(original);q.starts=copy(original.starts);Q[89228]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=48;q.minLevel=45;for _,p in ipairs(N[240482]) do addUnique(q.starts,p) end;end end
-do local original=Q[90487];if original then local q=copy(original);q.starts=copy(original.starts);Q[90487]=q;q.level=56;q.minLevel=54;q.preQuestSingle={95611};for _,p in ipairs(N[256222]) do addUnique(q.starts,p) end;end end
-do local original=Q[90647];if original then local q=copy(original);q.starts=copy(original.starts);Q[90647]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[256222]) do addUnique(q.starts,p) end;end end
-do local original=Q[90750];if original then local q=copy(original);q.starts=copy(original.starts);Q[90750]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=55;q.minLevel=54;for _,p in ipairs(N[244517]) do addUnique(q.starts,p) end;end end
-do local original=Q[90789];if original then local q=copy(original);q.starts=copy(original.starts);Q[90789]=q;q.requiredClasses=128;q.level=60;q.minLevel=60;for _,p in ipairs(N[8379]) do addUnique(q.starts,p) end;end end
-do local original=Q[90854];if original then local q=copy(original);q.starts=copy(original.starts);Q[90854]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=57;q.minLevel=54;for _,p in ipairs(N[244511]) do addUnique(q.starts,p) end;end end
-do local original=Q[90865];if original then local q=copy(original);q.starts=copy(original.starts);Q[90865]=q;q.level=58;q.minLevel=54;for _,p in ipairs(N[264089]) do addUnique(q.starts,p) end;end end
-do local original=Q[90902];if original then local q=copy(original);q.starts=copy(original.starts);Q[90902]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=2;q.minLevel=2;q.preQuestGroup={91282};for _,p in ipairs(N[244808]) do addUnique(q.starts,p) end;end end
-do local original=Q[91208];if original then local q=copy(original);q.starts=copy(original.starts);Q[91208]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=4;q.minLevel=4;for _,p in ipairs(N[244808]) do addUnique(q.starts,p) end;end end
-do local original=Q[91209];if original then local q=copy(original);q.starts=copy(original.starts);Q[91209]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=4;q.minLevel=4;q.preQuestGroup={91208};for _,p in ipairs(N[244808]) do addUnique(q.starts,p) end;end end
-do local original=Q[91282];if original then local q=copy(original);q.starts=copy(original.starts);Q[91282]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=11;q.minLevel=8;for _,p in ipairs(N[246152]) do addUnique(q.starts,p) end;end end
-do local original=Q[91285];if original then local q=copy(original);q.starts=copy(original.starts);Q[91285]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=11;q.minLevel=7;for _,p in ipairs(N[246349]) do addUnique(q.starts,p) end;end end
-do local original=Q[91294];if original then local q=copy(original);q.starts=copy(original.starts);Q[91294]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=11;q.minLevel=8;q.preQuestSingle={91285};for _,p in ipairs(N[246349]) do addUnique(q.starts,p) end;end end
-do local original=Q[91316];if original then local q=copy(original);q.starts=copy(original.starts);Q[91316]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=11;q.minLevel=8;for _,p in ipairs(N[246393]) do addUnique(q.starts,p) end;end end
-do local original=Q[91317];if original then local q=copy(original);q.starts=copy(original.starts);Q[91317]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=12;q.minLevel=9;for _,p in ipairs(N[246378]) do addUnique(q.starts,p) end;end end
-do local original=Q[91488];if original then local q=copy(original);q.starts=copy(original.starts);Q[91488]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=48;q.minLevel=45;for _,p in ipairs(N[3621]) do addUnique(q.starts,p) end;end end
-do local original=Q[91531];if original then local q=copy(original);q.starts=copy(original.starts);Q[91531]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=55;q.minLevel=44;q.preQuestSingle={91500};for _,p in ipairs(N[8576]) do addUnique(q.starts,p) end;end end
-do local original=Q[91547];if original then local q=copy(original);q.starts=copy(original.starts);Q[91547]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=55;q.minLevel=44;q.preQuestSingle={91538};for _,p in ipairs(N[8587]) do addUnique(q.starts,p) end;end end
-do local original=Q[91548];if original then local q=copy(original);q.starts=copy(original.starts);Q[91548]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=55;q.minLevel=44;q.preQuestSingle={91547};for _,p in ipairs(N[3326]) do addUnique(q.starts,p) end;end end
-do local original=Q[91564];if original then local q=copy(original);q.starts=copy(original.starts);Q[91564]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=57;q.minLevel=54;for _,p in ipairs(N[249968]) do addUnique(q.starts,p) end;end end
-do local original=Q[91568];if original then local q=copy(original);q.starts=copy(original.starts);Q[91568]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=51;q.minLevel=45;for _,p in ipairs(N[247473]) do addUnique(q.starts,p) end;end end
-do local original=Q[91569];if original then local q=copy(original);q.starts=copy(original.starts);Q[91569]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=53;q.minLevel=45;for _,p in ipairs(N[247473]) do addUnique(q.starts,p) end;end end
-do local original=Q[91608];if original then local q=copy(original);q.starts=copy(original.starts);Q[91608]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=48;q.minLevel=45;for _,p in ipairs(N[3621]) do addUnique(q.starts,p) end;end end
-do local original=Q[91610];if original then local q=copy(original);q.starts=copy(original.starts);Q[91610]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=48;q.minLevel=45;for _,p in ipairs(N[3621]) do addUnique(q.starts,p) end;end end
-do local original=Q[91611];if original then local q=copy(original);q.starts=copy(original.starts);Q[91611]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=56;q.minLevel=50;for _,p in ipairs(N[3621]) do addUnique(q.starts,p) end;end end
-do local original=Q[91685];if original then local q=copy(original);q.starts=copy(original.starts);Q[91685]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=54;q.minLevel=45;for _,p in ipairs(N[247473]) do addUnique(q.starts,p) end;end end
-do local original=Q[91688];if original then local q=copy(original);q.starts=copy(original.starts);Q[91688]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=59;q.minLevel=54;for _,p in ipairs(N[244517]) do addUnique(q.starts,p) end;end end
-do local original=Q[91696];if original then local q=copy(original);q.starts=copy(original.starts);Q[91696]=q;q.level=58;q.minLevel=54;for _,p in ipairs(N[244425]) do addUnique(q.starts,p) end;end end
-do local original=Q[91697];if original then local q=copy(original);q.starts=copy(original.starts);Q[91697]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[256646]) do addUnique(q.starts,p) end;end end
-do local original=Q[91698];if original then local q=copy(original);q.starts=copy(original.starts);Q[91698]=q;q.level=58;q.minLevel=54;for _,p in ipairs(N[244425]) do addUnique(q.starts,p) end;end end
-do local original=Q[91723];if original then local q=copy(original);q.starts=copy(original.starts);Q[91723]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=7;for _,p in ipairs(N[248242]) do addUnique(q.starts,p) end;end end
-do local original=Q[91724];if original then local q=copy(original);q.starts=copy(original.starts);Q[91724]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=7;q.preQuestSingle={91723};for _,p in ipairs(N[248242]) do addUnique(q.starts,p) end;end end
-do local original=Q[91725];if original then local q=copy(original);q.starts=copy(original.starts);Q[91725]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=7;for _,p in ipairs(N[248248]) do addUnique(q.starts,p) end;end end
-do local original=Q[91732];if original then local q=copy(original);q.starts=copy(original.starts);Q[91732]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=7;for _,p in ipairs(N[248266]) do addUnique(q.starts,p) end;end end
-do local original=Q[91733];if original then local q=copy(original);q.starts=copy(original.starts);Q[91733]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=7;for _,p in ipairs(N[248265]) do addUnique(q.starts,p) end;end end
-do local original=Q[91734];if original then local q=copy(original);q.starts=copy(original.starts);Q[91734]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=52;q.minLevel=44;for _,p in ipairs(N[6522]) do addUnique(q.starts,p) end;end end
-do local original=Q[91735];if original then local q=copy(original);q.starts=copy(original.starts);Q[91735]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=52;q.minLevel=44;for _,p in ipairs(N[8659]) do addUnique(q.starts,p) end;end end
-do local original=Q[91737];if original then local q=copy(original);q.starts=copy(original.starts);Q[91737]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=52;q.minLevel=44;for _,p in ipairs(N[4046]) do addUnique(q.starts,p) end;end end
-do local original=Q[91738];if original then local q=copy(original);q.starts=copy(original.starts);Q[91738]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=7;q.preQuestSingle={91736};for _,p in ipairs(N[955]) do addUnique(q.starts,p) end;end end
-do local original=Q[91743];if original then local q=copy(original);q.starts=copy(original.starts);Q[91743]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=2;q.preQuestSingle={92124};for _,p in ipairs(N[951]) do addUnique(q.starts,p) end;end end
-do local original=Q[91745];if original then local q=copy(original);q.starts=copy(original.starts);Q[91745]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=3;q.preQuestSingle={91743};for _,p in ipairs(N[951]) do addUnique(q.starts,p) end;end end
-do local original=Q[91751];if original then local q=copy(original);q.starts=copy(original.starts);Q[91751]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=7;q.minLevel=5;for _,p in ipairs(N[6306]) do addUnique(q.starts,p) end;end end
-do local original=Q[91752];if original then local q=copy(original);q.starts=copy(original.starts);Q[91752]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=3;q.preQuestSingle={91745};for _,p in ipairs(N[247226]) do addUnique(q.starts,p) end;end end
-do local original=Q[91753];if original then local q=copy(original);q.starts=copy(original.starts);Q[91753]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=7;q.minLevel=5;for _,p in ipairs(N[11072]) do addUnique(q.starts,p) end;end end
-do local original=Q[91754];if original then local q=copy(original);q.starts=copy(original.starts);Q[91754]=q;q.level=56;q.minLevel=54;for _,p in ipairs(N[248367]) do addUnique(q.starts,p) end;end end
-do local original=Q[91755];if original then local q=copy(original);q.starts=copy(original.starts);Q[91755]=q;q.level=56;q.minLevel=54;for _,p in ipairs(N[248367]) do addUnique(q.starts,p) end;end end
-do local original=Q[91758];if original then local q=copy(original);q.starts=copy(original.starts);Q[91758]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=4;q.preQuestSingle={91752};for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[91770];if original then local q=copy(original);q.starts=copy(original.starts);Q[91770]=q;q.level=56;q.minLevel=54;q.preQuestGroup={91754,91755};for _,p in ipairs(N[248367]) do addUnique(q.starts,p) end;end end
-do local original=Q[91772];if original then local q=copy(original);q.starts=copy(original.starts);Q[91772]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=4;q.preQuestSingle={91758};for _,p in ipairs(N[248415]) do addUnique(q.starts,p) end;end end
-do local original=Q[91775];if original then local q=copy(original);q.starts=copy(original.starts);Q[91775]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=6;q.preQuestSingle={91772};for _,p in ipairs(N[240]) do addUnique(q.starts,p) end;end end
-do local original=Q[91777];if original then local q=copy(original);q.starts=copy(original.starts);Q[91777]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=7;q.preQuestSingle={91775};for _,p in ipairs(N[240]) do addUnique(q.starts,p) end;end end
-do local original=Q[91794];if original then local q=copy(original);q.starts=copy(original.starts);Q[91794]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=59;q.minLevel=54;for _,p in ipairs(N[265788]) do addUnique(q.starts,p) end;end end
-do local original=Q[91858];if original then local q=copy(original);q.starts=copy(original.starts);Q[91858]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=22;q.minLevel=18;for _,p in ipairs(N[246378]) do addUnique(q.starts,p) end;end end
-do local original=Q[91859];if original then local q=copy(original);q.starts=copy(original.starts);Q[91859]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=22;q.minLevel=18;q.preQuestSingle={91858};for _,p in ipairs(N[248840]) do addUnique(q.starts,p) end;end end
-do local original=Q[91860];if original then local q=copy(original);q.starts=copy(original.starts);Q[91860]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=22;q.minLevel=18;q.preQuestSingle={91859};for _,p in ipairs(N[259611]) do addUnique(q.starts,p) end;end end
-do local original=Q[91862];if original then local q=copy(original);q.starts=copy(original.starts);Q[91862]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=22;q.minLevel=18;for _,p in ipairs(N[248755]) do addUnique(q.starts,p) end;end end
-do local original=Q[91877];if original then local q=copy(original);q.starts=copy(original.starts);Q[91877]=q;q.level=55;q.minLevel=55;for _,p in ipairs(N[7783]) do addUnique(q.starts,p) end;end end
-do local original=Q[91881];if original then local q=copy(original);q.starts=copy(original.starts);Q[91881]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=57;q.minLevel=54;q.preQuestSingle={95316};for _,p in ipairs(N[257753]) do addUnique(q.starts,p) end;end end
-do local original=Q[91882];if original then local q=copy(original);q.starts=copy(original.starts);Q[91882]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=55;q.minLevel=55;for _,p in ipairs(N[7826]) do addUnique(q.starts,p) end;end end
-do local original=Q[91883];if original then local q=copy(original);q.starts=copy(original.starts);Q[91883]=q;q.level=59;q.minLevel=55;for _,p in ipairs(N[254131]) do addUnique(q.starts,p) end;end end
-do local original=Q[91920];if original then local q=copy(original);q.starts=copy(original.starts);Q[91920]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=11;q.minLevel=10;q.preQuestGroup={430};for _,p in ipairs(N[1951]) do addUnique(q.starts,p) end;end end
-do local original=Q[91921];if original then local q=copy(original);q.starts=copy(original.starts);Q[91921]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=11;q.minLevel=10;q.preQuestGroup={91920};for _,p in ipairs(N[1937]) do addUnique(q.starts,p) end;end end
-do local original=Q[91923];if original then local q=copy(original);q.starts=copy(original.starts);Q[91923]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[265586]) do addUnique(q.starts,p) end;end end
-do local original=Q[91952];if original then local q=copy(original);q.starts=copy(original.starts);Q[91952]=q;q.level=55;q.minLevel=55;for _,p in ipairs(N[10922]) do addUnique(q.starts,p) end;end end
-do local original=Q[92008];if original then local q=copy(original);q.starts=copy(original.starts);Q[92008]=q;q.level=56;q.minLevel=54;q.preQuestSingle={96796};for _,p in ipairs(N[249235]) do addUnique(q.starts,p) end;end end
-do local original=Q[92009];if original then local q=copy(original);q.starts=copy(original.starts);Q[92009]=q;q.level=56;q.minLevel=54;q.preQuestSingle={92008};for _,p in ipairs(N[228216]) do addUnique(q.starts,p) end;end end
-do local original=Q[92011];if original then local q=copy(original);q.starts=copy(original.starts);Q[92011]=q;q.level=58;q.minLevel=54;q.preQuestSingle={92009};for _,p in ipairs(N[249235]) do addUnique(q.starts,p) end;end end
-do local original=Q[92014];if original then local q=copy(original);q.starts=copy(original.starts);Q[92014]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=57;q.minLevel=54;q.preQuestSingle={92015};for _,p in ipairs(N[249234]) do addUnique(q.starts,p) end;end end
-do local original=Q[92015];if original then local q=copy(original);q.starts=copy(original.starts);Q[92015]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=56;q.minLevel=54;for _,p in ipairs(N[249234]) do addUnique(q.starts,p) end;end end
-do local original=Q[92016];if original then local q=copy(original);q.starts=copy(original.starts);Q[92016]=q;q.level=60;q.minLevel=56;for _,p in ipairs(N[264795]) do addUnique(q.starts,p) end;end end
-do local original=Q[92017];if original then local q=copy(original);q.starts=copy(original.starts);Q[92017]=q;q.level=59;q.minLevel=56;for _,p in ipairs(N[264795]) do addUnique(q.starts,p) end;end end
-do local original=Q[92020];if original then local q=copy(original);q.starts=copy(original.starts);Q[92020]=q;q.level=55;q.minLevel=55;for _,p in ipairs(N[9271]) do addUnique(q.starts,p) end;end end
-do local original=Q[92064];if original then local q=copy(original);q.starts=copy(original.starts);Q[92064]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=56;q.minLevel=54;q.preQuestSingle={92702};for _,p in ipairs(N[249549]) do addUnique(q.starts,p) end;end end
-do local original=Q[92094];if original then local q=copy(original);q.starts=copy(original.starts);Q[92094]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=57;q.minLevel=52;for _,p in ipairs(N[249550]) do addUnique(q.starts,p) end;end end
-do local original=Q[92100];if original then local q=copy(original);q.starts=copy(original.starts);Q[92100]=q;q.level=58;q.minLevel=54;for _,p in ipairs(N[255009]) do addUnique(q.starts,p) end;end end
-do local original=Q[92101];if original then local q=copy(original);q.starts=copy(original.starts);Q[92101]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,4,6,8,96};q.level=58;q.minLevel=54;q.preQuestSingle={96550};for _,p in ipairs(N[255038]) do addUnique(q.starts,p) end;end end
-do local original=Q[92102];if original then local q=copy(original);q.starts=copy(original.starts);Q[92102]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,4,6,8,96};q.level=58;q.minLevel=54;q.preQuestSingle={92101};for _,p in ipairs(N[255191]) do addUnique(q.starts,p) end;end end
-do local original=Q[92109];if original then local q=copy(original);q.starts=copy(original.starts);Q[92109]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=10;for _,p in ipairs(N[249713]) do addUnique(q.starts,p) end;end end
-do local original=Q[92110];if original then local q=copy(original);q.starts=copy(original.starts);Q[92110]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=10;for _,p in ipairs(N[249713]) do addUnique(q.starts,p) end;end end
-do local original=Q[92111];if original then local q=copy(original);q.starts=copy(original.starts);Q[92111]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[256978]) do addUnique(q.starts,p) end;end end
-do local original=Q[92124];if original then local q=copy(original);q.starts=copy(original.starts);Q[92124]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=2;q.preQuestSingle={91741};for _,p in ipairs(N[951]) do addUnique(q.starts,p) end;end end
-do local original=Q[92147];if original then local q=copy(original);q.starts=copy(original.starts);Q[92147]=q;q.level=58;q.minLevel=55;for _,p in ipairs(N[260825]) do addUnique(q.starts,p) end;end end
-do local original=Q[92169];if original then local q=copy(original);q.starts=copy(original.starts);Q[92169]=q;q.level=59;q.minLevel=54;q.preQuestSingle={90647};for _,p in ipairs(N[40833]) do addUnique(q.starts,p) end;end end
-do local original=Q[92171];if original then local q=copy(original);q.starts=copy(original.starts);Q[92171]=q;q.level=58;q.minLevel=54;q.preQuestSingle={93773};for _,p in ipairs(N[256222]) do addUnique(q.starts,p) end;end end
-do local original=Q[92189];if original then local q=copy(original);q.starts=copy(original.starts);Q[92189]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=57;q.minLevel=54;for _,p in ipairs(N[265866]) do addUnique(q.starts,p) end;end end
-do local original=Q[92317];if original then local q=copy(original);q.starts=copy(original.starts);Q[92317]=q;q.level=58;q.minLevel=54;q.preQuestSingle={96939};for _,p in ipairs(N[267113]) do addUnique(q.starts,p) end;end end
-do local original=Q[92328];if original then local q=copy(original);q.starts=copy(original.starts);Q[92328]=q;q.level=56;q.minLevel=54;q.preQuestSingle={92011};for _,p in ipairs(N[249235]) do addUnique(q.starts,p) end;end end
-do local original=Q[92329];if original then local q=copy(original);q.starts=copy(original.starts);Q[92329]=q;q.level=60;q.minLevel=54;q.preQuestSingle={92328};for _,p in ipairs(N[249235]) do addUnique(q.starts,p) end;end end
-do local original=Q[92335];if original then local q=copy(original);q.starts=copy(original.starts);Q[92335]=q;q.level=59;q.minLevel=54;q.preQuestSingle={96931};for _,p in ipairs(N[259695]) do addUnique(q.starts,p) end;end end
-do local original=Q[92346];if original then local q=copy(original);q.starts=copy(original.starts);Q[92346]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=55;q.minLevel=45;for _,p in ipairs(N[8587]) do addUnique(q.starts,p) end;end end
-do local original=Q[92433];if original then local q=copy(original);q.starts=copy(original.starts);Q[92433]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=57;q.minLevel=54;for _,p in ipairs(N[249968]) do addUnique(q.starts,p) end;end end
-do local original=Q[92446];if original then local q=copy(original);q.starts=copy(original.starts);Q[92446]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=60;q.minLevel=54;for _,p in ipairs(N[244511]) do addUnique(q.starts,p) end;end end
-do local original=Q[92449];if original then local q=copy(original);q.starts=copy(original.starts);Q[92449]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=58;q.minLevel=54;for _,p in ipairs(N[244517]) do addUnique(q.starts,p) end;end end
-do local original=Q[92460];if original then local q=copy(original);q.starts=copy(original.starts);Q[92460]=q;q.level=1;for _,p in ipairs(N[251362]) do addUnique(q.starts,p) end;end end
-do local original=Q[92461];if original then local q=copy(original);q.starts=copy(original.starts);Q[92461]=q;q.level=1;q.preQuestSingle={92460};for _,p in ipairs(N[251361]) do addUnique(q.starts,p) end;end end
-do local original=Q[92462];if original then local q=copy(original);q.starts=copy(original.starts);Q[92462]=q;q.level=2;q.preQuestSingle={92460};for _,p in ipairs(N[251368]) do addUnique(q.starts,p) end;end end
-do local original=Q[92463];if original then local q=copy(original);q.starts=copy(original.starts);Q[92463]=q;q.level=3;q.minLevel=2;q.preQuestSingle={92462};for _,p in ipairs(N[251368]) do addUnique(q.starts,p) end;end end
-do local original=Q[92464];if original then local q=copy(original);q.starts=copy(original.starts);Q[92464]=q;q.level=3;q.minLevel=2;q.preQuestSingle={92461};for _,p in ipairs(N[251361]) do addUnique(q.starts,p) end;end end
-do local original=Q[92465];if original then local q=copy(original);q.starts=copy(original.starts);Q[92465]=q;q.level=3;q.minLevel=2;q.preQuestSingle={92464};for _,p in ipairs(N[249363]) do addUnique(q.starts,p) end;end end
-do local original=Q[92466];if original then local q=copy(original);q.starts=copy(original.starts);Q[92466]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.exclusiveTo={1516,1519};q.level=4;q.minLevel=3;for _,p in ipairs(N[251374]) do addUnique(q.starts,p) end;end end
-do local original=Q[92467];if original then local q=copy(original);q.starts=copy(original.starts);Q[92467]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.level=4;q.minLevel=3;q.preQuestSingle={92466};for _,p in ipairs(N[251374]) do addUnique(q.starts,p) end;end end
-do local original=Q[92468];if original then local q=copy(original);q.starts=copy(original.starts);Q[92468]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.level=4;q.minLevel=3;q.preQuestSingle={92467};for _,p in ipairs(N[251166]) do addUnique(q.starts,p) end;end end
-do local original=Q[92469];if original then local q=copy(original);q.starts=copy(original.starts);Q[92469]=q;q.level=4;q.minLevel=3;q.preQuestSingle={92465};for _,p in ipairs(N[249363]) do addUnique(q.starts,p) end;end end
-do local original=Q[92470];if original then local q=copy(original);q.starts=copy(original.starts);Q[92470]=q;q.level=5;q.minLevel=2;q.preQuestSingle={92471};for _,p in ipairs(N[251366]) do addUnique(q.starts,p) end;end end
-do local original=Q[92471];if original then local q=copy(original);q.starts=copy(original.starts);Q[92471]=q;q.level=4;q.minLevel=4;for _,p in ipairs(N[251361]) do addUnique(q.starts,p) end;end end
-do local original=Q[92472];if original then local q=copy(original);q.starts=copy(original.starts);Q[92472]=q;q.level=5;q.minLevel=3;q.preQuestSingle={92470};for _,p in ipairs(N[251366]) do addUnique(q.starts,p) end;end end
-do local original=Q[92473];if original then local q=copy(original);q.starts=copy(original.starts);Q[92473]=q;q.level=4;q.minLevel=3;q.preQuestSingle={92471};for _,p in ipairs(N[257551]) do addUnique(q.starts,p) end;end end
-do local original=Q[92474];if original then local q=copy(original);q.starts=copy(original.starts);Q[92474]=q;q.requiredRaces=nil;q.requiredRaceIDs={95,96};q.level=2;q.minLevel=2;for _,p in ipairs(N[263113]) do addUnique(q.starts,p) end;end end
-do local original=Q[92479];if original then local q=copy(original);q.starts=copy(original.starts);Q[92479]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=4;q.level=1;for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[92481];if original then local q=copy(original);q.starts=copy(original.starts);Q[92481]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=128;q.level=2;q.minLevel=2;q.preQuestSingle={92461};for _,p in ipairs(N[251361]) do addUnique(q.starts,p) end;end end
-do local original=Q[92482];if original then local q=copy(original);q.starts=copy(original.starts);Q[92482]=q;q.requiredClasses=4;q.level=2;q.minLevel=2;q.preQuestSingle={92461};for _,p in ipairs(N[251361]) do addUnique(q.starts,p) end;end end
-do local original=Q[92483];if original then local q=copy(original);q.starts=copy(original.starts);Q[92483]=q;q.requiredClasses=8;q.level=2;q.minLevel=2;q.preQuestSingle={92461};for _,p in ipairs(N[251361]) do addUnique(q.starts,p) end;end end
-do local original=Q[92484];if original then local q=copy(original);q.starts=copy(original.starts);Q[92484]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.requiredClasses=64;q.level=2;q.minLevel=2;q.preQuestSingle={92461};for _,p in ipairs(N[251361]) do addUnique(q.starts,p) end;end end
-do local original=Q[92485];if original then local q=copy(original);q.starts=copy(original.starts);Q[92485]=q;q.requiredClasses=1024;q.level=2;q.minLevel=2;q.preQuestSingle={92461};for _,p in ipairs(N[251361]) do addUnique(q.starts,p) end;end end
-do local original=Q[92500];if original then local q=copy(original);q.starts=copy(original.starts);Q[92500]=q;q.level=58;q.minLevel=54;q.preQuestSingle={92171};for _,p in ipairs(N[254131]) do addUnique(q.starts,p) end;end end
-do local original=Q[92514];if original then local q=copy(original);q.starts=copy(original.starts);Q[92514]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=6;q.minLevel=4;for _,p in ipairs(N[251523]) do addUnique(q.starts,p) end;end end
-do local original=Q[92515];if original then local q=copy(original);q.starts=copy(original.starts);Q[92515]=q;q.level=6;q.minLevel=4;q.preQuestGroup={92514,93461};for _,p in ipairs(N[251993]) do addUnique(q.starts,p) end;end end
-do local original=Q[92516];if original then local q=copy(original);q.starts=copy(original.starts);Q[92516]=q;q.level=7;q.minLevel=4;q.preQuestGroup={92514,93461};for _,p in ipairs(N[251906]) do addUnique(q.starts,p) end;end end
-do local original=Q[92517];if original then local q=copy(original);q.starts=copy(original.starts);Q[92517]=q;q.level=7;q.minLevel=4;q.preQuestGroup={92514,93461};for _,p in ipairs(N[251523]) do addUnique(q.starts,p) end;end end
-do local original=Q[92519];if original then local q=copy(original);q.starts=copy(original.starts);Q[92519]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=36;q.minLevel=30;q.preQuestSingle={97539};for _,p in ipairs(N[12920]) do addUnique(q.starts,p) end;end end
-do local original=Q[92528];if original then local q=copy(original);q.starts=copy(original.starts);Q[92528]=q;q.level=8;q.minLevel=5;q.preQuestSingle={92529};for _,p in ipairs(N[257065]) do addUnique(q.starts,p) end;end end
-do local original=Q[92529];if original then local q=copy(original);q.starts=copy(original.starts);Q[92529]=q;q.level=8;q.minLevel=5;q.preQuestSingle={93036};for _,p in ipairs(N[251904]) do addUnique(q.starts,p) end;end end
-do local original=Q[92532];if original then local q=copy(original);q.starts=copy(original.starts);Q[92532]=q;q.requiredClasses=1;q.level=2;q.minLevel=2;q.preQuestSingle={92461};for _,p in ipairs(N[251361]) do addUnique(q.starts,p) end;end end
-do local original=Q[92533];if original then local q=copy(original);q.starts=copy(original.starts);Q[92533]=q;q.level=60;q.minLevel=56;for _,p in ipairs(N[243855]) do addUnique(q.starts,p) end;end end
-do local original=Q[92544];if original then local q=copy(original);q.starts=copy(original.starts);Q[92544]=q;q.level=5;q.minLevel=2;for _,p in ipairs(N[252095]) do addUnique(q.starts,p) end;end end
-do local original=Q[92550];if original then local q=copy(original);q.starts=copy(original.starts);Q[92550]=q;q.level=8;q.minLevel=5;q.preQuestSingle={92528};for _,p in ipairs(N[251523]) do addUnique(q.starts,p) end;end end
-do local original=Q[92551];if original then local q=copy(original);q.starts=copy(original.starts);Q[92551]=q;q.level=8;q.minLevel=5;q.preQuestSingle={92528};for _,p in ipairs(N[252172]) do addUnique(q.starts,p) end;end end
-do local original=Q[92553];if original then local q=copy(original);q.starts=copy(original.starts);Q[92553]=q;q.level=6;q.minLevel=4;q.preQuestGroup={92514,93461};for _,p in ipairs(N[251905]) do addUnique(q.starts,p) end;end end
-do local original=Q[92579];if original then local q=copy(original);q.starts=copy(original.starts);Q[92579]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=8;q.minLevel=6;q.preQuestGroup={92550,93927};for _,p in ipairs(N[251523]) do addUnique(q.starts,p) end;end end
-do local original=Q[92591];if original then local q=copy(original);q.starts=copy(original.starts);Q[92591]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=59;q.minLevel=57;for _,p in ipairs(N[244517]) do addUnique(q.starts,p) end;end end
-do local original=Q[92592];if original then local q=copy(original);q.starts=copy(original.starts);Q[92592]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=59;q.minLevel=57;for _,p in ipairs(N[244511]) do addUnique(q.starts,p) end;end end
-do local original=Q[92593];if original then local q=copy(original);q.starts=copy(original.starts);Q[92593]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=59;q.minLevel=54;q.preQuestSingle={96992};for _,p in ipairs(N[249234]) do addUnique(q.starts,p) end;end end
-do local original=Q[92594];if original then local q=copy(original);q.starts=copy(original.starts);Q[92594]=q;q.level=56;q.minLevel=54;for _,p in ipairs(N[249235]) do addUnique(q.starts,p) end;end end
-do local original=Q[92595];if original then local q=copy(original);q.starts=copy(original.starts);Q[92595]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=6;q.minLevel=4;for _,p in ipairs(N[251902]) do addUnique(q.starts,p) end;end end
-do local original=Q[92596];if original then local q=copy(original);q.starts=copy(original.starts);Q[92596]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=6;q.minLevel=4;q.preQuestSingle={92472};for _,p in ipairs(N[251903]) do addUnique(q.starts,p) end;end end
-do local original=Q[92597];if original then local q=copy(original);q.starts=copy(original.starts);Q[92597]=q;q.requiredRaces=nil;q.requiredRaceIDs={95};q.level=4;q.minLevel=2;q.preQuestSingle={92461};for _,p in ipairs(N[251371]) do addUnique(q.starts,p) end;end end
-do local original=Q[92598];if original then local q=copy(original);q.starts=copy(original.starts);Q[92598]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.level=4;q.minLevel=2;for _,p in ipairs(N[251487]) do addUnique(q.starts,p) end;end end
-do local original=Q[92609];if original then local q=copy(original);q.starts=copy(original.starts);Q[92609]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=57;q.minLevel=54;for _,p in ipairs(N[244511]) do addUnique(q.starts,p) end;end end
-do local original=Q[92612];if original then local q=copy(original);q.starts=copy(original.starts);Q[92612]=q;q.level=58;q.minLevel=54;q.preQuestSingle={96131};for _,p in ipairs(N[256222]) do addUnique(q.starts,p) end;end end
-do local original=Q[92640];if original then local q=copy(original);q.starts=copy(original.starts);Q[92640]=q;q.level=11;q.minLevel=6;q.preQuestSingle={94568};for _,p in ipairs(N[252476]) do addUnique(q.starts,p) end;end end
-do local original=Q[92642];if original then local q=copy(original);q.starts=copy(original.starts);Q[92642]=q;q.level=11;q.minLevel=6;q.preQuestSingle={93320};for _,p in ipairs(N[252378]) do addUnique(q.starts,p) end;end end
-do local original=Q[92643];if original then local q=copy(original);q.starts=copy(original.starts);Q[92643]=q;q.level=11;q.minLevel=6;q.preQuestSingle={92881};for _,p in ipairs(N[252476]) do addUnique(q.starts,p) end;end end
-do local original=Q[92644];if original then local q=copy(original);q.starts=copy(original.starts);Q[92644]=q;q.level=11;q.minLevel=6;q.preQuestSingle={92643};for _,p in ipairs(N[253372]) do addUnique(q.starts,p) end;end end
-do local original=Q[92645];if original then local q=copy(original);q.starts=copy(original.starts);Q[92645]=q;q.level=11;q.minLevel=6;q.preQuestSingle={93320};for _,p in ipairs(N[252378]) do addUnique(q.starts,p) end;end end
-do local original=Q[92646];if original then local q=copy(original);q.starts=copy(original.starts);Q[92646]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=12;q.minLevel=7;q.preQuestSingle={93958};for _,p in ipairs(N[252383]) do addUnique(q.starts,p) end;end end
-do local original=Q[92679];if original then local q=copy(original);q.starts=copy(original.starts);Q[92679]=q;q.level=9;q.minLevel=5;for _,p in ipairs(N[252448]) do addUnique(q.starts,p) end;end end
-do local original=Q[92682];if original then local q=copy(original);q.starts=copy(original.starts);Q[92682]=q;q.level=9;q.minLevel=5;q.preQuestSingle={92679};for _,p in ipairs(N[252800]) do addUnique(q.starts,p) end;end end
-do local original=Q[92683];if original then local q=copy(original);q.starts=copy(original.starts);Q[92683]=q;q.level=9;q.minLevel=5;q.preQuestSingle={92679};for _,p in ipairs(N[252800]) do addUnique(q.starts,p) end;end end
-do local original=Q[92684];if original then local q=copy(original);q.starts=copy(original.starts);Q[92684]=q;q.level=9;q.minLevel=5;q.preQuestSingle={92679};for _,p in ipairs(N[252800]) do addUnique(q.starts,p) end;end end
-do local original=Q[92685];if original then local q=copy(original);q.starts=copy(original.starts);Q[92685]=q;q.level=9;q.minLevel=5;q.preQuestGroup={92682,92683,92684};for _,p in ipairs(N[252800]) do addUnique(q.starts,p) end;end end
-do local original=Q[92693];if original then local q=copy(original);q.starts=copy(original.starts);Q[92693]=q;q.level=9;q.minLevel=5;q.preQuestSingle={92685};for _,p in ipairs(N[252800]) do addUnique(q.starts,p) end;end end
-do local original=Q[92698];if original then local q=copy(original);q.starts=copy(original.starts);Q[92698]=q;q.level=9;q.minLevel=5;q.preQuestSingle={92679};for _,p in ipairs(N[250929]) do addUnique(q.starts,p) end;end end
-do local original=Q[92699];if original then local q=copy(original);q.starts=copy(original.starts);Q[92699]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=9;q.minLevel=4;q.preQuestSingle={92701};for _,p in ipairs(N[252383]) do addUnique(q.starts,p) end;end end
-do local original=Q[92700];if original then local q=copy(original);q.starts=copy(original.starts);Q[92700]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=9;q.minLevel=4;q.preQuestSingle={92579};for _,p in ipairs(N[252383]) do addUnique(q.starts,p) end;end end
-do local original=Q[92701];if original then local q=copy(original);q.starts=copy(original.starts);Q[92701]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=9;q.minLevel=6;q.preQuestGroup={92550,93927};for _,p in ipairs(N[251523]) do addUnique(q.starts,p) end;end end
-do local original=Q[92702];if original then local q=copy(original);q.starts=copy(original.starts);Q[92702]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=56;q.minLevel=54;for _,p in ipairs(N[249549]) do addUnique(q.starts,p) end;end end
-do local original=Q[92703];if original then local q=copy(original);q.starts=copy(original.starts);Q[92703]=q;q.level=9;q.minLevel=5;q.preQuestSingle={92693};for _,p in ipairs(N[252800]) do addUnique(q.starts,p) end;end end
-do local original=Q[92708];if original then local q=copy(original);q.starts=copy(original.starts);Q[92708]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=12;q.minLevel=7;q.preQuestSingle={92700};for _,p in ipairs(N[251968]) do addUnique(q.starts,p) end;end end
-do local original=Q[92709];if original then local q=copy(original);q.starts=copy(original.starts);Q[92709]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=12;q.minLevel=7;q.preQuestSingle={92699};for _,p in ipairs(N[252475]) do addUnique(q.starts,p) end;end end
-do local original=Q[92727];if original then local q=copy(original);q.starts=copy(original.starts);Q[92727]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=4;q.preQuestSingle={92699};for _,p in ipairs(N[253204]) do addUnique(q.starts,p) end;end end
-do local original=Q[92741];if original then local q=copy(original);q.starts=copy(original.starts);Q[92741]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=13;q.minLevel=8;q.preQuestSingle={92699};for _,p in ipairs(N[253004]) do addUnique(q.starts,p) end;end end
-do local original=Q[92742];if original then local q=copy(original);q.starts=copy(original.starts);Q[92742]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=12;q.minLevel=9;for _,p in ipairs(N[253092]) do addUnique(q.starts,p) end;end end
-do local original=Q[92743];if original then local q=copy(original);q.starts=copy(original.starts);Q[92743]=q;q.level=40;q.minLevel=30;q.preQuestSingle={1369};for _,p in ipairs(N[5398]) do addUnique(q.starts,p) end;end end
-do local original=Q[92744];if original then local q=copy(original);q.starts=copy(original.starts);Q[92744]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=12;q.minLevel=9;for _,p in ipairs(N[253092]) do addUnique(q.starts,p) end;end end
-do local original=Q[92745];if original then local q=copy(original);q.starts=copy(original.starts);Q[92745]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=14;q.minLevel=9;q.preQuestGroup={92742,92744};for _,p in ipairs(N[253092]) do addUnique(q.starts,p) end;end end
-do local original=Q[92747];if original then local q=copy(original);q.starts=copy(original.starts);Q[92747]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=15;q.minLevel=9;q.preQuestSingle={92745};for _,p in ipairs(N[253092]) do addUnique(q.starts,p) end;end end
-do local original=Q[92748];if original then local q=copy(original);q.starts=copy(original.starts);Q[92748]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=16;q.minLevel=9;q.preQuestSingle={92747};for _,p in ipairs(N[253092]) do addUnique(q.starts,p) end;end end
-do local original=Q[92749];if original then local q=copy(original);q.starts=copy(original.starts);Q[92749]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=16;q.minLevel=9;q.preQuestSingle={92748};for _,p in ipairs(N[11026]) do addUnique(q.starts,p) end;end end
-do local original=Q[92750];if original then local q=copy(original);q.starts=copy(original.starts);Q[92750]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=16;q.minLevel=9;q.preQuestSingle={92748};for _,p in ipairs(N[11026]) do addUnique(q.starts,p) end;end end
-do local original=Q[92751];if original then local q=copy(original);q.starts=copy(original.starts);Q[92751]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=16;q.minLevel=9;q.preQuestSingle={92750};for _,p in ipairs(N[1325]) do addUnique(q.starts,p) end;end end
-do local original=Q[92752];if original then local q=copy(original);q.starts=copy(original.starts);Q[92752]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=16;q.minLevel=9;q.preQuestGroup={92749,92751};for _,p in ipairs(N[11026]) do addUnique(q.starts,p) end;end end
-do local original=Q[92754];if original then local q=copy(original);q.starts=copy(original.starts);Q[92754]=q;q.level=35;q.minLevel=30;for _,p in ipairs(N[253097]) do addUnique(q.starts,p) end;end end
-do local original=Q[92755];if original then local q=copy(original);q.starts=copy(original.starts);Q[92755]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=35;q.minLevel=30;for _,p in ipairs(N[253096]) do addUnique(q.starts,p) end;end end
-do local original=Q[92814];if original then local q=copy(original);q.starts=copy(original.starts);Q[92814]=q;q.level=35;q.minLevel=30;for _,p in ipairs(N[253140]) do addUnique(q.starts,p) end;end end
-do local original=Q[92817];if original then local q=copy(original);q.starts=copy(original.starts);Q[92817]=q;q.level=35;q.minLevel=30;for _,p in ipairs(N[253166]) do addUnique(q.starts,p) end;end end
-do local original=Q[92818];if original then local q=copy(original);q.starts=copy(original.starts);Q[92818]=q;q.level=35;q.minLevel=30;for _,p in ipairs(N[253163]) do addUnique(q.starts,p) end;end end
-do local original=Q[92833];if original then local q=copy(original);q.starts=copy(original.starts);Q[92833]=q;q.level=60;q.minLevel=54;q.preQuestSingle={92169};for _,p in ipairs(N[40833]) do addUnique(q.starts,p) end;end end
-do local original=Q[92834];if original then local q=copy(original);q.starts=copy(original.starts);Q[92834]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=11;q.minLevel=6;q.preQuestSingle={92840};for _,p in ipairs(N[252475]) do addUnique(q.starts,p) end;end end
-do local original=Q[92840];if original then local q=copy(original);q.starts=copy(original.starts);Q[92840]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=11;q.minLevel=5;q.preQuestSingle={99260};for _,p in ipairs(N[252475]) do addUnique(q.starts,p) end;end end
-do local original=Q[92841];if original then local q=copy(original);q.starts=copy(original.starts);Q[92841]=q;q.level=40;q.minLevel=35;q.preQuestSingle={92743};for _,p in ipairs(N[5398]) do addUnique(q.starts,p) end;end end
-do local original=Q[92842];if original then local q=copy(original);q.starts=copy(original.starts);Q[92842]=q;q.level=55;q.minLevel=55;for _,p in ipairs(N[10840]) do addUnique(q.starts,p) end;end end
-do local original=Q[92844];if original then local q=copy(original);q.starts=copy(original.starts);Q[92844]=q;q.level=42;q.minLevel=35;q.preQuestSingle={92841};for _,p in ipairs(N[253136]) do addUnique(q.starts,p) end;end end
-do local original=Q[92846];if original then local q=copy(original);q.starts=copy(original.starts);Q[92846]=q;q.level=40;q.minLevel=35;q.preQuestSingle={92841};for _,p in ipairs(N[253136]) do addUnique(q.starts,p) end;end end
-do local original=Q[92847];if original then local q=copy(original);q.starts=copy(original.starts);Q[92847]=q;q.level=42;q.minLevel=35;q.preQuestGroup={92844,92846};for _,p in ipairs(N[253136]) do addUnique(q.starts,p) end;end end
-do local original=Q[92850];if original then local q=copy(original);q.starts=copy(original.starts);Q[92850]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=4;q.preQuestSingle={92849};for _,p in ipairs(N[253284]) do addUnique(q.starts,p) end;end end
-do local original=Q[92859];if original then local q=copy(original);q.starts=copy(original.starts);Q[92859]=q;q.level=60;q.minLevel=55;for _,p in ipairs(N[11188]) do addUnique(q.starts,p) end;end end
-do local original=Q[92860];if original then local q=copy(original);q.starts=copy(original.starts);Q[92860]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=12;q.minLevel=6;q.preQuestSingle={92834};for _,p in ipairs(N[252475]) do addUnique(q.starts,p) end;end end
-do local original=Q[92867];if original then local q=copy(original);q.starts=copy(original.starts);Q[92867]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=39;q.minLevel=32;for _,p in ipairs(N[219]) do addUnique(q.starts,p) end;end end
-do local original=Q[92871];if original then local q=copy(original);q.starts=copy(original.starts);Q[92871]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=11;q.minLevel=6;q.preQuestSingle={93746};for _,p in ipairs(N[251968]) do addUnique(q.starts,p) end;end end
-do local original=Q[92872];if original then local q=copy(original);q.starts=copy(original.starts);Q[92872]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=32;for _,p in ipairs(N[2782]) do addUnique(q.starts,p) end;end end
-do local original=Q[92873];if original then local q=copy(original);q.starts=copy(original.starts);Q[92873]=q;q.level=41;q.minLevel=35;q.preQuestSingle={92847};for _,p in ipairs(N[253136]) do addUnique(q.starts,p) end;end end
-do local original=Q[92878];if original then local q=copy(original);q.starts=copy(original.starts);Q[92878]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=43;q.minLevel=36;for _,p in ipairs(N[11752]) do addUnique(q.starts,p) end;end end
-do local original=Q[92880];if original then local q=copy(original);q.starts=copy(original.starts);Q[92880]=q;q.level=11;q.minLevel=6;q.preQuestGroup={92642,92645};for _,p in ipairs(N[252378]) do addUnique(q.starts,p) end;end end
-do local original=Q[92881];if original then local q=copy(original);q.starts=copy(original.starts);Q[92881]=q;q.level=11;q.minLevel=6;q.preQuestSingle={92880};for _,p in ipairs(N[252383]) do addUnique(q.starts,p) end;end end
-do local original=Q[92893];if original then local q=copy(original);q.starts=copy(original.starts);Q[92893]=q;q.level=42;q.minLevel=35;q.preQuestSingle={92873};for _,p in ipairs(N[253136]) do addUnique(q.starts,p) end;end end
-do local original=Q[92894];if original then local q=copy(original);q.starts=copy(original.starts);Q[92894]=q;q.level=40;q.minLevel=35;q.preQuestSingle={92873};for _,p in ipairs(N[253136]) do addUnique(q.starts,p) end;end end
-do local original=Q[92909];if original then local q=copy(original);q.starts=copy(original.starts);Q[92909]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=15;q.minLevel=8;for _,p in ipairs(N[253395]) do addUnique(q.starts,p) end;end end
-do local original=Q[92911];if original then local q=copy(original);q.starts=copy(original.starts);Q[92911]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=15;q.minLevel=8;q.preQuestSingle={92910};for _,p in ipairs(N[253395]) do addUnique(q.starts,p) end;end end
-do local original=Q[92947];if original then local q=copy(original);q.starts=copy(original.starts);Q[92947]=q;q.level=12;q.minLevel=7;q.preQuestSingle={93065};for _,p in ipairs(N[252383]) do addUnique(q.starts,p) end;end end
-do local original=Q[92959];if original then local q=copy(original);q.starts=copy(original.starts);Q[92959]=q;q.level=56;q.minLevel=55;q.preQuestSingle={91770};for _,p in ipairs(N[248366]) do addUnique(q.starts,p) end;end end
-do local original=Q[92960];if original then local q=copy(original);q.starts=copy(original.starts);Q[92960]=q;q.level=59;q.minLevel=54;for _,p in ipairs(N[263406]) do addUnique(q.starts,p) end;end end
-do local original=Q[93016];if original then local q=copy(original);q.starts=copy(original.starts);Q[93016]=q;q.level=43;q.minLevel=35;q.preQuestSingle={96018};for _,p in ipairs(N[253471]) do addUnique(q.starts,p) end;end end
-do local original=Q[93030];if original then local q=copy(original);q.starts=copy(original.starts);Q[93030]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=58;q.minLevel=50;for _,p in ipairs(N[276110]) do addUnique(q.starts,p) end;end end
-do local original=Q[93034];if original then local q=copy(original);q.starts=copy(original.starts);Q[93034]=q;q.level=38;q.minLevel=35;q.preQuestSingle={1373};for _,p in ipairs(N[5397]) do addUnique(q.starts,p) end;end end
-do local original=Q[93035];if original then local q=copy(original);q.starts=copy(original.starts);Q[93035]=q;q.level=38;q.minLevel=35;q.preQuestSingle={93034};for _,p in ipairs(N[253177]) do addUnique(q.starts,p) end;end end
-do local original=Q[93036];if original then local q=copy(original);q.starts=copy(original.starts);Q[93036]=q;q.level=8;q.minLevel=5;q.preQuestSingle={92517};for _,p in ipairs(N[251523]) do addUnique(q.starts,p) end;end end
-do local original=Q[93037];if original then local q=copy(original);q.starts=copy(original.starts);Q[93037]=q;q.level=40;q.minLevel=35;q.preQuestSingle={93034};for _,p in ipairs(N[253177]) do addUnique(q.starts,p) end;end end
-do local original=Q[93041];if original then local q=copy(original);q.starts=copy(original.starts);Q[93041]=q;q.level=38;q.minLevel=35;q.preQuestGroup={93035,93037};for _,p in ipairs(N[253177]) do addUnique(q.starts,p) end;end end
-do local original=Q[93044];if original then local q=copy(original);q.starts=copy(original.starts);Q[93044]=q;q.level=38;q.minLevel=35;q.preQuestSingle={93041};for _,p in ipairs(N[5397]) do addUnique(q.starts,p) end;end end
-do local original=Q[93045];if original then local q=copy(original);q.starts=copy(original.starts);Q[93045]=q;q.level=38;q.minLevel=35;q.preQuestSingle={93044};for _,p in ipairs(N[5397]) do addUnique(q.starts,p) end;end end
-do local original=Q[93058];if original then local q=copy(original);q.starts=copy(original.starts);Q[93058]=q;q.level=42;q.minLevel=35;q.preQuestSingle={93045};for _,p in ipairs(N[253177]) do addUnique(q.starts,p) end;end end
-do local original=Q[93062];if original then local q=copy(original);q.starts=copy(original.starts);Q[93062]=q;q.level=42;q.minLevel=35;q.preQuestSingle={93045};for _,p in ipairs(N[253177]) do addUnique(q.starts,p) end;end end
-do local original=Q[93065];if original then local q=copy(original);q.starts=copy(original.starts);Q[93065]=q;q.level=12;q.minLevel=7;q.preQuestSingle={92640};for _,p in ipairs(N[252383]) do addUnique(q.starts,p) end;end end
-do local original=Q[93066];if original then local q=copy(original);q.starts=copy(original.starts);Q[93066]=q;q.level=43;q.minLevel=35;q.preQuestGroup={92893,92894};for _,p in ipairs(N[253136]) do addUnique(q.starts,p) end;end end
-do local original=Q[93072];if original then local q=copy(original);q.starts=copy(original.starts);Q[93072]=q;q.level=43;q.minLevel=35;q.preQuestSingle={93066};for _,p in ipairs(N[253851]) do addUnique(q.starts,p) end;end end
-do local original=Q[93089];if original then local q=copy(original);q.starts=copy(original.starts);Q[93089]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=13;q.minLevel=7;q.preQuestSingle={94369};for _,p in ipairs(N[252476]) do addUnique(q.starts,p) end;end end
-do local original=Q[93090];if original then local q=copy(original);q.starts=copy(original.starts);Q[93090]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=13;q.minLevel=7;q.preQuestSingle={93836};for _,p in ipairs(N[252476]) do addUnique(q.starts,p) end;end end
-do local original=Q[93122];if original then local q=copy(original);q.starts=copy(original.starts);Q[93122]=q;q.level=43;q.minLevel=35;q.preQuestGroup={93058,93062};for _,p in ipairs(N[253177]) do addUnique(q.starts,p) end;end end
-do local original=Q[93125];if original then local q=copy(original);q.starts=copy(original.starts);Q[93125]=q;q.level=43;q.minLevel=35;q.preQuestGroup={93058,93062};for _,p in ipairs(N[254040]) do addUnique(q.starts,p) end;end end
-do local original=Q[93127];if original then local q=copy(original);q.starts=copy(original.starts);Q[93127]=q;q.level=60;q.minLevel=54;for _,p in ipairs(N[40833]) do addUnique(q.starts,p) end;end end
-do local original=Q[93128];if original then local q=copy(original);q.starts=copy(original.starts);Q[93128]=q;q.level=42;q.minLevel=35;q.preQuestSingle={93122};for _,p in ipairs(N[253177]) do addUnique(q.starts,p) end;end end
-do local original=Q[93129];if original then local q=copy(original);q.starts=copy(original.starts);Q[93129]=q;q.level=43;q.minLevel=35;q.preQuestSingle={93066};for _,p in ipairs(N[253851]) do addUnique(q.starts,p) end;end end
-do local original=Q[93159];if original then local q=copy(original);q.starts=copy(original.starts);Q[93159]=q;q.level=13;q.minLevel=8;for _,p in ipairs(N[251684]) do addUnique(q.starts,p) end;end end
-do local original=Q[93160];if original then local q=copy(original);q.starts=copy(original.starts);Q[93160]=q;q.level=13;q.minLevel=8;q.preQuestSingle={93159};for _,p in ipairs(N[251684]) do addUnique(q.starts,p) end;end end
-do local original=Q[93165];if original then local q=copy(original);q.starts=copy(original.starts);Q[93165]=q;q.level=13;q.minLevel=8;q.preQuestSingle={94484};for _,p in ipairs(N[254151]) do addUnique(q.starts,p) end;end end
-do local original=Q[93172];if original then local q=copy(original);q.starts=copy(original.starts);Q[93172]=q;q.level=13;q.minLevel=8;q.preQuestSingle={93159};for _,p in ipairs(N[251684]) do addUnique(q.starts,p) end;end end
-do local original=Q[93176];if original then local q=copy(original);q.starts=copy(original.starts);Q[93176]=q;q.level=35;q.minLevel=25;for _,p in ipairs(N[217412]) do addUnique(q.starts,p) end;end end
-do local original=Q[93188];if original then local q=copy(original);q.starts=copy(original.starts);Q[93188]=q;q.level=43;q.minLevel=35;q.preQuestGroup={93072,93129};for _,p in ipairs(N[253851]) do addUnique(q.starts,p) end;end end
-do local original=Q[93196];if original then local q=copy(original);q.starts=copy(original.starts);Q[93196]=q;q.level=42;q.minLevel=35;q.preQuestSingle={93188};for _,p in ipairs(N[253136]) do addUnique(q.starts,p) end;end end
-do local original=Q[93197];if original then local q=copy(original);q.starts=copy(original.starts);Q[93197]=q;q.level=58;q.minLevel=56;for _,p in ipairs(N[243815]) do addUnique(q.starts,p) end;end end
-do local original=Q[93224];if original then local q=copy(original);q.starts=copy(original.starts);Q[93224]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=30;for _,p in ipairs(N[5396]) do addUnique(q.starts,p) end;end end
-do local original=Q[93225];if original then local q=copy(original);q.starts=copy(original.starts);Q[93225]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=30;for _,p in ipairs(N[5412]) do addUnique(q.starts,p) end;end end
-do local original=Q[93226];if original then local q=copy(original);q.starts=copy(original.starts);Q[93226]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=45;q.minLevel=30;for _,p in ipairs(N[5396]) do addUnique(q.starts,p) end;end end
-do local original=Q[93227];if original then local q=copy(original);q.starts=copy(original.starts);Q[93227]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=45;q.minLevel=30;for _,p in ipairs(N[5396]) do addUnique(q.starts,p) end;end end
-do local original=Q[93269];if original then local q=copy(original);q.starts=copy(original.starts);Q[93269]=q;q.level=58;q.minLevel=56;q.preQuestSingle={93406};for _,p in ipairs(N[11118]) do addUnique(q.starts,p) end;end end
-do local original=Q[93317];if original then local q=copy(original);q.starts=copy(original.starts);Q[93317]=q;q.level=9;q.minLevel=4;for _,p in ipairs(N[257006]) do addUnique(q.starts,p) end;end end
-do local original=Q[93319];if original then local q=copy(original);q.starts=copy(original.starts);Q[93319]=q;q.level=7;q.minLevel=4;q.preQuestGroup={92514,93461};for _,p in ipairs(N[251906]) do addUnique(q.starts,p) end;end end
-do local original=Q[93320];if original then local q=copy(original);q.starts=copy(original.starts);Q[93320]=q;q.level=11;q.minLevel=6;q.preQuestGroup={92860,92871};for _,p in ipairs(N[252383]) do addUnique(q.starts,p) end;end end
-do local original=Q[93341];if original then local q=copy(original);q.starts=copy(original.starts);Q[93341]=q;q.level=43;q.minLevel=35;q.preQuestSingle={93394};for _,p in ipairs(N[254578]) do addUnique(q.starts,p) end;end end
-do local original=Q[93362];if original then local q=copy(original);q.starts=copy(original.starts);Q[93362]=q;q.level=43;q.minLevel=35;q.preQuestSingle={93341};for _,p in ipairs(N[254578]) do addUnique(q.starts,p) end;end end
-do local original=Q[93383];if original then local q=copy(original);q.starts=copy(original.starts);Q[93383]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=57;q.minLevel=54;q.preQuestSingle={96559};for _,p in ipairs(N[254644]) do addUnique(q.starts,p) end;end end
-do local original=Q[93394];if original then local q=copy(original);q.starts=copy(original.starts);Q[93394]=q;q.level=43;q.minLevel=35;q.preQuestSingle={93016};for _,p in ipairs(N[253471]) do addUnique(q.starts,p) end;end end
-do local original=Q[93406];if original then local q=copy(original);q.starts=copy(original.starts);Q[93406]=q;q.level=56;q.minLevel=56;q.preQuestSingle={93197};for _,p in ipairs(N[11118]) do addUnique(q.starts,p) end;end end
-do local original=Q[93407];if original then local q=copy(original);q.starts=copy(original.starts);Q[93407]=q;q.level=60;q.minLevel=57;for _,p in ipairs(N[40833]) do addUnique(q.starts,p) end;end end
-do local original=Q[93422];if original then local q=copy(original);q.starts=copy(original.starts);Q[93422]=q;q.level=60;q.minLevel=54;for _,p in ipairs(N[255151]) do addUnique(q.starts,p) end;end end
-do local original=Q[93429];if original then local q=copy(original);q.starts=copy(original.starts);Q[93429]=q;q.level=35;q.minLevel=30;for _,p in ipairs(N[254775]) do addUnique(q.starts,p) end;end end
-do local original=Q[93430];if original then local q=copy(original);q.starts=copy(original.starts);Q[93430]=q;q.level=35;q.minLevel=30;for _,p in ipairs(N[254770]) do addUnique(q.starts,p) end;end end
-do local original=Q[93444];if original then local q=copy(original);q.starts=copy(original.starts);Q[93444]=q;q.level=60;q.minLevel=56;for _,p in ipairs(N[41861]) do addUnique(q.starts,p) end;end end
-do local original=Q[93450];if original then local q=copy(original);q.starts=copy(original.starts);Q[93450]=q;q.level=42;q.minLevel=35;q.preQuestSingle={93394};for _,p in ipairs(N[254717]) do addUnique(q.starts,p) end;end end
-do local original=Q[93461];if original then local q=copy(original);q.starts=copy(original.starts);Q[93461]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=6;q.minLevel=4;for _,p in ipairs(N[251523]) do addUnique(q.starts,p) end;end end
-do local original=Q[93464];if original then local q=copy(original);q.starts=copy(original.starts);Q[93464]=q;q.level=38;q.minLevel=30;for _,p in ipairs(N[1776]) do addUnique(q.starts,p) end;end end
-do local original=Q[93465];if original then local q=copy(original);q.starts=copy(original.starts);Q[93465]=q;q.level=40;q.minLevel=30;q.preQuestSingle={93464};for _,p in ipairs(N[11863]) do addUnique(q.starts,p) end;end end
-do local original=Q[93510];if original then local q=copy(original);q.starts=copy(original.starts);Q[93510]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3,5,7,95};q.level=58;q.minLevel=54;q.preQuestSingle={96550};for _,p in ipairs(N[255038]) do addUnique(q.starts,p) end;end end
-do local original=Q[93546];if original then local q=copy(original);q.starts=copy(original.starts);Q[93546]=q;q.level=42;q.minLevel=35;q.preQuestSingle={93450};for _,p in ipairs(N[254717]) do addUnique(q.starts,p) end;end end
-do local original=Q[93547];if original then local q=copy(original);q.starts=copy(original.starts);Q[93547]=q;q.level=60;q.minLevel=57;q.preQuestSingle={93407};for _,p in ipairs(N[40833]) do addUnique(q.starts,p) end;end end
-do local original=Q[93551];if original then local q=copy(original);q.starts=copy(original.starts);Q[93551]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3,5,7,95};q.level=58;q.minLevel=54;q.preQuestSingle={93510};for _,p in ipairs(N[255305]) do addUnique(q.starts,p) end;end end
-do local original=Q[93552];if original then local q=copy(original);q.starts=copy(original.starts);Q[93552]=q;q.level=4;q.minLevel=2;q.preQuestSingle={92461};for _,p in ipairs(N[251363]) do addUnique(q.starts,p) end;end end
-do local original=Q[93567];if original then local q=copy(original);q.starts=copy(original.starts);Q[93567]=q;q.level=58;q.minLevel=56;q.preQuestGroup={92102,93551};for _,p in ipairs(N[265375]) do addUnique(q.starts,p) end;end end
-do local original=Q[93584];if original then local q=copy(original);q.starts=copy(original.starts);Q[93584]=q;q.level=60;q.minLevel=56;for _,p in ipairs(N[254915]) do addUnique(q.starts,p) end;end end
-do local original=Q[93585];if original then local q=copy(original);q.starts=copy(original.starts);Q[93585]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=34;q.minLevel=30;for _,p in ipairs(N[255597]) do addUnique(q.starts,p) end;end end
-do local original=Q[93594];if original then local q=copy(original);q.starts=copy(original.starts);Q[93594]=q;q.level=43;q.minLevel=35;q.preQuestSingle={93341};for _,p in ipairs(N[254578]) do addUnique(q.starts,p) end;end end
-do local original=Q[93601];if original then local q=copy(original);q.starts=copy(original.starts);Q[93601]=q;q.level=45;q.minLevel=35;q.preQuestSingle={93404};for _,p in ipairs(N[254674]) do addUnique(q.starts,p) end;end end
-do local original=Q[93604];if original then local q=copy(original);q.starts=copy(original.starts);Q[93604]=q;q.level=45;q.minLevel=35;q.preQuestSingle={93601};for _,p in ipairs(N[253527]) do addUnique(q.starts,p) end;end end
-do local original=Q[93606];if original then local q=copy(original);q.starts=copy(original.starts);Q[93606]=q;q.level=45;q.minLevel=35;q.preQuestSingle={93604};for _,p in ipairs(N[253527]) do addUnique(q.starts,p) end;end end
-do local original=Q[93615];if original then local q=copy(original);q.starts=copy(original.starts);Q[93615]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[255683]) do addUnique(q.starts,p) end;end end
-do local original=Q[93617];if original then local q=copy(original);q.starts=copy(original.starts);Q[93617]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[255693]) do addUnique(q.starts,p) end;end end
-do local original=Q[93663];if original then local q=copy(original);q.starts=copy(original.starts);Q[93663]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=35;q.minLevel=30;for _,p in ipairs(N[5591]) do addUnique(q.starts,p) end;end end
-do local original=Q[93678];if original then local q=copy(original);q.starts=copy(original.starts);Q[93678]=q;q.level=40;q.minLevel=30;q.preQuestSingle={93465};for _,p in ipairs(N[11863]) do addUnique(q.starts,p) end;end end
-do local original=Q[93679];if original then local q=copy(original);q.starts=copy(original.starts);Q[93679]=q;q.level=55;q.minLevel=45;q.preQuestSingle={93678};for _,p in ipairs(N[1776]) do addUnique(q.starts,p) end;end end
-do local original=Q[93684];if original then local q=copy(original);q.starts=copy(original.starts);Q[93684]=q;q.level=55;q.minLevel=45;q.preQuestSingle={93679};for _,p in ipairs(N[1776]) do addUnique(q.starts,p) end;end end
-do local original=Q[93685];if original then local q=copy(original);q.starts=copy(original.starts);Q[93685]=q;q.level=55;q.minLevel=45;q.preQuestSingle={93684};for _,p in ipairs(N[7363]) do addUnique(q.starts,p) end;end end
-do local original=Q[93735];if original then local q=copy(original);q.starts=copy(original.starts);Q[93735]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=9;q.minLevel=4;q.preQuestSingle={92700};for _,p in ipairs(N[251968]) do addUnique(q.starts,p) end;end end
-do local original=Q[93736];if original then local q=copy(original);q.starts=copy(original.starts);Q[93736]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=9;q.minLevel=4;q.preQuestSingle={92700};for _,p in ipairs(N[254344]) do addUnique(q.starts,p) end;end end
-do local original=Q[93737];if original then local q=copy(original);q.starts=copy(original.starts);Q[93737]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=9;q.minLevel=4;q.preQuestSingle={93735};for _,p in ipairs(N[256083]) do addUnique(q.starts,p) end;end end
-do local original=Q[93738];if original then local q=copy(original);q.starts=copy(original.starts);Q[93738]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=9;q.minLevel=4;q.preQuestSingle={93737};for _,p in ipairs(N[256083]) do addUnique(q.starts,p) end;end end
-do local original=Q[93739];if original then local q=copy(original);q.starts=copy(original.starts);Q[93739]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.level=13;q.minLevel=7;q.preQuestSingle={95350};for _,p in ipairs(N[4949]) do addUnique(q.starts,p) end;end end
-do local original=Q[93740];if original then local q=copy(original);q.starts=copy(original.starts);Q[93740]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=11;q.minLevel=6;q.preQuestSingle={93746};for _,p in ipairs(N[251968]) do addUnique(q.starts,p) end;end end
-do local original=Q[93746];if original then local q=copy(original);q.starts=copy(original.starts);Q[93746]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=9;q.minLevel=4;q.preQuestSingle={93738};for _,p in ipairs(N[251968]) do addUnique(q.starts,p) end;end end
-do local original=Q[93747];if original then local q=copy(original);q.starts=copy(original.starts);Q[93747]=q;q.level=56;q.minLevel=54;q.preQuestGroup={95568,95569};for _,p in ipairs(N[256222]) do addUnique(q.starts,p) end;end end
-do local original=Q[93759];if original then local q=copy(original);q.starts=copy(original.starts);Q[93759]=q;q.level=56;q.minLevel=54;q.preQuestGroup={95568,95569};for _,p in ipairs(N[256222]) do addUnique(q.starts,p) end;end end
-do local original=Q[93773];if original then local q=copy(original);q.starts=copy(original.starts);Q[93773]=q;q.level=58;q.minLevel=54;q.preQuestSingle={95006};for _,p in ipairs(N[11802]) do addUnique(q.starts,p) end;end end
-do local original=Q[93786];if original then local q=copy(original);q.starts=copy(original.starts);Q[93786]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=36;q.minLevel=35;for _,p in ipairs(N[256418]) do addUnique(q.starts,p) end;end end
-do local original=Q[93787];if original then local q=copy(original);q.starts=copy(original.starts);Q[93787]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=36;q.minLevel=36;for _,p in ipairs(N[256418]) do addUnique(q.starts,p) end;end end
-do local original=Q[93788];if original then local q=copy(original);q.starts=copy(original.starts);Q[93788]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=38;q.minLevel=36;for _,p in ipairs(N[256657]) do addUnique(q.starts,p) end;end end
-do local original=Q[93791];if original then local q=copy(original);q.starts=copy(original.starts);Q[93791]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=128;q.level=10;q.minLevel=10;for _,p in ipairs(N[252373]) do addUnique(q.starts,p) end;end end
-do local original=Q[93797];if original then local q=copy(original);q.starts=copy(original.starts);Q[93797]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.requiredClasses=128;q.level=10;q.minLevel=10;q.preQuestSingle={93791};for _,p in ipairs(N[256507]) do addUnique(q.starts,p) end;end end
-do local original=Q[93825];if original then local q=copy(original);q.starts=copy(original.starts);Q[93825]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[260661]) do addUnique(q.starts,p) end;end end
-do local original=Q[93826];if original then local q=copy(original);q.starts=copy(original.starts);Q[93826]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[256627]) do addUnique(q.starts,p) end;end end
-do local original=Q[93827];if original then local q=copy(original);q.starts=copy(original.starts);Q[93827]=q;q.level=58;q.minLevel=54;for _,p in ipairs(N[256660]) do addUnique(q.starts,p) end;end end
-do local original=Q[93828];if original then local q=copy(original);q.starts=copy(original.starts);Q[93828]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[256626]) do addUnique(q.starts,p) end;end end
-do local original=Q[93830];if original then local q=copy(original);q.starts=copy(original.starts);Q[93830]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[256626]) do addUnique(q.starts,p) end;end end
-do local original=Q[93831];if original then local q=copy(original);q.starts=copy(original.starts);Q[93831]=q;q.level=57;q.minLevel=54;q.preQuestSingle={92111};for _,p in ipairs(N[256646]) do addUnique(q.starts,p) end;end end
-do local original=Q[93832];if original then local q=copy(original);q.starts=copy(original.starts);Q[93832]=q;q.level=58;q.minLevel=54;for _,p in ipairs(N[256627]) do addUnique(q.starts,p) end;end end
-do local original=Q[93833];if original then local q=copy(original);q.starts=copy(original.starts);Q[93833]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[256650]) do addUnique(q.starts,p) end;end end
-do local original=Q[93834];if original then local q=copy(original);q.starts=copy(original.starts);Q[93834]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[256629]) do addUnique(q.starts,p) end;end end
-do local original=Q[93835];if original then local q=copy(original);q.starts=copy(original.starts);Q[93835]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=12;q.minLevel=7;q.preQuestSingle={93958};for _,p in ipairs(N[252383]) do addUnique(q.starts,p) end;end end
-do local original=Q[93836];if original then local q=copy(original);q.starts=copy(original.starts);Q[93836]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=12;q.minLevel=7;q.preQuestSingle={92646};for _,p in ipairs(N[251968]) do addUnique(q.starts,p) end;end end
-do local original=Q[93848];if original then local q=copy(original);q.starts=copy(original.starts);Q[93848]=q;q.level=60;q.minLevel=54;q.preQuestSingle={92833};for _,p in ipairs(N[40833]) do addUnique(q.starts,p) end;end end
-do local original=Q[93926];if original then local q=copy(original);q.starts=copy(original.starts);Q[93926]=q;q.level=8;q.minLevel=5;q.preQuestSingle={92528};for _,p in ipairs(N[251523]) do addUnique(q.starts,p) end;end end
-do local original=Q[93927];if original then local q=copy(original);q.starts=copy(original.starts);Q[93927]=q;q.level=8;q.minLevel=5;q.preQuestSingle={93926};for _,p in ipairs(N[252155]) do addUnique(q.starts,p) end;end end
-do local original=Q[93948];if original then local q=copy(original);q.starts=copy(original.starts);Q[93948]=q;q.level=9;q.minLevel=6;q.preQuestGroup={92550,93927};for _,p in ipairs(N[251523]) do addUnique(q.starts,p) end;end end
-do local original=Q[93949];if original then local q=copy(original);q.starts=copy(original.starts);Q[93949]=q;q.level=8;q.minLevel=6;q.preQuestSingle={93948};for _,p in ipairs(N[252383]) do addUnique(q.starts,p) end;end end
-do local original=Q[93951];if original then local q=copy(original);q.starts=copy(original.starts);Q[93951]=q;q.level=7;q.minLevel=4;q.preQuestGroup={92514,93461};for _,p in ipairs(N[251991]) do addUnique(q.starts,p) end;end end
-do local original=Q[93952];if original then local q=copy(original);q.starts=copy(original.starts);Q[93952]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[256978]) do addUnique(q.starts,p) end;end end
-do local original=Q[93958];if original then local q=copy(original);q.starts=copy(original.starts);Q[93958]=q;q.level=12;q.minLevel=7;q.preQuestSingle={92947};for _,p in ipairs(N[253576]) do addUnique(q.starts,p) end;end end
-do local original=Q[93963];if original then local q=copy(original);q.starts=copy(original.starts);Q[93963]=q;q.requiredRaces=nil;q.requiredRaceIDs={95};q.level=13;q.minLevel=7;q.preQuestSingle={94947};for _,p in ipairs(N[1748]) do addUnique(q.starts,p) end;end end
-do local original=Q[93976];if original then local q=copy(original);q.starts=copy(original.starts);Q[93976]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=36;q.minLevel=36;q.preQuestSingle={93788};for _,p in ipairs(N[256657]) do addUnique(q.starts,p) end;end end
-do local original=Q[94003];if original then local q=copy(original);q.starts=copy(original.starts);Q[94003]=q;q.requiredRaces=nil;q.requiredRaceIDs={95,96};q.requiredClasses=1;q.level=10;q.minLevel=10;for _,p in ipairs(N[252377]) do addUnique(q.starts,p) end;end end
-do local original=Q[94006];if original then local q=copy(original);q.starts=copy(original.starts);Q[94006]=q;q.requiredRaces=nil;q.requiredRaceIDs={95,96};q.requiredClasses=1024;q.level=10;q.minLevel=10;for _,p in ipairs(N[252359]) do addUnique(q.starts,p) end;end end
-do local original=Q[94007];if original then local q=copy(original);q.starts=copy(original.starts);Q[94007]=q;q.requiredRaces=nil;q.requiredRaceIDs={95,96};q.requiredClasses=4;q.level=10;q.minLevel=10;for _,p in ipairs(N[254084]) do addUnique(q.starts,p) end;end end
-do local original=Q[94013];if original then local q=copy(original);q.starts=copy(original.starts);Q[94013]=q;q.requiredRaces=nil;q.requiredRaceIDs={95,96};q.requiredClasses=4;q.level=10;q.minLevel=10;q.preQuestSingle={94979};for _,p in ipairs(N[252389]) do addUnique(q.starts,p) end;end end
-do local original=Q[94050];if original then local q=copy(original);q.starts=copy(original.starts);Q[94050]=q;q.requiredRaces=nil;q.requiredRaceIDs={95,96};q.requiredClasses=4;q.level=10;q.minLevel=10;q.preQuestSingle={94013};for _,p in ipairs(N[252389]) do addUnique(q.starts,p) end;end end
-do local original=Q[94369];if original then local q=copy(original);q.starts=copy(original.starts);Q[94369]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=12;q.minLevel=7;q.preQuestSingle={93835};for _,p in ipairs(N[252475]) do addUnique(q.starts,p) end;end end
-do local original=Q[94373];if original then local q=copy(original);q.starts=copy(original.starts);Q[94373]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=4;q.minLevel=4;q.preQuestGroup={96243,98581};for _,p in ipairs(N[257446]) do addUnique(q.starts,p) end;end end
-do local original=Q[94374];if original then local q=copy(original);q.starts=copy(original.starts);Q[94374]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=4;q.minLevel=4;q.preQuestSingle={94373};for _,p in ipairs(N[257446]) do addUnique(q.starts,p) end;end end
-do local original=Q[94375];if original then local q=copy(original);q.starts=copy(original.starts);Q[94375]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=4;q.minLevel=4;q.preQuestSingle={94374};for _,p in ipairs(N[5891]) do addUnique(q.starts,p) end;end end
-do local original=Q[94411];if original then local q=copy(original);q.starts=copy(original.starts);Q[94411]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=6;q.minLevel=4;q.preQuestSingle={92595};for _,p in ipairs(N[251902]) do addUnique(q.starts,p) end;end end
-do local original=Q[94413];if original then local q=copy(original);q.starts=copy(original.starts);Q[94413]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=6;q.minLevel=4;q.preQuestSingle={92596};for _,p in ipairs(N[251903]) do addUnique(q.starts,p) end;end end
-do local original=Q[94414];if original then local q=copy(original);q.starts=copy(original.starts);Q[94414]=q;q.level=2;q.minLevel=2;for _,p in ipairs(N[257554]) do addUnique(q.starts,p) end;end end
-do local original=Q[94427];if original then local q=copy(original);q.starts=copy(original.starts);Q[94427]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=12;q.minLevel=12;for _,p in ipairs(N[246378]) do addUnique(q.starts,p) end;end end
-do local original=Q[94434];if original then local q=copy(original);q.starts=copy(original.starts);Q[94434]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=12;q.minLevel=12;for _,p in ipairs(N[257648]) do addUnique(q.starts,p) end;end end
-do local original=Q[94435];if original then local q=copy(original);q.starts=copy(original.starts);Q[94435]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=12;q.minLevel=12;for _,p in ipairs(N[257648]) do addUnique(q.starts,p) end;end end
-do local original=Q[94436];if original then local q=copy(original);q.starts=copy(original.starts);Q[94436]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=12;q.minLevel=12;q.preQuestGroup={94435};for _,p in ipairs(N[246378]) do addUnique(q.starts,p) end;end end
-do local original=Q[94438];if original then local q=copy(original);q.starts=copy(original.starts);Q[94438]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=12;q.minLevel=12;q.preQuestGroup={94436};for _,p in ipairs(N[257655]) do addUnique(q.starts,p) end;end end
-do local original=Q[94440];if original then local q=copy(original);q.starts=copy(original.starts);Q[94440]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=12;q.minLevel=12;q.preQuestGroup={94438};for _,p in ipairs(N[257663]) do addUnique(q.starts,p) end;end end
-do local original=Q[94441];if original then local q=copy(original);q.starts=copy(original.starts);Q[94441]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=12;q.minLevel=12;q.preQuestGroup={94440};for _,p in ipairs(N[257655]) do addUnique(q.starts,p) end;end end
-do local original=Q[94465];if original then local q=copy(original);q.starts=copy(original.starts);Q[94465]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=11;q.minLevel=10;q.preQuestGroup={94449};for _,p in ipairs(N[257597]) do addUnique(q.starts,p) end;end end
-do local original=Q[94466];if original then local q=copy(original);q.starts=copy(original.starts);Q[94466]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=14;q.minLevel=10;q.preQuestSingle={94465};for _,p in ipairs(N[257808]) do addUnique(q.starts,p) end;end end
-do local original=Q[94467];if original then local q=copy(original);q.starts=copy(original.starts);Q[94467]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=14;q.minLevel=10;q.preQuestSingle={94466};for _,p in ipairs(N[257808]) do addUnique(q.starts,p) end;end end
-do local original=Q[94480];if original then local q=copy(original);q.starts=copy(original.starts);Q[94480]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=36;q.minLevel=36;for _,p in ipairs(N[256418]) do addUnique(q.starts,p) end;end end
-do local original=Q[94481];if original then local q=copy(original);q.starts=copy(original.starts);Q[94481]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=38;q.minLevel=36;q.preQuestSingle={94480};for _,p in ipairs(N[256655]) do addUnique(q.starts,p) end;end end
-do local original=Q[94483];if original then local q=copy(original);q.starts=copy(original.starts);Q[94483]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=39;q.minLevel=36;for _,p in ipairs(N[256418]) do addUnique(q.starts,p) end;end end
-do local original=Q[94484];if original then local q=copy(original);q.starts=copy(original.starts);Q[94484]=q;q.exclusiveTo={94493};q.level=11;q.minLevel=8;for _,p in ipairs(N[252359]) do addUnique(q.starts,p) end;end end
-do local original=Q[94485];if original then local q=copy(original);q.starts=copy(original.starts);Q[94485]=q;q.level=12;q.minLevel=8;q.preQuestSingle={94484};for _,p in ipairs(N[257944]) do addUnique(q.starts,p) end;end end
-do local original=Q[94486];if original then local q=copy(original);q.starts=copy(original.starts);Q[94486]=q;q.level=11;q.minLevel=8;q.preQuestSingle={94484};for _,p in ipairs(N[257944]) do addUnique(q.starts,p) end;end end
-do local original=Q[94487];if original then local q=copy(original);q.starts=copy(original.starts);Q[94487]=q;q.level=11;q.minLevel=8;q.preQuestSingle={94484};for _,p in ipairs(N[257944]) do addUnique(q.starts,p) end;end end
-do local original=Q[94488];if original then local q=copy(original);q.starts=copy(original.starts);Q[94488]=q;q.level=11;q.minLevel=8;q.preQuestGroup={94485,94486,94487};for _,p in ipairs(N[257944]) do addUnique(q.starts,p) end;end end
-do local original=Q[94489];if original then local q=copy(original);q.starts=copy(original.starts);Q[94489]=q;q.level=12;q.minLevel=8;q.preQuestGroup={94485,94486,94487};for _,p in ipairs(N[257944]) do addUnique(q.starts,p) end;end end
-do local original=Q[94491];if original then local q=copy(original);q.starts=copy(original.starts);Q[94491]=q;q.level=12;q.minLevel=8;q.preQuestSingle={94490};for _,p in ipairs(N[257944]) do addUnique(q.starts,p) end;end end
-do local original=Q[94493];if original then local q=copy(original);q.starts=copy(original.starts);Q[94493]=q;q.exclusiveTo={94484};q.level=11;q.minLevel=8;for _,p in ipairs(N[257944]) do addUnique(q.starts,p) end;end end
-do local original=Q[94495];if original then local q=copy(original);q.starts=copy(original.starts);Q[94495]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=22;q.minLevel=20;for _,p in ipairs(N[258043]) do addUnique(q.starts,p) end;end end
-do local original=Q[94497];if original then local q=copy(original);q.starts=copy(original.starts);Q[94497]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=22;q.minLevel=20;q.preQuestGroup={94495};for _,p in ipairs(N[258203]) do addUnique(q.starts,p) end;end end
-do local original=Q[94499];if original then local q=copy(original);q.starts=copy(original.starts);Q[94499]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=22;q.minLevel=20;q.preQuestGroup={94497};for _,p in ipairs(N[258203]) do addUnique(q.starts,p) end;end end
-do local original=Q[94500];if original then local q=copy(original);q.starts=copy(original.starts);Q[94500]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=23;q.minLevel=20;q.preQuestGroup={94499};for _,p in ipairs(N[258203]) do addUnique(q.starts,p) end;end end
-do local original=Q[94501];if original then local q=copy(original);q.starts=copy(original.starts);Q[94501]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=23;q.minLevel=20;q.preQuestGroup={94500};for _,p in ipairs(N[258203]) do addUnique(q.starts,p) end;end end
-do local original=Q[94502];if original then local q=copy(original);q.starts=copy(original.starts);Q[94502]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=23;q.minLevel=20;q.preQuestGroup={94501};for _,p in ipairs(N[258043]) do addUnique(q.starts,p) end;end end
-do local original=Q[94504];if original then local q=copy(original);q.starts=copy(original.starts);Q[94504]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[256627]) do addUnique(q.starts,p) end;end end
-do local original=Q[94505];if original then local q=copy(original);q.starts=copy(original.starts);Q[94505]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=23;q.minLevel=20;for _,p in ipairs(N[5895]) do addUnique(q.starts,p) end;end end
-do local original=Q[94532];if original then local q=copy(original);q.starts=copy(original.starts);Q[94532]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=38;q.minLevel=36;q.preQuestSingle={96109};for _,p in ipairs(N[258031]) do addUnique(q.starts,p) end;end end
-do local original=Q[94533];if original then local q=copy(original);q.starts=copy(original.starts);Q[94533]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=36;q.preQuestSingle={96109};for _,p in ipairs(N[258031]) do addUnique(q.starts,p) end;end end
-do local original=Q[94535];if original then local q=copy(original);q.starts=copy(original.starts);Q[94535]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=38;q.minLevel=36;q.preQuestGroup={96105,96109};for _,p in ipairs(N[256657]) do addUnique(q.starts,p) end;end end
-do local original=Q[94556];if original then local q=copy(original);q.starts=copy(original.starts);Q[94556]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=42;q.minLevel=36;for _,p in ipairs(N[258048]) do addUnique(q.starts,p) end;end end
-do local original=Q[94568];if original then local q=copy(original);q.starts=copy(original.starts);Q[94568]=q;q.level=11;q.minLevel=6;q.preQuestSingle={92644};for _,p in ipairs(N[252476]) do addUnique(q.starts,p) end;end end
-do local original=Q[94613];if original then local q=copy(original);q.starts=copy(original.starts);Q[94613]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[257558]) do addUnique(q.starts,p) end;end end
-do local original=Q[94614];if original then local q=copy(original);q.starts=copy(original.starts);Q[94614]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[258317]) do addUnique(q.starts,p) end;end end
-do local original=Q[94615];if original then local q=copy(original);q.starts=copy(original.starts);Q[94615]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;q.preQuestSingle={94613};for _,p in ipairs(N[258317]) do addUnique(q.starts,p) end;end end
-do local original=Q[94617];if original then local q=copy(original);q.starts=copy(original.starts);Q[94617]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;q.preQuestSingle={94615};for _,p in ipairs(N[258317]) do addUnique(q.starts,p) end;end end
-do local original=Q[94618];if original then local q=copy(original);q.starts=copy(original.starts);Q[94618]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[258317]) do addUnique(q.starts,p) end;end end
-do local original=Q[94638];if original then local q=copy(original);q.starts=copy(original.starts);Q[94638]=q;q.requiredRaces=nil;q.requiredRaceIDs={95,96};q.requiredClasses=1024;q.level=10;q.minLevel=10;q.preQuestSingle={92840};for _,p in ipairs(N[255853]) do addUnique(q.starts,p) end;end end
-do local original=Q[94668];if original then local q=copy(original);q.starts=copy(original.starts);Q[94668]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=36;q.preQuestGroup={95424,95425};for _,p in ipairs(N[255829]) do addUnique(q.starts,p) end;end end
-do local original=Q[94669];if original then local q=copy(original);q.starts=copy(original.starts);Q[94669]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=36;q.preQuestSingle={94668};for _,p in ipairs(N[257062]) do addUnique(q.starts,p) end;end end
-do local original=Q[94670];if original then local q=copy(original);q.starts=copy(original.starts);Q[94670]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=36;q.preQuestSingle={94669};for _,p in ipairs(N[257062]) do addUnique(q.starts,p) end;end end
-do local original=Q[94672];if original then local q=copy(original);q.starts=copy(original.starts);Q[94672]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=36;for _,p in ipairs(N[256710]) do addUnique(q.starts,p) end;end end
-do local original=Q[94678];if original then local q=copy(original);q.starts=copy(original.starts);Q[94678]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[259353]) do addUnique(q.starts,p) end;end end
-do local original=Q[94679];if original then local q=copy(original);q.starts=copy(original.starts);Q[94679]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=36;for _,p in ipairs(N[259353]) do addUnique(q.starts,p) end;end end
-do local original=Q[94680];if original then local q=copy(original);q.starts=copy(original.starts);Q[94680]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=36;for _,p in ipairs(N[256710]) do addUnique(q.starts,p) end;end end
-do local original=Q[94727];if original then local q=copy(original);q.starts=copy(original.starts);Q[94727]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=36;q.preQuestSingle={94680};for _,p in ipairs(N[256710]) do addUnique(q.starts,p) end;end end
-do local original=Q[94733];if original then local q=copy(original);q.starts=copy(original.starts);Q[94733]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=36;q.preQuestSingle={94964};for _,p in ipairs(N[257062]) do addUnique(q.starts,p) end;end end
-do local original=Q[94734];if original then local q=copy(original);q.starts=copy(original.starts);Q[94734]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=36;q.preQuestSingle={94733};for _,p in ipairs(N[257058]) do addUnique(q.starts,p) end;end end
-do local original=Q[94737];if original then local q=copy(original);q.starts=copy(original.starts);Q[94737]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=36;q.preQuestSingle={94734};for _,p in ipairs(N[257058]) do addUnique(q.starts,p) end;end end
-do local original=Q[94739];if original then local q=copy(original);q.starts=copy(original.starts);Q[94739]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=42;q.minLevel=36;q.preQuestSingle={94670};for _,p in ipairs(N[257062]) do addUnique(q.starts,p) end;end end
-do local original=Q[94744];if original then local q=copy(original);q.starts=copy(original.starts);Q[94744]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=43;q.minLevel=38;q.preQuestSingle={95428};for _,p in ipairs(N[256418]) do addUnique(q.starts,p) end;end end
-do local original=Q[94745];if original then local q=copy(original);q.starts=copy(original.starts);Q[94745]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=44;q.minLevel=38;q.preQuestSingle={94744};for _,p in ipairs(N[258570]) do addUnique(q.starts,p) end;end end
-do local original=Q[94748];if original then local q=copy(original);q.starts=copy(original.starts);Q[94748]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=44;q.minLevel=38;q.preQuestSingle={94744};for _,p in ipairs(N[258570]) do addUnique(q.starts,p) end;end end
-do local original=Q[94768];if original then local q=copy(original);q.starts=copy(original.starts);Q[94768]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=46;q.minLevel=38;q.preQuestGroup={94745,94748};for _,p in ipairs(N[258570]) do addUnique(q.starts,p) end;end end
-do local original=Q[94773];if original then local q=copy(original);q.starts=copy(original.starts);Q[94773]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=16;q.exclusiveTo={94775,94777,94778};q.level=10;q.minLevel=10;for _,p in ipairs(N[376]) do addUnique(q.starts,p) end;end end
-do local original=Q[94774];if original then local q=copy(original);q.starts=copy(original.starts);Q[94774]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=16;q.level=10;q.minLevel=10;for _,p in ipairs(N[377]) do addUnique(q.starts,p) end;end end
-do local original=Q[94775];if original then local q=copy(original);q.starts=copy(original.starts);Q[94775]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=16;q.exclusiveTo={94773,94777,94778};q.level=10;q.minLevel=10;for _,p in ipairs(N[3600]) do addUnique(q.starts,p) end;end end
-do local original=Q[94777];if original then local q=copy(original);q.starts=copy(original.starts);Q[94777]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=16;q.exclusiveTo={94773,94775,94778};q.level=10;q.minLevel=10;for _,p in ipairs(N[11397]) do addUnique(q.starts,p) end;end end
-do local original=Q[94778];if original then local q=copy(original);q.starts=copy(original.starts);Q[94778]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=16;q.exclusiveTo={94773,94775,94777};q.level=10;q.minLevel=10;for _,p in ipairs(N[11406]) do addUnique(q.starts,p) end;end end
-do local original=Q[94782];if original then local q=copy(original);q.starts=copy(original.starts);Q[94782]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=57;q.minLevel=54;q.preQuestSingle={95316};for _,p in ipairs(N[257753]) do addUnique(q.starts,p) end;end end
-do local original=Q[94792];if original then local q=copy(original);q.starts=copy(original.starts);Q[94792]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=4;q.level=10;q.minLevel=10;for _,p in ipairs(N[251507]) do addUnique(q.starts,p) end;end end
-do local original=Q[94793];if original then local q=copy(original);q.starts=copy(original.starts);Q[94793]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=4;q.level=10;q.minLevel=10;q.preQuestSingle={94864};for _,p in ipairs(N[251507]) do addUnique(q.starts,p) end;end end
-do local original=Q[94817];if original then local q=copy(original);q.starts=copy(original.starts);Q[94817]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.requiredClasses=16;q.exclusiveTo={94821,94822,94823,94825,94826};q.level=10;q.minLevel=10;for _,p in ipairs(N[258785]) do addUnique(q.starts,p) end;end end
-do local original=Q[94818];if original then local q=copy(original);q.starts=copy(original.starts);Q[94818]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.requiredClasses=16;q.exclusiveTo={94819,94820};q.level=20;q.minLevel=20;for _,p in ipairs(N[258785]) do addUnique(q.starts,p) end;end end
-do local original=Q[94819];if original then local q=copy(original);q.starts=copy(original.starts);Q[94819]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.requiredClasses=16;q.exclusiveTo={94818,94820};q.level=20;q.minLevel=20;for _,p in ipairs(N[376]) do addUnique(q.starts,p) end;end end
-do local original=Q[94821];if original then local q=copy(original);q.starts=copy(original.starts);Q[94821]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.requiredClasses=16;q.exclusiveTo={94817,94822,94823,94825,94826};q.level=10;q.minLevel=10;for _,p in ipairs(N[376]) do addUnique(q.starts,p) end;end end
-do local original=Q[94822];if original then local q=copy(original);q.starts=copy(original.starts);Q[94822]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.requiredClasses=16;q.exclusiveTo={94817,94821,94823,94825,94826};q.level=10;q.minLevel=10;for _,p in ipairs(N[377]) do addUnique(q.starts,p) end;end end
-do local original=Q[94823];if original then local q=copy(original);q.starts=copy(original.starts);Q[94823]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.requiredClasses=16;q.exclusiveTo={94817,94821,94822,94825,94826};q.level=10;q.minLevel=10;for _,p in ipairs(N[3600]) do addUnique(q.starts,p) end;end end
-do local original=Q[94824];if original then local q=copy(original);q.starts=copy(original.starts);Q[94824]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.requiredClasses=16;q.level=10;q.minLevel=10;for _,p in ipairs(N[1226]) do addUnique(q.starts,p) end;end end
-do local original=Q[94829];if original then local q=copy(original);q.starts=copy(original.starts);Q[94829]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=36;for _,p in ipairs(N[258697]) do addUnique(q.starts,p) end;end end
-do local original=Q[94832];if original then local q=copy(original);q.starts=copy(original.starts);Q[94832]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=58;q.minLevel=54;for _,p in ipairs(N[244517]) do addUnique(q.starts,p) end;end end
-do local original=Q[94842];if original then local q=copy(original);q.starts=copy(original.starts);Q[94842]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[256438]) do addUnique(q.starts,p) end;end end
-do local original=Q[94843];if original then local q=copy(original);q.starts=copy(original.starts);Q[94843]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[256438]) do addUnique(q.starts,p) end;end end
-do local original=Q[94857];if original then local q=copy(original);q.starts=copy(original.starts);Q[94857]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=39;q.minLevel=36;for _,p in ipairs(N[258935]) do addUnique(q.starts,p) end;end end
-do local original=Q[94858];if original then local q=copy(original);q.starts=copy(original.starts);Q[94858]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=36;q.preQuestSingle={94829};for _,p in ipairs(N[258697]) do addUnique(q.starts,p) end;end end
-do local original=Q[94861];if original then local q=copy(original);q.starts=copy(original.starts);Q[94861]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=39;q.minLevel=36;for _,p in ipairs(N[258963]) do addUnique(q.starts,p) end;end end
-do local original=Q[94863];if original then local q=copy(original);q.starts=copy(original.starts);Q[94863]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=4;q.level=10;q.minLevel=10;q.preQuestSingle={94792};for _,p in ipairs(N[251507]) do addUnique(q.starts,p) end;end end
-do local original=Q[94864];if original then local q=copy(original);q.starts=copy(original.starts);Q[94864]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.requiredClasses=4;q.level=10;q.minLevel=10;q.preQuestSingle={94863};for _,p in ipairs(N[251507]) do addUnique(q.starts,p) end;end end
-do local original=Q[94872];if original then local q=copy(original);q.starts=copy(original.starts);Q[94872]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=45;q.minLevel=30;for _,p in ipairs(N[5412]) do addUnique(q.starts,p) end;end end
-do local original=Q[94873];if original then local q=copy(original);q.starts=copy(original.starts);Q[94873]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=45;q.minLevel=30;for _,p in ipairs(N[5412]) do addUnique(q.starts,p) end;end end
-do local original=Q[94877];if original then local q=copy(original);q.starts=copy(original.starts);Q[94877]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=36;for _,p in ipairs(N[257558]) do addUnique(q.starts,p) end;end end
-do local original=Q[94879];if original then local q=copy(original);q.starts=copy(original.starts);Q[94879]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=36;for _,p in ipairs(N[257591]) do addUnique(q.starts,p) end;end end
-do local original=Q[94881];if original then local q=copy(original);q.starts=copy(original.starts);Q[94881]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[257591]) do addUnique(q.starts,p) end;end end
-do local original=Q[94884];if original then local q=copy(original);q.starts=copy(original.starts);Q[94884]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=41;q.minLevel=36;for _,p in ipairs(N[256831]) do addUnique(q.starts,p) end;end end
-do local original=Q[94886];if original then local q=copy(original);q.starts=copy(original.starts);Q[94886]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=44;q.minLevel=38;for _,p in ipairs(N[257558]) do addUnique(q.starts,p) end;end end
-do local original=Q[94887];if original then local q=copy(original);q.starts=copy(original.starts);Q[94887]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=47;q.minLevel=36;q.preQuestSingle={94885};for _,p in ipairs(N[257558]) do addUnique(q.starts,p) end;end end
-do local original=Q[94888];if original then local q=copy(original);q.starts=copy(original.starts);Q[94888]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=44;q.minLevel=38;for _,p in ipairs(N[258023]) do addUnique(q.starts,p) end;end end
-do local original=Q[94889];if original then local q=copy(original);q.starts=copy(original.starts);Q[94889]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=44;q.minLevel=38;for _,p in ipairs(N[258023]) do addUnique(q.starts,p) end;end end
-do local original=Q[94890];if original then local q=copy(original);q.starts=copy(original.starts);Q[94890]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=46;q.minLevel=38;for _,p in ipairs(N[258023]) do addUnique(q.starts,p) end;end end
-do local original=Q[94891];if original then local q=copy(original);q.starts=copy(original.starts);Q[94891]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=46;q.minLevel=38;q.preQuestSingle={94890};for _,p in ipairs(N[258023]) do addUnique(q.starts,p) end;end end
-do local original=Q[94892];if original then local q=copy(original);q.starts=copy(original.starts);Q[94892]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=47;q.minLevel=36;q.preQuestSingle={94887};for _,p in ipairs(N[257250]) do addUnique(q.starts,p) end;end end
-do local original=Q[94893];if original then local q=copy(original);q.starts=copy(original.starts);Q[94893]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=47;q.minLevel=36;q.preQuestSingle={94892};for _,p in ipairs(N[257558]) do addUnique(q.starts,p) end;end end
-do local original=Q[94894];if original then local q=copy(original);q.starts=copy(original.starts);Q[94894]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=45;q.minLevel=38;for _,p in ipairs(N[257558]) do addUnique(q.starts,p) end;end end
-do local original=Q[94896];if original then local q=copy(original);q.starts=copy(original.starts);Q[94896]=q;q.level=11;q.minLevel=8;for _,p in ipairs(N[259012]) do addUnique(q.starts,p) end;end end
-do local original=Q[94897];if original then local q=copy(original);q.starts=copy(original.starts);Q[94897]=q;q.level=11;q.minLevel=8;for _,p in ipairs(N[259012]) do addUnique(q.starts,p) end;end end
-do local original=Q[94907];if original then local q=copy(original);q.starts=copy(original.starts);Q[94907]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=44;q.minLevel=36;for _,p in ipairs(N[257591]) do addUnique(q.starts,p) end;end end
-do local original=Q[94911];if original then local q=copy(original);q.starts=copy(original.starts);Q[94911]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.requiredClasses=1024;q.level=10;q.minLevel=10;for _,p in ipairs(N[259118]) do addUnique(q.starts,p) end;end end
-do local original=Q[94912];if original then local q=copy(original);q.starts=copy(original.starts);Q[94912]=q;q.requiredRaces=nil;q.requiredRaceIDs={95};q.requiredClasses=1024;q.level=10;q.minLevel=10;for _,p in ipairs(N[270459]) do addUnique(q.starts,p) end;end end
-do local original=Q[94913];if original then local q=copy(original);q.starts=copy(original.starts);Q[94913]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.requiredClasses=1024;q.level=10;q.minLevel=10;for _,p in ipairs(N[3033]) do addUnique(q.starts,p) end;end end
-do local original=Q[94914];if original then local q=copy(original);q.starts=copy(original.starts);Q[94914]=q;q.requiredRaces=nil;q.requiredRaceIDs={95};q.requiredClasses=1024;q.level=10;q.minLevel=10;for _,p in ipairs(N[5504]) do addUnique(q.starts,p) end;end end
-do local original=Q[94923];if original then local q=copy(original);q.starts=copy(original.starts);Q[94923]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[259049]) do addUnique(q.starts,p) end;end end
-do local original=Q[94924];if original then local q=copy(original);q.starts=copy(original.starts);Q[94924]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=39;q.minLevel=36;for _,p in ipairs(N[259352]) do addUnique(q.starts,p) end;end end
-do local original=Q[94925];if original then local q=copy(original);q.starts=copy(original.starts);Q[94925]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=39;q.minLevel=36;for _,p in ipairs(N[259352]) do addUnique(q.starts,p) end;end end
-do local original=Q[94927];if original then local q=copy(original);q.starts=copy(original.starts);Q[94927]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=44;q.minLevel=38;for _,p in ipairs(N[259057]) do addUnique(q.starts,p) end;end end
-do local original=Q[94928];if original then local q=copy(original);q.starts=copy(original.starts);Q[94928]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=39;q.minLevel=36;q.preQuestSingle={94925};for _,p in ipairs(N[259352]) do addUnique(q.starts,p) end;end end
-do local original=Q[94929];if original then local q=copy(original);q.starts=copy(original.starts);Q[94929]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[5476]) do addUnique(q.starts,p) end;end end
-do local original=Q[94931];if original then local q=copy(original);q.starts=copy(original.starts);Q[94931]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[256438]) do addUnique(q.starts,p) end;end end
-do local original=Q[94946];if original then local q=copy(original);q.starts=copy(original.starts);Q[94946]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=13;q.minLevel=7;q.preQuestSingle={93089};for _,p in ipairs(N[252475]) do addUnique(q.starts,p) end;end end
-do local original=Q[94947];if original then local q=copy(original);q.starts=copy(original.starts);Q[94947]=q;q.requiredRaces=nil;q.requiredRaceIDs={95};q.level=13;q.minLevel=7;for _,p in ipairs(N[259084]) do addUnique(q.starts,p) end;end end
-do local original=Q[94961];if original then local q=copy(original);q.starts=copy(original.starts);Q[94961]=q;q.level=40;q.minLevel=36;for _,p in ipairs(N[259158]) do addUnique(q.starts,p) end;end end
-do local original=Q[94962];if original then local q=copy(original);q.starts=copy(original.starts);Q[94962]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=42;q.minLevel=36;q.preQuestSingle={94739};for _,p in ipairs(N[257062]) do addUnique(q.starts,p) end;end end
-do local original=Q[94963];if original then local q=copy(original);q.starts=copy(original.starts);Q[94963]=q;q.level=40;q.minLevel=36;q.preQuestSingle={94961};for _,p in ipairs(N[259158]) do addUnique(q.starts,p) end;end end
-do local original=Q[94964];if original then local q=copy(original);q.starts=copy(original.starts);Q[94964]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=43;q.minLevel=36;q.preQuestSingle={94962};for _,p in ipairs(N[257062]) do addUnique(q.starts,p) end;end end
-do local original=Q[94965];if original then local q=copy(original);q.starts=copy(original.starts);Q[94965]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=44;q.minLevel=36;q.preQuestSingle={94737};for _,p in ipairs(N[257062]) do addUnique(q.starts,p) end;end end
-do local original=Q[94971];if original then local q=copy(original);q.starts=copy(original.starts);Q[94971]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=40;q.minLevel=40;q.preQuestSingle={97022};for _,p in ipairs(N[246378]) do addUnique(q.starts,p) end;end end
-do local original=Q[94978];if original then local q=copy(original);q.starts=copy(original.starts);Q[94978]=q;q.requiredRaces=nil;q.requiredRaceIDs={95,96};q.requiredClasses=4;q.level=10;q.minLevel=10;for _,p in ipairs(N[252389]) do addUnique(q.starts,p) end;end end
-do local original=Q[94979];if original then local q=copy(original);q.starts=copy(original.starts);Q[94979]=q;q.requiredRaces=nil;q.requiredRaceIDs={95,96};q.requiredClasses=4;q.level=10;q.minLevel=10;q.preQuestSingle={94978};for _,p in ipairs(N[252389]) do addUnique(q.starts,p) end;end end
-do local original=Q[94992];if original then local q=copy(original);q.starts=copy(original.starts);Q[94992]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[259254]) do addUnique(q.starts,p) end;end end
-do local original=Q[94999];if original then local q=copy(original);q.starts=copy(original.starts);Q[94999]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=36;q.minLevel=36;for _,p in ipairs(N[259050]) do addUnique(q.starts,p) end;end end
-do local original=Q[95006];if original then local q=copy(original);q.starts=copy(original.starts);Q[95006]=q;q.level=58;q.minLevel=54;q.preQuestSingle={96209};for _,p in ipairs(N[216289]) do addUnique(q.starts,p) end;end end
-do local original=Q[95026];if original then local q=copy(original);q.starts=copy(original.starts);Q[95026]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=58;q.minLevel=54;for _,p in ipairs(N[244511]) do addUnique(q.starts,p) end;end end
-do local original=Q[95027];if original then local q=copy(original);q.starts=copy(original.starts);Q[95027]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=57;q.minLevel=54;for _,p in ipairs(N[249968]) do addUnique(q.starts,p) end;end end
-do local original=Q[95033];if original then local q=copy(original);q.starts=copy(original.starts);Q[95033]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=40;for _,p in ipairs(N[263190]) do addUnique(q.starts,p) end;end end
-do local original=Q[95034];if original then local q=copy(original);q.starts=copy(original.starts);Q[95034]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=24;q.minLevel=18;for _,p in ipairs(N[259620]) do addUnique(q.starts,p) end;end end
-do local original=Q[95036];if original then local q=copy(original);q.starts=copy(original.starts);Q[95036]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=25;q.minLevel=20;q.preQuestSingle={95034};for _,p in ipairs(N[259620]) do addUnique(q.starts,p) end;end end
-do local original=Q[95041];if original then local q=copy(original);q.starts=copy(original.starts);Q[95041]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=7;for _,p in ipairs(N[11028]) do addUnique(q.starts,p) end;end end
-do local original=Q[95059];if original then local q=copy(original);q.starts=copy(original.starts);Q[95059]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=36;q.minLevel=36;for _,p in ipairs(N[255897]) do addUnique(q.starts,p) end;end end
-do local original=Q[95062];if original then local q=copy(original);q.starts=copy(original.starts);Q[95062]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=36;q.minLevel=36;for _,p in ipairs(N[255897]) do addUnique(q.starts,p) end;end end
-do local original=Q[95063];if original then local q=copy(original);q.starts=copy(original.starts);Q[95063]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=45;q.minLevel=36;q.preQuestSingle={94965};for _,p in ipairs(N[257062]) do addUnique(q.starts,p) end;end end
-do local original=Q[95064];if original then local q=copy(original);q.starts=copy(original.starts);Q[95064]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=39;q.minLevel=36;for _,p in ipairs(N[259352]) do addUnique(q.starts,p) end;end end
-do local original=Q[95065];if original then local q=copy(original);q.starts=copy(original.starts);Q[95065]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=12;q.minLevel=7;for _,p in ipairs(N[267118]) do addUnique(q.starts,p) end;end end
-do local original=Q[95066];if original then local q=copy(original);q.starts=copy(original.starts);Q[95066]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=39;q.minLevel=36;for _,p in ipairs(N[259352]) do addUnique(q.starts,p) end;end end
-do local original=Q[95107];if original then local q=copy(original);q.starts=copy(original.starts);Q[95107]=q;q.level=58;q.minLevel=54;for _,p in ipairs(N[256627]) do addUnique(q.starts,p) end;end end
-do local original=Q[95108];if original then local q=copy(original);q.starts=copy(original.starts);Q[95108]=q;q.level=58;q.minLevel=54;for _,p in ipairs(N[256650]) do addUnique(q.starts,p) end;end end
-do local original=Q[95111];if original then local q=copy(original);q.starts=copy(original.starts);Q[95111]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=25;q.minLevel=20;q.preQuestSingle={95036};for _,p in ipairs(N[248840]) do addUnique(q.starts,p) end;end end
-do local original=Q[95118];if original then local q=copy(original);q.starts=copy(original.starts);Q[95118]=q;q.level=41;q.minLevel=36;for _,p in ipairs(N[259961]) do addUnique(q.starts,p) end;end end
-do local original=Q[95119];if original then local q=copy(original);q.starts=copy(original.starts);Q[95119]=q;q.level=43;q.minLevel=38;for _,p in ipairs(N[259961]) do addUnique(q.starts,p) end;end end
-do local original=Q[95121];if original then local q=copy(original);q.starts=copy(original.starts);Q[95121]=q;q.level=40;q.minLevel=36;for _,p in ipairs(N[259962]) do addUnique(q.starts,p) end;end end
-do local original=Q[95122];if original then local q=copy(original);q.starts=copy(original.starts);Q[95122]=q;q.level=44;q.minLevel=38;q.preQuestSingle={95119};for _,p in ipairs(N[259961]) do addUnique(q.starts,p) end;end end
-do local original=Q[95123];if original then local q=copy(original);q.starts=copy(original.starts);Q[95123]=q;q.level=44;q.minLevel=38;q.preQuestSingle={95119};for _,p in ipairs(N[259961]) do addUnique(q.starts,p) end;end end
-do local original=Q[95124];if original then local q=copy(original);q.starts=copy(original.starts);Q[95124]=q;q.level=45;q.minLevel=38;q.preQuestGroup={95122,95123};for _,p in ipairs(N[259961]) do addUnique(q.starts,p) end;end end
-do local original=Q[95125];if original then local q=copy(original);q.starts=copy(original.starts);Q[95125]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=25;q.minLevel=20;q.preQuestSingle={95111};for _,p in ipairs(N[3539]) do addUnique(q.starts,p) end;end end
-do local original=Q[95126];if original then local q=copy(original);q.starts=copy(original.starts);Q[95126]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=25;q.minLevel=20;q.preQuestSingle={95125};for _,p in ipairs(N[3539]) do addUnique(q.starts,p) end;end end
-do local original=Q[95140];if original then local q=copy(original);q.starts=copy(original.starts);Q[95140]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=26;q.minLevel=20;q.preQuestSingle={95126};for _,p in ipairs(N[259620]) do addUnique(q.starts,p) end;end end
-do local original=Q[95141];if original then local q=copy(original);q.starts=copy(original.starts);Q[95141]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=38;q.minLevel=36;for _,p in ipairs(N[2464]) do addUnique(q.starts,p) end;end end
-do local original=Q[95143];if original then local q=copy(original);q.starts=copy(original.starts);Q[95143]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=38;q.minLevel=36;for _,p in ipairs(N[2706]) do addUnique(q.starts,p) end;end end
-do local original=Q[95144];if original then local q=copy(original);q.starts=copy(original.starts);Q[95144]=q;q.level=38;q.minLevel=36;for _,p in ipairs(N[7733]) do addUnique(q.starts,p) end;end end
-do local original=Q[95147];if original then local q=copy(original);q.starts=copy(original.starts);Q[95147]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=37;q.minLevel=36;for _,p in ipairs(N[260026]) do addUnique(q.starts,p) end;end end
-do local original=Q[95148];if original then local q=copy(original);q.starts=copy(original.starts);Q[95148]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=37;q.minLevel=36;q.preQuestSingle={95147};for _,p in ipairs(N[259353]) do addUnique(q.starts,p) end;end end
-do local original=Q[95156];if original then local q=copy(original);q.starts=copy(original.starts);Q[95156]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=37;q.minLevel=36;for _,p in ipairs(N[260080]) do addUnique(q.starts,p) end;end end
-do local original=Q[95162];if original then local q=copy(original);q.starts=copy(original.starts);Q[95162]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=38;for _,p in ipairs(N[256728]) do addUnique(q.starts,p) end;end end
-do local original=Q[95163];if original then local q=copy(original);q.starts=copy(original.starts);Q[95163]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=38;for _,p in ipairs(N[256728]) do addUnique(q.starts,p) end;end end
-do local original=Q[95165];if original then local q=copy(original);q.starts=copy(original.starts);Q[95165]=q;q.level=44;q.minLevel=38;q.preQuestGroup={95122,95123};for _,p in ipairs(N[259961]) do addUnique(q.starts,p) end;end end
-do local original=Q[95183];if original then local q=copy(original);q.starts=copy(original.starts);Q[95183]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=38;q.preQuestGroup={95424,95425};for _,p in ipairs(N[263440]) do addUnique(q.starts,p) end;end end
-do local original=Q[95184];if original then local q=copy(original);q.starts=copy(original.starts);Q[95184]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[260080]) do addUnique(q.starts,p) end;end end
-do local original=Q[95212];if original then local q=copy(original);q.starts=copy(original.starts);Q[95212]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=7;for _,p in ipairs(N[1265]) do addUnique(q.starts,p) end;end end
-do local original=Q[95214];if original then local q=copy(original);q.starts=copy(original.starts);Q[95214]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=7;for _,p in ipairs(N[1256]) do addUnique(q.starts,p) end;end end
-do local original=Q[95217];if original then local q=copy(original);q.starts=copy(original.starts);Q[95217]=q;q.requiredRaces=nil;q.requiredRaceIDs={3,7,95};q.requiredClasses=67;q.level=10;q.minLevel=7;for _,p in ipairs(N[1698]) do addUnique(q.starts,p) end;end end
-do local original=Q[95218];if original then local q=copy(original);q.starts=copy(original.starts);Q[95218]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=56;q.minLevel=54;for _,p in ipairs(N[264521]) do addUnique(q.starts,p) end;end end
-do local original=Q[95219];if original then local q=copy(original);q.starts=copy(original.starts);Q[95219]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=41;q.minLevel=40;for _,p in ipairs(N[255897]) do addUnique(q.starts,p) end;end end
-do local original=Q[95248];if original then local q=copy(original);q.starts=copy(original.starts);Q[95248]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=59;q.minLevel=54;for _,p in ipairs(N[244511]) do addUnique(q.starts,p) end;end end
-do local original=Q[95261];if original then local q=copy(original);q.starts=copy(original.starts);Q[95261]=q;q.level=42;q.minLevel=38;for _,p in ipairs(N[260231]) do addUnique(q.starts,p) end;end end
-do local original=Q[95267];if original then local q=copy(original);q.starts=copy(original.starts);Q[95267]=q;q.level=42;q.minLevel=38;for _,p in ipairs(N[260231]) do addUnique(q.starts,p) end;end end
-do local original=Q[95273];if original then local q=copy(original);q.starts=copy(original.starts);Q[95273]=q;q.level=59;q.minLevel=54;for _,p in ipairs(N[256626]) do addUnique(q.starts,p) end;end end
-do local original=Q[95278];if original then local q=copy(original);q.starts=copy(original.starts);Q[95278]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=45;q.minLevel=38;q.preQuestSingle={94768};for _,p in ipairs(N[258570]) do addUnique(q.starts,p) end;end end
-do local original=Q[95283];if original then local q=copy(original);q.starts=copy(original.starts);Q[95283]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=53;q.minLevel=48;for _,p in ipairs(N[3144]) do addUnique(q.starts,p) end;end end
-do local original=Q[95288];if original then local q=copy(original);q.starts=copy(original.starts);Q[95288]=q;q.level=43;q.minLevel=38;q.preQuestGroup={93976,94928};for _,p in ipairs(N[255897]) do addUnique(q.starts,p) end;end end
-do local original=Q[95293];if original then local q=copy(original);q.starts=copy(original.starts);Q[95293]=q;q.level=42;q.minLevel=38;q.preQuestSingle={95288};for _,p in ipairs(N[255897]) do addUnique(q.starts,p) end;end end
-do local original=Q[95294];if original then local q=copy(original);q.starts=copy(original.starts);Q[95294]=q;q.level=42;q.minLevel=38;q.preQuestSingle={95293};for _,p in ipairs(N[260391]) do addUnique(q.starts,p) end;end end
-do local original=Q[95295];if original then local q=copy(original);q.starts=copy(original.starts);Q[95295]=q;q.level=40;q.minLevel=36;q.preQuestSingle={95294};for _,p in ipairs(N[255897]) do addUnique(q.starts,p) end;end end
-do local original=Q[95296];if original then local q=copy(original);q.starts=copy(original.starts);Q[95296]=q;q.level=40;q.minLevel=36;q.preQuestSingle={95294};for _,p in ipairs(N[255897]) do addUnique(q.starts,p) end;end end
-do local original=Q[95312];if original then local q=copy(original);q.starts=copy(original.starts);Q[95312]=q;q.level=40;q.minLevel=36;q.preQuestSingle={95383};for _,p in ipairs(N[260857]) do addUnique(q.starts,p) end;end end
-do local original=Q[95314];if original then local q=copy(original);q.starts=copy(original.starts);Q[95314]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=10;q.minLevel=7;for _,p in ipairs(N[2132]) do addUnique(q.starts,p) end;end end
-do local original=Q[95315];if original then local q=copy(original);q.starts=copy(original.starts);Q[95315]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[2700]) do addUnique(q.starts,p) end;end end
-do local original=Q[95316];if original then local q=copy(original);q.starts=copy(original.starts);Q[95316]=q;q.level=57;q.minLevel=54;q.preQuestSingle={95380};for _,p in ipairs(N[257753]) do addUnique(q.starts,p) end;end end
-do local original=Q[95317];if original then local q=copy(original);q.starts=copy(original.starts);Q[95317]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[257753]) do addUnique(q.starts,p) end;end end
-do local original=Q[95318];if original then local q=copy(original);q.starts=copy(original.starts);Q[95318]=q;q.level=57;q.minLevel=54;q.preQuestSingle={95320};for _,p in ipairs(N[263757]) do addUnique(q.starts,p) end;end end
-do local original=Q[95319];if original then local q=copy(original);q.starts=copy(original.starts);Q[95319]=q;q.level=57;q.minLevel=54;q.preQuestSingle={95318};for _,p in ipairs(N[263757]) do addUnique(q.starts,p) end;end end
-do local original=Q[95320];if original then local q=copy(original);q.starts=copy(original.starts);Q[95320]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[257753]) do addUnique(q.starts,p) end;end end
-do local original=Q[95321];if original then local q=copy(original);q.starts=copy(original.starts);Q[95321]=q;q.level=40;q.minLevel=36;q.preQuestSingle={95312};for _,p in ipairs(N[220984]) do addUnique(q.starts,p) end;end end
-do local original=Q[95322];if original then local q=copy(original);q.starts=copy(original.starts);Q[95322]=q;q.level=40;q.minLevel=36;q.preQuestSingle={95295};for _,p in ipairs(N[3945]) do addUnique(q.starts,p) end;end end
-do local original=Q[95325];if original then local q=copy(original);q.starts=copy(original.starts);Q[95325]=q;q.level=40;q.minLevel=36;q.preQuestSingle={95322};for _,p in ipairs(N[3945]) do addUnique(q.starts,p) end;end end
-do local original=Q[95327];if original then local q=copy(original);q.starts=copy(original.starts);Q[95327]=q;q.level=40;q.minLevel=36;for _,p in ipairs(N[3945]) do addUnique(q.starts,p) end;end end
-do local original=Q[95329];if original then local q=copy(original);q.starts=copy(original.starts);Q[95329]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[257558]) do addUnique(q.starts,p) end;end end
-do local original=Q[95330];if original then local q=copy(original);q.starts=copy(original.starts);Q[95330]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=37;q.minLevel=36;for _,p in ipairs(N[259863]) do addUnique(q.starts,p) end;end end
-do local original=Q[95349];if original then local q=copy(original);q.starts=copy(original.starts);Q[95349]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=13;q.minLevel=7;q.preQuestSingle={93090};for _,p in ipairs(N[251968]) do addUnique(q.starts,p) end;end end
-do local original=Q[95350];if original then local q=copy(original);q.starts=copy(original.starts);Q[95350]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.level=13;q.minLevel=7;q.preQuestSingle={95349};for _,p in ipairs(N[259119]) do addUnique(q.starts,p) end;end end
-do local original=Q[95378];if original then local q=copy(original);q.starts=copy(original.starts);Q[95378]=q;q.level=58;q.minLevel=54;q.preQuestSingle={95319};for _,p in ipairs(N[263757]) do addUnique(q.starts,p) end;end end
-do local original=Q[95379];if original then local q=copy(original);q.starts=copy(original.starts);Q[95379]=q;q.level=58;q.minLevel=54;q.preQuestSingle={95319};for _,p in ipairs(N[263757]) do addUnique(q.starts,p) end;end end
-do local original=Q[95380];if original then local q=copy(original);q.starts=copy(original.starts);Q[95380]=q;q.level=57;q.minLevel=54;q.preQuestSingle={95317};for _,p in ipairs(N[257753]) do addUnique(q.starts,p) end;end end
-do local original=Q[95383];if original then local q=copy(original);q.starts=copy(original.starts);Q[95383]=q;q.level=40;q.minLevel=36;q.preQuestSingle={95296};for _,p in ipairs(N[260405]) do addUnique(q.starts,p) end;end end
-do local original=Q[95417];if original then local q=copy(original);q.starts=copy(original.starts);Q[95417]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=36;q.preQuestSingle={94727};for _,p in ipairs(N[260931]) do addUnique(q.starts,p) end;end end
-do local original=Q[95418];if original then local q=copy(original);q.starts=copy(original.starts);Q[95418]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=36;q.preQuestSingle={95427};for _,p in ipairs(N[260931]) do addUnique(q.starts,p) end;end end
-do local original=Q[95420];if original then local q=copy(original);q.starts=copy(original.starts);Q[95420]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=36;q.preQuestSingle={95418};for _,p in ipairs(N[256710]) do addUnique(q.starts,p) end;end end
-do local original=Q[95424];if original then local q=copy(original);q.starts=copy(original.starts);Q[95424]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=36;q.preQuestSingle={95420};for _,p in ipairs(N[255829]) do addUnique(q.starts,p) end;end end
-do local original=Q[95425];if original then local q=copy(original);q.starts=copy(original.starts);Q[95425]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=42;q.minLevel=36;q.preQuestSingle={95420};for _,p in ipairs(N[255829]) do addUnique(q.starts,p) end;end end
-do local original=Q[95426];if original then local q=copy(original);q.starts=copy(original.starts);Q[95426]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=39;q.minLevel=36;for _,p in ipairs(N[259352]) do addUnique(q.starts,p) end;end end
-do local original=Q[95427];if original then local q=copy(original);q.starts=copy(original.starts);Q[95427]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=36;q.preQuestSingle={95601};for _,p in ipairs(N[260931]) do addUnique(q.starts,p) end;end end
-do local original=Q[95428];if original then local q=copy(original);q.starts=copy(original.starts);Q[95428]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=36;q.preQuestGroup={95424,95425};for _,p in ipairs(N[255829]) do addUnique(q.starts,p) end;end end
-do local original=Q[95431];if original then local q=copy(original);q.starts=copy(original.starts);Q[95431]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=38;q.preQuestSingle={94744};for _,p in ipairs(N[258570]) do addUnique(q.starts,p) end;end end
-do local original=Q[95432];if original then local q=copy(original);q.starts=copy(original.starts);Q[95432]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=43;q.minLevel=36;q.preQuestSingle={95431};for _,p in ipairs(N[260993]) do addUnique(q.starts,p) end;end end
-do local original=Q[95433];if original then local q=copy(original);q.starts=copy(original.starts);Q[95433]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=46;q.minLevel=36;q.preQuestSingle={95432};for _,p in ipairs(N[260993]) do addUnique(q.starts,p) end;end end
-do local original=Q[95472];if original then local q=copy(original);q.starts=copy(original.starts);Q[95472]=q;q.level=40;q.minLevel=36;q.preQuestSingle={95321};for _,p in ipairs(N[260857]) do addUnique(q.starts,p) end;end end
-do local original=Q[95494];if original then local q=copy(original);q.starts=copy(original.starts);Q[95494]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=18;q.minLevel=14;for _,p in ipairs(N[3682]) do addUnique(q.starts,p) end;end end
-do local original=Q[95495];if original then local q=copy(original);q.starts=copy(original.starts);Q[95495]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=18;q.minLevel=14;for _,p in ipairs(N[3682]) do addUnique(q.starts,p) end;end end
-do local original=Q[95507];if original then local q=copy(original);q.starts=copy(original.starts);Q[95507]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=18;q.minLevel=14;for _,p in ipairs(N[3682]) do addUnique(q.starts,p) end;end end
-do local original=Q[95508];if original then local q=copy(original);q.starts=copy(original.starts);Q[95508]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=18;q.minLevel=14;for _,p in ipairs(N[261366]) do addUnique(q.starts,p) end;end end
-do local original=Q[95561];if original then local q=copy(original);q.starts=copy(original.starts);Q[95561]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[263089]) do addUnique(q.starts,p) end;end end
-do local original=Q[95562];if original then local q=copy(original);q.starts=copy(original.starts);Q[95562]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=41;q.minLevel=36;for _,p in ipairs(N[256831]) do addUnique(q.starts,p) end;end end
-do local original=Q[95568];if original then local q=copy(original);q.starts=copy(original.starts);Q[95568]=q;q.level=56;q.minLevel=54;for _,p in ipairs(N[256222]) do addUnique(q.starts,p) end;end end
-do local original=Q[95569];if original then local q=copy(original);q.starts=copy(original.starts);Q[95569]=q;q.level=56;q.minLevel=54;for _,p in ipairs(N[256222]) do addUnique(q.starts,p) end;end end
-do local original=Q[95601];if original then local q=copy(original);q.starts=copy(original.starts);Q[95601]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=36;q.preQuestSingle={95417};for _,p in ipairs(N[261208]) do addUnique(q.starts,p) end;end end
-do local original=Q[95602];if original then local q=copy(original);q.starts=copy(original.starts);Q[95602]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=36;q.preQuestSingle={94727};for _,p in ipairs(N[260931]) do addUnique(q.starts,p) end;end end
-do local original=Q[95603];if original then local q=copy(original);q.starts=copy(original.starts);Q[95603]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[262031]) do addUnique(q.starts,p) end;end end
-do local original=Q[95611];if original then local q=copy(original);q.starts=copy(original.starts);Q[95611]=q;q.level=56;q.minLevel=54;q.preQuestGroup={93747,93759};for _,p in ipairs(N[256222]) do addUnique(q.starts,p) end;end end
-do local original=Q[95613];if original then local q=copy(original);q.starts=copy(original.starts);Q[95613]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[262031]) do addUnique(q.starts,p) end;end end
-do local original=Q[95615];if original then local q=copy(original);q.starts=copy(original.starts);Q[95615]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[262031]) do addUnique(q.starts,p) end;end end
-do local original=Q[95621];if original then local q=copy(original);q.starts=copy(original.starts);Q[95621]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=18;q.minLevel=14;for _,p in ipairs(N[261366]) do addUnique(q.starts,p) end;end end
-do local original=Q[95642];if original then local q=copy(original);q.starts=copy(original.starts);Q[95642]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=36;for _,p in ipairs(N[256831]) do addUnique(q.starts,p) end;end end
-do local original=Q[95643];if original then local q=copy(original);q.starts=copy(original.starts);Q[95643]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=36;for _,p in ipairs(N[256831]) do addUnique(q.starts,p) end;end end
-do local original=Q[95737];if original then local q=copy(original);q.starts=copy(original.starts);Q[95737]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=31;q.minLevel=24;for _,p in ipairs(N[3970]) do addUnique(q.starts,p) end;end end
-do local original=Q[95748];if original then local q=copy(original);q.starts=copy(original.starts);Q[95748]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=30;q.preQuestSingle={629};for _,p in ipairs(N[2519]) do addUnique(q.starts,p) end;end end
-do local original=Q[95753];if original then local q=copy(original);q.starts=copy(original.starts);Q[95753]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=45;q.minLevel=37;q.preQuestSingle={95751};for _,p in ipairs(N[222856]) do addUnique(q.starts,p) end;end end
-do local original=Q[95766];if original then local q=copy(original);q.starts=copy(original.starts);Q[95766]=q;q.level=56;q.minLevel=54;q.preQuestSingle={91770};for _,p in ipairs(N[248366]) do addUnique(q.starts,p) end;end end
-do local original=Q[95769];if original then local q=copy(original);q.starts=copy(original.starts);Q[95769]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=57;q.minLevel=54;for _,p in ipairs(N[265788]) do addUnique(q.starts,p) end;end end
-do local original=Q[95770];if original then local q=copy(original);q.starts=copy(original.starts);Q[95770]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=30;q.preQuestSingle={95748};for _,p in ipairs(N[2519]) do addUnique(q.starts,p) end;end end
-do local original=Q[95771];if original then local q=copy(original);q.starts=copy(original.starts);Q[95771]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=10;q.minLevel=6;for _,p in ipairs(N[205153]) do addUnique(q.starts,p) end;end end
-do local original=Q[95773];if original then local q=copy(original);q.starts=copy(original.starts);Q[95773]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=37;q.minLevel=30;for _,p in ipairs(N[2464]) do addUnique(q.starts,p) end;end end
-do local original=Q[95774];if original then local q=copy(original);q.starts=copy(original.starts);Q[95774]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=20;q.minLevel=14;q.preQuestGroup={4921};for _,p in ipairs(N[3432]) do addUnique(q.starts,p) end;end end
-do local original=Q[95786];if original then local q=copy(original);q.starts=copy(original.starts);Q[95786]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=30;q.preQuestSingle={205};for _,p in ipairs(N[739]) do addUnique(q.starts,p) end;end end
-do local original=Q[95792];if original then local q=copy(original);q.starts=copy(original.starts);Q[95792]=q;q.level=42;q.minLevel=36;for _,p in ipairs(N[262399]) do addUnique(q.starts,p) end;end end
-do local original=Q[95793];if original then local q=copy(original);q.starts=copy(original.starts);Q[95793]=q;q.level=59;q.minLevel=54;for _,p in ipairs(N[249052]) do addUnique(q.starts,p) end;end end
-do local original=Q[95803];if original then local q=copy(original);q.starts=copy(original.starts);Q[95803]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=12;q.minLevel=9;for _,p in ipairs(N[246378]) do addUnique(q.starts,p) end;end end
-do local original=Q[95805];if original then local q=copy(original);q.starts=copy(original.starts);Q[95805]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=4;for _,p in ipairs(N[2982]) do addUnique(q.starts,p) end;end end
-do local original=Q[95818];if original then local q=copy(original);q.starts=copy(original.starts);Q[95818]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=60;q.preQuestSingle={95817};for _,p in ipairs(N[10276]) do addUnique(q.starts,p) end;end end
-do local original=Q[95821];if original then local q=copy(original);q.starts=copy(original.starts);Q[95821]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=60;q.preQuestSingle={95820};for _,p in ipairs(N[3365]) do addUnique(q.starts,p) end;end end
-do local original=Q[95913];if original then local q=copy(original);q.starts=copy(original.starts);Q[95913]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;q.preQuestSingle={95561};for _,p in ipairs(N[263089]) do addUnique(q.starts,p) end;end end
-do local original=Q[95934];if original then local q=copy(original);q.starts=copy(original.starts);Q[95934]=q;q.level=42;q.minLevel=36;for _,p in ipairs(N[262399]) do addUnique(q.starts,p) end;end end
-do local original=Q[95943];if original then local q=copy(original);q.starts=copy(original.starts);Q[95943]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[260070]) do addUnique(q.starts,p) end;end end
-do local original=Q[95951];if original then local q=copy(original);q.starts=copy(original.starts);Q[95951]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=38;q.minLevel=36;for _,p in ipairs(N[263190]) do addUnique(q.starts,p) end;end end
-do local original=Q[95955];if original then local q=copy(original);q.starts=copy(original.starts);Q[95955]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=39;q.minLevel=36;q.preQuestSingle={95951};for _,p in ipairs(N[263190]) do addUnique(q.starts,p) end;end end
-do local original=Q[95957];if original then local q=copy(original);q.starts=copy(original.starts);Q[95957]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;q.preQuestSingle={95988};for _,p in ipairs(N[255894]) do addUnique(q.starts,p) end;end end
-do local original=Q[95961];if original then local q=copy(original);q.starts=copy(original.starts);Q[95961]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;q.preQuestSingle={95913};for _,p in ipairs(N[263089]) do addUnique(q.starts,p) end;end end
-do local original=Q[95975];if original then local q=copy(original);q.starts=copy(original.starts);Q[95975]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=41;q.minLevel=36;q.preQuestSingle={95957};for _,p in ipairs(N[263120]) do addUnique(q.starts,p) end;end end
-do local original=Q[95981];if original then local q=copy(original);q.starts=copy(original.starts);Q[95981]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=20;q.minLevel=10;for _,p in ipairs(N[2121]) do addUnique(q.starts,p) end;end end
-do local original=Q[95982];if original then local q=copy(original);q.starts=copy(original.starts);Q[95982]=q;q.level=38;q.minLevel=36;for _,p in ipairs(N[260540]) do addUnique(q.starts,p) end;end end
-do local original=Q[95983];if original then local q=copy(original);q.starts=copy(original.starts);Q[95983]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[263316]) do addUnique(q.starts,p) end;end end
-do local original=Q[95984];if original then local q=copy(original);q.starts=copy(original.starts);Q[95984]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=39;q.minLevel=36;q.preQuestSingle={95983};for _,p in ipairs(N[259352]) do addUnique(q.starts,p) end;end end
-do local original=Q[95986];if original then local q=copy(original);q.starts=copy(original.starts);Q[95986]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=41;q.minLevel=36;q.preQuestSingle={95984};for _,p in ipairs(N[259352]) do addUnique(q.starts,p) end;end end
-do local original=Q[95988];if original then local q=copy(original);q.starts=copy(original.starts);Q[95988]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[255894]) do addUnique(q.starts,p) end;end end
-do local original=Q[95998];if original then local q=copy(original);q.starts=copy(original.starts);Q[95998]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96101,96604,96605,96606,96607,96608};q.level=6;q.minLevel=4;q.preQuestSingle={96627};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[96003];if original then local q=copy(original);q.starts=copy(original.starts);Q[96003]=q;q.level=60;q.minLevel=54;q.preQuestSingle={92960};for _,p in ipairs(N[263406]) do addUnique(q.starts,p) end;end end
-do local original=Q[96009];if original then local q=copy(original);q.starts=copy(original.starts);Q[96009]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=36;for _,p in ipairs(N[260070]) do addUnique(q.starts,p) end;end end
-do local original=Q[96010];if original then local q=copy(original);q.starts=copy(original.starts);Q[96010]=q;q.level=41;q.minLevel=35;for _,p in ipairs(N[253471]) do addUnique(q.starts,p) end;end end
-do local original=Q[96015];if original then local q=copy(original);q.starts=copy(original.starts);Q[96015]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=43;q.minLevel=38;for _,p in ipairs(N[258023]) do addUnique(q.starts,p) end;end end
-do local original=Q[96016];if original then local q=copy(original);q.starts=copy(original.starts);Q[96016]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=40;q.minLevel=30;q.preQuestSingle={96135};for _,p in ipairs(N[259023]) do addUnique(q.starts,p) end;end end
-do local original=Q[96018];if original then local q=copy(original);q.starts=copy(original.starts);Q[96018]=q;q.level=43;q.minLevel=35;q.preQuestSingle={96010};for _,p in ipairs(N[253471]) do addUnique(q.starts,p) end;end end
-do local original=Q[96025];if original then local q=copy(original);q.starts=copy(original.starts);Q[96025]=q;q.level=59;q.minLevel=54;for _,p in ipairs(N[263406]) do addUnique(q.starts,p) end;end end
-do local original=Q[96026];if original then local q=copy(original);q.starts=copy(original.starts);Q[96026]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=38;q.preQuestGroup={95183,96027,96028};for _,p in ipairs(N[263440]) do addUnique(q.starts,p) end;end end
-do local original=Q[96031];if original then local q=copy(original);q.starts=copy(original.starts);Q[96031]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={97906,97922,97934,97946,97958,97969};q.level=6;q.minLevel=4;q.preQuestSingle={96608};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96044];if original then local q=copy(original);q.starts=copy(original.starts);Q[96044]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={97900,97916,97928,97939,97952,97964};q.level=6;q.minLevel=4;q.preQuestSingle={96608};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96045];if original then local q=copy(original);q.starts=copy(original.starts);Q[96045]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={97899,97915,97927,97938,97951,97963};q.level=6;q.minLevel=4;q.preQuestSingle={96608};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96046];if original then local q=copy(original);q.starts=copy(original.starts);Q[96046]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={97907,97923,97935,97948,97959,97970};q.level=6;q.minLevel=4;q.preQuestSingle={96608};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96047];if original then local q=copy(original);q.starts=copy(original.starts);Q[96047]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={97903,97919,97931,97942,97955,97965};q.level=6;q.minLevel=4;q.preQuestSingle={96608};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96050];if original then local q=copy(original);q.starts=copy(original.starts);Q[96050]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={97904,97920,97932,97943,97956,97967};q.level=6;q.minLevel=4;q.preQuestSingle={96608};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96055];if original then local q=copy(original);q.starts=copy(original.starts);Q[96055]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={97905,97921,97933,97944,97957,97968};q.level=6;q.minLevel=4;q.preQuestSingle={96608};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96056];if original then local q=copy(original);q.starts=copy(original.starts);Q[96056]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={97908,97924,97936,97949,97960,97971};q.level=6;q.minLevel=4;q.preQuestSingle={96608};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96057];if original then local q=copy(original);q.starts=copy(original.starts);Q[96057]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96102,97925,97937,97950,97961,97972,97973};q.level=6;q.minLevel=4;q.preQuestSingle={96608};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96058];if original then local q=copy(original);q.starts=copy(original.starts);Q[96058]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={97902,97918,97930,97941,97954,98285,98287};q.level=6;q.minLevel=4;q.preQuestSingle={96608};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96059];if original then local q=copy(original);q.starts=copy(original.starts);Q[96059]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={97901,97917,97929,97940,97953,98284,98286};q.level=6;q.minLevel=4;q.preQuestSingle={96608};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96060];if original then local q=copy(original);q.starts=copy(original.starts);Q[96060]=q;q.level=42;q.minLevel=35;q.preQuestSingle={93546};for _,p in ipairs(N[254717]) do addUnique(q.starts,p) end;end end
-do local original=Q[96063];if original then local q=copy(original);q.starts=copy(original.starts);Q[96063]=q;q.level=38;q.minLevel=36;for _,p in ipairs(N[263367]) do addUnique(q.starts,p) end;end end
-do local original=Q[96067];if original then local q=copy(original);q.starts=copy(original.starts);Q[96067]=q;q.level=40;q.minLevel=36;q.preQuestSingle={96063};for _,p in ipairs(N[263367]) do addUnique(q.starts,p) end;end end
-do local original=Q[96077];if original then local q=copy(original);q.starts=copy(original.starts);Q[96077]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=58;q.minLevel=54;for _,p in ipairs(N[264521]) do addUnique(q.starts,p) end;end end
-do local original=Q[96081];if original then local q=copy(original);q.starts=copy(original.starts);Q[96081]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=36;for _,p in ipairs(N[263613]) do addUnique(q.starts,p) end;end end
-do local original=Q[96082];if original then local q=copy(original);q.starts=copy(original.starts);Q[96082]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=36;for _,p in ipairs(N[263613]) do addUnique(q.starts,p) end;end end
-do local original=Q[96083];if original then local q=copy(original);q.starts=copy(original.starts);Q[96083]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=36;for _,p in ipairs(N[263613]) do addUnique(q.starts,p) end;end end
-do local original=Q[96084];if original then local q=copy(original);q.starts=copy(original.starts);Q[96084]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=36;for _,p in ipairs(N[262031]) do addUnique(q.starts,p) end;end end
-do local original=Q[96085];if original then local q=copy(original);q.starts=copy(original.starts);Q[96085]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=42;q.minLevel=36;for _,p in ipairs(N[262031]) do addUnique(q.starts,p) end;end end
-do local original=Q[96101];if original then local q=copy(original);q.starts=copy(original.starts);Q[96101]=q;q.exclusiveTo={95998,96604,96605,96606,96607,96608};q.level=6;q.minLevel=4;q.preQuestSingle={96638};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[96102];if original then local q=copy(original);q.starts=copy(original.starts);Q[96102]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96057,97925,97937,97950,97961,97972,97973};q.level=6;q.minLevel=4;q.preQuestSingle={96604};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[96103];if original then local q=copy(original);q.starts=copy(original.starts);Q[96103]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=38;q.minLevel=36;for _,p in ipairs(N[263316]) do addUnique(q.starts,p) end;end end
-do local original=Q[96104];if original then local q=copy(original);q.starts=copy(original.starts);Q[96104]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=39;q.minLevel=36;q.preQuestSingle={96103};for _,p in ipairs(N[258031]) do addUnique(q.starts,p) end;end end
-do local original=Q[96105];if original then local q=copy(original);q.starts=copy(original.starts);Q[96105]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=41;q.minLevel=36;q.preQuestSingle={96104};for _,p in ipairs(N[258031]) do addUnique(q.starts,p) end;end end
-do local original=Q[96107];if original then local q=copy(original);q.starts=copy(original.starts);Q[96107]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=36;for _,p in ipairs(N[258031]) do addUnique(q.starts,p) end;end end
-do local original=Q[96108];if original then local q=copy(original);q.starts=copy(original.starts);Q[96108]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=36;q.preQuestSingle={96107};for _,p in ipairs(N[258031]) do addUnique(q.starts,p) end;end end
-do local original=Q[96109];if original then local q=copy(original);q.starts=copy(original.starts);Q[96109]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=36;q.preQuestSingle={96108};for _,p in ipairs(N[258031]) do addUnique(q.starts,p) end;end end
-do local original=Q[96125];if original then local q=copy(original);q.starts=copy(original.starts);Q[96125]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=43;q.minLevel=38;for _,p in ipairs(N[259352]) do addUnique(q.starts,p) end;end end
-do local original=Q[96126];if original then local q=copy(original);q.starts=copy(original.starts);Q[96126]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=44;q.minLevel=38;for _,p in ipairs(N[259057]) do addUnique(q.starts,p) end;end end
-do local original=Q[96130];if original then local q=copy(original);q.starts=copy(original.starts);Q[96130]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=5;q.minLevel=5;for _,p in ipairs(N[3065]) do addUnique(q.starts,p) end;end end
-do local original=Q[96131];if original then local q=copy(original);q.starts=copy(original.starts);Q[96131]=q;q.level=58;q.minLevel=54;q.preQuestSingle={96321};for _,p in ipairs(N[257753]) do addUnique(q.starts,p) end;end end
-do local original=Q[96135];if original then local q=copy(original);q.starts=copy(original.starts);Q[96135]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=40;q.minLevel=30;q.preQuestSingle={79358};for _,p in ipairs(N[259023]) do addUnique(q.starts,p) end;end end
-do local original=Q[96136];if original then local q=copy(original);q.starts=copy(original.starts);Q[96136]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.requiredClasses=64;q.level=35;q.minLevel=30;for _,p in ipairs(N[259119]) do addUnique(q.starts,p) end;end end
-do local original=Q[96137];if original then local q=copy(original);q.starts=copy(original.starts);Q[96137]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=25;q.minLevel=18;for _,p in ipairs(N[268]) do addUnique(q.starts,p) end;end end
-do local original=Q[96138];if original then local q=copy(original);q.starts=copy(original.starts);Q[96138]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=28;q.minLevel=18;for _,p in ipairs(N[268]) do addUnique(q.starts,p) end;end end
-do local original=Q[96139];if original then local q=copy(original);q.starts=copy(original.starts);Q[96139]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=23;q.minLevel=18;for _,p in ipairs(N[268]) do addUnique(q.starts,p) end;end end
-do local original=Q[96145];if original then local q=copy(original);q.starts=copy(original.starts);Q[96145]=q;q.level=58;q.minLevel=55;for _,p in ipairs(N[268168]) do addUnique(q.starts,p) end;end end
-do local original=Q[96204];if original then local q=copy(original);q.starts=copy(original.starts);Q[96204]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=22;q.minLevel=18;q.preQuestSingle={91862};for _,p in ipairs(N[248755]) do addUnique(q.starts,p) end;end end
-do local original=Q[96209];if original then local q=copy(original);q.starts=copy(original.starts);Q[96209]=q;q.level=58;q.minLevel=54;q.preQuestSingle={92612};for _,p in ipairs(N[11802]) do addUnique(q.starts,p) end;end end
-do local original=Q[96222];if original then local q=copy(original);q.starts=copy(original.starts);Q[96222]=q;q.level=42;q.minLevel=35;for _,p in ipairs(N[253066]) do addUnique(q.starts,p) end;end end
-do local original=Q[96241];if original then local q=copy(original);q.starts=copy(original.starts);Q[96241]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5,8,9,10,26,27,28,31,35,36,70,84,91,96};q.level=29;q.minLevel=23;for _,p in ipairs(N[264074]) do addUnique(q.starts,p) end;end end
-do local original=Q[96252];if original then local q=copy(original);q.starts=copy(original.starts);Q[96252]=q;q.level=58;q.minLevel=55;for _,p in ipairs(N[260825]) do addUnique(q.starts,p) end;end end
-do local original=Q[96259];if original then local q=copy(original);q.starts=copy(original.starts);Q[96259]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5,8,9,10,26,27,28,31,35,36,70,84,91,96};q.level=29;q.minLevel=23;for _,p in ipairs(N[259118]) do addUnique(q.starts,p) end;end end
-do local original=Q[96260];if original then local q=copy(original);q.starts=copy(original.starts);Q[96260]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5,8,9,10,26,27,28,31,35,36,70,84,91,96};q.level=29;q.minLevel=23;for _,p in ipairs(N[264072]) do addUnique(q.starts,p) end;end end
-do local original=Q[96261];if original then local q=copy(original);q.starts=copy(original.starts);Q[96261]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=30;q.minLevel=23;for _,p in ipairs(N[259118]) do addUnique(q.starts,p) end;end end
-do local original=Q[96262];if original then local q=copy(original);q.starts=copy(original.starts);Q[96262]=q;q.level=57;q.minLevel=54;q.preQuestSingle={95317};for _,p in ipairs(N[257753]) do addUnique(q.starts,p) end;end end
-do local original=Q[96264];if original then local q=copy(original);q.starts=copy(original.starts);Q[96264]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=33;q.minLevel=30;q.preQuestSingle={94789};for _,p in ipairs(N[259023]) do addUnique(q.starts,p) end;end end
-do local original=Q[96294];if original then local q=copy(original);q.starts=copy(original.starts);Q[96294]=q;q.requiredRaces=nil;q.requiredRaceIDs={2,5,8,9,10,26,27,28,31,35,36,70,84,91,96};q.level=30;q.minLevel=23;for _,p in ipairs(N[259118]) do addUnique(q.starts,p) end;end end
-do local original=Q[96301];if original then local q=copy(original);q.starts=copy(original.starts);Q[96301]=q;q.level=60;q.minLevel=54;for _,p in ipairs(N[264795]) do addUnique(q.starts,p) end;end end
-do local original=Q[96302];if original then local q=copy(original);q.starts=copy(original.starts);Q[96302]=q;q.level=60;q.minLevel=56;for _,p in ipairs(N[264795]) do addUnique(q.starts,p) end;end end
-do local original=Q[96303];if original then local q=copy(original);q.starts=copy(original.starts);Q[96303]=q;q.level=60;q.minLevel=54;for _,p in ipairs(N[254915]) do addUnique(q.starts,p) end;end end
-do local original=Q[96321];if original then local q=copy(original);q.starts=copy(original.starts);Q[96321]=q;q.level=58;q.minLevel=54;for _,p in ipairs(N[278305]) do addUnique(q.starts,p) end;end end
-do local original=Q[96322];if original then local q=copy(original);q.starts=copy(original.starts);Q[96322]=q;q.level=58;q.minLevel=54;q.preQuestSingle={96255};for _,p in ipairs(N[263757]) do addUnique(q.starts,p) end;end end
-do local original=Q[96390];if original then local q=copy(original);q.starts=copy(original.starts);Q[96390]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=13;q.minLevel=9;q.preQuestSingle={96392};for _,p in ipairs(N[264936]) do addUnique(q.starts,p) end;end end
-do local original=Q[96392];if original then local q=copy(original);q.starts=copy(original.starts);Q[96392]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=13;q.minLevel=9;q.preQuestSingle={96408};for _,p in ipairs(N[264936]) do addUnique(q.starts,p) end;end end
-do local original=Q[96408];if original then local q=copy(original);q.starts=copy(original.starts);Q[96408]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=13;q.minLevel=10;for _,p in ipairs(N[1376]) do addUnique(q.starts,p) end;end end
-do local original=Q[96435];if original then local q=copy(original);q.starts=copy(original.starts);Q[96435]=q;q.level=58;q.minLevel=54;q.preQuestGroup={95378,95379};for _,p in ipairs(N[263757]) do addUnique(q.starts,p) end;end end
-do local original=Q[96438];if original then local q=copy(original);q.starts=copy(original.starts);Q[96438]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=40;q.minLevel=35;for _,p in ipairs(N[5492]) do addUnique(q.starts,p) end;end end
-do local original=Q[96449];if original then local q=copy(original);q.starts=copy(original.starts);Q[96449]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=40;q.minLevel=35;for _,p in ipairs(N[3179]) do addUnique(q.starts,p) end;end end
-do local original=Q[96476];if original then local q=copy(original);q.starts=copy(original.starts);Q[96476]=q;q.requiredRaces=nil;q.requiredRaceIDs={1,3};q.requiredClasses=2;q.level=53;q.minLevel=45;q.preQuestSingle={81766};for _,p in ipairs(N[5492]) do addUnique(q.starts,p) end;end end
-do local original=Q[96494];if original then local q=copy(original);q.starts=copy(original.starts);Q[96494]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=59;q.minLevel=54;q.preQuestSingle={92593};for _,p in ipairs(N[249234]) do addUnique(q.starts,p) end;end end
-do local original=Q[96529];if original then local q=copy(original);q.starts=copy(original.starts);Q[96529]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=59;q.minLevel=54;q.preQuestSingle={96494};for _,p in ipairs(N[249234]) do addUnique(q.starts,p) end;end end
-do local original=Q[96558];if original then local q=copy(original);q.starts=copy(original.starts);Q[96558]=q;q.level=60;q.minLevel=56;q.preQuestSingle={93567};for _,p in ipairs(N[265375]) do addUnique(q.starts,p) end;end end
-do local original=Q[96559];if original then local q=copy(original);q.starts=copy(original.starts);Q[96559]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=57;q.minLevel=54;q.preQuestSingle={92064};for _,p in ipairs(N[249549]) do addUnique(q.starts,p) end;end end
-do local original=Q[96603];if original then local q=copy(original);q.starts=copy(original.starts);Q[96603]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=60;q.minLevel=48;for _,p in ipairs(N[252085]) do addUnique(q.starts,p) end;end end
-do local original=Q[96604];if original then local q=copy(original);q.starts=copy(original.starts);Q[96604]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={95998,96101,96605,96606,96607,96608};q.level=6;q.minLevel=4;q.preQuestSingle={96652};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[96605];if original then local q=copy(original);q.starts=copy(original.starts);Q[96605]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={95998,96101,96604,96606,96607,96608};q.level=6;q.minLevel=4;q.preQuestSingle={96659};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[96606];if original then local q=copy(original);q.starts=copy(original.starts);Q[96606]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={95998,96101,96604,96605,96607,96608};q.level=6;q.minLevel=4;q.preQuestSingle={96630};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[96607];if original then local q=copy(original);q.starts=copy(original.starts);Q[96607]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={95998,96101,96604,96605,96606,96608};q.level=6;q.minLevel=4;q.preQuestSingle={96656};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[96608];if original then local q=copy(original);q.starts=copy(original.starts);Q[96608]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={95998,96101,96604,96605,96606,96607};q.level=6;q.minLevel=4;q.preQuestSingle={96628};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96609];if original then local q=copy(original);q.starts=copy(original.starts);Q[96609]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=52;q.minLevel=44;for _,p in ipairs(N[29049]) do addUnique(q.starts,p) end;end end
-do local original=Q[96616];if original then local q=copy(original);q.starts=copy(original.starts);Q[96616]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=57;q.minLevel=54;for _,p in ipairs(N[244512]) do addUnique(q.starts,p) end;end end
-do local original=Q[96622];if original then local q=copy(original);q.starts=copy(original.starts);Q[96622]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=57;q.minLevel=54;for _,p in ipairs(N[244512]) do addUnique(q.starts,p) end;end end
-do local original=Q[96626];if original then local q=copy(original);q.starts=copy(original.starts);Q[96626]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96629,96634,96646,96655,96658,96661};q.level=6;q.minLevel=4;q.preQuestSingle={95998};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[96627];if original then local q=copy(original);q.starts=copy(original.starts);Q[96627]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96628,96630,96638,96652,96656,96659};q.level=6;q.minLevel=4;q.preQuestSingle={21};for _,p in ipairs(N[197]) do addUnique(q.starts,p) end;end end
-do local original=Q[96628];if original then local q=copy(original);q.starts=copy(original.starts);Q[96628]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96627,96630,96638,96652,96656,96659};q.level=6;q.minLevel=4;q.preQuestSingle={218};for _,p in ipairs(N[1965]) do addUnique(q.starts,p) end;end end
-do local original=Q[96629];if original then local q=copy(original);q.starts=copy(original.starts);Q[96629]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96626,96634,96646,96655,96658,96661};q.level=6;q.minLevel=4;q.preQuestSingle={96608};for _,p in ipairs(N[265813]) do addUnique(q.starts,p) end;end end
-do local original=Q[96634];if original then local q=copy(original);q.starts=copy(original.starts);Q[96634]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96626,96629,96646,96655,96658,96661};q.level=6;q.minLevel=4;q.preQuestSingle={96606};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[96638];if original then local q=copy(original);q.starts=copy(original.starts);Q[96638]=q;q.exclusiveTo={96627,96628,96630,96652,96656,96659};q.level=6;q.minLevel=4;q.preQuestSingle={92470};for _,p in ipairs(N[251366]) do addUnique(q.starts,p) end;end end
-do local original=Q[96646];if original then local q=copy(original);q.starts=copy(original.starts);Q[96646]=q;q.exclusiveTo={96626,96629,96634,96655,96658,96661};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[96655];if original then local q=copy(original);q.starts=copy(original.starts);Q[96655]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96626,96629,96634,96646,96658,96661};q.level=6;q.minLevel=4;q.preQuestSingle={96604};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[96656];if original then local q=copy(original);q.starts=copy(original.starts);Q[96656]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96627,96628,96630,96638,96652,96659};q.level=6;q.minLevel=4;for _,p in ipairs(N[1570]) do addUnique(q.starts,p) end;end end
-do local original=Q[96658];if original then local q=copy(original);q.starts=copy(original.starts);Q[96658]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96626,96629,96634,96646,96655,96661};q.level=6;q.minLevel=4;q.preQuestSingle={96607};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[96659];if original then local q=copy(original);q.starts=copy(original.starts);Q[96659]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96627,96628,96630,96638,96652,96656};q.level=6;q.minLevel=4;for _,p in ipairs(N[2981]) do addUnique(q.starts,p) end;end end
-do local original=Q[96661];if original then local q=copy(original);q.starts=copy(original.starts);Q[96661]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96626,96629,96634,96646,96655,96658};q.level=6;q.minLevel=4;q.preQuestSingle={96605};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[96666];if original then local q=copy(original);q.starts=copy(original.starts);Q[96666]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[256650]) do addUnique(q.starts,p) end;end end
-do local original=Q[96674];if original then local q=copy(original);q.starts=copy(original.starts);Q[96674]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=56;q.minLevel=54;for _,p in ipairs(N[248419]) do addUnique(q.starts,p) end;end end
-do local original=Q[96676];if original then local q=copy(original);q.starts=copy(original.starts);Q[96676]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=59;q.minLevel=54;q.preQuestSingle={96529};for _,p in ipairs(N[332]) do addUnique(q.starts,p) end;end end
-do local original=Q[96779];if original then local q=copy(original);q.starts=copy(original.starts);Q[96779]=q;q.requiredClasses=8;q.level=24;q.minLevel=24;for _,p in ipairs(N[13085]) do addUnique(q.starts,p) end;end end
-do local original=Q[96781];if original then local q=copy(original);q.starts=copy(original.starts);Q[96781]=q;q.requiredClasses=8;q.level=36;q.minLevel=24;for _,p in ipairs(N[13085]) do addUnique(q.starts,p) end;end end
-do local original=Q[96782];if original then local q=copy(original);q.starts=copy(original.starts);Q[96782]=q;q.requiredClasses=8;q.level=36;q.minLevel=24;q.preQuestSingle={96781};for _,p in ipairs(N[13085]) do addUnique(q.starts,p) end;end end
-do local original=Q[96783];if original then local q=copy(original);q.starts=copy(original.starts);Q[96783]=q;q.requiredClasses=8;q.level=36;q.minLevel=24;for _,p in ipairs(N[13085]) do addUnique(q.starts,p) end;end end
-do local original=Q[96785];if original then local q=copy(original);q.starts=copy(original.starts);Q[96785]=q;q.requiredClasses=8;q.level=36;q.minLevel=24;for _,p in ipairs(N[266847]) do addUnique(q.starts,p) end;end end
-do local original=Q[96786];if original then local q=copy(original);q.starts=copy(original.starts);Q[96786]=q;q.requiredClasses=8;q.level=36;q.minLevel=24;for _,p in ipairs(N[266847]) do addUnique(q.starts,p) end;end end
-do local original=Q[96796];if original then local q=copy(original);q.starts=copy(original.starts);Q[96796]=q;q.level=56;q.minLevel=54;q.preQuestSingle={94479};for _,p in ipairs(N[256222]) do addUnique(q.starts,p) end;end end
-do local original=Q[96797];if original then local q=copy(original);q.starts=copy(original.starts);Q[96797]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=54;q.minLevel=45;for _,p in ipairs(N[34365]) do addUnique(q.starts,p) end;end end
-do local original=Q[96798];if original then local q=copy(original);q.starts=copy(original.starts);Q[96798]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=54;q.minLevel=45;q.preQuestSingle={96797};for _,p in ipairs(N[266524]) do addUnique(q.starts,p) end;end end
-do local original=Q[96799];if original then local q=copy(original);q.starts=copy(original.starts);Q[96799]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=54;q.minLevel=45;q.preQuestSingle={96811};for _,p in ipairs(N[266524]) do addUnique(q.starts,p) end;end end
-do local original=Q[96800];if original then local q=copy(original);q.starts=copy(original.starts);Q[96800]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=38;q.minLevel=30;for _,p in ipairs(N[264265]) do addUnique(q.starts,p) end;end end
-do local original=Q[96811];if original then local q=copy(original);q.starts=copy(original.starts);Q[96811]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=54;q.minLevel=45;for _,p in ipairs(N[266508]) do addUnique(q.starts,p) end;end end
-do local original=Q[96812];if original then local q=copy(original);q.starts=copy(original.starts);Q[96812]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=54;q.minLevel=45;q.preQuestSingle={96799};for _,p in ipairs(N[266593]) do addUnique(q.starts,p) end;end end
-do local original=Q[96821];if original then local q=copy(original);q.starts=copy(original.starts);Q[96821]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=6;for _,p in ipairs(N[3194]) do addUnique(q.starts,p) end;end end
-do local original=Q[96822];if original then local q=copy(original);q.starts=copy(original.starts);Q[96822]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=6;q.minLevel=3;for _,p in ipairs(N[266940]) do addUnique(q.starts,p) end;end end
-do local original=Q[96825];if original then local q=copy(original);q.starts=copy(original.starts);Q[96825]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=6;q.minLevel=3;for _,p in ipairs(N[3191]) do addUnique(q.starts,p) end;end end
-do local original=Q[96830];if original then local q=copy(original);q.starts=copy(original.starts);Q[96830]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=57;q.minLevel=54;for _,p in ipairs(N[266802]) do addUnique(q.starts,p) end;end end
-do local original=Q[96833];if original then local q=copy(original);q.starts=copy(original.starts);Q[96833]=q;q.level=56;q.minLevel=54;for _,p in ipairs(N[266803]) do addUnique(q.starts,p) end;end end
-do local original=Q[96873];if original then local q=copy(original);q.starts=copy(original.starts);Q[96873]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=8;q.minLevel=5;for _,p in ipairs(N[266881]) do addUnique(q.starts,p) end;end end
-do local original=Q[96874];if original then local q=copy(original);q.starts=copy(original.starts);Q[96874]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=10;q.minLevel=6;for _,p in ipairs(N[10266]) do addUnique(q.starts,p) end;end end
-do local original=Q[96875];if original then local q=copy(original);q.starts=copy(original.starts);Q[96875]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=10;q.minLevel=6;for _,p in ipairs(N[5811]) do addUnique(q.starts,p) end;end end
-do local original=Q[96895];if original then local q=copy(original);q.starts=copy(original.starts);Q[96895]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=13;q.minLevel=10;for _,p in ipairs(N[1738]) do addUnique(q.starts,p) end;end end
-do local original=Q[96896];if original then local q=copy(original);q.starts=copy(original.starts);Q[96896]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=13;q.minLevel=10;q.preQuestSingle={96899};for _,p in ipairs(N[267008]) do addUnique(q.starts,p) end;end end
-do local original=Q[96897];if original then local q=copy(original);q.starts=copy(original.starts);Q[96897]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=13;q.minLevel=10;for _,p in ipairs(N[267009]) do addUnique(q.starts,p) end;end end
-do local original=Q[96898];if original then local q=copy(original);q.starts=copy(original.starts);Q[96898]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=13;q.minLevel=10;for _,p in ipairs(N[267009]) do addUnique(q.starts,p) end;end end
-do local original=Q[96899];if original then local q=copy(original);q.starts=copy(original.starts);Q[96899]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=13;q.minLevel=10;for _,p in ipairs(N[267009]) do addUnique(q.starts,p) end;end end
-do local original=Q[96930];if original then local q=copy(original);q.starts=copy(original.starts);Q[96930]=q;q.level=58;q.minLevel=54;q.preQuestSingle={93773};for _,p in ipairs(N[256222]) do addUnique(q.starts,p) end;end end
-do local original=Q[96931];if original then local q=copy(original);q.starts=copy(original.starts);Q[96931]=q;q.level=58;q.minLevel=54;q.preQuestSingle={96930};for _,p in ipairs(N[257753]) do addUnique(q.starts,p) end;end end
-do local original=Q[96939];if original then local q=copy(original);q.starts=copy(original.starts);Q[96939]=q;q.level=58;q.minLevel=54;for _,p in ipairs(N[267158]) do addUnique(q.starts,p) end;end end
-do local original=Q[96957];if original then local q=copy(original);q.starts=copy(original.starts);Q[96957]=q;q.level=58;q.minLevel=54;for _,p in ipairs(N[267113]) do addUnique(q.starts,p) end;end end
-do local original=Q[96959];if original then local q=copy(original);q.starts=copy(original.starts);Q[96959]=q;q.level=59;q.minLevel=56;for _,p in ipairs(N[267121]) do addUnique(q.starts,p) end;end end
-do local original=Q[96964];if original then local q=copy(original);q.starts=copy(original.starts);Q[96964]=q;q.level=59;q.minLevel=54;for _,p in ipairs(N[267158]) do addUnique(q.starts,p) end;end end
-do local original=Q[96971];if original then local q=copy(original);q.starts=copy(original.starts);Q[96971]=q;q.level=59;q.minLevel=54;for _,p in ipairs(N[259695]) do addUnique(q.starts,p) end;end end
-do local original=Q[96978];if original then local q=copy(original);q.starts=copy(original.starts);Q[96978]=q;q.level=57;q.minLevel=54;for _,p in ipairs(N[267158]) do addUnique(q.starts,p) end;end end
-do local original=Q[96979];if original then local q=copy(original);q.starts=copy(original.starts);Q[96979]=q;q.level=57;q.minLevel=56;for _,p in ipairs(N[267109]) do addUnique(q.starts,p) end;end end
-do local original=Q[96983];if original then local q=copy(original);q.starts=copy(original.starts);Q[96983]=q;q.level=60;q.minLevel=56;q.preQuestSingle={96959};for _,p in ipairs(N[267121]) do addUnique(q.starts,p) end;end end
-do local original=Q[96991];if original then local q=copy(original);q.starts=copy(original.starts);Q[96991]=q;q.level=59;q.minLevel=56;for _,p in ipairs(N[267109]) do addUnique(q.starts,p) end;end end
-do local original=Q[96992];if original then local q=copy(original);q.starts=copy(original.starts);Q[96992]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=57;q.minLevel=54;q.preQuestSingle={92014};for _,p in ipairs(N[249234]) do addUnique(q.starts,p) end;end end
-do local original=Q[96999];if original then local q=copy(original);q.starts=copy(original.starts);Q[96999]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=58;q.minLevel=54;q.preQuestSingle={96998};for _,p in ipairs(N[244511]) do addUnique(q.starts,p) end;end end
-do local original=Q[97000];if original then local q=copy(original);q.starts=copy(original.starts);Q[97000]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=57;q.minLevel=54;for _,p in ipairs(N[4604]) do addUnique(q.starts,p) end;end end
-do local original=Q[97003];if original then local q=copy(original);q.starts=copy(original.starts);Q[97003]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=21;q.minLevel=15;for _,p in ipairs(N[267310]) do addUnique(q.starts,p) end;end end
-do local original=Q[97005];if original then local q=copy(original);q.starts=copy(original.starts);Q[97005]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=21;q.minLevel=15;for _,p in ipairs(N[267309]) do addUnique(q.starts,p) end;end end
-do local original=Q[97006];if original then local q=copy(original);q.starts=copy(original.starts);Q[97006]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=60;q.minLevel=54;for _,p in ipairs(N[4604]) do addUnique(q.starts,p) end;end end
-do local original=Q[97007];if original then local q=copy(original);q.starts=copy(original.starts);Q[97007]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=57;q.minLevel=54;for _,p in ipairs(N[10781]) do addUnique(q.starts,p) end;end end
-do local original=Q[97009];if original then local q=copy(original);q.starts=copy(original.starts);Q[97009]=q;q.level=59;q.minLevel=56;for _,p in ipairs(N[267097]) do addUnique(q.starts,p) end;end end
-do local original=Q[97010];if original then local q=copy(original);q.starts=copy(original.starts);Q[97010]=q;q.level=59;q.minLevel=56;q.preQuestSingle={97009};for _,p in ipairs(N[267097]) do addUnique(q.starts,p) end;end end
-do local original=Q[97018];if original then local q=copy(original);q.starts=copy(original.starts);Q[97018]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.level=40;q.minLevel=40;for _,p in ipairs(N[4772]) do addUnique(q.starts,p) end;end end
-do local original=Q[97022];if original then local q=copy(original);q.starts=copy(original.starts);Q[97022]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=40;q.minLevel=40;for _,p in ipairs(N[260093]) do addUnique(q.starts,p) end;end end
-do local original=Q[97047];if original then local q=copy(original);q.starts=copy(original.starts);Q[97047]=q;q.level=38;q.minLevel=30;for _,p in ipairs(N[218230]) do addUnique(q.starts,p) end;end end
-do local original=Q[97048];if original then local q=copy(original);q.starts=copy(original.starts);Q[97048]=q;q.level=38;q.minLevel=30;q.preQuestSingle={97047};for _,p in ipairs(N[218230]) do addUnique(q.starts,p) end;end end
-do local original=Q[97074];if original then local q=copy(original);q.starts=copy(original.starts);Q[97074]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.level=40;q.minLevel=40;for _,p in ipairs(N[4753]) do addUnique(q.starts,p) end;end end
-do local original=Q[97119];if original then local q=copy(original);q.starts=copy(original.starts);Q[97119]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=57;q.minLevel=54;for _,p in ipairs(N[244512]) do addUnique(q.starts,p) end;end end
-do local original=Q[97170];if original then local q=copy(original);q.starts=copy(original.starts);Q[97170]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.level=40;q.minLevel=40;for _,p in ipairs(N[4732]) do addUnique(q.starts,p) end;end end
-do local original=Q[97174];if original then local q=copy(original);q.starts=copy(original.starts);Q[97174]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=60;q.minLevel=60;for _,p in ipairs(N[246349]) do addUnique(q.starts,p) end;for _,p in ipairs(N[260093]) do addUnique(q.starts,p) end;end end
-do local original=Q[97175];if original then local q=copy(original);q.starts=copy(original.starts);Q[97175]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=60;q.minLevel=60;q.preQuestSingle={97174};for _,p in ipairs(N[246378]) do addUnique(q.starts,p) end;end end
-do local original=Q[97176];if original then local q=copy(original);q.starts=copy(original.starts);Q[97176]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=60;q.minLevel=60;q.preQuestSingle={97177};for _,p in ipairs(N[246378]) do addUnique(q.starts,p) end;end end
-do local original=Q[97177];if original then local q=copy(original);q.starts=copy(original.starts);Q[97177]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=60;q.minLevel=60;q.preQuestSingle={97175};for _,p in ipairs(N[5994]) do addUnique(q.starts,p) end;end end
-do local original=Q[97178];if original then local q=copy(original);q.starts=copy(original.starts);Q[97178]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=60;q.minLevel=60;q.preQuestSingle={97174};for _,p in ipairs(N[246378]) do addUnique(q.starts,p) end;end end
-do local original=Q[97179];if original then local q=copy(original);q.starts=copy(original.starts);Q[97179]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=60;q.minLevel=60;q.preQuestSingle={97178};for _,p in ipairs(N[3539]) do addUnique(q.starts,p) end;end end
-do local original=Q[97180];if original then local q=copy(original);q.starts=copy(original.starts);Q[97180]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=60;q.minLevel=60;q.preQuestSingle={97179};for _,p in ipairs(N[3539]) do addUnique(q.starts,p) end;end end
-do local original=Q[97182];if original then local q=copy(original);q.starts=copy(original.starts);Q[97182]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=60;q.minLevel=60;q.preQuestSingle={97176};for _,p in ipairs(N[246378]) do addUnique(q.starts,p) end;end end
-do local original=Q[97184];if original then local q=copy(original);q.starts=copy(original.starts);Q[97184]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=60;q.minLevel=60;q.preQuestSingle={97183};for _,p in ipairs(N[246378]) do addUnique(q.starts,p) end;end end
-do local original=Q[97186];if original then local q=copy(original);q.starts=copy(original.starts);Q[97186]=q;q.level=60;for _,p in ipairs(N[11878]) do addUnique(q.starts,p) end;end end
-do local original=Q[97188];if original then local q=copy(original);q.starts=copy(original.starts);Q[97188]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.level=40;q.minLevel=40;for _,p in ipairs(N[7954]) do addUnique(q.starts,p) end;end end
-do local original=Q[97194];if original then local q=copy(original);q.starts=copy(original.starts);Q[97194]=q;q.requiredRaces=nil;q.requiredRaceIDs={2};q.level=40;q.minLevel=40;for _,p in ipairs(N[4752]) do addUnique(q.starts,p) end;end end
-do local original=Q[97200];if original then local q=copy(original);q.starts=copy(original.starts);Q[97200]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.level=40;q.minLevel=40;for _,p in ipairs(N[7953]) do addUnique(q.starts,p) end;end end
-do local original=Q[97203];if original then local q=copy(original);q.starts=copy(original.starts);Q[97203]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.level=40;q.minLevel=40;for _,p in ipairs(N[4773]) do addUnique(q.starts,p) end;end end
-do local original=Q[97204];if original then local q=copy(original);q.starts=copy(original.starts);Q[97204]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.level=40;q.minLevel=40;for _,p in ipairs(N[3690]) do addUnique(q.starts,p) end;end end
-do local original=Q[97205];if original then local q=copy(original);q.starts=copy(original.starts);Q[97205]=q;q.requiredRaces=nil;q.requiredRaceIDs={95,96};q.level=40;q.minLevel=40;for _,p in ipairs(N[265756]) do addUnique(q.starts,p) end;end end
-do local original=Q[97220];if original then local q=copy(original);q.starts=copy(original.starts);Q[97220]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=15;q.minLevel=9;for _,p in ipairs(N[268511]) do addUnique(q.starts,p) end;end end
-do local original=Q[97222];if original then local q=copy(original);q.starts=copy(original.starts);Q[97222]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=15;q.minLevel=9;q.preQuestSingle={97220};for _,p in ipairs(N[483]) do addUnique(q.starts,p) end;end end
-do local original=Q[97223];if original then local q=copy(original);q.starts=copy(original.starts);Q[97223]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=8;q.minLevel=5;for _,p in ipairs(N[7953]) do addUnique(q.starts,p) end;end end
-do local original=Q[97225];if original then local q=copy(original);q.starts=copy(original.starts);Q[97225]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=9;q.minLevel=4;for _,p in ipairs(N[3304]) do addUnique(q.starts,p) end;end end
-do local original=Q[97234];if original then local q=copy(original);q.starts=copy(original.starts);Q[97234]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=18;q.minLevel=13;for _,p in ipairs(N[268568]) do addUnique(q.starts,p) end;end end
-do local original=Q[97237];if original then local q=copy(original);q.starts=copy(original.starts);Q[97237]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=18;q.minLevel=13;q.preQuestSingle={97234};for _,p in ipairs(N[2504]) do addUnique(q.starts,p) end;end end
-do local original=Q[97242];if original then local q=copy(original);q.starts=copy(original.starts);Q[97242]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=15;q.minLevel=9;q.preQuestSingle={97246};for _,p in ipairs(N[3348]) do addUnique(q.starts,p) end;end end
-do local original=Q[97243];if original then local q=copy(original);q.starts=copy(original.starts);Q[97243]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.requiredClasses=64;q.level=10;q.minLevel=10;for _,p in ipairs(N[252382]) do addUnique(q.starts,p) end;end end
-do local original=Q[97244];if original then local q=copy(original);q.starts=copy(original.starts);Q[97244]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.requiredClasses=64;q.level=10;q.minLevel=10;q.preQuestSingle={97243};for _,p in ipairs(N[268592]) do addUnique(q.starts,p) end;end end
-do local original=Q[97245];if original then local q=copy(original);q.starts=copy(original.starts);Q[97245]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.requiredClasses=64;q.level=10;q.minLevel=10;q.preQuestSingle={97244};for _,p in ipairs(N[268592]) do addUnique(q.starts,p) end;end end
-do local original=Q[97246];if original then local q=copy(original);q.starts=copy(original.starts);Q[97246]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=15;q.minLevel=5;for _,p in ipairs(N[268701]) do addUnique(q.starts,p) end;end end
-do local original=Q[97249];if original then local q=copy(original);q.starts=copy(original.starts);Q[97249]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=15;q.minLevel=5;q.preQuestSingle={97246};for _,p in ipairs(N[3368]) do addUnique(q.starts,p) end;end end
-do local original=Q[97250];if original then local q=copy(original);q.starts=copy(original.starts);Q[97250]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=23;q.minLevel=18;for _,p in ipairs(N[5911]) do addUnique(q.starts,p) end;end end
-do local original=Q[97253];if original then local q=copy(original);q.starts=copy(original.starts);Q[97253]=q;q.level=14;q.minLevel=9;for _,p in ipairs(N[7161]) do addUnique(q.starts,p) end;end end
-do local original=Q[97257];if original then local q=copy(original);q.starts=copy(original.starts);Q[97257]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.requiredClasses=64;q.level=10;q.minLevel=10;q.preQuestSingle={97245};for _,p in ipairs(N[268592]) do addUnique(q.starts,p) end;end end
-do local original=Q[97264];if original then local q=copy(original);q.starts=copy(original.starts);Q[97264]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=58;q.minLevel=55;for _,p in ipairs(N[11718]) do addUnique(q.starts,p) end;end end
-do local original=Q[97265];if original then local q=copy(original);q.starts=copy(original.starts);Q[97265]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=33;q.minLevel=28;for _,p in ipairs(N[268705]) do addUnique(q.starts,p) end;end end
-do local original=Q[97275];if original then local q=copy(original);q.starts=copy(original.starts);Q[97275]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=15;q.minLevel=9;for _,p in ipairs(N[3347]) do addUnique(q.starts,p) end;end end
-do local original=Q[97277];if original then local q=copy(original);q.starts=copy(original.starts);Q[97277]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=6;q.minLevel=4;for _,p in ipairs(N[2756]) do addUnique(q.starts,p) end;end end
-do local original=Q[97279];if original then local q=copy(original);q.starts=copy(original.starts);Q[97279]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=2;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[97282];if original then local q=copy(original);q.starts=copy(original.starts);Q[97282]=q;q.level=11;q.minLevel=7;q.preQuestSingle={97281};for _,p in ipairs(N[3293]) do addUnique(q.starts,p) end;end end
-do local original=Q[97284];if original then local q=copy(original);q.starts=copy(original.starts);Q[97284]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=33;q.minLevel=30;for _,p in ipairs(N[5642]) do addUnique(q.starts,p) end;end end
-do local original=Q[97319];if original then local q=copy(original);q.starts=copy(original.starts);Q[97319]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=55;q.minLevel=55;for _,p in ipairs(N[10839]) do addUnique(q.starts,p) end;end end
-do local original=Q[97326];if original then local q=copy(original);q.starts=copy(original.starts);Q[97326]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=15;q.minLevel=5;for _,p in ipairs(N[268684]) do addUnique(q.starts,p) end;end end
-do local original=Q[97329];if original then local q=copy(original);q.starts=copy(original.starts);Q[97329]=q;q.level=35;q.minLevel=30;for _,p in ipairs(N[268992]) do addUnique(q.starts,p) end;end end
-do local original=Q[97331];if original then local q=copy(original);q.starts=copy(original.starts);Q[97331]=q;q.level=35;q.minLevel=30;q.preQuestSingle={97329};for _,p in ipairs(N[268992]) do addUnique(q.starts,p) end;end end
-do local original=Q[97332];if original then local q=copy(original);q.starts=copy(original.starts);Q[97332]=q;q.level=41;q.minLevel=36;for _,p in ipairs(N[4631]) do addUnique(q.starts,p) end;end end
-do local original=Q[97378];if original then local q=copy(original);q.starts=copy(original.starts);Q[97378]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=50;q.minLevel=45;for _,p in ipairs(N[3441]) do addUnique(q.starts,p) end;end end
-do local original=Q[97386];if original then local q=copy(original);q.starts=copy(original.starts);Q[97386]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=44;q.minLevel=38;for _,p in ipairs(N[2464]) do addUnique(q.starts,p) end;end end
-do local original=Q[97403];if original then local q=copy(original);q.starts=copy(original.starts);Q[97403]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=59;q.minLevel=55;for _,p in ipairs(N[11751]) do addUnique(q.starts,p) end;end end
-do local original=Q[97404];if original then local q=copy(original);q.starts=copy(original.starts);Q[97404]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=59;q.minLevel=55;for _,p in ipairs(N[11718]) do addUnique(q.starts,p) end;end end
-do local original=Q[97405];if original then local q=copy(original);q.starts=copy(original.starts);Q[97405]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=44;q.minLevel=38;for _,p in ipairs(N[8679]) do addUnique(q.starts,p) end;end end
-do local original=Q[97420];if original then local q=copy(original);q.starts=copy(original.starts);Q[97420]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=36;q.minLevel=31;for _,p in ipairs(N[2687]) do addUnique(q.starts,p) end;end end
-do local original=Q[97453];if original then local q=copy(original);q.starts=copy(original.starts);Q[97453]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=38;q.minLevel=33;for _,p in ipairs(N[269166]) do addUnique(q.starts,p) end;end end
-do local original=Q[97485];if original then local q=copy(original);q.starts=copy(original.starts);Q[97485]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=10;q.minLevel=3;for _,p in ipairs(N[269068]) do addUnique(q.starts,p) end;end end
-do local original=Q[97490];if original then local q=copy(original);q.starts=copy(original.starts);Q[97490]=q;q.level=60;q.minLevel=56;for _,p in ipairs(N[11757]) do addUnique(q.starts,p) end;end end
-do local original=Q[97530];if original then local q=copy(original);q.starts=copy(original.starts);Q[97530]=q;q.level=47;q.minLevel=40;for _,p in ipairs(N[7882]) do addUnique(q.starts,p) end;end end
-do local original=Q[97534];if original then local q=copy(original);q.starts=copy(original.starts);Q[97534]=q;q.level=45;q.minLevel=40;for _,p in ipairs(N[11756]) do addUnique(q.starts,p) end;end end
-do local original=Q[97536];if original then local q=copy(original);q.starts=copy(original.starts);Q[97536]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=45;q.minLevel=40;for _,p in ipairs(N[14743]) do addUnique(q.starts,p) end;end end
-do local original=Q[97538];if original then local q=copy(original);q.starts=copy(original.starts);Q[97538]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=26;q.minLevel=20;for _,p in ipairs(N[3024]) do addUnique(q.starts,p) end;end end
-do local original=Q[97539];if original then local q=copy(original);q.starts=copy(original.starts);Q[97539]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=36;q.minLevel=30;for _,p in ipairs(N[12920]) do addUnique(q.starts,p) end;end end
-do local original=Q[97540];if original then local q=copy(original);q.starts=copy(original.starts);Q[97540]=q;q.level=50;q.minLevel=40;for _,p in ipairs(N[5955]) do addUnique(q.starts,p) end;end end
-do local original=Q[97558];if original then local q=copy(original);q.starts=copy(original.starts);Q[97558]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=11;q.minLevel=6;for _,p in ipairs(N[3549]) do addUnique(q.starts,p) end;end end
-do local original=Q[97617];if original then local q=copy(original);q.starts=copy(original.starts);Q[97617]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=40;q.minLevel=35;for _,p in ipairs(N[269577]) do addUnique(q.starts,p) end;end end
-do local original=Q[97663];if original then local q=copy(original);q.starts=copy(original.starts);Q[97663]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=34;for _,p in ipairs(N[269647]) do addUnique(q.starts,p) end;end end
-do local original=Q[97884];if original then local q=copy(original);q.starts=copy(original.starts);Q[97884]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=40;q.minLevel=36;for _,p in ipairs(N[5819]) do addUnique(q.starts,p) end;end end
-do local original=Q[97891];if original then local q=copy(original);q.starts=copy(original.starts);Q[97891]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=16;q.minLevel=9;for _,p in ipairs(N[7683]) do addUnique(q.starts,p) end;end end
-do local original=Q[97894];if original then local q=copy(original);q.starts=copy(original.starts);Q[97894]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=17;q.minLevel=13;for _,p in ipairs(N[7232]) do addUnique(q.starts,p) end;end end
-do local original=Q[97899];if original then local q=copy(original);q.starts=copy(original.starts);Q[97899]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96045,97915,97927,97938,97951,97963};q.level=6;q.minLevel=4;q.preQuestSingle={96604};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[97900];if original then local q=copy(original);q.starts=copy(original.starts);Q[97900]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96044,97916,97928,97939,97952,97964};q.level=6;q.minLevel=4;q.preQuestSingle={96604};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[97901];if original then local q=copy(original);q.starts=copy(original.starts);Q[97901]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96059,97917,97929,97940,97953,98284,98286};q.level=6;q.minLevel=4;q.preQuestSingle={96604};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[97902];if original then local q=copy(original);q.starts=copy(original.starts);Q[97902]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96058,97918,97930,97941,97954,98285,98287};q.level=6;q.minLevel=4;q.preQuestSingle={96604};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[97903];if original then local q=copy(original);q.starts=copy(original.starts);Q[97903]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96047,97919,97931,97942,97955,97965};q.level=6;q.minLevel=4;q.preQuestSingle={96604};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[97904];if original then local q=copy(original);q.starts=copy(original.starts);Q[97904]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96050,97920,97932,97943,97956,97967};q.level=6;q.minLevel=4;q.preQuestSingle={96604};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[97905];if original then local q=copy(original);q.starts=copy(original.starts);Q[97905]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96055,97921,97933,97944,97957,97968};q.level=6;q.minLevel=4;q.preQuestSingle={96604};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[97906];if original then local q=copy(original);q.starts=copy(original.starts);Q[97906]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96031,97922,97934,97946,97958,97969};q.level=6;q.minLevel=4;q.preQuestSingle={96604};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[97907];if original then local q=copy(original);q.starts=copy(original.starts);Q[97907]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96046,97923,97935,97948,97959,97970};q.level=6;q.minLevel=4;q.preQuestSingle={96604};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[97908];if original then local q=copy(original);q.starts=copy(original.starts);Q[97908]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96056,97924,97936,97949,97960,97971};q.level=6;q.minLevel=4;q.preQuestSingle={96604};for _,p in ipairs(N[265809]) do addUnique(q.starts,p) end;end end
-do local original=Q[97914];if original then local q=copy(original);q.starts=copy(original.starts);Q[97914]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=17;q.minLevel=13;for _,p in ipairs(N[3649]) do addUnique(q.starts,p) end;end end
-do local original=Q[97915];if original then local q=copy(original);q.starts=copy(original.starts);Q[97915]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96045,97899,97927,97938,97951,97963};q.level=6;q.minLevel=4;q.preQuestSingle={95998};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[97916];if original then local q=copy(original);q.starts=copy(original.starts);Q[97916]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96044,97900,97928,97939,97952,97964};q.level=6;q.minLevel=4;q.preQuestSingle={95998};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[97917];if original then local q=copy(original);q.starts=copy(original.starts);Q[97917]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96059,97901,97929,97940,97953,98284,98286};q.level=6;q.minLevel=4;q.preQuestSingle={95998};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[97918];if original then local q=copy(original);q.starts=copy(original.starts);Q[97918]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96058,97902,97930,97941,97954,98285,98287};q.level=6;q.minLevel=4;q.preQuestSingle={95998};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[97919];if original then local q=copy(original);q.starts=copy(original.starts);Q[97919]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96047,97903,97931,97942,97955,97965};q.level=6;q.minLevel=4;q.preQuestSingle={95998};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[97920];if original then local q=copy(original);q.starts=copy(original.starts);Q[97920]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96050,97904,97932,97943,97956,97967};q.level=6;q.minLevel=4;q.preQuestSingle={95998};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[97921];if original then local q=copy(original);q.starts=copy(original.starts);Q[97921]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96055,97905,97933,97944,97957,97968};q.level=6;q.minLevel=4;q.preQuestSingle={95998};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[97922];if original then local q=copy(original);q.starts=copy(original.starts);Q[97922]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96031,97906,97934,97946,97958,97969};q.level=6;q.minLevel=4;q.preQuestSingle={95998};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[97923];if original then local q=copy(original);q.starts=copy(original.starts);Q[97923]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96046,97907,97935,97948,97959,97970};q.level=6;q.minLevel=4;q.preQuestSingle={95998};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[97924];if original then local q=copy(original);q.starts=copy(original.starts);Q[97924]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96056,97908,97936,97949,97960,97971};q.level=6;q.minLevel=4;q.preQuestSingle={95998};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[97925];if original then local q=copy(original);q.starts=copy(original.starts);Q[97925]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96057,96102,97937,97950,97961,97972,97973};q.level=6;q.minLevel=4;q.preQuestSingle={95998};for _,p in ipairs(N[263399]) do addUnique(q.starts,p) end;end end
-do local original=Q[97926];if original then local q=copy(original);q.starts=copy(original.starts);Q[97926]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=17;q.minLevel=13;q.preQuestSingle={97914};for _,p in ipairs(N[1646]) do addUnique(q.starts,p) end;end end
-do local original=Q[97927];if original then local q=copy(original);q.starts=copy(original.starts);Q[97927]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96045,97899,97915,97938,97951,97963};q.level=6;q.minLevel=4;q.preQuestSingle={96605};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[97928];if original then local q=copy(original);q.starts=copy(original.starts);Q[97928]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96044,97900,97916,97939,97952,97964};q.level=6;q.minLevel=4;q.preQuestSingle={96605};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[97929];if original then local q=copy(original);q.starts=copy(original.starts);Q[97929]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96059,97901,97917,97940,97953,98284,98286};q.level=6;q.minLevel=4;q.preQuestSingle={96605};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[97930];if original then local q=copy(original);q.starts=copy(original.starts);Q[97930]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96058,97902,97918,97941,97954,98285,98287};q.level=6;q.minLevel=4;q.preQuestSingle={96605};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[97931];if original then local q=copy(original);q.starts=copy(original.starts);Q[97931]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96047,97903,97919,97942,97955,97965};q.level=6;q.minLevel=4;q.preQuestSingle={96605};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[97932];if original then local q=copy(original);q.starts=copy(original.starts);Q[97932]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96050,97904,97920,97943,97956,97967};q.level=6;q.minLevel=4;q.preQuestSingle={96605};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[97933];if original then local q=copy(original);q.starts=copy(original.starts);Q[97933]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96055,97905,97921,97944,97957,97968};q.level=6;q.minLevel=4;q.preQuestSingle={96605};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[97934];if original then local q=copy(original);q.starts=copy(original.starts);Q[97934]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96031,97906,97922,97946,97958,97969};q.level=6;q.minLevel=4;q.preQuestSingle={96605};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[97935];if original then local q=copy(original);q.starts=copy(original.starts);Q[97935]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96046,97907,97923,97948,97959,97970};q.level=6;q.minLevel=4;q.preQuestSingle={96605};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[97936];if original then local q=copy(original);q.starts=copy(original.starts);Q[97936]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96056,97908,97924,97949,97960,97971};q.level=6;q.minLevel=4;q.preQuestSingle={96605};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[97937];if original then local q=copy(original);q.starts=copy(original.starts);Q[97937]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96057,96102,97925,97950,97961,97972,97973};q.level=6;q.minLevel=4;q.preQuestSingle={96605};for _,p in ipairs(N[265810]) do addUnique(q.starts,p) end;end end
-do local original=Q[97938];if original then local q=copy(original);q.starts=copy(original.starts);Q[97938]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96045,97899,97915,97927,97951,97963};q.level=6;q.minLevel=4;q.preQuestSingle={96606};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[97939];if original then local q=copy(original);q.starts=copy(original.starts);Q[97939]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96044,97900,97916,97928,97952,97964};q.level=6;q.minLevel=4;q.preQuestSingle={96606};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[97940];if original then local q=copy(original);q.starts=copy(original.starts);Q[97940]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96059,97901,97917,97929,97953,98284,98286};q.level=6;q.minLevel=4;q.preQuestSingle={96606};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[97941];if original then local q=copy(original);q.starts=copy(original.starts);Q[97941]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96058,97902,97918,97930,97954,98285,98287};q.level=6;q.minLevel=4;q.preQuestSingle={96606};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[97942];if original then local q=copy(original);q.starts=copy(original.starts);Q[97942]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96047,97903,97919,97931,97955,97965};q.level=6;q.minLevel=4;q.preQuestSingle={96606};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[97943];if original then local q=copy(original);q.starts=copy(original.starts);Q[97943]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96050,97904,97920,97932,97956,97967};q.level=6;q.minLevel=4;q.preQuestSingle={96606};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[97944];if original then local q=copy(original);q.starts=copy(original.starts);Q[97944]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96055,97905,97921,97933,97957,97968};q.level=6;q.minLevel=4;q.preQuestSingle={96606};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[97946];if original then local q=copy(original);q.starts=copy(original.starts);Q[97946]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96031,97906,97922,97934,97958,97969};q.level=6;q.minLevel=4;q.preQuestSingle={96606};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[97948];if original then local q=copy(original);q.starts=copy(original.starts);Q[97948]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96046,97907,97923,97935,97959,97970};q.level=6;q.minLevel=4;q.preQuestSingle={96606};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[97949];if original then local q=copy(original);q.starts=copy(original.starts);Q[97949]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96056,97908,97924,97936,97960,97971};q.level=6;q.minLevel=4;q.preQuestSingle={96606};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[97950];if original then local q=copy(original);q.starts=copy(original.starts);Q[97950]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96057,96102,97925,97937,97961,97972,97973};q.level=6;q.minLevel=4;q.preQuestSingle={96606};for _,p in ipairs(N[265811]) do addUnique(q.starts,p) end;end end
-do local original=Q[97951];if original then local q=copy(original);q.starts=copy(original.starts);Q[97951]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96045,97899,97915,97927,97938,97963};q.level=6;q.minLevel=4;q.preQuestSingle={96607};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[97952];if original then local q=copy(original);q.starts=copy(original.starts);Q[97952]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96044,97900,97916,97928,97939,97964};q.level=6;q.minLevel=4;q.preQuestSingle={96607};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[97953];if original then local q=copy(original);q.starts=copy(original.starts);Q[97953]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96059,97901,97917,97929,97940,98284,98286};q.level=6;q.minLevel=4;q.preQuestSingle={96607};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[97954];if original then local q=copy(original);q.starts=copy(original.starts);Q[97954]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96058,97902,97918,97930,97941,98285,98287};q.level=6;q.minLevel=4;q.preQuestSingle={96607};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[97955];if original then local q=copy(original);q.starts=copy(original.starts);Q[97955]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96047,97903,97919,97931,97942,97965};q.level=6;q.minLevel=4;q.preQuestSingle={96607};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[97956];if original then local q=copy(original);q.starts=copy(original.starts);Q[97956]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96050,97904,97920,97932,97943,97967};q.level=6;q.minLevel=4;q.preQuestSingle={96607};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[97957];if original then local q=copy(original);q.starts=copy(original.starts);Q[97957]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96055,97905,97921,97933,97944,97968};q.level=6;q.minLevel=4;q.preQuestSingle={96607};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[97958];if original then local q=copy(original);q.starts=copy(original.starts);Q[97958]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96031,97906,97922,97934,97946,97969};q.level=6;q.minLevel=4;q.preQuestSingle={96607};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[97959];if original then local q=copy(original);q.starts=copy(original.starts);Q[97959]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96046,97907,97923,97935,97948,97970};q.level=6;q.minLevel=4;q.preQuestSingle={96607};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[97960];if original then local q=copy(original);q.starts=copy(original.starts);Q[97960]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96056,97908,97924,97936,97949,97971};q.level=6;q.minLevel=4;q.preQuestSingle={96607};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[97961];if original then local q=copy(original);q.starts=copy(original.starts);Q[97961]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96057,96102,97925,97937,97950,97972,97973};q.level=6;q.minLevel=4;q.preQuestSingle={96607};for _,p in ipairs(N[265812]) do addUnique(q.starts,p) end;end end
-do local original=Q[97963];if original then local q=copy(original);q.starts=copy(original.starts);Q[97963]=q;q.exclusiveTo={96045,97899,97915,97927,97938,97951};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[97964];if original then local q=copy(original);q.starts=copy(original.starts);Q[97964]=q;q.exclusiveTo={96044,97900,97916,97928,97939,97952};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[97965];if original then local q=copy(original);q.starts=copy(original.starts);Q[97965]=q;q.exclusiveTo={96047,97903,97919,97931,97942,97955};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[97967];if original then local q=copy(original);q.starts=copy(original.starts);Q[97967]=q;q.exclusiveTo={96050,97904,97920,97932,97943,97956};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[97968];if original then local q=copy(original);q.starts=copy(original.starts);Q[97968]=q;q.exclusiveTo={96055,97905,97921,97933,97944,97957};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[97969];if original then local q=copy(original);q.starts=copy(original.starts);Q[97969]=q;q.exclusiveTo={96031,97906,97922,97934,97946,97958};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[97970];if original then local q=copy(original);q.starts=copy(original.starts);Q[97970]=q;q.exclusiveTo={96046,97907,97923,97935,97948,97959};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[97971];if original then local q=copy(original);q.starts=copy(original.starts);Q[97971]=q;q.exclusiveTo={96056,97908,97924,97936,97949,97960};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[97972];if original then local q=copy(original);q.starts=copy(original.starts);Q[97972]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96057,96102,97925,97937,97950,97961,97973};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[97973];if original then local q=copy(original);q.starts=copy(original.starts);Q[97973]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96057,96102,97925,97937,97950,97961,97972};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[97977];if original then local q=copy(original);q.starts=copy(original.starts);Q[97977]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=3;q.preQuestSingle={458};for _,p in ipairs(N[1992]) do addUnique(q.starts,p) end;end end
-do local original=Q[97979];if original then local q=copy(original);q.starts=copy(original.starts);Q[97979]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.level=1;q.preQuestSingle={456};for _,p in ipairs(N[3595]) do addUnique(q.starts,p) end;end end
-do local original=Q[97985];if original then local q=copy(original);q.starts=copy(original.starts);Q[97985]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=33;q.minLevel=25;for _,p in ipairs(N[270038]) do addUnique(q.starts,p) end;end end
-do local original=Q[97986];if original then local q=copy(original);q.starts=copy(original.starts);Q[97986]=q;q.level=57;q.minLevel=53;q.preQuestSingle={8152};for _,p in ipairs(N[16284]) do addUnique(q.starts,p) end;end end
-do local original=Q[97987];if original then local q=copy(original);q.starts=copy(original.starts);Q[97987]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=57;q.minLevel=53;q.preQuestSingle={98109};for _,p in ipairs(N[11706]) do addUnique(q.starts,p) end;end end
-do local original=Q[97988];if original then local q=copy(original);q.starts=copy(original.starts);Q[97988]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=57;q.minLevel=53;for _,p in ipairs(N[11706]) do addUnique(q.starts,p) end;end end
-do local original=Q[98013];if original then local q=copy(original);q.starts=copy(original.starts);Q[98013]=q;q.requiredRaces=nil;q.requiredRaceIDs={3,4,7,95};q.level=20;q.minLevel=12;for _,p in ipairs(N[270269]) do addUnique(q.starts,p) end;end end
-do local original=Q[98021];if original then local q=copy(original);q.starts=copy(original.starts);Q[98021]=q;q.requiredRaces=nil;q.requiredRaceIDs={95};q.level=13;q.minLevel=7;q.preQuestSingle={94947};for _,p in ipairs(N[1748]) do addUnique(q.starts,p) end;end end
-do local original=Q[98024];if original then local q=copy(original);q.starts=copy(original.starts);Q[98024]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.level=13;q.minLevel=7;q.preQuestSingle={95350};for _,p in ipairs(N[4949]) do addUnique(q.starts,p) end;end end
-do local original=Q[98046];if original then local q=copy(original);q.starts=copy(original.starts);Q[98046]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=11;q.preQuestSingle={935};for _,p in ipairs(N[3516]) do addUnique(q.starts,p) end;end end
-do local original=Q[98059];if original then local q=copy(original);q.starts=copy(original.starts);Q[98059]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=27;q.minLevel=23;for _,p in ipairs(N[251493]) do addUnique(q.starts,p) end;end end
-do local original=Q[98065];if original then local q=copy(original);q.starts=copy(original.starts);Q[98065]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=11;q.preQuestSingle={98046};for _,p in ipairs(N[4092]) do addUnique(q.starts,p) end;end end
-do local original=Q[98067];if original then local q=copy(original);q.starts=copy(original.starts);Q[98067]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=11;for _,p in ipairs(N[8396]) do addUnique(q.starts,p) end;end end
-do local original=Q[98069];if original then local q=copy(original);q.starts=copy(original.starts);Q[98069]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=30;q.minLevel=25;for _,p in ipairs(N[4877]) do addUnique(q.starts,p) end;end end
-do local original=Q[98070];if original then local q=copy(original);q.starts=copy(original.starts);Q[98070]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=30;q.minLevel=25;for _,p in ipairs(N[4877]) do addUnique(q.starts,p) end;end end
-do local original=Q[98071];if original then local q=copy(original);q.starts=copy(original.starts);Q[98071]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=27;q.minLevel=23;for _,p in ipairs(N[2705]) do addUnique(q.starts,p) end;end end
-do local original=Q[98072];if original then local q=copy(original);q.starts=copy(original.starts);Q[98072]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=27;q.minLevel=19;q.preQuestSingle={471};for _,p in ipairs(N[2094]) do addUnique(q.starts,p) end;end end
-do local original=Q[98093];if original then local q=copy(original);q.starts=copy(original.starts);Q[98093]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=23;q.minLevel=18;for _,p in ipairs(N[14242]) do addUnique(q.starts,p) end;end end
-do local original=Q[98094];if original then local q=copy(original);q.starts=copy(original.starts);Q[98094]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=25;q.minLevel=19;q.preQuestSingle={528};for _,p in ipairs(N[2215]) do addUnique(q.starts,p) end;end end
-do local original=Q[98095];if original then local q=copy(original);q.starts=copy(original.starts);Q[98095]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=25;q.minLevel=19;q.preQuestSingle={98094};for _,p in ipairs(N[270438]) do addUnique(q.starts,p) end;end end
-do local original=Q[98096];if original then local q=copy(original);q.starts=copy(original.starts);Q[98096]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=47;q.minLevel=45;for _,p in ipairs(N[8396]) do addUnique(q.starts,p) end;end end
-do local original=Q[98109];if original then local q=copy(original);q.starts=copy(original.starts);Q[98109]=q;q.level=57;q.minLevel=53;q.preQuestSingle={97986};for _,p in ipairs(N[2614]) do addUnique(q.starts,p) end;end end
-do local original=Q[98155];if original then local q=copy(original);q.starts=copy(original.starts);Q[98155]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=29;q.minLevel=24;for _,p in ipairs(N[11826]) do addUnique(q.starts,p) end;end end
-do local original=Q[98156];if original then local q=copy(original);q.starts=copy(original.starts);Q[98156]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=29;q.minLevel=27;q.preQuestSingle={98155};for _,p in ipairs(N[11826]) do addUnique(q.starts,p) end;end end
-do local original=Q[98189];if original then local q=copy(original);q.starts=copy(original.starts);Q[98189]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=25;q.minLevel=20;q.preQuestSingle={286};for _,p in ipairs(N[1242]) do addUnique(q.starts,p) end;end end
-do local original=Q[98190];if original then local q=copy(original);q.starts=copy(original.starts);Q[98190]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=25;q.minLevel=20;q.preQuestSingle={98189};for _,p in ipairs(N[2104]) do addUnique(q.starts,p) end;end end
-do local original=Q[98191];if original then local q=copy(original);q.starts=copy(original.starts);Q[98191]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=25;q.minLevel=20;q.preQuestSingle={98190};for _,p in ipairs(N[1748]) do addUnique(q.starts,p) end;end end
-do local original=Q[98192];if original then local q=copy(original);q.starts=copy(original.starts);Q[98192]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=43;q.minLevel=38;for _,p in ipairs(N[4883]) do addUnique(q.starts,p) end;end end
-do local original=Q[98197];if original then local q=copy(original);q.starts=copy(original.starts);Q[98197]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=22;q.minLevel=18;for _,p in ipairs(N[2086]) do addUnique(q.starts,p) end;end end
-do local original=Q[98203];if original then local q=copy(original);q.starts=copy(original.starts);Q[98203]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=49;q.minLevel=45;for _,p in ipairs(N[270780]) do addUnique(q.starts,p) end;end end
-do local original=Q[98205];if original then local q=copy(original);q.starts=copy(original.starts);Q[98205]=q;q.level=44;q.minLevel=39;for _,p in ipairs(N[270723]) do addUnique(q.starts,p) end;end end
-do local original=Q[98208];if original then local q=copy(original);q.starts=copy(original.starts);Q[98208]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=29;q.minLevel=22;for _,p in ipairs(N[270844]) do addUnique(q.starts,p) end;end end
-do local original=Q[98209];if original then local q=copy(original);q.starts=copy(original.starts);Q[98209]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=29;q.minLevel=22;q.preQuestSingle={98208};for _,p in ipairs(N[270844]) do addUnique(q.starts,p) end;end end
-do local original=Q[98215];if original then local q=copy(original);q.starts=copy(original.starts);Q[98215]=q;q.level=44;q.minLevel=39;for _,p in ipairs(N[270723]) do addUnique(q.starts,p) end;end end
-do local original=Q[98216];if original then local q=copy(original);q.starts=copy(original.starts);Q[98216]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=31;q.minLevel=23;q.preQuestSingle={299};for _,p in ipairs(N[1077]) do addUnique(q.starts,p) end;end end
-do local original=Q[98219];if original then local q=copy(original);q.starts=copy(original.starts);Q[98219]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=30;q.minLevel=20;q.preQuestSingle={98191};for _,p in ipairs(N[928]) do addUnique(q.starts,p) end;end end
-do local original=Q[98221];if original then local q=copy(original);q.starts=copy(original.starts);Q[98221]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=28;q.minLevel=23;for _,p in ipairs(N[2104]) do addUnique(q.starts,p) end;end end
-do local original=Q[98230];if original then local q=copy(original);q.starts=copy(original.starts);Q[98230]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=29;q.minLevel=22;q.preQuestSingle={474};for _,p in ipairs(N[2104]) do addUnique(q.starts,p) end;end end
-do local original=Q[98231];if original then local q=copy(original);q.starts=copy(original.starts);Q[98231]=q;q.level=44;q.minLevel=39;for _,p in ipairs(N[270727]) do addUnique(q.starts,p) end;end end
-do local original=Q[98233];if original then local q=copy(original);q.starts=copy(original.starts);Q[98233]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=42;q.minLevel=36;for _,p in ipairs(N[271167]) do addUnique(q.starts,p) end;end end
-do local original=Q[98240];if original then local q=copy(original);q.starts=copy(original.starts);Q[98240]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=29;q.minLevel=19;q.preQuestGroup={98072};for _,p in ipairs(N[2094]) do addUnique(q.starts,p) end;end end
-do local original=Q[98245];if original then local q=copy(original);q.starts=copy(original.starts);Q[98245]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=29;q.minLevel=21;for _,p in ipairs(N[270637]) do addUnique(q.starts,p) end;end end
-do local original=Q[98246];if original then local q=copy(original);q.starts=copy(original.starts);Q[98246]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=29;q.minLevel=21;for _,p in ipairs(N[270637]) do addUnique(q.starts,p) end;end end
-do local original=Q[98251];if original then local q=copy(original);q.starts=copy(original.starts);Q[98251]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=22;q.minLevel=18;for _,p in ipairs(N[267214]) do addUnique(q.starts,p) end;end end
-do local original=Q[98252];if original then local q=copy(original);q.starts=copy(original.starts);Q[98252]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=22;q.minLevel=18;q.preQuestSingle={98251};for _,p in ipairs(N[267214]) do addUnique(q.starts,p) end;end end
-do local original=Q[98282];if original then local q=copy(original);q.starts=copy(original.starts);Q[98282]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=22;q.minLevel=20;for _,p in ipairs(N[1480]) do addUnique(q.starts,p) end;end end
-do local original=Q[98283];if original then local q=copy(original);q.starts=copy(original.starts);Q[98283]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=30;q.minLevel=22;q.preQuestSingle={275};for _,p in ipairs(N[1244]) do addUnique(q.starts,p) end;end end
-do local original=Q[98284];if original then local q=copy(original);q.starts=copy(original.starts);Q[98284]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.exclusiveTo={96059,97901,97917,97929,97940,97953,98286};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[98285];if original then local q=copy(original);q.starts=copy(original.starts);Q[98285]=q;q.exclusiveTo={96058,97902,97918,97930,97941,97954,98287};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[98286];if original then local q=copy(original);q.starts=copy(original.starts);Q[98286]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.exclusiveTo={96059,97901,97917,97929,97940,97953,98284};q.level=6;q.minLevel=4;q.preQuestSingle={96101};for _,p in ipairs(N[263664]) do addUnique(q.starts,p) end;end end
-do local original=Q[98291];if original then local q=copy(original);q.starts=copy(original.starts);Q[98291]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=30;q.minLevel=22;for _,p in ipairs(N[270637]) do addUnique(q.starts,p) end;end end
-do local original=Q[98297];if original then local q=copy(original);q.starts=copy(original.starts);Q[98297]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=34;q.minLevel=24;q.preQuestSingle={98291};for _,p in ipairs(N[270637]) do addUnique(q.starts,p) end;end end
-do local original=Q[98298];if original then local q=copy(original);q.starts=copy(original.starts);Q[98298]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=16;q.minLevel=9;q.preQuestSingle={99};for _,p in ipairs(N[1938]) do addUnique(q.starts,p) end;end end
-do local original=Q[98299];if original then local q=copy(original);q.starts=copy(original.starts);Q[98299]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=20;q.minLevel=9;q.preQuestSingle={99};for _,p in ipairs(N[1938]) do addUnique(q.starts,p) end;end end
-do local original=Q[98300];if original then local q=copy(original);q.starts=copy(original.starts);Q[98300]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=34;q.minLevel=24;q.preQuestSingle={98297};for _,p in ipairs(N[270637]) do addUnique(q.starts,p) end;end end
-do local original=Q[98310];if original then local q=copy(original);q.starts=copy(original.starts);Q[98310]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=32;q.minLevel=24;q.preQuestSingle={98216};for _,p in ipairs(N[1077]) do addUnique(q.starts,p) end;end end
-do local original=Q[98313];if original then local q=copy(original);q.starts=copy(original.starts);Q[98313]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=32;q.minLevel=24;q.preQuestSingle={98310};for _,p in ipairs(N[1077]) do addUnique(q.starts,p) end;end end
-do local original=Q[98319];if original then local q=copy(original);q.starts=copy(original.starts);Q[98319]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=8;q.minLevel=4;q.preQuestSingle={98322};for _,p in ipairs(N[271546]) do addUnique(q.starts,p) end;end end
-do local original=Q[98321];if original then local q=copy(original);q.starts=copy(original.starts);Q[98321]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=7;q.minLevel=4;for _,p in ipairs(N[1241]) do addUnique(q.starts,p) end;end end
-do local original=Q[98322];if original then local q=copy(original);q.starts=copy(original.starts);Q[98322]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=8;q.minLevel=4;q.preQuestSingle={420};for _,p in ipairs(N[1252]) do addUnique(q.starts,p) end;end end
-do local original=Q[98323];if original then local q=copy(original);q.starts=copy(original.starts);Q[98323]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=8;q.minLevel=4;q.preQuestSingle={98319};for _,p in ipairs(N[271546]) do addUnique(q.starts,p) end;end end
-do local original=Q[98326];if original then local q=copy(original);q.starts=copy(original.starts);Q[98326]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=9;q.minLevel=5;for _,p in ipairs(N[8508]) do addUnique(q.starts,p) end;end end
-do local original=Q[98340];if original then local q=copy(original);q.starts=copy(original.starts);Q[98340]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=1024;q.level=20;q.minLevel=20;for _,p in ipairs(N[3033]) do addUnique(q.starts,p) end;end end
-do local original=Q[98341];if original then local q=copy(original);q.starts=copy(original.starts);Q[98341]=q;q.requiredRaces=nil;q.requiredRaceIDs={95};q.requiredClasses=1024;q.level=20;q.minLevel=20;q.preQuestSingle={98340};for _,p in ipairs(N[11802]) do addUnique(q.starts,p) end;end end
-do local original=Q[98342];if original then local q=copy(original);q.starts=copy(original.starts);Q[98342]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=1024;q.level=20;q.minLevel=20;for _,p in ipairs(N[11957]) do addUnique(q.starts,p) end;end end
-do local original=Q[98362];if original then local q=copy(original);q.starts=copy(original.starts);Q[98362]=q;q.requiredRaces=nil;q.requiredRaceIDs={6,96};q.requiredClasses=1024;q.level=20;q.minLevel=20;for _,p in ipairs(N[11802]) do addUnique(q.starts,p) end;end end
-do local original=Q[98386];if original then local q=copy(original);q.starts=copy(original.starts);Q[98386]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=21;q.minLevel=15;q.preQuestSingle={89};for _,p in ipairs(N[341]) do addUnique(q.starts,p) end;end end
-do local original=Q[98387];if original then local q=copy(original);q.starts=copy(original.starts);Q[98387]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=21;q.minLevel=18;for _,p in ipairs(N[382]) do addUnique(q.starts,p) end;end end
-do local original=Q[98389];if original then local q=copy(original);q.starts=copy(original.starts);Q[98389]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=4;q.minLevel=2;for _,p in ipairs(N[244808]) do addUnique(q.starts,p) end;end end
-do local original=Q[98391];if original then local q=copy(original);q.starts=copy(original.starts);Q[98391]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=5;for _,p in ipairs(N[3600]) do addUnique(q.starts,p) end;end end
-do local original=Q[98392];if original then local q=copy(original);q.starts=copy(original.starts);Q[98392]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=12;q.minLevel=6;q.preQuestSingle={937};for _,p in ipairs(N[3519]) do addUnique(q.starts,p) end;end end
-do local original=Q[98393];if original then local q=copy(original);q.starts=copy(original.starts);Q[98393]=q;q.requiredRaces=nil;q.requiredRaceIDs={4,95};q.requiredClasses=1024;q.level=20;q.minLevel=20;for _,p in ipairs(N[4217]) do addUnique(q.starts,p) end;end end
-do local original=Q[98394];if original then local q=copy(original);q.starts=copy(original.starts);Q[98394]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=1024;q.level=20;q.minLevel=20;for _,p in ipairs(N[11802]) do addUnique(q.starts,p) end;end end
-do local original=Q[98396];if original then local q=copy(original);q.starts=copy(original.starts);Q[98396]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=1024;q.level=20;q.minLevel=20;q.preQuestGroup={98394};for _,p in ipairs(N[11957]) do addUnique(q.starts,p) end;end end
-do local original=Q[98397];if original then local q=copy(original);q.starts=copy(original.starts);Q[98397]=q;q.requiredRaces=nil;q.requiredRaceIDs={4,95};q.requiredClasses=1024;q.level=20;q.minLevel=20;for _,p in ipairs(N[11802]) do addUnique(q.starts,p) end;end end
-do local original=Q[98398];if original then local q=copy(original);q.starts=copy(original.starts);Q[98398]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=12;q.minLevel=6;q.preQuestSingle={98392};for _,p in ipairs(N[3519]) do addUnique(q.starts,p) end;end end
-do local original=Q[98403];if original then local q=copy(original);q.starts=copy(original.starts);Q[98403]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=12;q.minLevel=4;q.preQuestSingle={932};for _,p in ipairs(N[3567]) do addUnique(q.starts,p) end;end end
-do local original=Q[98404];if original then local q=copy(original);q.starts=copy(original.starts);Q[98404]=q;q.requiredRaces=nil;q.requiredRaceIDs={95,96};q.level=20;q.minLevel=20;for _,p in ipairs(N[272054]) do addUnique(q.starts,p) end;end end
-do local original=Q[98405];if original then local q=copy(original);q.starts=copy(original.starts);Q[98405]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=1024;q.level=20;q.minLevel=20;for _,p in ipairs(N[11802]) do addUnique(q.starts,p) end;end end
-do local original=Q[98407];if original then local q=copy(original);q.starts=copy(original.starts);Q[98407]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=17;q.minLevel=11;for _,p in ipairs(N[1070]) do addUnique(q.starts,p) end;end end
-do local original=Q[98417];if original then local q=copy(original);q.starts=copy(original.starts);Q[98417]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=28;q.minLevel=23;for _,p in ipairs(N[221269]) do addUnique(q.starts,p) end;end end
-do local original=Q[98418];if original then local q=copy(original);q.starts=copy(original.starts);Q[98418]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=30;q.minLevel=23;q.preQuestSingle={98417};for _,p in ipairs(N[221269]) do addUnique(q.starts,p) end;end end
-do local original=Q[98427];if original then local q=copy(original);q.starts=copy(original.starts);Q[98427]=q;q.requiredRaces=nil;q.requiredRaceIDs={5,6};q.level=12;q.minLevel=5;q.preQuestSingle={98424};for _,p in ipairs(N[2988]) do addUnique(q.starts,p) end;end end
-do local original=Q[98430];if original then local q=copy(original);q.starts=copy(original.starts);Q[98430]=q;q.requiredRaces=nil;q.requiredRaceIDs={5,6};q.level=8;for _,p in ipairs(N[272203]) do addUnique(q.starts,p) end;end end
-do local original=Q[98435];if original then local q=copy(original);q.starts=copy(original.starts);Q[98435]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.level=10;q.minLevel=4;q.preQuestSingle={760};for _,p in ipairs(N[2948]) do addUnique(q.starts,p) end;end end
-do local original=Q[98447];if original then local q=copy(original);q.starts=copy(original.starts);Q[98447]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=27;q.minLevel=18;q.preQuestGroup={79362,79363,96137,96138};for _,p in ipairs(N[268]) do addUnique(q.starts,p) end;end end
-do local original=Q[98459];if original then local q=copy(original);q.starts=copy(original.starts);Q[98459]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=21;q.minLevel=18;for _,p in ipairs(N[254078]) do addUnique(q.starts,p) end;end end
-do local original=Q[98461];if original then local q=copy(original);q.starts=copy(original.starts);Q[98461]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=21;q.minLevel=18;for _,p in ipairs(N[2913]) do addUnique(q.starts,p) end;end end
-do local original=Q[98463];if original then local q=copy(original);q.starts=copy(original.starts);Q[98463]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=33;q.minLevel=28;for _,p in ipairs(N[2366]) do addUnique(q.starts,p) end;end end
-do local original=Q[98477];if original then local q=copy(original);q.starts=copy(original.starts);Q[98477]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=60;q.minLevel=48;for _,p in ipairs(N[272633]) do addUnique(q.starts,p) end;end end
-do local original=Q[98512];if original then local q=copy(original);q.starts=copy(original.starts);Q[98512]=q;q.level=11;q.minLevel=6;for _,p in ipairs(N[273017]) do addUnique(q.starts,p) end;end end
-do local original=Q[98517];if original then local q=copy(original);q.starts=copy(original.starts);Q[98517]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.requiredClasses=64;q.level=10;q.minLevel=10;for _,p in ipairs(N[3032]) do addUnique(q.starts,p) end;end end
-do local original=Q[98545];if original then local q=copy(original);q.starts=copy(original.starts);Q[98545]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=13;q.minLevel=10;q.preQuestSingle={96896};for _,p in ipairs(N[267008]) do addUnique(q.starts,p) end;end end
-do local original=Q[98574];if original then local q=copy(original);q.starts=copy(original.starts);Q[98574]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.requiredClasses=16;q.level=1;q.preQuestSingle={179};for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[98575];if original then local q=copy(original);q.starts=copy(original.starts);Q[98575]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.requiredClasses=256;q.level=1;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[98576];if original then local q=copy(original);q.starts=copy(original.starts);Q[98576]=q;q.requiredRaces=nil;q.requiredRaceIDs={2};q.requiredClasses=128;q.level=1;for _,p in ipairs(N[3143]) do addUnique(q.starts,p) end;end end
-do local original=Q[98581];if original then local q=copy(original);q.starts=copy(original.starts);Q[98581]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.requiredClasses=64;q.level=1;q.preQuestSingle={179};for _,p in ipairs(N[658]) do addUnique(q.starts,p) end;end end
-do local original=Q[98601];if original then local q=copy(original);q.starts=copy(original.starts);Q[98601]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=1;for _,p in ipairs(N[1569]) do addUnique(q.starts,p) end;end end
-do local original=Q[98731];if original then local q=copy(original);q.starts=copy(original.starts);Q[98731]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.requiredClasses=1024;q.level=20;q.minLevel=20;for _,p in ipairs(N[11957]) do addUnique(q.starts,p) end;end end
-do local original=Q[98738];if original then local q=copy(original);q.starts=copy(original.starts);Q[98738]=q;q.requiredRaces=nil;q.requiredRaceIDs={95};q.requiredClasses=1024;q.level=20;q.minLevel=20;q.preQuestSingle={98404};for _,p in ipairs(N[272054]) do addUnique(q.starts,p) end;end end
-do local original=Q[98739];if original then local q=copy(original);q.starts=copy(original.starts);Q[98739]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.requiredClasses=1024;q.level=20;q.minLevel=20;for _,p in ipairs(N[11957]) do addUnique(q.starts,p) end;end end
-do local original=Q[99046];if original then local q=copy(original);q.starts=copy(original.starts);Q[99046]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=9;q.minLevel=4;for _,p in ipairs(N[2081]) do addUnique(q.starts,p) end;end end
-do local original=Q[99047];if original then local q=copy(original);q.starts=copy(original.starts);Q[99047]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=9;q.minLevel=4;q.preQuestSingle={99046};for _,p in ipairs(N[275683]) do addUnique(q.starts,p) end;end end
-do local original=Q[99048];if original then local q=copy(original);q.starts=copy(original.starts);Q[99048]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=11;q.minLevel=9;for _,p in ipairs(N[3142]) do addUnique(q.starts,p) end;end end
-do local original=Q[99049];if original then local q=copy(original);q.starts=copy(original.starts);Q[99049]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=11;q.minLevel=9;q.preQuestSingle={99048};for _,p in ipairs(N[275657]) do addUnique(q.starts,p) end;end end
-do local original=Q[99050];if original then local q=copy(original);q.starts=copy(original.starts);Q[99050]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=4;q.preQuestSingle={99047};for _,p in ipairs(N[6094]) do addUnique(q.starts,p) end;end end
-do local original=Q[99051];if original then local q=copy(original);q.starts=copy(original.starts);Q[99051]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=11;q.minLevel=9;q.preQuestSingle={99049};for _,p in ipairs(N[3142]) do addUnique(q.starts,p) end;end end
-do local original=Q[99052];if original then local q=copy(original);q.starts=copy(original.starts);Q[99052]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=12;q.minLevel=10;q.preQuestSingle={99051};for _,p in ipairs(N[3142]) do addUnique(q.starts,p) end;end end
-do local original=Q[99053];if original then local q=copy(original);q.starts=copy(original.starts);Q[99053]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=9;q.minLevel=4;for _,p in ipairs(N[275744]) do addUnique(q.starts,p) end;end end
-do local original=Q[99073];if original then local q=copy(original);q.starts=copy(original.starts);Q[99073]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=10;q.minLevel=4;q.preQuestSingle={99050};for _,p in ipairs(N[6094]) do addUnique(q.starts,p) end;end end
-do local original=Q[99079];if original then local q=copy(original);q.starts=copy(original.starts);Q[99079]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=9;q.minLevel=4;for _,p in ipairs(N[3222]) do addUnique(q.starts,p) end;end end
-do local original=Q[99080];if original then local q=copy(original);q.starts=copy(original.starts);Q[99080]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=9;q.minLevel=4;q.preQuestGroup={99101};for _,p in ipairs(N[2993]) do addUnique(q.starts,p) end;end end
-do local original=Q[99081];if original then local q=copy(original);q.starts=copy(original.starts);Q[99081]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=9;q.minLevel=4;q.preQuestGroup={99079};for _,p in ipairs(N[275789]) do addUnique(q.starts,p) end;end end
-do local original=Q[99082];if original then local q=copy(original);q.starts=copy(original.starts);Q[99082]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=9;q.minLevel=4;q.preQuestGroup={99080};for _,p in ipairs(N[2993]) do addUnique(q.starts,p) end;end end
-do local original=Q[99101];if original then local q=copy(original);q.starts=copy(original.starts);Q[99101]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=9;q.minLevel=4;q.preQuestGroup={99081};for _,p in ipairs(N[3222]) do addUnique(q.starts,p) end;end end
-do local original=Q[99108];if original then local q=copy(original);q.starts=copy(original.starts);Q[99108]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=6;q.minLevel=4;for _,p in ipairs(N[3063]) do addUnique(q.starts,p) end;end end
-do local original=Q[99123];if original then local q=copy(original);q.starts=copy(original.starts);Q[99123]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=8;q.minLevel=4;for _,p in ipairs(N[275811]) do addUnique(q.starts,p) end;end end
-do local original=Q[99127];if original then local q=copy(original);q.starts=copy(original.starts);Q[99127]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=7;q.minLevel=4;for _,p in ipairs(N[383]) do addUnique(q.starts,p) end;end end
-do local original=Q[99128];if original then local q=copy(original);q.starts=copy(original.starts);Q[99128]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=7;q.minLevel=4;q.preQuestSingle={99127};for _,p in ipairs(N[383]) do addUnique(q.starts,p) end;end end
-do local original=Q[99129];if original then local q=copy(original);q.starts=copy(original.starts);Q[99129]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=7;q.minLevel=4;q.preQuestSingle={99128};for _,p in ipairs(N[383]) do addUnique(q.starts,p) end;end end
-do local original=Q[99130];if original then local q=copy(original);q.starts=copy(original.starts);Q[99130]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=7;q.minLevel=4;q.preQuestSingle={99129};for _,p in ipairs(N[241]) do addUnique(q.starts,p) end;end end
-do local original=Q[99131];if original then local q=copy(original);q.starts=copy(original.starts);Q[99131]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=7;q.minLevel=4;q.preQuestSingle={99130};for _,p in ipairs(N[241]) do addUnique(q.starts,p) end;end end
-do local original=Q[99134];if original then local q=copy(original);q.starts=copy(original.starts);Q[99134]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=6;q.minLevel=4;for _,p in ipairs(N[1515]) do addUnique(q.starts,p) end;end end
-do local original=Q[99141];if original then local q=copy(original);q.starts=copy(original.starts);Q[99141]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=6;q.minLevel=4;for _,p in ipairs(N[1515]) do addUnique(q.starts,p) end;end end
-do local original=Q[99142];if original then local q=copy(original);q.starts=copy(original.starts);Q[99142]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=11;q.minLevel=5;q.preQuestSingle={5482};for _,p in ipairs(N[10665]) do addUnique(q.starts,p) end;end end
-do local original=Q[99143];if original then local q=copy(original);q.starts=copy(original.starts);Q[99143]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=7;q.minLevel=4;for _,p in ipairs(N[1651]) do addUnique(q.starts,p) end;end end
-do local original=Q[99144];if original then local q=copy(original);q.starts=copy(original.starts);Q[99144]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.level=7;q.minLevel=5;for _,p in ipairs(N[275954]) do addUnique(q.starts,p) end;end end
-do local original=Q[99152];if original then local q=copy(original);q.starts=copy(original.starts);Q[99152]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=10;q.minLevel=10;q.preQuestSingle={96896};for _,p in ipairs(N[246389]) do addUnique(q.starts,p) end;end end
-do local original=Q[99153];if original then local q=copy(original);q.starts=copy(original.starts);Q[99153]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=10;q.minLevel=10;q.preQuestSingle={96896};for _,p in ipairs(N[259190]) do addUnique(q.starts,p) end;end end
-do local original=Q[99156];if original then local q=copy(original);q.starts=copy(original.starts);Q[99156]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=13;q.minLevel=6;q.preQuestSingle={356};for _,p in ipairs(N[1495]) do addUnique(q.starts,p) end;end end
-do local original=Q[99158];if original then local q=copy(original);q.starts=copy(original.starts);Q[99158]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=8;q.minLevel=5;for _,p in ipairs(N[1226]) do addUnique(q.starts,p) end;end end
-do local original=Q[99159];if original then local q=copy(original);q.starts=copy(original.starts);Q[99159]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=8;q.minLevel=5;q.preQuestSingle={99158};for _,p in ipairs(N[1253]) do addUnique(q.starts,p) end;end end
-do local original=Q[99160];if original then local q=copy(original);q.starts=copy(original.starts);Q[99160]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=8;q.minLevel=5;q.preQuestSingle={99159};for _,p in ipairs(N[1253]) do addUnique(q.starts,p) end;end end
-do local original=Q[99161];if original then local q=copy(original);q.starts=copy(original.starts);Q[99161]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=8;q.minLevel=5;q.preQuestSingle={99160};for _,p in ipairs(N[1253]) do addUnique(q.starts,p) end;end end
-do local original=Q[99162];if original then local q=copy(original);q.starts=copy(original.starts);Q[99162]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=8;q.minLevel=5;q.preQuestSingle={99159};for _,p in ipairs(N[1253]) do addUnique(q.starts,p) end;end end
-do local original=Q[99187];if original then local q=copy(original);q.starts=copy(original.starts);Q[99187]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.requiredClasses=2;q.level=58;q.minLevel=50;q.preQuestSingle={93030};for _,p in ipairs(N[276110]) do addUnique(q.starts,p) end;end end
-do local original=Q[99191];if original then local q=copy(original);q.starts=copy(original.starts);Q[99191]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=60;q.minLevel=12;for _,p in ipairs(N[276170]) do addUnique(q.starts,p) end;end end
-do local original=Q[99192];if original then local q=copy(original);q.starts=copy(original.starts);Q[99192]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=60;q.minLevel=26;for _,p in ipairs(N[276170]) do addUnique(q.starts,p) end;end end
-do local original=Q[99193];if original then local q=copy(original);q.starts=copy(original.starts);Q[99193]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=60;q.minLevel=40;for _,p in ipairs(N[276170]) do addUnique(q.starts,p) end;end end
-do local original=Q[99194];if original then local q=copy(original);q.starts=copy(original.starts);Q[99194]=q;q.requiredRaces=nil;q.requiredFaction="Alliance";q.level=60;q.minLevel=50;for _,p in ipairs(N[276170]) do addUnique(q.starts,p) end;end end
-do local original=Q[99196];if original then local q=copy(original);q.starts=copy(original.starts);Q[99196]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=60;q.minLevel=12;for _,p in ipairs(N[276171]) do addUnique(q.starts,p) end;end end
-do local original=Q[99197];if original then local q=copy(original);q.starts=copy(original.starts);Q[99197]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=60;q.minLevel=26;for _,p in ipairs(N[276171]) do addUnique(q.starts,p) end;end end
-do local original=Q[99198];if original then local q=copy(original);q.starts=copy(original.starts);Q[99198]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=60;q.minLevel=40;for _,p in ipairs(N[276171]) do addUnique(q.starts,p) end;end end
-do local original=Q[99199];if original then local q=copy(original);q.starts=copy(original.starts);Q[99199]=q;q.requiredRaces=nil;q.requiredFaction="Horde";q.level=60;q.minLevel=50;for _,p in ipairs(N[276171]) do addUnique(q.starts,p) end;end end
-do local original=Q[99201];if original then local q=copy(original);q.starts=copy(original.starts);Q[99201]=q;q.requiredRaces=nil;q.requiredRaceIDs={8};q.level=60;q.minLevel=60;for _,p in ipairs(N[7953]) do addUnique(q.starts,p) end;end end
-do local original=Q[99202];if original then local q=copy(original);q.starts=copy(original.starts);Q[99202]=q;q.requiredRaces=nil;q.requiredRaceIDs={6};q.level=60;q.minLevel=60;for _,p in ipairs(N[3690]) do addUnique(q.starts,p) end;end end
-do local original=Q[99203];if original then local q=copy(original);q.starts=copy(original.starts);Q[99203]=q;q.requiredRaces=nil;q.requiredRaceIDs={96};q.level=60;q.minLevel=60;for _,p in ipairs(N[265756]) do addUnique(q.starts,p) end;end end
-do local original=Q[99204];if original then local q=copy(original);q.starts=copy(original.starts);Q[99204]=q;q.requiredRaces=nil;q.requiredRaceIDs={2};q.level=60;q.minLevel=60;for _,p in ipairs(N[4752]) do addUnique(q.starts,p) end;end end
-do local original=Q[99205];if original then local q=copy(original);q.starts=copy(original.starts);Q[99205]=q;q.requiredRaces=nil;q.requiredRaceIDs={4};q.level=60;q.minLevel=60;for _,p in ipairs(N[4753]) do addUnique(q.starts,p) end;end end
-do local original=Q[99206];if original then local q=copy(original);q.starts=copy(original.starts);Q[99206]=q;q.requiredRaces=nil;q.requiredRaceIDs={1};q.level=60;q.minLevel=60;for _,p in ipairs(N[4732]) do addUnique(q.starts,p) end;end end
-do local original=Q[99207];if original then local q=copy(original);q.starts=copy(original.starts);Q[99207]=q;q.requiredRaces=nil;q.requiredRaceIDs={7};q.level=60;q.minLevel=60;for _,p in ipairs(N[7954]) do addUnique(q.starts,p) end;end end
-do local original=Q[99208];if original then local q=copy(original);q.starts=copy(original.starts);Q[99208]=q;q.requiredRaces=nil;q.requiredRaceIDs={5};q.level=60;q.minLevel=60;for _,p in ipairs(N[4773]) do addUnique(q.starts,p) end;end end
-do local original=Q[99209];if original then local q=copy(original);q.starts=copy(original.starts);Q[99209]=q;q.requiredRaces=nil;q.requiredRaceIDs={3};q.level=60;q.minLevel=60;for _,p in ipairs(N[4772]) do addUnique(q.starts,p) end;end end
+-- Each patch is a fresh record. Never write into a pooled quest or start list.
+local function quest(id,clearRaceMask,q,npc,...)
+ local original=Q[id];if not original then return end
+ for key,value in pairs(original) do if q[key]==nil then q[key]=value end end
+ if clearRaceMask then q.requiredRaces=nil end
+ local points=N[npc]
+ if not ... and #points==1 and (not q.starts or #q.starts==0) then
+  q.starts=points
+ else
+  q.starts=copy(q.starts)
+  for _,point in ipairs(points) do addUnique(q.starts,point) end
+  for i=1,select("#",...) do
+   for _,point in ipairs(N[select(i,...)]) do addUnique(q.starts,point) end
+  end
+ end
+ Q[id]=q
+end
+quest(5,true,{requiredFaction="Alliance",preQuestSingle={163}},288)
+quest(6,true,{requiredFaction="Alliance"},823)
+quest(7,true,{requiredFaction="Alliance"},197)
+quest(8,true,{requiredFaction="Horde"},6784)
+quest(9,true,{requiredFaction="Alliance"},233)
+quest(10,false,{},7724)
+quest(11,true,{requiredFaction="Alliance",preQuestSingle={239}},963)
+quest(12,true,{requiredFaction="Alliance"},234)
+quest(13,true,{requiredFaction="Alliance"},234)
+quest(14,true,{requiredFaction="Alliance"},234)
+quest(15,true,{requiredFaction="Alliance"},197)
+quest(16,true,{requiredFaction="Alliance"},255)
+quest(18,true,{requiredFaction="Alliance"},823)
+quest(19,true,{requiredFaction="Alliance"},382)
+quest(20,true,{requiredFaction="Alliance"},382)
+quest(21,true,{requiredFaction="Alliance"},197)
+quest(22,true,{requiredFaction="Alliance"},235)
+quest(25,true,{requiredFaction="Horde"},12737)
+quest(26,true,{requiredFaction="Alliance",requiredClasses=1024},4217)
+quest(27,true,{requiredFaction="Horde",requiredClasses=1024},3033)
+quest(33,true,{requiredFaction="Alliance",preQuestSingle={5261}},196)
+quest(34,true,{requiredFaction="Alliance"},342)
+quest(35,true,{requiredFaction="Alliance"},240)
+quest(36,true,{requiredFaction="Alliance"},238)
+quest(37,true,{requiredFaction="Alliance"},261)
+quest(38,true,{requiredFaction="Alliance"},235)
+quest(39,true,{requiredFaction="Alliance"},261)
+quest(40,true,{requiredFaction="Alliance"},241)
+quest(46,true,{requiredFaction="Alliance",preQuestSingle={39}},261)
+quest(47,true,{requiredFaction="Alliance"},241)
+quest(48,true,{requiredFaction="Alliance"},239)
+quest(49,true,{requiredFaction="Alliance"},239)
+quest(50,true,{requiredFaction="Alliance"},239)
+quest(51,true,{requiredFaction="Alliance"},239)
+quest(52,true,{requiredFaction="Alliance"},261)
+quest(53,true,{requiredFaction="Alliance"},239)
+quest(54,true,{requiredFaction="Alliance"},197)
+quest(55,true,{requiredFaction="Alliance"},311)
+quest(56,true,{requiredFaction="Alliance"},264)
+quest(57,true,{requiredFaction="Alliance"},264)
+quest(58,true,{requiredFaction="Alliance"},264)
+quest(59,true,{requiredFaction="Alliance"},240)
+quest(60,true,{requiredFaction="Alliance"},253)
+quest(61,true,{requiredFaction="Alliance"},253)
+quest(62,true,{requiredFaction="Alliance"},240)
+quest(63,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5901)
+quest(64,true,{requiredFaction="Alliance"},237)
+quest(65,true,{requiredFaction="Alliance"},234)
+quest(66,true,{requiredFaction="Alliance"},265)
+quest(67,true,{requiredFaction="Alliance"},267)
+quest(69,true,{requiredFaction="Alliance"},267)
+quest(70,true,{requiredFaction="Alliance"},295)
+quest(72,true,{requiredFaction="Alliance"},297)
+quest(75,true,{requiredFaction="Alliance"},294)
+quest(76,true,{requiredFaction="Alliance"},240)
+quest(77,true,{requiredFaction="Horde"},7801)
+quest(78,true,{requiredFaction="Alliance"},294)
+quest(79,true,{requiredFaction="Alliance"},273)
+quest(80,true,{requiredFaction="Alliance"},264)
+quest(81,true,{requiredFaction="Horde"},7801)
+quest(82,false,{},7724)
+quest(83,true,{requiredFaction="Alliance"},278)
+quest(84,true,{requiredFaction="Alliance"},246)
+quest(85,true,{requiredFaction="Alliance"},246)
+quest(86,true,{requiredFaction="Alliance"},247)
+quest(87,true,{requiredFaction="Alliance"},247)
+quest(88,true,{requiredFaction="Alliance"},244)
+quest(89,true,{requiredFaction="Alliance"},341)
+quest(90,true,{requiredFaction="Alliance"},272)
+quest(91,true,{requiredFaction="Alliance"},900)
+quest(92,true,{requiredFaction="Alliance"},343)
+quest(93,true,{requiredFaction="Alliance"},272)
+quest(94,true,{requiredFaction="Alliance"},313)
+quest(95,true,{requiredFaction="Alliance",preQuestSingle={164}},311)
+quest(96,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5895)
+quest(97,true,{requiredFaction="Alliance"},267)
+quest(98,true,{requiredFaction="Alliance"},264)
+quest(99,true,{requiredFaction="Horde"},1938)
+quest(101,true,{requiredFaction="Alliance"},265)
+quest(102,true,{requiredFaction="Alliance"},821)
+quest(103,false,{},392)
+quest(104,false,{},392)
+quest(105,false,{},10837)
+quest(106,true,{requiredFaction="Alliance"},251)
+quest(107,true,{requiredFaction="Alliance"},248)
+quest(109,true,{requiredFaction="Alliance"},233,237,240,261,294,963)
+quest(110,false,{},7724)
+quest(111,true,{requiredFaction="Alliance"},252)
+quest(112,true,{requiredFaction="Alliance"},253)
+quest(113,false,{},5594)
+quest(114,true,{requiredFaction="Alliance"},253)
+quest(115,true,{requiredFaction="Alliance"},382)
+quest(116,true,{requiredFaction="Alliance"},346)
+quest(117,true,{requiredFaction="Alliance"},239)
+quest(118,true,{requiredFaction="Alliance"},415)
+quest(119,true,{requiredFaction="Alliance"},514)
+quest(120,true,{requiredFaction="Alliance"},344)
+quest(121,true,{requiredFaction="Alliance"},466)
+quest(122,true,{requiredFaction="Alliance"},415)
+quest(124,true,{requiredFaction="Alliance"},415)
+quest(125,true,{requiredFaction="Alliance"},341)
+quest(126,true,{requiredFaction="Alliance"},415)
+quest(127,true,{requiredFaction="Alliance"},381)
+quest(128,true,{requiredFaction="Alliance"},903)
+quest(129,true,{requiredFaction="Alliance"},379)
+quest(130,true,{requiredFaction="Alliance"},464)
+quest(131,true,{requiredFaction="Alliance"},342)
+quest(132,true,{requiredFaction="Alliance"},266)
+quest(133,true,{requiredFaction="Alliance"},289)
+quest(134,true,{requiredFaction="Alliance"},289)
+quest(135,true,{requiredFaction="Alliance"},234)
+quest(141,true,{requiredFaction="Alliance"},332)
+quest(142,true,{requiredFaction="Alliance"},234)
+quest(143,true,{requiredFaction="Alliance"},344)
+quest(144,true,{requiredFaction="Alliance"},234)
+quest(145,true,{requiredFaction="Alliance"},344)
+quest(146,true,{requiredFaction="Alliance"},263)
+quest(147,true,{requiredFaction="Alliance"},240)
+quest(148,true,{requiredFaction="Alliance",preQuestSingle={165}},289)
+quest(149,true,{requiredFaction="Alliance"},265)
+quest(150,true,{requiredFaction="Alliance"},381)
+quest(151,true,{requiredFaction="Alliance"},238)
+quest(152,false,{},392)
+quest(153,true,{requiredFaction="Alliance"},878)
+quest(154,true,{requiredFaction="Alliance"},302)
+quest(155,true,{requiredFaction="Alliance"},467)
+quest(156,true,{requiredFaction="Alliance"},273)
+quest(157,true,{requiredFaction="Alliance"},265)
+quest(158,true,{requiredFaction="Alliance"},289)
+quest(159,true,{requiredFaction="Alliance"},273)
+quest(160,true,{requiredFaction="Alliance"},289)
+quest(161,true,{requiredFaction="Alliance"},1093)
+quest(163,true,{requiredFaction="Alliance"},633)
+quest(164,true,{requiredFaction="Alliance"},633)
+quest(165,true,{requiredFaction="Alliance"},633)
+quest(170,true,{requiredFaction="Alliance"},713)
+quest(173,true,{requiredFaction="Alliance"},663)
+quest(174,true,{requiredFaction="Alliance"},276)
+quest(175,true,{requiredFaction="Alliance"},276)
+quest(177,true,{requiredFaction="Alliance"},302)
+quest(179,true,{requiredFaction="Alliance"},658)
+quest(181,true,{requiredFaction="Alliance"},276)
+quest(182,true,{requiredFaction="Alliance"},786)
+quest(183,true,{requiredFaction="Alliance"},714)
+quest(185,false,{},717)
+quest(186,false,{},717)
+quest(187,false,{},717)
+quest(188,false,{},717)
+quest(189,false,{},737)
+quest(190,false,{},718)
+quest(191,false,{},718)
+quest(192,false,{},718)
+quest(193,false,{},718)
+quest(194,false,{},715)
+quest(195,false,{},715)
+quest(196,false,{},715)
+quest(197,false,{},715)
+quest(198,true,{requiredFaction="Alliance"},773)
+quest(200,true,{requiredFaction="Alliance"},469)
+quest(201,false,{},773)
+quest(202,true,{requiredFaction="Alliance"},469)
+quest(203,true,{requiredFaction="Alliance"},733)
+quest(204,true,{requiredFaction="Alliance"},733)
+quest(205,true,{requiredFaction="Alliance"},739)
+quest(206,true,{requiredFaction="Alliance"},739)
+quest(207,true,{requiredFaction="Alliance"},739)
+quest(208,false,{},715)
+quest(209,false,{},737)
+quest(210,true,{requiredFaction="Alliance"},770)
+quest(211,false,{},10838)
+quest(212,true,{requiredFaction="Alliance"},1141)
+quest(213,false,{},737)
+quest(215,true,{requiredFaction="Alliance"},738)
+quest(216,true,{requiredFaction="Horde"},12757)
+quest(217,true,{requiredFaction="Alliance"},1092)
+quest(218,true,{requiredFaction="Alliance"},786)
+quest(219,true,{requiredFaction="Alliance"},349)
+quest(220,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5899)
+quest(221,true,{requiredFaction="Alliance"},663)
+quest(222,true,{requiredFaction="Alliance"},663)
+quest(223,true,{requiredFaction="Alliance"},663)
+quest(224,true,{requiredFaction="Alliance"},1089)
+quest(226,true,{requiredFaction="Alliance"},893)
+quest(227,true,{requiredFaction="Alliance"},268)
+quest(228,true,{requiredFaction="Alliance"},264)
+quest(229,true,{requiredFaction="Alliance"},264)
+quest(232,true,{requiredFaction="Horde"},5204)
+quest(233,true,{requiredFaction="Alliance"},658)
+quest(234,true,{requiredFaction="Alliance"},714)
+quest(235,true,{requiredFaction="Horde"},10880)
+quest(237,true,{requiredFaction="Alliance"},1091)
+quest(238,true,{requiredFaction="Horde"},7683)
+quest(239,true,{requiredFaction="Alliance"},240)
+quest(240,true,{requiredFaction="Alliance"},272)
+quest(243,true,{requiredFaction="Horde"},5204)
+quest(244,true,{requiredFaction="Alliance"},464)
+quest(245,true,{requiredFaction="Alliance"},888)
+quest(246,true,{requiredFaction="Alliance"},1070)
+quest(247,true,{requiredFaction="Horde"},12696)
+quest(250,true,{requiredFaction="Alliance"},1093)
+quest(251,true,{requiredFaction="Alliance"},263)
+quest(252,true,{requiredFaction="Alliance"},268)
+quest(253,true,{requiredFaction="Alliance"},263)
+quest(255,true,{requiredFaction="Alliance"},1139)
+quest(257,true,{requiredFaction="Alliance"},1187)
+quest(258,true,{requiredFaction="Alliance"},1187)
+quest(261,true,{requiredFaction="Alliance",preQuestSingle={6141}},1182)
+quest(262,true,{requiredFaction="Alliance"},311)
+quest(263,true,{requiredFaction="Alliance"},1090)
+quest(264,true,{requiredFaction="Horde"},5543)
+quest(265,true,{requiredFaction="Alliance"},265)
+quest(266,true,{requiredFaction="Alliance"},267)
+quest(267,true,{requiredFaction="Alliance"},1092)
+quest(268,true,{requiredFaction="Alliance"},288)
+quest(269,true,{requiredFaction="Alliance"},311)
+quest(270,true,{requiredFaction="Alliance"},1212)
+quest(271,true,{requiredFaction="Alliance"},1156)
+quest(273,true,{requiredFaction="Alliance"},1105)
+quest(274,true,{requiredFaction="Alliance"},1073)
+quest(275,true,{requiredFaction="Alliance"},1244)
+quest(276,true,{requiredFaction="Alliance",preQuestSingle={463}},1244)
+quest(277,true,{requiredFaction="Alliance"},1244)
+quest(278,true,{requiredFaction="Alliance"},1093)
+quest(279,true,{requiredFaction="Alliance"},1242)
+quest(280,true,{requiredFaction="Alliance"},1093)
+quest(281,true,{requiredFaction="Alliance"},1242)
+quest(282,true,{requiredFaction="Alliance",exclusiveTo={287}},786)
+quest(287,true,{requiredFaction="Alliance"},1252)
+quest(288,true,{requiredFaction="Alliance"},1239)
+quest(289,true,{requiredFaction="Alliance"},1239)
+quest(290,true,{requiredFaction="Alliance"},1239)
+quest(291,true,{requiredFaction="Alliance"},1252)
+quest(293,true,{requiredFaction="Alliance"},1217)
+quest(294,true,{requiredFaction="Alliance"},1078)
+quest(295,true,{requiredFaction="Alliance"},1078)
+quest(296,true,{requiredFaction="Alliance"},1078)
+quest(297,true,{requiredFaction="Alliance",preQuestSingle={436}},1345)
+quest(298,true,{requiredFaction="Alliance"},1344)
+quest(299,true,{requiredFaction="Alliance"},1077)
+quest(301,true,{requiredFaction="Alliance"},1105)
+quest(302,true,{requiredFaction="Alliance"},1356)
+quest(303,true,{requiredFaction="Alliance"},1074)
+quest(304,true,{requiredFaction="Alliance"},1071)
+quest(305,true,{requiredFaction="Alliance",preQuestSingle={98461}},2096)
+quest(306,true,{requiredFaction="Alliance"},1076)
+quest(307,true,{requiredFaction="Alliance"},1343)
+quest(308,true,{requiredFaction="Alliance"},1373)
+quest(309,true,{requiredFaction="Alliance"},1379)
+quest(310,true,{requiredFaction="Alliance"},1375)
+quest(312,true,{requiredFaction="Alliance"},1266)
+quest(313,true,{requiredFaction="Alliance"},1377)
+quest(314,true,{requiredFaction="Alliance"},1265)
+quest(315,true,{requiredFaction="Alliance"},1374)
+quest(317,true,{requiredFaction="Alliance"},1378)
+quest(318,true,{requiredFaction="Alliance"},1378)
+quest(319,true,{requiredFaction="Alliance"},1374)
+quest(320,true,{requiredFaction="Alliance"},1374)
+quest(321,true,{requiredFaction="Alliance"},1217)
+quest(322,true,{requiredFaction="Alliance"},1217)
+quest(323,true,{requiredFaction="Alliance"},311)
+quest(325,true,{requiredFaction="Alliance"},1416)
+quest(330,true,{requiredFaction="Alliance"},469)
+quest(331,true,{requiredFaction="Alliance"},1422)
+quest(332,true,{requiredFaction="Alliance"},1432)
+quest(333,true,{requiredFaction="Alliance"},1427)
+quest(334,true,{requiredFaction="Alliance"},1428)
+quest(335,true,{requiredFaction="Alliance"},1435)
+quest(336,true,{requiredFaction="Alliance"},1435)
+quest(338,false,{},716)
+quest(339,false,{},716)
+quest(340,false,{},716)
+quest(341,false,{},716)
+quest(342,false,{},716)
+quest(343,true,{requiredFaction="Alliance"},1444)
+quest(344,true,{requiredFaction="Alliance"},1440)
+quest(345,true,{requiredFaction="Alliance"},951)
+quest(346,true,{requiredFaction="Alliance"},951)
+quest(347,true,{requiredFaction="Alliance"},341)
+quest(348,false,{},2486)
+quest(349,false,{},1449)
+quest(350,true,{requiredFaction="Alliance"},332)
+quest(353,true,{requiredFaction="Alliance",preQuestSingle={1097}},1416)
+quest(354,true,{requiredFaction="Horde"},1500)
+quest(355,true,{requiredFaction="Horde"},1500)
+quest(356,true,{requiredFaction="Horde"},1495)
+quest(357,true,{requiredFaction="Horde"},1498)
+quest(358,true,{requiredFaction="Horde"},1499)
+quest(359,true,{requiredFaction="Horde"},1499)
+quest(360,true,{requiredFaction="Horde"},1495)
+quest(362,true,{requiredFaction="Horde"},1500)
+quest(363,true,{requiredRaceIDs={5}},1568)
+quest(364,true,{requiredFaction="Horde",preQuestSingle={363}},1569)
+quest(365,true,{requiredFaction="Horde"},1519)
+quest(366,true,{requiredFaction="Horde"},1498)
+quest(367,true,{requiredFaction="Horde"},1518)
+quest(368,true,{requiredFaction="Horde"},1518)
+quest(369,true,{requiredFaction="Horde"},1518)
+quest(370,true,{requiredFaction="Horde"},1515)
+quest(371,true,{requiredFaction="Horde"},1515)
+quest(372,true,{requiredFaction="Horde"},1515)
+quest(374,true,{requiredFaction="Horde"},1652)
+quest(375,true,{requiredFaction="Horde"},1521)
+quest(376,true,{requiredFaction="Horde"},1661)
+quest(379,true,{requiredFaction="Horde"},7407)
+quest(380,true,{requiredFaction="Horde"},1570)
+quest(381,true,{requiredFaction="Horde"},1570)
+quest(382,true,{requiredFaction="Horde"},1570)
+quest(383,true,{requiredFaction="Horde"},1570)
+quest(384,true,{requiredFaction="Alliance"},1267)
+quest(385,true,{requiredFaction="Alliance"},1154)
+quest(392,true,{requiredFaction="Alliance"},1719)
+quest(393,true,{requiredFaction="Alliance"},1646)
+quest(394,true,{requiredFaction="Alliance"},482)
+quest(395,true,{requiredFaction="Alliance"},332)
+quest(396,true,{requiredFaction="Alliance"},1646)
+quest(397,true,{requiredFaction="Alliance",requiredClasses=256},1435)
+quest(399,true,{requiredFaction="Alliance"},1646)
+quest(400,true,{requiredFaction="Alliance"},1872)
+quest(401,true,{requiredFaction="Alliance"},268)
+quest(404,true,{requiredFaction="Horde"},1496)
+quest(405,true,{requiredFaction="Horde"},1499)
+quest(407,true,{requiredFaction="Horde"},1518)
+quest(408,true,{requiredFaction="Horde"},1499)
+quest(409,true,{requiredFaction="Horde"},1497)
+quest(411,true,{requiredFaction="Horde"},1497)
+quest(412,true,{requiredFaction="Alliance"},1269)
+quest(413,true,{requiredFaction="Alliance"},1374)
+quest(414,true,{requiredFaction="Alliance"},1959)
+quest(415,true,{requiredFaction="Alliance"},1872)
+quest(416,true,{requiredFaction="Alliance"},1340)
+quest(418,true,{requiredFaction="Alliance"},1963)
+quest(419,true,{requiredFaction="Alliance"},1960)
+quest(420,true,{requiredFaction="Alliance",exclusiveTo={287}},1965)
+quest(421,true,{requiredFaction="Horde"},1938)
+quest(422,true,{requiredFaction="Horde"},1938)
+quest(423,true,{requiredFaction="Horde"},1938)
+quest(424,true,{requiredFaction="Horde"},1938)
+quest(425,true,{requiredFaction="Horde"},1950)
+quest(426,true,{requiredFaction="Horde"},1496)
+quest(427,true,{requiredFaction="Horde"},1515)
+quest(428,true,{requiredFaction="Horde"},1952)
+quest(429,true,{requiredFaction="Horde",preQuestSingle={428}},1950)
+quest(430,true,{requiredFaction="Horde"},1937)
+quest(432,true,{requiredFaction="Alliance"},1254)
+quest(434,true,{requiredFaction="Alliance"},7766)
+quest(435,true,{requiredFaction="Horde"},1978)
+quest(436,true,{requiredFaction="Alliance"},1105)
+quest(437,true,{requiredFaction="Horde"},1952)
+quest(438,true,{requiredFaction="Horde"},1952)
+quest(440,true,{requiredFaction="Horde"},1952)
+quest(441,true,{requiredFaction="Horde"},1499)
+quest(442,true,{requiredFaction="Horde"},1952)
+quest(443,true,{requiredFaction="Horde"},1952)
+quest(444,true,{requiredFaction="Horde"},1937)
+quest(445,true,{requiredFaction="Horde"},1518)
+quest(446,true,{requiredFaction="Horde"},1498)
+quest(447,true,{requiredFaction="Horde"},1937)
+quest(448,true,{requiredFaction="Horde"},1937)
+quest(449,true,{requiredFaction="Horde"},1950)
+quest(450,true,{requiredFaction="Horde"},2055)
+quest(451,true,{requiredFaction="Horde"},1937)
+quest(452,true,{requiredFaction="Horde"},2058)
+quest(453,true,{requiredFaction="Alliance"},273)
+quest(454,true,{requiredFaction="Alliance"},2057)
+quest(455,true,{requiredFaction="Alliance",preQuestSingle={468}},1342)
+quest(456,true,{requiredFaction="Alliance"},2079)
+quest(457,true,{requiredFaction="Alliance"},2079)
+quest(458,true,{requiredFaction="Alliance"},2077)
+quest(459,true,{requiredFaction="Alliance"},1992)
+quest(463,true,{requiredFaction="Alliance"},1239)
+quest(464,true,{requiredFaction="Alliance"},2104)
+quest(465,true,{requiredFaction="Alliance"},2104)
+quest(466,true,{requiredFaction="Alliance",preQuestSingle={467}},1377)
+quest(467,true,{requiredFaction="Alliance"},1340,2092)
+quest(468,true,{requiredFaction="Alliance"},1340)
+quest(469,true,{requiredFaction="Alliance"},2093)
+quest(470,true,{requiredFaction="Alliance"},2111)
+quest(471,true,{requiredFaction="Alliance"},2094)
+quest(472,true,{requiredFaction="Alliance"},2097)
+quest(473,true,{requiredFaction="Alliance",preQuestSingle={455}},2086)
+quest(475,true,{requiredFaction="Alliance"},2078)
+quest(476,true,{requiredFaction="Alliance"},2107)
+quest(479,true,{requiredFaction="Horde"},2121)
+quest(480,true,{requiredFaction="Horde"},2121)
+quest(481,true,{requiredFaction="Horde"},2121)
+quest(482,true,{requiredFaction="Horde"},1938)
+quest(483,true,{requiredFaction="Alliance"},2078)
+quest(484,true,{requiredFaction="Alliance",preQuestSingle={469}},2094)
+quest(486,true,{requiredFaction="Alliance"},2078)
+quest(487,true,{requiredFaction="Alliance"},2151)
+quest(488,true,{requiredFaction="Alliance"},2150)
+quest(489,true,{requiredFaction="Alliance"},2083)
+quest(490,true,{requiredFaction="Alliance",level=8,minLevel=5},2155)
+quest(492,true,{requiredFaction="Horde"},1518)
+quest(493,true,{requiredFaction="Horde"},1937)
+quest(494,true,{requiredFaction="Horde"},2214)
+quest(495,true,{requiredFaction="Horde"},2227)
+quest(496,true,{requiredFaction="Horde"},2216)
+quest(498,true,{requiredFaction="Horde"},2229)
+quest(499,true,{requiredFaction="Horde"},2216)
+quest(500,true,{requiredFaction="Alliance"},2263)
+quest(501,true,{requiredFaction="Horde",preQuestSingle={499}},2216)
+quest(502,true,{requiredFaction="Horde"},2216)
+quest(503,true,{requiredFaction="Horde"},2229)
+quest(504,true,{requiredFaction="Alliance"},2263)
+quest(505,true,{requiredFaction="Alliance"},2276)
+quest(506,true,{requiredFaction="Horde"},2316)
+quest(507,true,{requiredFaction="Horde"},2229)
+quest(508,true,{requiredFaction="Horde"},2317)
+quest(509,true,{requiredFaction="Horde",preQuestSingle={502}},2216)
+quest(512,true,{requiredFaction="Alliance"},2276)
+quest(513,true,{requiredFaction="Horde"},2216)
+quest(514,true,{requiredFaction="Alliance"},2277)
+quest(515,true,{requiredFaction="Horde"},2055)
+quest(516,true,{requiredFaction="Horde"},2121)
+quest(517,true,{requiredFaction="Horde"},2216)
+quest(518,true,{requiredFaction="Horde",preQuestSingle={495}},2278)
+quest(519,true,{requiredFaction="Horde"},2278)
+quest(520,true,{requiredFaction="Horde"},2278)
+quest(521,true,{requiredFaction="Horde"},2278)
+quest(523,true,{requiredFaction="Alliance"},2276)
+quest(525,true,{requiredFaction="Alliance"},1356)
+quest(526,true,{requiredFaction="Alliance",exclusiveTo={324}},1217)
+quest(527,true,{requiredFaction="Horde"},2215)
+quest(528,true,{requiredFaction="Horde"},2215)
+quest(529,true,{requiredFaction="Horde"},2215)
+quest(530,true,{requiredFaction="Horde"},2050)
+quest(531,true,{requiredFaction="Alliance"},1187)
+quest(532,true,{requiredFaction="Horde"},2215)
+quest(533,true,{requiredFaction="Horde"},2229)
+quest(535,true,{requiredFaction="Horde"},2333)
+quest(536,true,{requiredFaction="Alliance",preQuestGroup={98219}},2228)
+quest(537,true,{requiredFaction="Alliance"},2276)
+quest(538,true,{requiredFaction="Alliance"},1440)
+quest(539,true,{requiredFaction="Horde"},2215)
+quest(540,true,{requiredFaction="Alliance"},2277)
+quest(541,true,{requiredFaction="Horde"},2215)
+quest(542,true,{requiredFaction="Alliance"},2277)
+quest(543,true,{requiredFaction="Alliance"},2285)
+quest(544,true,{requiredFaction="Horde"},2410)
+quest(545,true,{requiredFaction="Horde"},2410)
+quest(546,true,{requiredFaction="Horde"},2418)
+quest(547,true,{requiredFaction="Horde"},2419)
+quest(550,true,{requiredFaction="Horde"},2215)
+quest(552,true,{requiredFaction="Horde"},2429)
+quest(553,true,{requiredFaction="Horde"},2429)
+quest(554,true,{requiredFaction="Alliance"},2277)
+quest(555,false,{},2430)
+quest(556,true,{requiredFaction="Horde"},2437)
+quest(557,true,{requiredFaction="Horde"},2437)
+quest(559,true,{requiredFaction="Alliance"},2228)
+quest(560,true,{requiredFaction="Alliance"},2228)
+quest(561,true,{requiredFaction="Alliance"},2263)
+quest(562,true,{requiredFaction="Alliance"},2228)
+quest(563,true,{requiredFaction="Alliance"},2228)
+quest(564,true,{requiredFaction="Alliance"},2382)
+quest(565,true,{requiredFaction="Alliance"},2438)
+quest(568,true,{requiredFaction="Horde"},2464)
+quest(569,true,{requiredFaction="Horde"},2464)
+quest(570,true,{requiredFaction="Horde"},2465)
+quest(571,true,{requiredFaction="Horde"},2465)
+quest(572,true,{requiredFaction="Horde"},2465)
+quest(573,true,{requiredFaction="Horde"},2465)
+quest(574,true,{requiredFaction="Alliance"},733)
+quest(575,false,{},2495)
+quest(576,false,{},2493)
+quest(577,false,{},2495)
+quest(578,true,{requiredFaction="Alliance"},2496)
+quest(579,true,{requiredFaction="Alliance"},2504)
+quest(580,false,{},2491)
+quest(581,true,{requiredFaction="Horde"},2497)
+quest(582,true,{requiredFaction="Horde"},2497)
+quest(583,false,{},716)
+quest(584,true,{requiredFaction="Horde"},2497)
+quest(587,false,{},2488)
+quest(589,true,{requiredFaction="Horde"},2519)
+quest(590,true,{requiredFaction="Horde"},6784)
+quest(591,true,{requiredFaction="Horde"},2519)
+quest(592,true,{requiredFaction="Horde"},2519)
+quest(593,false,{},2530)
+quest(595,false,{},2490)
+quest(596,true,{requiredFaction="Horde"},2519)
+quest(598,true,{requiredFaction="Horde"},2519)
+quest(599,false,{},2490)
+quest(600,false,{},2498)
+quest(601,true,{requiredFaction="Alliance"},2496)
+quest(602,true,{requiredFaction="Alliance"},2496)
+quest(603,true,{requiredFaction="Alliance"},2543)
+quest(604,false,{},2487)
+quest(605,false,{},2498)
+quest(606,false,{},2501)
+quest(607,false,{},2502)
+quest(608,false,{},2487)
+quest(609,false,{},2501)
+quest(610,true,{requiredFaction="Alliance"},2542)
+quest(611,true,{requiredFaction="Alliance"},2542)
+quest(613,false,{},2501)
+quest(616,true,{requiredFaction="Alliance"},773)
+quest(617,false,{},2494)
+quest(621,false,{},2498)
+quest(622,true,{requiredFaction="Alliance"},773)
+quest(623,true,{requiredFaction="Alliance"},2494)
+quest(627,true,{requiredFaction="Alliance"},773)
+quest(628,false,{},2495)
+quest(629,true,{requiredFaction="Horde"},2519)
+quest(630,false,{},2634)
+quest(631,true,{requiredFaction="Alliance"},1075)
+quest(633,true,{requiredFaction="Alliance"},1075)
+quest(634,true,{requiredFaction="Alliance"},1075)
+quest(638,true,{requiredFaction="Horde"},2497)
+quest(639,true,{requiredFaction="Horde",preQuestSingle={638}},2703)
+quest(640,true,{requiredFaction="Horde"},2703)
+quest(641,true,{requiredFaction="Horde"},2706)
+quest(643,true,{requiredFaction="Horde"},2703)
+quest(644,true,{requiredFaction="Horde"},2703)
+quest(647,true,{requiredFaction="Alliance"},2696)
+quest(648,false,{},7784)
+quest(649,true,{requiredFaction="Horde"},6986)
+quest(650,true,{requiredFaction="Horde"},6987)
+quest(655,true,{requiredFaction="Horde"},2792)
+quest(656,false,{},2785)
+quest(657,true,{requiredFaction="Alliance"},2712)
+quest(658,true,{requiredFaction="Alliance"},2712)
+quest(659,true,{requiredFaction="Alliance"},2711)
+quest(660,true,{requiredFaction="Alliance"},2713)
+quest(661,true,{requiredFaction="Alliance"},2712)
+quest(662,false,{},2767)
+quest(663,false,{},2766)
+quest(664,false,{},2769)
+quest(665,false,{},2768)
+quest(666,false,{},2774)
+quest(667,false,{},2610)
+quest(668,false,{},2774)
+quest(669,false,{},2610)
+quest(670,false,{},2487)
+quest(671,true,{requiredFaction="Horde"},2706)
+quest(672,true,{requiredFaction="Horde"},2706)
+quest(673,true,{requiredFaction="Horde"},2706)
+quest(674,true,{requiredFaction="Horde"},2706)
+quest(675,true,{requiredFaction="Horde"},2792)
+quest(676,true,{requiredFaction="Horde",exclusiveTo={677}},2770)
+quest(677,true,{requiredFaction="Horde"},2771)
+quest(678,true,{requiredFaction="Horde"},2771)
+quest(679,true,{requiredFaction="Horde"},2771)
+quest(680,true,{requiredFaction="Horde"},2772)
+quest(681,true,{requiredFaction="Alliance"},2700)
+quest(682,true,{requiredFaction="Alliance"},2700)
+quest(683,true,{requiredFaction="Alliance"},2695)
+quest(686,true,{requiredFaction="Alliance"},2784)
+quest(689,true,{requiredFaction="Alliance"},2790)
+quest(690,true,{requiredFaction="Alliance"},2708)
+quest(691,true,{requiredFaction="Alliance",preQuestSingle={690}},2788)
+quest(692,false,{},2785)
+quest(693,true,{requiredFaction="Alliance"},2789)
+quest(695,true,{requiredFaction="Alliance"},2788)
+quest(696,true,{requiredFaction="Alliance"},2789)
+quest(697,true,{requiredFaction="Alliance"},2789)
+quest(698,true,{requiredFaction="Horde"},5591)
+quest(699,true,{requiredFaction="Horde"},5592)
+quest(700,true,{requiredFaction="Alliance"},2790)
+quest(701,true,{requiredFaction="Horde"},2706)
+quest(702,true,{requiredFaction="Horde"},2706)
+quest(703,false,{},2817)
+quest(704,true,{requiredFaction="Alliance"},1344)
+quest(705,false,{},2817)
+quest(706,true,{requiredFaction="Alliance"},2860)
+quest(707,true,{requiredFaction="Alliance"},1356)
+quest(710,false,{},2921)
+quest(711,false,{},2921)
+quest(712,false,{},2921)
+quest(713,false,{},2921)
+quest(714,false,{},2921)
+quest(715,false,{},2920)
+quest(716,false,{},2920)
+quest(717,true,{requiredFaction="Alliance"},2888)
+quest(718,true,{requiredFaction="Alliance"},2860)
+quest(719,true,{requiredFaction="Alliance"},2910)
+quest(721,true,{requiredFaction="Alliance"},2910)
+quest(722,true,{requiredFaction="Alliance"},2909)
+quest(723,true,{requiredFaction="Alliance"},2909)
+quest(724,true,{requiredFaction="Alliance"},2910)
+quest(725,true,{requiredFaction="Alliance"},2916)
+quest(726,true,{requiredFaction="Alliance"},2918)
+quest(727,true,{requiredFaction="Alliance"},2785)
+quest(728,true,{requiredFaction="Horde"},2785)
+quest(729,true,{requiredFaction="Alliance",preQuestSingle={730}},2913)
+quest(730,true,{requiredFaction="Alliance"},2912)
+quest(731,true,{requiredFaction="Alliance"},2917)
+quest(732,true,{requiredFaction="Alliance"},2888)
+quest(733,true,{requiredFaction="Alliance"},2860)
+quest(734,false,{},2921)
+quest(735,true,{requiredFaction="Alliance"},2786)
+quest(736,true,{requiredFaction="Horde"},2934)
+quest(738,true,{requiredFaction="Alliance"},1344)
+quest(741,true,{requiredFaction="Alliance"},2913)
+quest(742,true,{requiredFaction="Horde"},10881)
+quest(743,true,{requiredFaction="Horde"},2985)
+quest(744,true,{requiredFaction="Horde"},2987)
+quest(745,true,{requiredFaction="Horde"},2993)
+quest(746,true,{requiredFaction="Horde"},2993)
+quest(747,true,{requiredFaction="Horde"},2980)
+quest(748,true,{requiredRaceIDs={6}},2948)
+quest(749,true,{requiredFaction="Horde"},2988)
+quest(750,true,{requiredFaction="Horde"},2980)
+quest(752,true,{requiredFaction="Horde"},2981)
+quest(753,true,{requiredFaction="Horde"},2991)
+quest(754,true,{requiredRaceIDs={6}},2948)
+quest(755,true,{requiredFaction="Horde"},2981)
+quest(756,true,{requiredRaceIDs={6}},2948)
+quest(757,true,{requiredFaction="Horde"},2982)
+quest(758,true,{requiredRaceIDs={6}},2948)
+quest(759,true,{requiredRaceIDs={6}},2948)
+quest(760,true,{requiredRaceIDs={6}},2948)
+quest(761,true,{requiredFaction="Horde"},2947)
+quest(762,true,{requiredFaction="Alliance"},2916)
+quest(763,true,{requiredFaction="Horde"},2981)
+quest(764,true,{requiredFaction="Horde"},2988)
+quest(765,true,{requiredFaction="Horde"},2988)
+quest(766,true,{requiredFaction="Horde"},3055)
+quest(767,true,{requiredFaction="Horde"},2993)
+quest(768,true,{requiredFaction="Horde"},3050)
+quest(769,true,{requiredFaction="Horde"},3050)
+quest(771,true,{requiredFaction="Horde"},3054)
+quest(772,true,{requiredFaction="Horde"},3054)
+quest(775,true,{requiredFaction="Horde"},2994)
+quest(776,true,{requiredFaction="Horde"},3057)
+quest(777,false,{},2920)
+quest(778,false,{},2921)
+quest(780,true,{requiredFaction="Horde"},2980)
+quest(782,true,{requiredFaction="Horde"},1068)
+quest(783,true,{requiredFaction="Alliance"},823)
+quest(784,true,{requiredFaction="Horde"},3139)
+quest(786,true,{requiredFaction="Horde",preQuestGroup={785}},3140)
+quest(788,true,{requiredFaction="Horde",preQuestSingle={4641}},3143)
+quest(789,true,{requiredFaction="Horde"},3143)
+quest(790,true,{requiredFaction="Horde"},3287)
+quest(791,true,{requiredFaction="Horde"},3147)
+quest(792,true,{requiredFaction="Horde",requiredClasses=7935},3145)
+quest(793,true,{requiredFaction="Horde"},1068)
+quest(794,true,{requiredFaction="Horde",preQuestGroup={792,1499}},3145)
+quest(804,true,{requiredFaction="Horde"},3287)
+quest(805,true,{requiredFaction="Horde"},3145)
+quest(806,true,{requiredFaction="Horde"},3142)
+quest(808,true,{requiredFaction="Horde",preQuestSingle={805}},3188)
+quest(809,true,{requiredFaction="Horde"},3216)
+quest(812,true,{requiredFaction="Horde"},3190)
+quest(813,true,{requiredFaction="Horde"},3189)
+quest(815,true,{requiredFaction="Horde"},3191)
+quest(816,true,{requiredFaction="Horde"},3193)
+quest(817,true,{requiredFaction="Horde"},3194)
+quest(818,true,{requiredFaction="Horde"},3304)
+quest(821,true,{requiredFaction="Horde"},3292)
+quest(822,true,{requiredFaction="Horde"},3292)
+quest(823,true,{requiredFaction="Horde",preQuestSingle={805}},3188)
+quest(824,true,{requiredFaction="Horde"},12737)
+quest(825,true,{requiredFaction="Horde"},3139)
+quest(826,true,{requiredFaction="Horde",preQuestSingle={805}},3188)
+quest(827,true,{requiredFaction="Horde"},3208)
+quest(828,true,{requiredFaction="Horde"},3142)
+quest(829,true,{requiredFaction="Horde"},3208)
+quest(831,true,{requiredFaction="Horde"},3139)
+quest(833,true,{requiredFaction="Horde"},3233)
+quest(834,false,{},3293)
+quest(835,false,{},3293)
+quest(836,false,{},7806)
+quest(837,true,{requiredFaction="Horde"},3139)
+quest(840,true,{requiredFaction="Horde"},3336)
+quest(841,true,{requiredFaction="Horde"},7407)
+quest(842,true,{requiredFaction="Horde"},3337)
+quest(843,true,{requiredFaction="Horde"},3341)
+quest(844,true,{requiredFaction="Horde",preQuestSingle={860}},3338)
+quest(845,true,{requiredFaction="Horde"},3338)
+quest(846,true,{requiredFaction="Horde"},3341)
+quest(847,true,{requiredFaction="Horde"},2792)
+quest(848,true,{requiredFaction="Horde"},3390)
+quest(849,true,{requiredFaction="Horde"},3341)
+quest(850,true,{requiredFaction="Horde"},3389)
+quest(851,true,{requiredFaction="Horde"},3389)
+quest(852,true,{requiredFaction="Horde"},3389)
+quest(853,true,{requiredFaction="Horde"},3390)
+quest(854,true,{requiredRaceIDs={6}},3418)
+quest(855,true,{requiredFaction="Horde"},3389)
+quest(857,true,{requiredFaction="Horde"},3421)
+quest(858,false,{},3439)
+quest(860,true,{requiredFaction="Horde"},3441)
+quest(861,true,{requiredFaction="Horde",exclusiveTo={844,860}},3052)
+quest(862,true,{requiredFaction="Horde"},3443)
+quest(863,false,{},3439)
+quest(864,true,{requiredFaction="Horde"},7407)
+quest(865,false,{},3446)
+quest(866,false,{},3446)
+quest(867,true,{requiredFaction="Horde"},3449)
+quest(868,true,{requiredFaction="Horde"},3428)
+quest(869,true,{requiredFaction="Horde"},3464)
+quest(870,true,{requiredFaction="Horde",preQuestSingle={886}},3448)
+quest(871,true,{requiredFaction="Horde",preQuestSingle={854}},3429)
+quest(872,true,{requiredFaction="Horde"},3429)
+quest(873,true,{requiredFaction="Horde"},3388)
+quest(874,true,{requiredFaction="Horde"},3387)
+quest(875,true,{requiredFaction="Horde"},3449)
+quest(876,true,{requiredFaction="Horde"},3449)
+quest(877,true,{requiredFaction="Horde"},3448)
+quest(878,true,{requiredFaction="Horde"},3430)
+quest(879,true,{requiredFaction="Horde"},3430)
+quest(880,true,{requiredFaction="Horde"},3448)
+quest(881,true,{requiredFaction="Horde"},3338)
+quest(882,true,{requiredFaction="Horde"},3387)
+quest(886,true,{requiredFaction="Horde"},5769)
+quest(887,false,{},3391)
+quest(888,false,{},3391)
+quest(889,true,{requiredFaction="Horde"},3430)
+quest(890,false,{},3391)
+quest(891,true,{requiredFaction="Horde"},3339)
+quest(892,false,{},3453)
+quest(893,true,{requiredFaction="Horde"},3433)
+quest(894,false,{},3442)
+quest(896,false,{},3453)
+quest(898,true,{requiredFaction="Horde"},3465)
+quest(899,true,{requiredFaction="Horde"},3432)
+quest(903,true,{requiredFaction="Horde"},3338)
+quest(905,true,{requiredFaction="Horde"},3338)
+quest(906,true,{requiredFaction="Horde"},3430)
+quest(907,true,{requiredFaction="Horde"},3387)
+quest(913,true,{requiredFaction="Horde"},3387)
+quest(916,true,{requiredFaction="Alliance"},2082)
+quest(917,true,{requiredFaction="Alliance"},2082)
+quest(918,true,{requiredFaction="Alliance",preQuestSingle={997}},2080)
+quest(919,true,{requiredFaction="Alliance",preQuestSingle={997}},2080)
+quest(920,true,{requiredFaction="Alliance"},2082)
+quest(921,true,{requiredFaction="Alliance"},3514)
+quest(922,true,{requiredFaction="Alliance"},2080)
+quest(923,true,{requiredFaction="Alliance"},3517)
+quest(924,true,{requiredFaction="Horde"},3521)
+quest(928,true,{requiredFaction="Alliance"},3514)
+quest(929,true,{requiredFaction="Alliance"},3515)
+quest(932,true,{requiredFaction="Alliance"},3567)
+quest(933,true,{requiredFaction="Alliance"},3515)
+quest(935,true,{requiredFaction="Alliance"},3515)
+quest(936,true,{requiredFaction="Horde"},6929)
+quest(937,true,{requiredFaction="Alliance"},3519)
+quest(938,true,{requiredFaction="Alliance"},3568)
+quest(941,true,{requiredFaction="Alliance"},2080)
+quest(942,true,{requiredFaction="Alliance"},2912)
+quest(943,true,{requiredFaction="Alliance"},2911)
+quest(945,true,{requiredFaction="Alliance"},3584)
+quest(947,true,{requiredFaction="Alliance"},3583)
+quest(948,true,{requiredFaction="Alliance"},3583)
+quest(951,true,{requiredFaction="Alliance"},3616)
+quest(952,true,{requiredFaction="Alliance"},3516)
+quest(953,true,{requiredFaction="Alliance"},3639)
+quest(954,true,{requiredFaction="Alliance"},3649)
+quest(955,true,{requiredFaction="Alliance"},3650)
+quest(956,true,{requiredFaction="Alliance"},3650)
+quest(957,true,{requiredFaction="Alliance"},3650)
+quest(958,true,{requiredFaction="Alliance"},3649)
+quest(959,false,{},3665)
+quest(960,true,{requiredFaction="Alliance"},3616)
+quest(961,true,{requiredFaction="Alliance"},3616)
+quest(963,true,{requiredFaction="Alliance"},3644)
+quest(965,true,{requiredFaction="Alliance"},3657)
+quest(966,true,{requiredFaction="Alliance"},3661)
+quest(967,true,{requiredFaction="Alliance"},3661)
+quest(969,false,{},10307)
+quest(970,true,{requiredFaction="Alliance"},3663)
+quest(972,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64,preQuestSingle={220}},5901)
+quest(973,true,{requiredFaction="Alliance"},3663)
+quest(974,false,{},10302)
+quest(975,false,{},10307)
+quest(976,true,{requiredFaction="Alliance"},4484)
+quest(977,false,{},10305)
+quest(978,true,{requiredFaction="Alliance"},7916)
+quest(979,true,{requiredFaction="Alliance"},7916)
+quest(980,false,{},10302)
+quest(981,true,{requiredFaction="Alliance"},3661)
+quest(982,true,{requiredFaction="Alliance",preQuestSingle={97894}},6301)
+quest(983,true,{requiredFaction="Alliance"},3666)
+quest(984,true,{requiredFaction="Alliance"},3693)
+quest(985,true,{requiredFaction="Alliance"},3693)
+quest(986,true,{requiredFaction="Alliance"},3693)
+quest(990,true,{requiredFaction="Alliance"},3694)
+quest(991,true,{requiredFaction="Alliance"},3691)
+quest(992,false,{},7724)
+quest(993,true,{requiredFaction="Alliance"},3693)
+quest(994,true,{requiredFaction="Alliance",exclusiveTo={995}},3692)
+quest(995,true,{requiredFaction="Alliance",exclusiveTo={994}},3692)
+quest(997,true,{requiredFaction="Alliance"},2083)
+quest(1000,true,{requiredFaction="Horde",exclusiveTo={1004,1018}},10881)
+quest(1004,true,{requiredFaction="Horde",exclusiveTo={1000,1018}},10879)
+quest(1007,true,{requiredFaction="Alliance"},3846)
+quest(1008,true,{requiredFaction="Alliance"},3845)
+quest(1009,true,{requiredFaction="Alliance"},3846)
+quest(1010,true,{requiredFaction="Alliance"},3847)
+quest(1011,true,{requiredFaction="Alliance",preQuestSingle={4581}},3848)
+quest(1012,true,{requiredFaction="Alliance"},3848)
+quest(1015,true,{requiredFaction="Alliance",exclusiveTo={1019,1047}},2198)
+quest(1016,true,{requiredFaction="Alliance"},3885)
+quest(1017,true,{requiredFaction="Alliance"},3885)
+quest(1018,true,{requiredFaction="Horde",exclusiveTo={1000,1004}},10880)
+quest(1019,true,{requiredFaction="Alliance",exclusiveTo={1015,1047}},10877)
+quest(1020,true,{requiredFaction="Alliance"},3847)
+quest(1021,true,{requiredFaction="Alliance"},3901)
+quest(1022,true,{requiredFaction="Alliance"},3880)
+quest(1023,true,{requiredFaction="Alliance"},3891)
+quest(1024,true,{requiredFaction="Alliance"},3691)
+quest(1025,true,{requiredFaction="Alliance"},3691)
+quest(1026,true,{requiredFaction="Alliance"},3916)
+quest(1027,true,{requiredFaction="Alliance"},3916)
+quest(1028,true,{requiredFaction="Alliance"},3916)
+quest(1029,true,{requiredFaction="Alliance"},3916)
+quest(1030,true,{requiredFaction="Alliance"},3691)
+quest(1031,true,{requiredFaction="Alliance"},3920)
+quest(1032,true,{requiredFaction="Alliance"},3901)
+quest(1033,true,{requiredFaction="Alliance"},3894)
+quest(1034,true,{requiredFaction="Alliance"},3894)
+quest(1035,true,{requiredFaction="Alliance"},3894)
+quest(1036,false,{},2545)
+quest(1037,true,{requiredFaction="Alliance"},3880)
+quest(1038,true,{requiredFaction="Alliance"},8026)
+quest(1039,true,{requiredFaction="Alliance"},8026)
+quest(1040,true,{requiredFaction="Alliance"},3453)
+quest(1041,true,{requiredFaction="Alliance"},3945)
+quest(1042,true,{requiredFaction="Alliance"},267)
+quest(1043,true,{requiredFaction="Alliance"},661)
+quest(1044,true,{requiredFaction="Alliance"},661)
+quest(1045,true,{requiredFaction="Alliance"},3897)
+quest(1046,true,{requiredFaction="Alliance"},3897)
+quest(1047,true,{requiredFaction="Alliance",exclusiveTo={1015,1019}},10878)
+quest(1052,true,{requiredFaction="Alliance"},1182)
+quest(1054,true,{requiredFaction="Alliance"},3691)
+quest(1056,true,{requiredFaction="Alliance"},3996)
+quest(1057,true,{requiredFaction="Alliance",preQuestSingle={1056}},3994)
+quest(1058,true,{requiredFaction="Horde"},3995)
+quest(1059,true,{requiredFaction="Alliance"},3994)
+quest(1060,true,{requiredFaction="Horde"},3449)
+quest(1061,true,{requiredFaction="Horde"},4047)
+quest(1062,true,{requiredFaction="Horde",preQuestSingle={1061}},4049)
+quest(1063,true,{requiredFaction="Horde"},4049)
+quest(1064,true,{requiredFaction="Horde"},4046)
+quest(1065,true,{requiredFaction="Horde"},3419)
+quest(1066,true,{requiredFaction="Horde"},2216)
+quest(1067,true,{requiredFaction="Horde"},2216)
+quest(1068,true,{requiredFaction="Horde"},4049)
+quest(1069,false,{},3446)
+quest(1070,true,{requiredFaction="Alliance"},4079)
+quest(1071,true,{requiredFaction="Alliance"},4077)
+quest(1072,true,{requiredFaction="Alliance"},4077)
+quest(1073,true,{requiredFaction="Alliance"},4081)
+quest(1074,true,{requiredFaction="Alliance"},4081)
+quest(1075,true,{requiredFaction="Alliance"},4077)
+quest(1076,true,{requiredFaction="Alliance"},4078)
+quest(1077,true,{requiredFaction="Alliance"},4078)
+quest(1078,true,{requiredFaction="Alliance"},4078)
+quest(1079,true,{requiredFaction="Alliance"},4077)
+quest(1080,true,{requiredFaction="Alliance"},4077)
+quest(1081,true,{requiredFaction="Alliance"},4079)
+quest(1082,true,{requiredFaction="Alliance"},4080)
+quest(1083,true,{requiredFaction="Alliance"},4080)
+quest(1084,true,{requiredFaction="Alliance"},4080)
+quest(1085,true,{requiredFaction="Alliance",preQuestSingle={1070}},4080)
+quest(1086,true,{requiredFaction="Horde"},3419)
+quest(1087,true,{requiredFaction="Horde"},4198)
+quest(1088,true,{requiredFaction="Horde"},4198)
+quest(1090,false,{},4276)
+quest(1091,true,{requiredFaction="Alliance"},4077)
+quest(1092,false,{},4276)
+quest(1093,false,{preQuestSingle={1483}},4201)
+quest(1094,false,{},4201)
+quest(1095,false,{},3442)
+quest(1096,false,{},4201)
+quest(1097,true,{requiredFaction="Alliance"},514)
+quest(1103,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},7007)
+quest(1104,false,{},4454)
+quest(1105,false,{},4453)
+quest(1106,false,{preQuestGroup={1104,1105}},4454)
+quest(1107,false,{},4453)
+quest(1108,false,{},4618)
+quest(1110,false,{},4452)
+quest(1111,false,{},4452)
+quest(1112,false,{},3453)
+quest(1114,false,{},4452)
+quest(1115,false,{},4452)
+quest(1116,false,{},773)
+quest(1117,false,{},773)
+quest(1118,false,{},4452)
+quest(1119,false,{},2498)
+quest(1120,false,{},4452)
+quest(1121,false,{},4452)
+quest(1122,false,{preQuestGroup={1120,1121}},4452)
+quest(1123,true,{requiredFaction="Horde",preQuestGroup={1000,1004,1018}},5769)
+quest(1124,false,{preQuestGroup={1123,6762}},11801)
+quest(1125,false,{},13220)
+quest(1126,false,{},13220)
+quest(1130,true,{requiredFaction="Horde"},3387)
+quest(1131,true,{requiredFaction="Horde"},3441)
+quest(1132,true,{requiredFaction="Alliance"},4455)
+quest(1133,true,{requiredFaction="Alliance"},4456)
+quest(1134,true,{requiredFaction="Alliance"},3845)
+quest(1135,true,{requiredFaction="Alliance"},4456)
+quest(1136,true,{requiredFaction="Horde"},3441)
+quest(1137,false,{},4618)
+quest(1138,true,{requiredFaction="Alliance"},10216)
+quest(1140,true,{requiredFaction="Alliance"},3663)
+quest(1141,true,{requiredFaction="Alliance"},10216)
+quest(1143,true,{requiredFaction="Alliance"},3661)
+quest(1145,true,{requiredFaction="Horde"},3428)
+quest(1146,true,{requiredFaction="Horde"},4485)
+quest(1147,true,{requiredFaction="Horde"},4483)
+quest(1149,true,{requiredFaction="Horde"},2986)
+quest(1150,true,{requiredFaction="Horde"},2986)
+quest(1151,true,{requiredFaction="Horde"},2986)
+quest(1152,true,{requiredFaction="Horde"},2986)
+quest(1153,true,{requiredFaction="Horde"},3433)
+quest(1154,true,{requiredFaction="Horde"},4489)
+quest(1159,true,{requiredFaction="Horde"},4489)
+quest(1164,true,{requiredFaction="Horde"},4486)
+quest(1166,true,{requiredFaction="Horde"},4500)
+quest(1167,true,{requiredFaction="Alliance"},3663)
+quest(1168,true,{requiredFaction="Horde"},4502)
+quest(1169,true,{requiredFaction="Horde"},4501)
+quest(1170,true,{requiredFaction="Horde"},4501)
+quest(1171,true,{requiredFaction="Horde"},4500)
+quest(1172,true,{requiredFaction="Horde"},4501)
+quest(1173,true,{requiredFaction="Horde"},4500)
+quest(1175,false,{},4629)
+quest(1176,false,{},4630)
+quest(1177,false,{},4503)
+quest(1178,false,{},4630)
+quest(1179,true,{requiredFaction="Alliance"},2092)
+quest(1180,false,{},3391)
+quest(1181,false,{},4631)
+quest(1182,false,{},2496)
+quest(1183,false,{},2496)
+quest(1184,true,{requiredFaction="Horde"},3428)
+quest(1185,false,{},11939)
+quest(1186,false,{},4630)
+quest(1187,false,{},4706)
+quest(1188,false,{},4706)
+quest(1189,false,{},4708)
+quest(1190,false,{},4630)
+quest(1191,false,{exclusiveTo={1190}},4709)
+quest(1192,false,{},4630)
+quest(1195,true,{requiredFaction="Horde"},4721)
+quest(1196,true,{requiredFaction="Horde"},4721)
+quest(1197,true,{requiredFaction="Horde"},4722)
+quest(1201,true,{requiredFaction="Horde"},4791)
+quest(1202,true,{requiredFaction="Horde"},4791)
+quest(1203,false,{},4792)
+quest(1204,true,{requiredFaction="Alliance",preQuestSingle={1260}},4794)
+quest(1205,true,{requiredFaction="Horde"},3441)
+quest(1206,false,{},4792)
+quest(1218,false,{},4792)
+quest(1220,true,{requiredFaction="Alliance"},4947)
+quest(1240,true,{requiredFaction="Horde"},4791)
+quest(1241,true,{requiredFaction="Alliance"},4960)
+quest(1242,true,{requiredFaction="Alliance"},4959)
+quest(1243,true,{requiredFaction="Alliance"},482)
+quest(1244,true,{requiredFaction="Alliance"},840)
+quest(1245,true,{requiredFaction="Alliance"},840)
+quest(1246,true,{requiredFaction="Alliance"},482)
+quest(1247,true,{requiredFaction="Alliance"},4961)
+quest(1248,true,{requiredFaction="Alliance"},482)
+quest(1249,true,{requiredFaction="Alliance"},4963)
+quest(1250,true,{requiredFaction="Alliance"},4962)
+quest(1258,true,{requiredFaction="Alliance"},4794)
+quest(1259,true,{requiredFaction="Alliance"},4944)
+quest(1260,true,{requiredFaction="Alliance"},1141)
+quest(1262,true,{requiredFaction="Horde"},4791)
+quest(1264,true,{requiredFaction="Alliance"},4963)
+quest(1265,true,{requiredFaction="Alliance"},4964)
+quest(1266,true,{requiredFaction="Alliance"},4967)
+quest(1271,true,{requiredFaction="Alliance"},1141)
+quest(1273,true,{requiredFaction="Horde"},4983)
+quest(1274,true,{requiredFaction="Alliance"},4982)
+quest(1276,true,{requiredFaction="Horde"},4926)
+quest(1282,true,{requiredFaction="Alliance",exclusiveTo={1302}},4921)
+quest(1285,true,{requiredFaction="Alliance"},4948)
+quest(1286,true,{requiredFaction="Alliance"},4944)
+quest(1287,true,{requiredFaction="Alliance"},5089)
+quest(1301,true,{requiredFaction="Alliance"},5081)
+quest(1302,true,{requiredFaction="Alliance",exclusiveTo={1282},preQuestSingle={1301}},5082)
+quest(1319,true,{requiredFaction="Alliance"},4944)
+quest(1320,true,{requiredFaction="Alliance"},4941)
+quest(1321,true,{requiredFaction="Horde"},4926)
+quest(1322,true,{requiredFaction="Horde"},5087)
+quest(1323,true,{requiredFaction="Horde"},5087)
+quest(1324,true,{requiredFaction="Alliance"},4966)
+quest(1338,true,{requiredFaction="Alliance",preQuestSingle={1339}},1343)
+quest(1339,true,{requiredFaction="Alliance"},1340)
+quest(1358,true,{requiredFaction="Horde"},5204)
+quest(1359,true,{requiredFaction="Horde"},1937)
+quest(1361,true,{requiredFaction="Horde"},2229)
+quest(1362,true,{requiredFaction="Horde",preQuestSingle={1361}},3389)
+quest(1363,true,{requiredFaction="Alliance"},338)
+quest(1364,true,{requiredFaction="Alliance",preQuestSingle={1363}},5386)
+quest(1365,true,{requiredFaction="Horde"},5395)
+quest(1366,true,{requiredFaction="Horde"},5395)
+quest(1367,true,{requiredFaction="Horde"},5412)
+quest(1368,true,{requiredFaction="Horde"},5412)
+quest(1369,false,{preQuestGroup={1367,1386}},5398)
+quest(1370,false,{preQuestSingle={1384}},5397)
+quest(1371,false,{},5398)
+quest(1372,true,{requiredFaction="Horde"},5418)
+quest(1373,false,{},5397)
+quest(1382,true,{requiredFaction="Alliance"},5396)
+quest(1383,true,{requiredFaction="Horde"},5414)
+quest(1384,true,{requiredFaction="Alliance"},5397)
+quest(1385,true,{requiredFaction="Alliance"},5396)
+quest(1386,true,{requiredFaction="Alliance"},5398)
+quest(1387,true,{requiredFaction="Alliance"},5752)
+quest(1388,true,{requiredFaction="Horde"},5414)
+quest(1389,false,{},1776)
+quest(1391,true,{requiredFaction="Horde"},5418)
+quest(1394,true,{requiredFaction="Horde"},4488)
+quest(1395,true,{requiredFaction="Alliance",preQuestSingle={1477}},5464)
+quest(1396,true,{requiredFaction="Alliance"},5476)
+quest(1398,true,{requiredFaction="Alliance"},5476)
+quest(1418,true,{requiredFaction="Horde"},1442)
+quest(1419,true,{requiredFaction="Horde"},5394)
+quest(1420,true,{requiredFaction="Horde",preQuestSingle={1418}},5394)
+quest(1421,true,{requiredFaction="Alliance"},5476)
+quest(1422,true,{requiredFaction="Horde"},5592)
+quest(1424,true,{requiredFaction="Horde"},1443)
+quest(1425,true,{requiredFaction="Alliance"},5476)
+quest(1426,true,{requiredFaction="Horde"},5593)
+quest(1427,true,{requiredFaction="Horde"},5593)
+quest(1428,true,{requiredFaction="Horde"},5593)
+quest(1429,true,{requiredFaction="Horde"},1443)
+quest(1430,true,{requiredFaction="Horde"},5591)
+quest(1431,true,{requiredFaction="Horde"},5639)
+quest(1432,true,{requiredFaction="Horde"},5640)
+quest(1433,true,{requiredFaction="Horde"},5641)
+quest(1434,true,{requiredFaction="Horde",preQuestSingle={1432}},5641)
+quest(1435,true,{requiredFaction="Horde"},4498)
+quest(1436,true,{requiredFaction="Horde"},5641)
+quest(1437,true,{requiredFaction="Alliance"},5642)
+quest(1438,true,{requiredFaction="Alliance"},5642)
+quest(1439,true,{requiredFaction="Alliance"},5644)
+quest(1440,true,{requiredFaction="Alliance"},5644)
+quest(1442,true,{requiredRaceIDs={1,3},requiredClasses=2,preQuestSingle={1653}},3649)
+quest(1444,true,{requiredFaction="Horde"},5598)
+quest(1447,true,{requiredFaction="Alliance"},4961)
+quest(1448,true,{requiredFaction="Alliance"},5384)
+quest(1449,true,{requiredFaction="Alliance"},5384)
+quest(1450,true,{requiredFaction="Alliance"},5635)
+quest(1451,true,{requiredFaction="Alliance"},5636)
+quest(1452,true,{requiredFaction="Alliance"},5634)
+quest(1453,true,{requiredFaction="Alliance"},5637)
+quest(1454,true,{requiredFaction="Alliance"},5638)
+quest(1456,true,{requiredFaction="Alliance"},5638)
+quest(1457,true,{requiredFaction="Alliance"},5638)
+quest(1458,true,{requiredFaction="Alliance"},5638)
+quest(1459,true,{requiredFaction="Alliance"},5638)
+quest(1462,true,{requiredFaction="Horde",requiredClasses=64,exclusiveTo={1463},preQuestSingle={1519}},5888)
+quest(1463,true,{requiredFaction="Horde",requiredClasses=64,preQuestSingle={1516}},5887)
+quest(1464,true,{requiredFaction="Horde",requiredClasses=64,preQuestSingle={1525}},5900)
+quest(1466,true,{requiredFaction="Alliance"},5638)
+quest(1467,true,{requiredFaction="Alliance"},5638)
+quest(1469,true,{requiredFaction="Alliance"},5634)
+quest(1470,true,{requiredRaceIDs={5},requiredClasses=256},5667)
+quest(1471,true,{requiredRaceIDs={2,5},requiredClasses=256,exclusiveTo={1504}},5675)
+quest(1472,true,{requiredRaceIDs={2,5},requiredClasses=256,exclusiveTo={1507}},5675)
+quest(1473,true,{requiredRaceIDs={2,5},requiredClasses=256,exclusiveTo={1501},preQuestSingle={1478}},5675)
+quest(1474,true,{requiredFaction="Horde",requiredClasses=256,exclusiveTo={1513}},5675)
+quest(1476,true,{requiredRaceIDs={2,5},requiredClasses=256},5693)
+quest(1477,true,{requiredFaction="Alliance"},5694)
+quest(1478,true,{requiredRaceIDs={2,5},requiredClasses=256,exclusiveTo={1506}},5724)
+quest(1481,true,{requiredFaction="Horde"},4498)
+quest(1482,true,{requiredFaction="Horde"},4498)
+quest(1483,false,{},3442)
+quest(1484,true,{requiredFaction="Horde"},4498)
+quest(1485,true,{requiredFaction="Horde",requiredClasses=256},5765)
+quest(1488,true,{requiredFaction="Horde"},5641)
+quest(1492,true,{requiredFaction="Horde"},3390)
+quest(1498,true,{requiredFaction="Horde",requiredClasses=1},5810)
+quest(1499,true,{requiredFaction="Horde",requiredClasses=256},5765)
+quest(1501,true,{requiredRaceIDs={2,5,8},requiredClasses=256,exclusiveTo={1473},preQuestSingle={1506}},5875)
+quest(1502,true,{requiredFaction="Horde",requiredClasses=1},5810)
+quest(1503,true,{requiredFaction="Horde",requiredClasses=1},5878)
+quest(1504,true,{requiredRaceIDs={2,5,8},requiredClasses=256,exclusiveTo={1471}},5875)
+quest(1505,true,{requiredFaction="Horde",requiredClasses=1,exclusiveTo={1502,1819}},3063,3354)
+quest(1506,true,{requiredRaceIDs={2,5,8},requiredClasses=256,exclusiveTo={1478}},3294)
+quest(1507,true,{requiredRaceIDs={2,5},requiredClasses=256,exclusiveTo={1472}},5875)
+quest(1508,true,{requiredRaceIDs={2,5},requiredClasses=256},5909)
+quest(1509,true,{requiredRaceIDs={2,5},requiredClasses=256},5910)
+quest(1510,true,{requiredRaceIDs={2,5},requiredClasses=256},3464)
+quest(1511,true,{requiredRaceIDs={2,5},requiredClasses=256},4197)
+quest(1512,true,{requiredRaceIDs={2,5},requiredClasses=256},5908)
+quest(1513,true,{requiredFaction="Horde",requiredClasses=256,exclusiveTo={1474}},5875)
+quest(1515,true,{requiredRaceIDs={2,5},requiredClasses=256},5911)
+quest(1516,true,{requiredFaction="Horde",requiredClasses=64,exclusiveTo={1519}},5887)
+quest(1517,true,{requiredFaction="Horde",requiredClasses=64,exclusiveTo={1520}},5887)
+quest(1518,true,{requiredFaction="Horde",requiredClasses=64,exclusiveTo={1521}},5891)
+quest(1519,true,{requiredFaction="Horde",requiredClasses=64,exclusiveTo={1516}},5888)
+quest(1520,true,{requiredFaction="Horde",requiredClasses=64,exclusiveTo={1517}},5888)
+quest(1521,true,{requiredFaction="Horde",requiredClasses=64,exclusiveTo={1518}},5891)
+quest(1522,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5892)
+quest(1524,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64,preQuestGroup={1522,1523,2983,2984}},5907)
+quest(1525,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5900)
+quest(1526,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5900)
+quest(1528,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5892)
+quest(1529,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5906)
+quest(1530,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64,preQuestGroup={1528,1529,2985,2986}},5901)
+quest(1531,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5892)
+quest(1532,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5906)
+quest(1534,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5899)
+quest(1535,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5899)
+quest(1536,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},5899)
+quest(1559,false,{},2817)
+quest(1560,false,{},5955)
+quest(1578,true,{requiredFaction="Alliance"},6031)
+quest(1579,true,{requiredFaction="Alliance"},3666)
+quest(1580,true,{requiredFaction="Alliance"},3666)
+quest(1581,true,{requiredFaction="Alliance"},2083)
+quest(1582,true,{requiredFaction="Alliance"},6034)
+quest(1598,true,{requiredFaction="Alliance",requiredClasses=256,exclusiveTo={1599}},459)
+quest(1599,true,{requiredFaction="Alliance",requiredClasses=256,exclusiveTo={1598}},460)
+quest(1618,true,{requiredFaction="Alliance"},6031)
+quest(1638,true,{requiredFaction="Alliance",requiredClasses=1,exclusiveTo={1678,1679,1684}},913,5480)
+quest(1639,true,{requiredFaction="Alliance",requiredClasses=1},6089)
+quest(1640,true,{requiredFaction="Alliance",requiredClasses=1},6090)
+quest(1641,true,{requiredRaceIDs={1},requiredClasses=2,exclusiveTo={1787},preQuestGroup={2998,3681}},6171)
+quest(1643,true,{requiredRaceIDs={1},requiredClasses=2},6171)
+quest(1644,true,{requiredRaceIDs={1},requiredClasses=2},6174)
+quest(1645,true,{requiredRaceIDs={3},requiredClasses=2,exclusiveTo={1646},preQuestGroup={2997,2999,3000}},6179)
+quest(1647,true,{requiredRaceIDs={3},requiredClasses=2},6179)
+quest(1648,true,{requiredRaceIDs={3},requiredClasses=2},6175)
+quest(1650,true,{requiredRaceIDs={1,3},requiredClasses=2},6171)
+quest(1651,true,{requiredRaceIDs={1,3},requiredClasses=2},6182)
+quest(1653,true,{requiredRaceIDs={1,3},requiredClasses=2},6171)
+quest(1654,true,{requiredRaceIDs={1,3},requiredClasses=2},6181)
+quest(1655,true,{requiredRaceIDs={1,3},requiredClasses=2},6241)
+quest(1656,true,{requiredFaction="Horde"},6775)
+quest(1661,true,{requiredRaceIDs={1,3},requiredClasses=2,preQuestGroup={4485,4486}},6171)
+quest(1665,true,{requiredFaction="Alliance",requiredClasses=1},6090)
+quest(1666,true,{requiredFaction="Alliance",requiredClasses=1},6089)
+quest(1667,true,{requiredFaction="Alliance",requiredClasses=1},294)
+quest(1678,true,{requiredFaction="Alliance",requiredClasses=1},6114)
+quest(1679,true,{requiredFaction="Alliance",requiredClasses=1,exclusiveTo={1638,1678,1684}},1229)
+quest(1680,true,{requiredFaction="Alliance",requiredClasses=1},6114)
+quest(1681,true,{requiredFaction="Alliance",requiredClasses=1},6031)
+quest(1682,true,{requiredFaction="Alliance",requiredClasses=1},6031)
+quest(1683,true,{requiredFaction="Alliance",requiredClasses=1},4088)
+quest(1684,true,{requiredFaction="Alliance",requiredClasses=1,exclusiveTo={1638,1678,1679}},2151,3598,3657)
+quest(1685,true,{requiredRaceIDs={1,7},requiredClasses=256,exclusiveTo={1715}},6121)
+quest(1686,true,{requiredFaction="Alliance",requiredClasses=1},4088)
+quest(1688,true,{requiredRaceIDs={1,7},requiredClasses=256,preQuestGroup={1685,1715}},6122)
+quest(1689,true,{requiredRaceIDs={1,7},requiredClasses=256},6122)
+quest(1690,false,{},7407)
+quest(1691,false,{},7407)
+quest(1692,true,{requiredFaction="Alliance",requiredClasses=1},4088)
+quest(1693,true,{requiredFaction="Alliance",requiredClasses=1},6142)
+quest(1698,true,{requiredFaction="Alliance",requiredClasses=1},5479,7315)
+quest(1699,true,{requiredFaction="Alliance",requiredClasses=1,preQuestSingle={1698}},6166)
+quest(1700,true,{requiredRaceIDs={1},requiredClasses=1},5413)
+quest(1701,true,{requiredFaction="Alliance",requiredClasses=1},5413)
+quest(1702,true,{requiredFaction="Alliance",requiredClasses=1},6166)
+quest(1703,true,{requiredRaceIDs={4},requiredClasses=1},5413)
+quest(1704,true,{requiredRaceIDs={3,7},requiredClasses=1},5413)
+quest(1705,true,{requiredFaction="Alliance",requiredClasses=1,preQuestSingle={1700}},1416)
+quest(1706,true,{requiredFaction="Alliance",requiredClasses=1},1416)
+quest(1707,false,{},7408)
+quest(1708,true,{requiredFaction="Alliance",requiredClasses=1,preQuestSingle={1704}},6169)
+quest(1709,true,{requiredFaction="Alliance",requiredClasses=1},6169)
+quest(1710,true,{requiredFaction="Alliance",requiredClasses=1,preQuestSingle={1703}},6142)
+quest(1711,true,{requiredFaction="Alliance",requiredClasses=1},6142)
+quest(1712,false,{requiredClasses=1},6176)
+quest(1713,false,{requiredClasses=1},6176)
+quest(1715,true,{requiredRaceIDs={1,7},requiredClasses=256,exclusiveTo={1685}},6120)
+quest(1716,true,{requiredRaceIDs={1,7},requiredClasses=256,preQuestSingle={1717}},6122)
+quest(1717,true,{requiredRaceIDs={1,7},requiredClasses=256},6120)
+quest(1719,false,{requiredClasses=1},6236)
+quest(1738,true,{requiredRaceIDs={1,7},requiredClasses=256},6244)
+quest(1739,true,{requiredRaceIDs={1,7},requiredClasses=256},6122)
+quest(1778,true,{requiredRaceIDs={3},requiredClasses=2},6175)
+quest(1779,true,{requiredRaceIDs={3},requiredClasses=2},6179)
+quest(1780,true,{requiredRaceIDs={1},requiredClasses=2},6174)
+quest(1781,true,{requiredRaceIDs={1},requiredClasses=2},6171)
+quest(1782,true,{requiredFaction="Alliance",requiredClasses=1},5413)
+quest(1783,true,{requiredRaceIDs={3},requiredClasses=2},6178)
+quest(1784,true,{requiredRaceIDs={3},requiredClasses=2},6177)
+quest(1785,true,{requiredRaceIDs={3},requiredClasses=2},6178)
+quest(1786,true,{requiredRaceIDs={1},requiredClasses=2},6173)
+quest(1787,true,{requiredRaceIDs={1},requiredClasses=2},6172)
+quest(1788,true,{requiredRaceIDs={1},requiredClasses=2},6173)
+quest(1789,false,{},6179)
+quest(1790,false,{},6171)
+quest(1791,false,{requiredClasses=1},6236)
+quest(1792,false,{requiredClasses=1},6176)
+quest(1793,true,{requiredRaceIDs={1},requiredClasses=2},6171)
+quest(1794,true,{requiredRaceIDs={3},requiredClasses=2},5149)
+quest(1795,false,{requiredClasses=256},6251)
+quest(1796,false,{requiredClasses=256,preQuestGroup={4736,4737,4738,4739}},6266)
+quest(1798,true,{requiredFaction="Alliance",requiredClasses=256},6122)
+quest(1799,false,{requiredClasses=256,preQuestGroup={4965,4967,4968,4969}},6266)
+quest(1802,false,{},6294)
+quest(1803,false,{},6293)
+quest(1804,false,{},6294)
+quest(1805,false,{},6293)
+quest(1806,true,{requiredRaceIDs={1,3},requiredClasses=2},6181)
+quest(1818,true,{requiredFaction="Horde",requiredClasses=1,exclusiveTo={1502}},2131)
+quest(1819,true,{requiredFaction="Horde",requiredClasses=1,exclusiveTo={1502}},1496)
+quest(1820,true,{requiredFaction="Horde",requiredClasses=1},1496)
+quest(1821,true,{requiredFaction="Horde",requiredClasses=1},1500)
+quest(1822,true,{requiredFaction="Horde",requiredClasses=1},1500)
+quest(1823,true,{requiredFaction="Horde",requiredClasses=1},3354)
+quest(1824,true,{requiredFaction="Horde",requiredClasses=1,preQuestSingle={1823}},6394)
+quest(1825,true,{requiredFaction="Horde",requiredClasses=1},6394)
+quest(1838,true,{requiredFaction="Horde",requiredClasses=1},5878)
+quest(1839,true,{requiredFaction="Horde",requiredClasses=1},5878)
+quest(1840,true,{requiredFaction="Horde",requiredClasses=1},5878)
+quest(1841,true,{requiredFaction="Horde",requiredClasses=1},5878)
+quest(1842,true,{requiredFaction="Horde",requiredClasses=1,preQuestSingle={1839}},6408)
+quest(1843,true,{requiredFaction="Horde",requiredClasses=1},6408)
+quest(1844,true,{requiredFaction="Horde",requiredClasses=1,preQuestSingle={1840}},6410)
+quest(1845,true,{requiredFaction="Horde",requiredClasses=1},6410)
+quest(1846,true,{requiredFaction="Horde",requiredClasses=1,preQuestSingle={1841}},6411)
+quest(1847,true,{requiredFaction="Horde",requiredClasses=1},6411)
+quest(1848,true,{requiredFaction="Horde",requiredClasses=1},5878)
+quest(1858,true,{requiredRaceIDs={2,8},requiredClasses=8},6446)
+quest(1859,true,{requiredRaceIDs={2,8},requiredClasses=8},3170)
+quest(1860,true,{requiredFaction="Alliance",requiredClasses=128,exclusiveTo={1879}},328)
+quest(1861,true,{requiredFaction="Alliance",requiredClasses=128,exclusiveTo={1880}},5497)
+quest(1878,false,{},7408)
+quest(1879,true,{requiredFaction="Alliance",requiredClasses=128,exclusiveTo={1860}},1228)
+quest(1880,true,{requiredFaction="Alliance",requiredClasses=128,exclusiveTo={1861}},5144)
+quest(1881,true,{requiredRaceIDs={5,8},requiredClasses=128,exclusiveTo={1883}},2128)
+quest(1882,true,{requiredRaceIDs={5,8},requiredClasses=128,preQuestGroup={1881,1883}},4568)
+quest(1883,true,{requiredRaceIDs={5,8},requiredClasses=128,exclusiveTo={1881}},7311)
+quest(1884,true,{requiredRaceIDs={5,8},requiredClasses=128,preQuestGroup={1881,1883}},5880)
+quest(1885,true,{requiredRaceIDs={5},requiredClasses=8},2130)
+quest(1886,true,{requiredRaceIDs={5},requiredClasses=8},6467)
+quest(1898,true,{requiredRaceIDs={5},requiredClasses=8},6467)
+quest(1899,true,{requiredRaceIDs={5},requiredClasses=8},6522)
+quest(1919,true,{requiredRaceIDs={1,7},requiredClasses=128},7312)
+quest(1920,true,{requiredRaceIDs={1,7},requiredClasses=128,preQuestSingle={1919}},5497)
+quest(1921,true,{requiredRaceIDs={1,7},requiredClasses=128},5497)
+quest(1938,true,{requiredFaction="Alliance",requiredClasses=128,preQuestSingle={1939}},5694)
+quest(1939,true,{requiredRaceIDs={1,7},requiredClasses=128},5497)
+quest(1940,true,{requiredRaceIDs={1,7},requiredClasses=128},5694)
+quest(1941,true,{requiredRaceIDs={1,7},requiredClasses=128},1309)
+quest(1942,true,{requiredFaction="Alliance",requiredClasses=128},1309)
+quest(1943,true,{requiredRaceIDs={5,8},requiredClasses=128},4568)
+quest(1944,true,{requiredRaceIDs={5,8},requiredClasses=128,preQuestSingle={1943}},5885)
+quest(1945,true,{requiredRaceIDs={5,8},requiredClasses=128},5885)
+quest(1946,true,{requiredRaceIDs={5,8},requiredClasses=128},3484)
+quest(1947,false,{requiredClasses=128},5497,5885)
+quest(1948,false,{requiredClasses=128,preQuestSingle={1951}},6546)
+quest(1949,false,{requiredClasses=128},6546)
+quest(1950,false,{requiredClasses=128},6548)
+quest(1952,false,{requiredClasses=128},6546)
+quest(1953,false,{requiredClasses=128},4568,5144,5497)
+quest(1954,false,{requiredClasses=128},6546)
+quest(1955,false,{requiredClasses=128},6546)
+quest(1957,false,{requiredClasses=128},6546)
+quest(1958,false,{requiredClasses=128},6546)
+quest(1959,true,{requiredFaction="Horde",requiredClasses=128},7311)
+quest(1960,true,{requiredFaction="Horde",requiredClasses=128,preQuestSingle={1959}},4568)
+quest(1961,true,{requiredFaction="Horde",requiredClasses=128},4568)
+quest(1963,true,{requiredRaceIDs={2,8},requiredClasses=8},6446)
+quest(1978,true,{requiredRaceIDs={5},requiredClasses=8},6467)
+quest(1998,true,{requiredRaceIDs={5},requiredClasses=8},6467)
+quest(1999,true,{requiredRaceIDs={5},requiredClasses=8},6467)
+quest(2038,true,{requiredFaction="Alliance",preQuestSingle={2039}},6577)
+quest(2039,true,{requiredFaction="Alliance"},6569)
+quest(2041,true,{requiredFaction="Alliance"},6569)
+quest(2078,true,{requiredFaction="Alliance"},6667)
+quest(2098,true,{requiredFaction="Alliance"},6667)
+quest(2118,true,{requiredFaction="Alliance"},3701)
+quest(2138,true,{requiredFaction="Alliance"},3701)
+quest(2139,true,{requiredFaction="Alliance"},3701)
+quest(2158,true,{requiredFaction="Alliance"},6774)
+quest(2159,true,{requiredFaction="Alliance"},6780)
+quest(2160,true,{requiredFaction="Alliance"},6782)
+quest(2161,true,{requiredFaction="Horde"},6786)
+quest(2178,true,{requiredFaction="Alliance"},3702)
+quest(2203,true,{requiredFaction="Horde"},6868)
+quest(2205,true,{requiredFaction="Alliance",requiredClasses=8},917)
+quest(2206,true,{requiredFaction="Alliance",requiredClasses=8,preQuestSingle={2205}},332)
+quest(2218,true,{requiredFaction="Alliance",requiredClasses=8},1234)
+quest(2238,true,{requiredFaction="Alliance",requiredClasses=8,preQuestSingle={2218}},5165)
+quest(2239,true,{requiredFaction="Alliance",requiredClasses=8},6886)
+quest(2241,true,{requiredFaction="Alliance",requiredClasses=8},3599)
+quest(2242,true,{requiredFaction="Alliance",requiredClasses=8,preQuestSingle={2241}},4163)
+quest(2258,true,{requiredFaction="Horde"},6868)
+quest(2259,true,{requiredFaction="Alliance",requiredClasses=8,preQuestSingle={2241}},3599)
+quest(2260,true,{requiredFaction="Alliance",requiredClasses=8,preQuestSingle={2259}},4214)
+quest(2281,true,{requiredFaction="Alliance",requiredClasses=8,preQuestGroup={2260,2298,2300}},6946)
+quest(2282,true,{requiredFaction="Alliance",requiredClasses=8},6966)
+quest(2298,true,{requiredFaction="Alliance",requiredClasses=8,preQuestSingle={2299}},5165)
+quest(2299,true,{requiredFaction="Alliance",requiredClasses=8,preQuestSingle={2218}},1234)
+quest(2300,true,{requiredFaction="Alliance",requiredClasses=8,preQuestSingle={2205}},917)
+quest(2359,true,{requiredFaction="Alliance",requiredClasses=8},7024)
+quest(2360,true,{requiredFaction="Alliance",requiredClasses=8},332)
+quest(2378,true,{requiredFaction="Horde",requiredClasses=8,exclusiveTo={2380}},6467)
+quest(2379,true,{requiredFaction="Horde",requiredClasses=8,preQuestSingle={2378}},3401)
+quest(2380,true,{requiredFaction="Horde",requiredClasses=8,exclusiveTo={2378}},3170)
+quest(2381,true,{requiredFaction="Horde",requiredClasses=8},7161)
+quest(2382,true,{requiredFaction="Horde",requiredClasses=8},3402)
+quest(2383,true,{requiredRaceIDs={2},requiredClasses=1},3143)
+quest(2438,true,{requiredFaction="Alliance"},3567)
+quest(2458,true,{requiredFaction="Horde",requiredClasses=8},3401)
+quest(2459,true,{requiredFaction="Alliance"},3567)
+quest(2460,true,{requiredFaction="Horde",requiredClasses=8,preQuestSingle={2380}},3401)
+quest(2478,true,{requiredFaction="Horde",requiredClasses=8},7233)
+quest(2479,true,{requiredFaction="Horde",requiredClasses=8},3401)
+quest(2480,true,{requiredFaction="Horde",requiredClasses=8},2391)
+quest(2498,true,{requiredFaction="Alliance"},3517)
+quest(2499,true,{requiredFaction="Alliance"},2080)
+quest(2500,true,{requiredFaction="Alliance"},1470)
+quest(2501,true,{requiredFaction="Alliance"},1470)
+quest(2518,true,{requiredFaction="Alliance",preQuestSingle={2519}},7313)
+quest(2519,true,{requiredFaction="Alliance",preQuestSingle={98391}},7316)
+quest(2520,true,{requiredFaction="Alliance"},7313)
+quest(2541,true,{requiredFaction="Alliance"},7317)
+quest(2561,true,{requiredFaction="Alliance"},7317)
+quest(2581,false,{},7505)
+quest(2582,false,{},7505)
+quest(2583,false,{},7505)
+quest(2584,false,{},7505)
+quest(2585,false,{},7505)
+quest(2586,false,{},7505)
+quest(2601,false,{},7506)
+quest(2602,false,{},7506)
+quest(2603,false,{},7506)
+quest(2604,false,{},7506)
+quest(2605,false,{},7564)
+quest(2606,false,{},7564)
+quest(2607,true,{requiredFaction="Alliance",requiredClasses=8},332)
+quest(2608,true,{requiredFaction="Alliance",requiredClasses=8},7207)
+quest(2609,true,{requiredFaction="Alliance",requiredClasses=8},7207)
+quest(2621,true,{requiredFaction="Horde"},7572)
+quest(2622,true,{requiredFaction="Horde"},7623)
+quest(2623,true,{requiredFaction="Horde"},7643)
+quest(2641,false,{},7583)
+quest(2661,false,{},7583)
+quest(2662,false,{},7564)
+quest(2681,false,{},7572)
+quest(2702,false,{},7572)
+quest(2721,false,{},7572)
+quest(2742,true,{requiredFaction="Horde"},7780)
+quest(2743,false,{},7729)
+quest(2744,false,{},7572)
+quest(2745,true,{requiredFaction="Alliance"},482)
+quest(2746,true,{requiredFaction="Alliance"},7766)
+quest(2747,false,{},7763)
+quest(2748,false,{},7763)
+quest(2749,false,{},7763)
+quest(2750,false,{},7763)
+quest(2751,true,{requiredFaction="Horde"},7790)
+quest(2752,true,{requiredFaction="Horde"},7790)
+quest(2753,true,{requiredFaction="Horde"},7790)
+quest(2754,true,{requiredFaction="Horde"},7790)
+quest(2755,true,{requiredFaction="Horde"},7790)
+quest(2756,true,{requiredFaction="Horde"},7792)
+quest(2757,true,{requiredFaction="Horde"},7793)
+quest(2758,true,{requiredFaction="Alliance"},7798)
+quest(2759,true,{requiredFaction="Alliance"},7798)
+quest(2760,false,{preQuestGroup={2757,2759}},7794)
+quest(2761,false,{},7802)
+quest(2762,false,{},7802)
+quest(2763,false,{},7802)
+quest(2764,false,{preQuestGroup={2761,2762,2763}},7802)
+quest(2765,false,{},7802)
+quest(2767,false,{},7807)
+quest(2771,false,{},7804)
+quest(2772,false,{},7804)
+quest(2773,false,{},7804)
+quest(2783,true,{requiredFaction="Alliance"},7826)
+quest(2784,true,{requiredFaction="Horde"},7572)
+quest(2801,false,{},7572)
+quest(2821,true,{requiredFaction="Alliance"},7852)
+quest(2822,true,{requiredFaction="Horde"},7854)
+quest(2844,true,{requiredFaction="Alliance"},7765)
+quest(2845,true,{requiredFaction="Alliance"},7774)
+quest(2847,false,{},7852)
+quest(2848,false,{},7852)
+quest(2849,false,{},7852)
+quest(2850,false,{},7852)
+quest(2851,false,{},7852)
+quest(2852,false,{},7852)
+quest(2854,false,{},7854)
+quest(2855,false,{},7854)
+quest(2856,false,{},7854)
+quest(2857,false,{},7854)
+quest(2858,false,{},7854)
+quest(2859,false,{},7854)
+quest(2862,true,{requiredFaction="Horde"},7875)
+quest(2863,true,{requiredFaction="Horde"},7875)
+quest(2864,false,{},773)
+quest(2866,true,{requiredFaction="Alliance"},3936)
+quest(2869,true,{requiredFaction="Alliance"},7877)
+quest(2870,true,{requiredFaction="Alliance"},7877)
+quest(2871,true,{requiredFaction="Alliance"},7877)
+quest(2872,false,{},2501)
+quest(2873,false,{},7881)
+quest(2874,false,{},7881)
+quest(2877,true,{requiredFaction="Alliance"},7884)
+quest(2879,true,{requiredFaction="Alliance"},7764)
+quest(2880,true,{requiredFaction="Alliance"},7884)
+quest(2881,true,{requiredFaction="Alliance"},7884)
+quest(2902,true,{requiredFaction="Horde"},7875)
+quest(2932,true,{requiredFaction="Horde"},2497)
+quest(2934,true,{requiredFaction="Horde"},2216)
+quest(2935,true,{requiredFaction="Horde"},2216)
+quest(2937,true,{requiredFaction="Horde"},3188)
+quest(2938,true,{requiredFaction="Horde"},2216)
+quest(2939,true,{requiredFaction="Alliance"},7764)
+quest(2941,true,{requiredFaction="Alliance"},7907)
+quest(2943,true,{requiredFaction="Alliance"},7907)
+quest(2944,true,{requiredFaction="Alliance"},7763)
+quest(2969,true,{requiredFaction="Alliance"},7956)
+quest(2970,true,{requiredFaction="Alliance"},7957)
+quest(2972,true,{requiredFaction="Alliance"},7957)
+quest(2973,true,{requiredFaction="Horde"},4544)
+quest(2974,true,{requiredFaction="Horde"},4544)
+quest(2975,true,{requiredFaction="Horde",preQuestSingle={2981}},7777)
+quest(2976,true,{requiredFaction="Horde"},4544)
+quest(2979,true,{requiredFaction="Horde"},7777)
+quest(2980,true,{requiredFaction="Horde"},7777)
+quest(2981,true,{requiredFaction="Horde"},4485)
+quest(2982,true,{requiredFaction="Alliance"},7900)
+quest(2983,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},3173)
+quest(2984,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},3066)
+quest(2985,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},3173)
+quest(2986,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},3066)
+quest(2987,true,{requiredFaction="Horde"},8021)
+quest(2988,true,{requiredFaction="Alliance"},5636)
+quest(2989,true,{requiredFaction="Alliance"},5636)
+quest(2990,true,{requiredFaction="Alliance"},5636)
+quest(2992,true,{requiredFaction="Alliance"},8022)
+quest(2993,true,{requiredFaction="Alliance"},8022)
+quest(2994,true,{requiredFaction="Alliance"},5636)
+quest(2995,true,{requiredFaction="Horde"},7825)
+quest(2996,true,{requiredRaceIDs={2,5},requiredClasses=256},5875)
+quest(2997,true,{requiredRaceIDs={3},requiredClasses=2},1232)
+quest(2998,true,{requiredRaceIDs={1},requiredClasses=2,exclusiveTo={1787,3681}},927)
+quest(2999,true,{requiredRaceIDs={3},requiredClasses=2},5149)
+quest(3000,true,{requiredRaceIDs={3},requiredClasses=2},928)
+quest(3001,true,{requiredRaceIDs={2,5},requiredClasses=256},5675)
+quest(3002,true,{requiredFaction="Horde"},7777)
+quest(3022,true,{requiredFaction="Alliance"},7763)
+quest(3062,true,{requiredFaction="Horde"},7776)
+quest(3063,true,{requiredFaction="Horde"},7776)
+quest(3065,true,{requiredRaceIDs={8},requiredClasses=1},3143)
+quest(3082,true,{requiredRaceIDs={8},requiredClasses=4},3143)
+quest(3083,true,{requiredRaceIDs={8},requiredClasses=8},3143)
+quest(3084,true,{requiredRaceIDs={8},requiredClasses=64},3143)
+quest(3085,true,{requiredRaceIDs={8},requiredClasses=16},3143)
+quest(3086,true,{requiredRaceIDs={8},requiredClasses=128},3143)
+quest(3087,true,{requiredRaceIDs={2},requiredClasses=4},3143)
+quest(3088,true,{requiredRaceIDs={2},requiredClasses=8},3143)
+quest(3089,true,{requiredRaceIDs={2},requiredClasses=64},3143)
+quest(3090,true,{requiredRaceIDs={2},requiredClasses=256},3143)
+quest(3091,true,{requiredRaceIDs={6},requiredClasses=1},2980)
+quest(3092,true,{requiredRaceIDs={6},requiredClasses=4},2980)
+quest(3093,true,{requiredRaceIDs={6},requiredClasses=64},2980)
+quest(3094,true,{requiredRaceIDs={6},requiredClasses=1024},2980)
+quest(3095,true,{requiredRaceIDs={5},requiredClasses=1},1569)
+quest(3096,true,{requiredRaceIDs={5},requiredClasses=8},1569)
+quest(3097,true,{requiredRaceIDs={5},requiredClasses=16},1569)
+quest(3098,true,{requiredRaceIDs={5},requiredClasses=128},1569)
+quest(3099,true,{requiredRaceIDs={5},requiredClasses=256},1569)
+quest(3100,true,{requiredRaceIDs={1},requiredClasses=1},197)
+quest(3101,true,{requiredRaceIDs={1},requiredClasses=2},197)
+quest(3102,true,{requiredRaceIDs={1},requiredClasses=8},197)
+quest(3103,true,{requiredRaceIDs={1},requiredClasses=16},197)
+quest(3104,true,{requiredRaceIDs={1},requiredClasses=128},197)
+quest(3105,true,{requiredRaceIDs={1},requiredClasses=256},197)
+quest(3106,true,{requiredRaceIDs={3},requiredClasses=1},658)
+quest(3107,true,{requiredRaceIDs={3},requiredClasses=2},658)
+quest(3108,true,{requiredRaceIDs={3},requiredClasses=4},658)
+quest(3109,true,{requiredRaceIDs={3},requiredClasses=8},658)
+quest(3110,true,{requiredRaceIDs={3},requiredClasses=16},658)
+quest(3112,true,{requiredRaceIDs={7},requiredClasses=1},658)
+quest(3113,true,{requiredRaceIDs={7},requiredClasses=8},658)
+quest(3114,true,{requiredRaceIDs={7},requiredClasses=128},658)
+quest(3115,true,{requiredRaceIDs={7},requiredClasses=256},658)
+quest(3116,true,{requiredRaceIDs={4},requiredClasses=1},2079)
+quest(3117,true,{requiredRaceIDs={4},requiredClasses=4},2079)
+quest(3118,true,{requiredRaceIDs={4},requiredClasses=8},2079)
+quest(3119,true,{requiredRaceIDs={4},requiredClasses=16},2079)
+quest(3120,true,{requiredRaceIDs={4},requiredClasses=1024},2079)
+quest(3121,true,{requiredFaction="Horde"},8115)
+quest(3122,true,{requiredFaction="Horde"},3216)
+quest(3123,true,{requiredFaction="Horde"},8115)
+quest(3124,true,{requiredFaction="Horde"},8115)
+quest(3125,true,{requiredFaction="Horde"},8115)
+quest(3126,true,{requiredFaction="Horde"},8115)
+quest(3127,true,{requiredFaction="Horde"},8115)
+quest(3128,true,{requiredFaction="Horde"},8115)
+quest(3129,true,{requiredFaction="Horde"},8115)
+quest(3130,true,{requiredFaction="Alliance"},3936)
+quest(3141,false,{},7783)
+quest(3161,false,{},7771)
+quest(3182,true,{requiredFaction="Alliance"},3836)
+quest(3201,true,{requiredFaction="Alliance"},8256)
+quest(3221,true,{requiredFaction="Horde"},1952)
+quest(3261,true,{requiredFaction="Horde"},3338)
+quest(3281,true,{requiredFaction="Horde"},3464)
+quest(3301,true,{requiredFaction="Horde"},3448)
+quest(3321,false,{preQuestGroup={2771,2772,2773}},7804)
+quest(3361,true,{requiredFaction="Alliance"},8416)
+quest(3362,false,{},7876)
+quest(3364,true,{requiredFaction="Alliance"},12738)
+quest(3365,true,{requiredFaction="Alliance"},836)
+quest(3367,true,{requiredFaction="Alliance"},8284)
+quest(3371,true,{requiredFaction="Alliance"},8256)
+quest(3376,true,{requiredFaction="Horde"},3209)
+quest(3377,true,{requiredFaction="Alliance"},8436)
+quest(3378,true,{requiredFaction="Alliance"},8436)
+quest(3379,false,{},8439)
+quest(3380,true,{requiredFaction="Horde"},8115)
+quest(3382,false,{},8380)
+quest(3385,false,{},8439)
+quest(3402,false,{},8439)
+quest(3421,false,{},8399)
+quest(3441,false,{},8479)
+quest(3442,false,{},8479)
+quest(3443,false,{},8479)
+quest(3444,false,{preQuestGroup={3380,3445}},7771)
+quest(3445,true,{requiredFaction="Alliance"},7900)
+quest(3448,true,{requiredFaction="Alliance"},2916)
+quest(3449,true,{requiredFaction="Alliance"},8507)
+quest(3450,true,{requiredFaction="Alliance"},8507)
+quest(3451,true,{requiredFaction="Alliance"},8517)
+quest(3452,false,{},8479)
+quest(3453,false,{},8479)
+quest(3461,true,{requiredFaction="Alliance"},8392)
+quest(3462,false,{},8479)
+quest(3463,false,{},8509)
+quest(3483,true,{requiredFaction="Alliance"},8517)
+quest(3501,false,{},7363)
+quest(3502,false,{},7363)
+quest(3503,false,{},8395)
+quest(3505,true,{requiredFaction="Horde"},8576)
+quest(3508,false,{},7783)
+quest(3509,false,{},7783)
+quest(3510,false,{},6134)
+quest(3511,false,{},6134)
+quest(3514,true,{requiredFaction="Horde"},8582)
+quest(3517,true,{requiredFaction="Horde"},8587)
+quest(3518,true,{requiredFaction="Horde"},8587)
+quest(3519,true,{requiredFaction="Alliance"},8584)
+quest(3520,false,{},8579)
+quest(3521,true,{requiredFaction="Alliance"},8583)
+quest(3522,true,{requiredFaction="Alliance"},8583)
+quest(3524,true,{requiredFaction="Alliance"},10219)
+quest(3526,true,{requiredFaction="Horde",exclusiveTo={3629,3630,3632,3633,3634,3635,3637,4181}},4586)
+quest(3541,true,{requiredFaction="Horde"},8587)
+quest(3542,true,{requiredFaction="Horde"},8587)
+quest(3561,true,{requiredFaction="Horde"},8587)
+quest(3562,true,{requiredFaction="Horde"},4046)
+quest(3563,true,{requiredFaction="Horde"},8659)
+quest(3564,true,{requiredFaction="Horde"},6522)
+quest(3565,true,{requiredFaction="Horde"},8379)
+quest(3566,true,{requiredFaction="Alliance"},8417)
+quest(3567,false,{},7773)
+quest(3568,true,{requiredFaction="Horde"},8390)
+quest(3569,true,{requiredFaction="Horde"},8390)
+quest(3570,true,{requiredFaction="Horde"},8390)
+quest(3601,false,{},8420)
+quest(3602,false,{},7783)
+quest(3621,false,{},7783)
+quest(3625,false,{},7802)
+quest(3626,false,{},7802)
+quest(3627,false,{},7572)
+quest(3628,false,{},7572)
+quest(3630,true,{requiredFaction="Alliance",exclusiveTo={3526,3629,3632,3633,3634,3635,3637,4181}},5518)
+quest(3631,true,{requiredFaction="Horde",requiredClasses=256},3326)
+quest(3632,true,{requiredFaction="Alliance",exclusiveTo={3526,3629,3630,3633,3634,3635,3637,4181}},5174)
+quest(3633,true,{requiredFaction="Horde",exclusiveTo={3526,3629,3630,3632,3634,3635,3637,4181}},3494)
+quest(3634,true,{requiredFaction="Alliance",exclusiveTo={3526,3629,3630,3632,3633,3635,3637,4181}},3494)
+quest(3635,true,{requiredFaction="Horde",exclusiveTo={3526,3629,3630,3632,3633,3634,3637,4181}},4586)
+quest(3637,true,{requiredFaction="Horde",exclusiveTo={3526,3629,3630,3632,3633,3634,3635,4181}},3494)
+quest(3638,false,{exclusiveTo={3640,3642},preQuestGroup={3526,3629,3633,4181}},8126)
+quest(3639,false,{exclusiveTo={3641,3643}},8126)
+quest(3640,true,{requiredFaction="Alliance",exclusiveTo={3638,3642},preQuestGroup={3630}},7944)
+quest(3641,true,{requiredFaction="Alliance",exclusiveTo={3639,3643}},7944)
+quest(3642,true,{requiredFaction="Horde",exclusiveTo={3638,3640},preQuestGroup={3635,3637}},7406)
+quest(3643,true,{requiredFaction="Horde",exclusiveTo={3639,3641}},7406)
+quest(3644,false,{},8126)
+quest(3646,false,{},8738)
+quest(3661,true,{requiredFaction="Alliance"},7916)
+quest(3681,true,{requiredRaceIDs={1},requiredClasses=2,exclusiveTo={1787,2998}},5149)
+quest(3721,false,{},7406)
+quest(3741,false,{},8965)
+quest(3761,true,{requiredFaction="Horde",preQuestGroup={936,3762,3784}},5769)
+quest(3762,true,{requiredFaction="Horde"},6746)
+quest(3763,true,{requiredFaction="Alliance"},6735)
+quest(3764,true,{requiredFaction="Alliance",preQuestGroup={3763,3789,3790}},3516)
+quest(3781,true,{requiredFaction="Alliance"},3516)
+quest(3782,true,{requiredFaction="Horde"},5769)
+quest(3783,false,{},10305)
+quest(3784,true,{requiredFaction="Horde"},6741)
+quest(3785,true,{requiredFaction="Alliance"},4217)
+quest(3786,true,{requiredFaction="Horde"},9087)
+quest(3787,true,{requiredFaction="Alliance"},5566)
+quest(3788,true,{requiredFaction="Alliance"},7736)
+quest(3789,true,{requiredFaction="Alliance"},6740)
+quest(3790,true,{requiredFaction="Alliance"},5111)
+quest(3791,true,{requiredFaction="Alliance",preQuestGroup={3787,3788}},7879)
+quest(3792,true,{requiredFaction="Alliance"},7879)
+quest(3803,true,{requiredFaction="Alliance"},4217)
+quest(3804,true,{requiredFaction="Horde"},9087)
+quest(3821,true,{requiredFaction="Horde"},9082)
+quest(3822,true,{requiredFaction="Horde"},9136)
+quest(3823,true,{requiredFaction="Alliance"},9177)
+quest(3824,true,{requiredFaction="Alliance"},9177)
+quest(3825,true,{requiredFaction="Alliance"},9177)
+quest(3841,true,{requiredFaction="Alliance"},7956)
+quest(3842,true,{requiredFaction="Alliance"},9238)
+quest(3843,true,{requiredFaction="Alliance"},9238)
+quest(3861,true,{requiredFaction="Alliance"},620)
+quest(3881,false,{},9270)
+quest(3882,false,{},9272)
+quest(3883,false,{},9271)
+quest(3901,true,{requiredFaction="Horde"},1569)
+quest(3902,true,{requiredFaction="Horde"},1740)
+quest(3903,true,{requiredFaction="Alliance"},823)
+quest(3904,true,{requiredFaction="Alliance"},9296)
+quest(3905,true,{requiredFaction="Alliance"},9296)
+quest(3908,false,{},8737)
+quest(3909,false,{},9298)
+quest(3912,false,{},9298)
+quest(3913,false,{},9299)
+quest(3921,true,{requiredFaction="Horde"},3442)
+quest(3922,true,{requiredFaction="Horde"},9316)
+quest(3923,true,{requiredFaction="Horde"},9316)
+quest(3924,true,{requiredFaction="Horde"},9317)
+quest(3941,false,{},8737)
+quest(3942,false,{},9117)
+quest(3961,false,{},9117)
+quest(3962,false,{},8737)
+quest(4005,false,{},9116)
+quest(4021,true,{requiredFaction="Horde"},3389)
+quest(4084,false,{},9116)
+quest(4101,false,{},9528)
+quest(4102,false,{},9529)
+quest(4103,true,{requiredFaction="Alliance"},9528)
+quest(4104,true,{requiredFaction="Alliance"},9528)
+quest(4105,true,{requiredFaction="Alliance"},9528)
+quest(4106,true,{requiredFaction="Alliance"},9528)
+quest(4107,true,{requiredFaction="Alliance"},9528)
+quest(4108,true,{requiredFaction="Horde"},9529)
+quest(4109,true,{requiredFaction="Horde"},9529)
+quest(4110,true,{requiredFaction="Horde"},9529)
+quest(4111,true,{requiredFaction="Horde"},9529)
+quest(4112,true,{requiredFaction="Horde"},9529)
+quest(4120,true,{requiredFaction="Horde"},7776)
+quest(4124,true,{requiredFaction="Alliance"},7877)
+quest(4125,true,{requiredFaction="Alliance"},7880)
+quest(4129,true,{requiredFaction="Alliance"},7880)
+quest(4130,true,{requiredFaction="Alliance"},7879)
+quest(4131,true,{requiredFaction="Alliance"},7880)
+quest(4141,true,{requiredFaction="Alliance"},9119)
+quest(4142,true,{requiredFaction="Alliance"},9119)
+quest(4144,true,{requiredFaction="Alliance"},9119)
+quest(4145,true,{requiredFaction="Horde"},9118)
+quest(4147,true,{requiredFaction="Horde"},9118)
+quest(4161,true,{requiredFaction="Alliance"},6286)
+quest(4243,false,{},9618)
+quest(4244,false,{},9623)
+quest(4245,false,{},9623)
+quest(4261,true,{requiredFaction="Alliance"},9598)
+quest(4266,true,{requiredFaction="Alliance"},7880)
+quest(4267,true,{requiredFaction="Alliance"},3936)
+quest(4283,true,{requiredFaction="Alliance"},9177)
+quest(4284,false,{},9117)
+quest(4285,false,{},9117)
+quest(4287,false,{},9117)
+quest(4288,false,{},9117)
+quest(4289,false,{},9619)
+quest(4290,false,{},9619)
+quest(4291,false,{},9619)
+quest(4292,false,{},9619)
+quest(4293,true,{requiredFaction="Horde"},10136)
+quest(4294,true,{requiredFaction="Horde"},10136)
+quest(4296,false,{},9536)
+quest(4297,true,{requiredFaction="Alliance"},9660)
+quest(4298,true,{requiredFaction="Alliance"},9660)
+quest(4300,true,{requiredFaction="Horde"},8659)
+quest(4301,false,{},9619)
+quest(4321,false,{},9117)
+quest(4402,true,{requiredFaction="Horde"},9796)
+quest(4421,true,{requiredFaction="Alliance"},9116)
+quest(4441,true,{requiredFaction="Alliance"},9116)
+quest(4442,true,{requiredFaction="Alliance"},9116)
+quest(4463,false,{},9836)
+quest(4481,false,{},9836)
+quest(4482,false,{},9836)
+quest(4483,false,{},9836)
+quest(4484,false,{},9836)
+quest(4485,true,{requiredRaceIDs={1,3},requiredClasses=2},5491)
+quest(4486,true,{requiredRaceIDs={1,3},requiredClasses=2},5149)
+quest(4487,true,{requiredFaction="Alliance",requiredClasses=256},5172)
+quest(4488,true,{requiredFaction="Alliance",requiredClasses=256},461)
+quest(4489,true,{requiredFaction="Horde",requiredClasses=256},4563)
+quest(4490,false,{requiredClasses=256,preQuestGroup={3631,4487,4488,4489}},6251)
+quest(4491,false,{},9999)
+quest(4492,false,{},9997)
+quest(4493,true,{requiredFaction="Alliance",preQuestSingle={162}},7740)
+quest(4494,true,{requiredFaction="Horde",preQuestSingle={32}},7010)
+quest(4495,true,{requiredFaction="Alliance"},8583)
+quest(4496,false,{preQuestGroup={4493,4494}},5594)
+quest(4502,false,{},8496)
+quest(4503,false,{},9998)
+quest(4504,false,{},7876)
+quest(4505,true,{requiredFaction="Horde",preQuestSingle={6605}},9996)
+quest(4506,true,{requiredFaction="Horde"},9996)
+quest(4507,false,{},5594)
+quest(4510,true,{requiredFaction="Alliance"},7740)
+quest(4511,true,{requiredFaction="Horde"},7010)
+quest(4512,true,{requiredFaction="Alliance"},9616)
+quest(4513,true,{requiredFaction="Alliance"},9616)
+quest(4521,true,{requiredFaction="Horde"},10306)
+quest(4542,true,{requiredFaction="Horde"},10079)
+quest(4581,true,{requiredFaction="Alliance"},3845)
+quest(4621,false,{preQuestSingle={1036}},2546)
+quest(4641,true,{requiredFaction="Horde",exclusiveTo={787}},10176)
+quest(4642,true,{requiredFaction="Horde"},10136)
+quest(4681,true,{requiredFaction="Alliance"},10219)
+quest(4721,true,{requiredFaction="Horde"},10306)
+quest(4726,false,{},10267)
+quest(4736,true,{requiredFaction="Alliance",requiredClasses=256},5172)
+quest(4737,true,{requiredFaction="Horde",requiredClasses=256},3326)
+quest(4738,true,{requiredFaction="Alliance",requiredClasses=256},461)
+quest(4739,true,{requiredFaction="Horde",requiredClasses=256},4563)
+quest(4741,true,{requiredFaction="Horde"},10306)
+quest(4761,true,{requiredFaction="Alliance"},3693)
+quest(4762,true,{requiredFaction="Alliance"},3649)
+quest(4763,true,{requiredFaction="Alliance"},3649)
+quest(4767,true,{requiredFaction="Horde"},10377)
+quest(4770,true,{requiredFaction="Horde"},10427)
+quest(4781,false,{requiredClasses=256},6266)
+quest(4782,false,{requiredClasses=256},2670)
+quest(4783,false,{requiredClasses=256},6266)
+quest(4784,false,{requiredClasses=256},6266)
+quest(4785,false,{requiredClasses=256},2670)
+quest(4786,false,{requiredClasses=256},6266)
+quest(4801,false,{},10307)
+quest(4802,false,{},10307)
+quest(4803,false,{},10307)
+quest(4804,false,{},10307)
+quest(4805,false,{},10307)
+quest(4806,false,{},10307)
+quest(4807,false,{},10307)
+quest(4808,false,{},10267)
+quest(4810,false,{},10468)
+quest(4811,true,{requiredFaction="Alliance"},2930)
+quest(4812,true,{requiredFaction="Alliance"},2930)
+quest(4821,true,{requiredFaction="Horde"},10539)
+quest(4841,true,{requiredFaction="Horde"},10537)
+quest(4842,false,{},9298)
+quest(4861,true,{requiredFaction="Alliance",preQuestSingle={6604}},10301)
+quest(4865,true,{requiredFaction="Horde"},10539)
+quest(4883,true,{requiredFaction="Horde"},10306)
+quest(4901,true,{requiredFaction="Alliance"},10300)
+quest(4902,true,{requiredFaction="Alliance"},7916)
+quest(4904,true,{requiredFaction="Horde"},10646)
+quest(4906,true,{requiredFaction="Alliance"},9116)
+quest(4921,true,{requiredFaction="Horde"},3432)
+quest(4961,false,{requiredClasses=256},6546)
+quest(4962,false,{requiredClasses=256,exclusiveTo={4963}},6254)
+quest(4963,false,{requiredClasses=256,exclusiveTo={4962}},6252)
+quest(4964,false,{requiredClasses=256},6266)
+quest(4965,true,{requiredFaction="Alliance",requiredClasses=256},5172)
+quest(4966,true,{requiredFaction="Horde"},10638)
+quest(4967,true,{requiredFaction="Horde",requiredClasses=256},3326)
+quest(4968,true,{requiredFaction="Alliance",requiredClasses=256},461)
+quest(4969,true,{requiredFaction="Horde",requiredClasses=256},4563)
+quest(4970,true,{requiredFaction="Alliance"},10618)
+quest(4971,false,{},10667)
+quest(4972,false,{},10667)
+quest(4973,false,{},10667)
+quest(4975,false,{requiredClasses=256},6266)
+quest(4976,false,{requiredClasses=256},6546)
+quest(4984,false,{},10739)
+quest(4985,false,{},10739)
+quest(5041,true,{requiredFaction="Horde"},3429)
+quest(5042,true,{requiredFaction="Horde"},3430)
+quest(5043,true,{requiredFaction="Horde"},3430)
+quest(5044,true,{requiredFaction="Horde"},3430)
+quest(5045,true,{requiredFaction="Horde"},3430)
+quest(5046,true,{requiredFaction="Horde"},3430)
+quest(5048,true,{requiredFaction="Alliance"},10782)
+quest(5049,true,{requiredFaction="Horde"},10781)
+quest(5051,false,{},10778)
+quest(5052,true,{requiredFaction="Horde"},3430)
+quest(5054,true,{requiredFaction="Horde"},10303)
+quest(5055,true,{requiredFaction="Horde"},10303)
+quest(5056,true,{requiredFaction="Horde"},10303)
+quest(5057,true,{requiredFaction="Horde"},10303)
+quest(5062,true,{requiredFaction="Horde"},10428)
+quest(5064,true,{requiredFaction="Horde"},10537)
+quest(5066,true,{requiredFaction="Alliance"},2198)
+quest(5082,false,{preQuestSingle={6603}},9298)
+quest(5084,false,{},9298)
+quest(5086,false,{},9298)
+quest(5087,false,{},9298)
+quest(5088,true,{requiredFaction="Horde"},4046)
+quest(5090,true,{requiredFaction="Alliance"},10877)
+quest(5091,true,{requiredFaction="Alliance"},10878)
+quest(5092,true,{requiredFaction="Alliance",preQuestGroup={5066,5090,5091}},10838)
+quest(5093,true,{requiredFaction="Horde"},10880)
+quest(5094,true,{requiredFaction="Horde"},10879)
+quest(5095,true,{requiredFaction="Horde"},10881)
+quest(5096,true,{requiredFaction="Horde",preQuestGroup={5093,5094,5095}},10837)
+quest(5097,false,{},10838)
+quest(5098,false,{},10837)
+quest(5121,false,{},9298)
+quest(5128,false,{},9298)
+quest(5142,false,{exclusiveTo={5601}},10927)
+quest(5149,false,{preQuestGroup={5142,5601}},10926)
+quest(5150,false,{},9274)
+quest(5151,true,{requiredFaction="Horde"},10941)
+quest(5152,false,{},10926)
+quest(5153,false,{},10927)
+quest(5154,false,{},10667)
+quest(5155,false,{},10922)
+quest(5156,false,{},10921)
+quest(5157,false,{},10922)
+quest(5158,false,{},10922)
+quest(5159,false,{},5901)
+quest(5163,false,{},10305)
+quest(5165,false,{},10922)
+quest(5168,false,{},11063)
+quest(5181,false,{},11063)
+quest(5201,true,{requiredFaction="Alliance"},10618)
+quest(5203,false,{},11016)
+quest(5204,false,{},11019)
+quest(5206,false,{},11063)
+quest(5210,false,{},10667)
+quest(5211,false,{},11063)
+quest(5215,false,{},10838)
+quest(5216,false,{},11053)
+quest(5219,false,{},11053)
+quest(5222,false,{},11053)
+quest(5225,false,{},11053)
+quest(5228,false,{},10837)
+quest(5229,false,{},11055)
+quest(5231,false,{},11055)
+quest(5233,false,{},11055)
+quest(5235,false,{},11055)
+quest(5237,false,{},10838)
+quest(5238,false,{},10837)
+quest(5241,false,{},10926)
+quest(5242,false,{},10922)
+quest(5244,true,{requiredFaction="Alliance",preQuestGroup={5249,5250}},11079)
+quest(5245,true,{requiredFaction="Alliance"},10301)
+quest(5246,true,{requiredFaction="Alliance"},10304)
+quest(5247,true,{requiredFaction="Alliance"},10304)
+quest(5248,true,{requiredFaction="Alliance"},10304)
+quest(5249,true,{requiredFaction="Alliance"},10924)
+quest(5250,true,{requiredFaction="Alliance"},7907)
+quest(5252,true,{requiredFaction="Alliance"},10684)
+quest(5253,true,{requiredFaction="Alliance"},11079)
+quest(5261,true,{requiredFaction="Alliance"},823)
+quest(5305,false,{exclusiveTo={5306,5307}},11191)
+quest(5306,false,{exclusiveTo={5305,5307}},11192)
+quest(5307,false,{exclusiveTo={5305,5306}},11193)
+quest(5321,true,{requiredFaction="Alliance"},11218)
+quest(5361,true,{requiredFaction="Horde"},10537)
+quest(5381,true,{requiredFaction="Horde"},11624)
+quest(5385,false,{},11020)
+quest(5386,true,{requiredFaction="Horde"},11259)
+quest(5401,false,{},10840)
+quest(5402,false,{},10840)
+quest(5403,false,{},10840)
+quest(5404,false,{},10840)
+quest(5405,false,{},10839)
+quest(5406,false,{},10839)
+quest(5407,false,{},10839)
+quest(5408,false,{},10839)
+quest(5421,true,{requiredFaction="Horde"},11317)
+quest(5441,true,{requiredFaction="Horde"},11378)
+quest(5481,true,{requiredFaction="Horde"},10666)
+quest(5482,true,{requiredFaction="Horde"},10665)
+quest(5501,false,{},11438)
+quest(5503,false,{},11039)
+quest(5504,false,{},10856)
+quest(5507,false,{},10857)
+quest(5508,false,{},11039)
+quest(5509,false,{},11039)
+quest(5510,false,{},11039)
+quest(5513,false,{},11536)
+quest(5517,false,{exclusiveTo={5517,5521,5524},preQuestSingle={5513}},11536)
+quest(5521,false,{preQuestSingle={5507}},10857)
+quest(5524,false,{preQuestSingle={5504}},10856)
+quest(5534,false,{},8420)
+quest(5535,false,{},11548)
+quest(5536,false,{},11548)
+quest(5541,true,{requiredFaction="Alliance"},1694)
+quest(5542,false,{},1855)
+quest(5543,false,{},1855)
+quest(5544,false,{},1855)
+quest(5545,true,{requiredFaction="Alliance"},10616)
+quest(5561,false,{},11596)
+quest(5581,true,{requiredFaction="Horde"},11624)
+quest(5601,false,{exclusiveTo={5142}},11629)
+quest(5621,true,{requiredRaceIDs={4},requiredClasses=16},3600)
+quest(5622,true,{requiredRaceIDs={4},requiredClasses=16},3595)
+quest(5623,true,{requiredRaceIDs={1},requiredClasses=16},375)
+quest(5624,true,{requiredRaceIDs={1},requiredClasses=16},377)
+quest(5625,true,{requiredRaceIDs={3},requiredClasses=16},1226)
+quest(5626,true,{requiredRaceIDs={3},requiredClasses=16},837)
+quest(5627,true,{requiredRaceIDs={4},requiredClasses=16,exclusiveTo={5628,5629,5630,5631,5632,5633}},11401)
+quest(5628,true,{requiredRaceIDs={4},requiredClasses=16,exclusiveTo={5627,5629,5630,5631,5632,5633}},377)
+quest(5629,true,{requiredRaceIDs={4},requiredClasses=16,exclusiveTo={5627,5628,5630,5631,5632,5633}},3600)
+quest(5630,true,{requiredRaceIDs={4},requiredClasses=16,exclusiveTo={5627,5628,5629,5631,5632,5633}},1226)
+quest(5631,true,{requiredRaceIDs={4},requiredClasses=16,exclusiveTo={5627,5628,5629,5630,5632,5633}},5489)
+quest(5632,true,{requiredRaceIDs={4},requiredClasses=16,exclusiveTo={5627,5628,5629,5630,5631,5633}},11397)
+quest(5633,true,{requiredRaceIDs={4},requiredClasses=16,exclusiveTo={5627,5628,5629,5630,5631,5632}},5142)
+quest(5636,true,{requiredRaceIDs={3},requiredClasses=16,exclusiveTo={5634,5635,5637,5638,5639,5640}},3600)
+quest(5638,true,{requiredRaceIDs={3},requiredClasses=16,exclusiveTo={5634,5635,5636,5637,5639,5640}},11397)
+quest(5639,true,{requiredRaceIDs={3},requiredClasses=16,exclusiveTo={5634,5635,5636,5637,5638,5640}},11406)
+quest(5640,true,{requiredRaceIDs={3},requiredClasses=16,exclusiveTo={5634,5635,5636,5637,5638,5639},level=10,minLevel=10},11401)
+quest(5642,true,{requiredRaceIDs={8},requiredClasses=16,exclusiveTo={5643,5680}},3044)
+quest(5648,true,{requiredRaceIDs={8},requiredClasses=16},3706)
+quest(5649,true,{requiredRaceIDs={8},requiredClasses=16},3707)
+quest(5650,true,{requiredRaceIDs={5},requiredClasses=16},2129)
+quest(5651,true,{requiredRaceIDs={5},requiredClasses=16},2123)
+quest(5652,true,{requiredRaceIDs={8},requiredClasses=16,exclusiveTo={5654,5655,5656,5657}},6018)
+quest(5660,true,{requiredRaceIDs={5},requiredClasses=16,exclusiveTo={5658,5661,5662,5663}},3706)
+quest(5662,true,{requiredRaceIDs={5},requiredClasses=16,exclusiveTo={5658,5660,5661,5663}},6018)
+quest(5673,true,{requiredRaceIDs={4},requiredClasses=16,exclusiveTo={5672,5675}},376)
+quest(5675,true,{requiredRaceIDs={4},requiredClasses=16,exclusiveTo={5672,5673}},11406)
+quest(5677,true,{requiredRaceIDs={1},requiredClasses=16,exclusiveTo={5676,5678}},11406)
+quest(5678,true,{requiredRaceIDs={1},requiredClasses=16,exclusiveTo={5676,5677},level=20,minLevel=20},11401)
+quest(5713,true,{requiredFaction="Alliance"},11711)
+quest(5721,false,{},10667)
+quest(5726,true,{requiredFaction="Horde"},4949)
+quest(5727,true,{requiredFaction="Horde"},4949)
+quest(5741,false,{},11863)
+quest(5762,false,{},4452)
+quest(5763,true,{requiredFaction="Horde"},11877)
+quest(5821,false,{},11625)
+quest(5863,false,{},11758)
+quest(5881,true,{requiredFaction="Horde"},11860)
+quest(5882,true,{requiredFaction="Alliance"},9528)
+quest(5883,true,{requiredFaction="Alliance"},9528)
+quest(5884,true,{requiredFaction="Alliance"},9528)
+quest(5885,true,{requiredFaction="Alliance"},9528)
+quest(5886,true,{requiredFaction="Alliance"},9528)
+quest(5887,true,{requiredFaction="Horde"},9529)
+quest(5888,true,{requiredFaction="Horde"},9529)
+quest(5889,true,{requiredFaction="Horde"},9529)
+quest(5890,true,{requiredFaction="Horde"},9529)
+quest(5891,true,{requiredFaction="Horde"},9529)
+quest(5901,false,{},11615)
+quest(5903,false,{},11616)
+quest(5921,true,{requiredFaction="Alliance",requiredClasses=1024,preQuestGroup={5923,5924,5925}},4217)
+quest(5922,true,{requiredFaction="Horde",requiredClasses=1024,preQuestGroup={5926,5927,5928}},3033)
+quest(5923,true,{requiredRaceIDs={4},requiredClasses=1024},4218)
+quest(5924,true,{requiredRaceIDs={4},requiredClasses=1024},5505)
+quest(5925,true,{requiredRaceIDs={4},requiredClasses=1024},3602)
+quest(5926,true,{requiredRaceIDs={6},requiredClasses=1024},6746)
+quest(5927,true,{requiredRaceIDs={6},requiredClasses=1024},6929)
+quest(5928,true,{requiredRaceIDs={6},requiredClasses=1024},3064)
+quest(5931,true,{requiredFaction="Alliance",requiredClasses=1024},11802)
+quest(5932,true,{requiredFaction="Horde",requiredClasses=1024},11802)
+quest(5941,false,{},11063)
+quest(5943,false,{},11626)
+quest(5961,true,{requiredFaction="Horde"},10181)
+quest(5981,true,{requiredFaction="Alliance"},10618)
+quest(6001,true,{requiredFaction="Alliance",requiredClasses=1024},4217)
+quest(6002,true,{requiredFaction="Horde",requiredClasses=1024},3033)
+quest(6004,false,{},11610)
+quest(6021,false,{},11038)
+quest(6022,true,{requiredFaction="Horde"},11878)
+quest(6023,false,{},11610)
+quest(6025,false,{},11610)
+quest(6026,false,{},11033)
+quest(6027,false,{},11863)
+quest(6030,false,{},10431)
+quest(6031,false,{},11557)
+quest(6032,false,{},11557)
+quest(6041,false,{},11033)
+quest(6042,true,{requiredFaction="Horde"},11878)
+quest(6061,true,{requiredRaceIDs={6},requiredClasses=4,preQuestGroup={6065,6066,6067}},3065)
+quest(6062,true,{requiredRaceIDs={2,5,8},requiredClasses=4,preQuestGroup={6068,6069,6070}},3171)
+quest(6063,true,{requiredRaceIDs={4},requiredClasses=4,preQuestGroup={6071,6072,6073,6721,6722}},3601)
+quest(6064,true,{requiredRaceIDs={3},requiredClasses=4,preQuestGroup={6074,6075,6076}},1231)
+quest(6065,true,{requiredRaceIDs={6},requiredClasses=4},3038)
+quest(6066,true,{requiredRaceIDs={6},requiredClasses=4},3061)
+quest(6067,true,{requiredRaceIDs={6},requiredClasses=4},3171)
+quest(6071,true,{requiredRaceIDs={4},requiredClasses=4},4146)
+quest(6073,true,{requiredRaceIDs={4},requiredClasses=4},4205)
+quest(6076,true,{requiredRaceIDs={3},requiredClasses=4},5515)
+quest(6081,true,{requiredRaceIDs={2,5,8},requiredClasses=4},3171)
+quest(6082,true,{requiredRaceIDs={2,5,8},requiredClasses=4},3171)
+quest(6083,true,{requiredRaceIDs={2,5,8},requiredClasses=4},3171)
+quest(6084,true,{requiredRaceIDs={3},requiredClasses=4},1231)
+quest(6085,true,{requiredRaceIDs={3},requiredClasses=4},1231)
+quest(6086,true,{requiredRaceIDs={3},requiredClasses=4},1231)
+quest(6087,true,{requiredRaceIDs={6},requiredClasses=4},3065)
+quest(6088,true,{requiredRaceIDs={6},requiredClasses=4},3065)
+quest(6089,true,{requiredRaceIDs={6},requiredClasses=4},3065)
+quest(6101,true,{requiredRaceIDs={4},requiredClasses=4},3601)
+quest(6102,true,{requiredRaceIDs={4},requiredClasses=4},3601)
+quest(6103,true,{requiredRaceIDs={4},requiredClasses=4},3601)
+quest(6121,true,{requiredFaction="Alliance",requiredClasses=1024,preQuestGroup={5923,5924,5925}},4217)
+quest(6122,true,{requiredFaction="Alliance",requiredClasses=1024},11802)
+quest(6123,true,{requiredFaction="Alliance",requiredClasses=1024},3702)
+quest(6124,true,{requiredFaction="Alliance",requiredClasses=1024},3702)
+quest(6126,true,{requiredFaction="Horde",requiredClasses=1024,preQuestGroup={5926,5927,5928}},3033)
+quest(6127,true,{requiredFaction="Horde",requiredClasses=1024},11802)
+quest(6128,true,{requiredFaction="Horde",requiredClasses=1024},3448)
+quest(6129,true,{requiredFaction="Horde",requiredClasses=1024},3448)
+quest(6132,false,{},12277)
+quest(6133,true,{requiredFaction="Horde"},11878)
+quest(6134,false,{},6019)
+quest(6135,true,{requiredFaction="Horde"},11878)
+quest(6136,true,{requiredFaction="Horde",preQuestSingle={6133}},11878)
+quest(6141,true,{requiredFaction="Alliance"},12336)
+quest(6142,true,{requiredFaction="Horde"},12031)
+quest(6143,true,{requiredFaction="Horde"},12340)
+quest(6144,true,{requiredFaction="Horde",preQuestGroup={6135,6136}},11878)
+quest(6145,true,{requiredFaction="Horde"},2425)
+quest(6146,true,{requiredFaction="Horde"},11878)
+quest(6147,true,{requiredFaction="Horde"},11898)
+quest(6148,true,{requiredFaction="Horde"},11878)
+quest(6162,true,{requiredFaction="Horde"},9620)
+quest(6164,false,{},12384)
+quest(6181,true,{requiredRaceIDs={1}},491)
+quest(6182,true,{requiredFaction="Alliance"},1748)
+quest(6183,true,{requiredFaction="Alliance"},332)
+quest(6184,true,{requiredFaction="Alliance"},332)
+quest(6185,true,{requiredFaction="Alliance"},12425)
+quest(6186,true,{requiredFaction="Alliance"},12425)
+quest(6187,true,{requiredFaction="Alliance"},1748)
+quest(6261,true,{requiredRaceIDs={1}},1323)
+quest(6281,true,{requiredRaceIDs={1}},523)
+quest(6282,true,{requiredFaction="Horde"},11860)
+quest(6283,true,{requiredFaction="Horde"},11860)
+quest(6285,true,{requiredRaceIDs={1}},352)
+quest(6301,true,{requiredFaction="Horde"},11864)
+quest(6321,true,{requiredRaceIDs={5}},6389)
+quest(6322,true,{requiredRaceIDs={5}},4556)
+quest(6323,true,{requiredRaceIDs={5}},2226)
+quest(6324,true,{requiredRaceIDs={5}},4551)
+quest(6341,true,{requiredRaceIDs={4}},10118)
+quest(6342,true,{requiredRaceIDs={4}},3838)
+quest(6344,true,{requiredRaceIDs={4}},4241)
+quest(6361,true,{requiredRaceIDs={6}},3483)
+quest(6362,true,{requiredRaceIDs={6}},3615)
+quest(6363,true,{requiredRaceIDs={6}},8359)
+quest(6364,true,{requiredRaceIDs={6}},2995)
+quest(6365,true,{requiredRaceIDs={2,8}},3489)
+quest(6381,true,{requiredFaction="Horde"},11864)
+quest(6382,true,{requiredFaction="Horde"},3387)
+quest(6383,true,{requiredFaction="Horde",preQuestGroup={235,742,6382}},12696)
+quest(6384,true,{requiredRaceIDs={2,8}},3615)
+quest(6385,true,{requiredRaceIDs={2,8}},6929)
+quest(6386,true,{requiredRaceIDs={2,8}},3310)
+quest(6387,true,{requiredRaceIDs={3,7}},1681)
+quest(6388,true,{requiredRaceIDs={3,7}},4256)
+quest(6391,true,{requiredRaceIDs={3,7}},1572)
+quest(6392,true,{requiredRaceIDs={3,7}},1573)
+quest(6393,true,{requiredFaction="Horde"},11862)
+quest(6394,true,{requiredFaction="Horde"},11378)
+quest(6395,true,{requiredFaction="Horde"},1661)
+quest(6401,true,{requiredFaction="Horde"},11857)
+quest(6421,true,{requiredFaction="Horde"},11861)
+quest(6441,true,{requiredFaction="Horde"},12724)
+quest(6442,true,{requiredFaction="Horde"},12719)
+quest(6461,true,{requiredFaction="Horde"},12816)
+quest(6462,true,{requiredFaction="Horde"},12721)
+quest(6481,true,{requiredFaction="Horde"},11861)
+quest(6482,true,{requiredFaction="Horde"},12818)
+quest(6503,true,{requiredFaction="Horde"},12867)
+quest(6504,true,{requiredFaction="Horde"},12718)
+quest(6523,true,{requiredFaction="Horde"},11856)
+quest(6541,true,{requiredFaction="Horde"},3429)
+quest(6542,true,{requiredFaction="Horde"},11821)
+quest(6543,true,{requiredFaction="Horde",preQuestGroup={6541,6542}},8582)
+quest(6544,true,{requiredFaction="Horde"},12858)
+quest(6545,false,{},12863)
+quest(6546,false,{},12864)
+quest(6547,false,{},12862)
+quest(6548,true,{requiredFaction="Horde"},11857)
+quest(6571,true,{requiredFaction="Horde"},11820)
+quest(6581,true,{requiredFaction="Horde"},12724)
+quest(6603,false,{},11754)
+quest(6604,true,{requiredFaction="Alliance"},11755)
+quest(6605,true,{requiredFaction="Horde"},11755)
+quest(6607,false,{preQuestGroup={6608,6609}},12919)
+quest(6608,true,{requiredFaction="Horde"},3332)
+quest(6609,true,{requiredFaction="Alliance"},5161)
+quest(6610,false,{preQuestGroup={6611,6612}},8125)
+quest(6611,true,{requiredFaction="Horde"},3399)
+quest(6612,true,{requiredFaction="Alliance"},5159)
+quest(6621,true,{requiredFaction="Horde"},12757)
+quest(6622,true,{requiredFaction="Horde",preQuestSingle={6623}},12920)
+quest(6623,true,{requiredFaction="Horde"},3373)
+quest(6624,true,{requiredFaction="Alliance",preQuestSingle={6625}},12939)
+quest(6625,true,{requiredFaction="Alliance"},5150)
+quest(6627,true,{requiredFaction="Horde"},4489)
+quest(6628,true,{requiredFaction="Horde"},4488)
+quest(6629,true,{requiredFaction="Horde"},11857)
+quest(6641,true,{requiredFaction="Horde"},12717)
+quest(6701,false,{requiredClasses=8},6766)
+quest(6721,true,{requiredRaceIDs={4},requiredClasses=4},5117)
+quest(6761,true,{requiredFaction="Alliance"},3516)
+quest(6762,true,{requiredFaction="Alliance"},4217)
+quest(6844,false,{},13220)
+quest(6845,false,{},11939)
+quest(7003,false,{},14637)
+quest(7321,false,{},2393)
+quest(7341,true,{requiredFaction="Horde"},14182)
+quest(7342,true,{requiredFaction="Alliance"},14183)
+quest(7383,true,{requiredFaction="Alliance"},3515)
+quest(7541,true,{requiredFaction="Horde"},4047)
+quest(7563,false,{requiredClasses=256},14436)
+quest(7564,false,{requiredClasses=256},14436)
+quest(7581,false,{requiredClasses=256},14463)
+quest(7582,false,{requiredClasses=256},14463)
+quest(7583,false,{requiredClasses=256},14463)
+quest(7601,false,{requiredClasses=256},14469)
+quest(7602,false,{requiredClasses=256},14470)
+quest(7603,false,{requiredClasses=256},14470)
+quest(7621,false,{requiredClasses=16},14494)
+quest(7622,false,{requiredClasses=16,preQuestSingle={7621}},14494)
+quest(7623,false,{requiredClasses=256,preQuestSingle={7564}},14437)
+quest(7624,false,{requiredClasses=256},9516)
+quest(7625,false,{requiredClasses=256},9516)
+quest(7626,false,{requiredClasses=256},14436)
+quest(7627,false,{requiredClasses=256},14436)
+quest(7628,false,{requiredClasses=256},14436)
+quest(7629,false,{requiredClasses=256},14437)
+quest(7630,false,{requiredClasses=256},14437)
+quest(7637,true,{requiredRaceIDs={1,3},requiredClasses=2,preQuestGroup={7638,7670}},928)
+quest(7638,true,{requiredRaceIDs={1,3},requiredClasses=2},6171)
+quest(7639,true,{requiredRaceIDs={1,3},requiredClasses=2},11406)
+quest(7640,true,{requiredRaceIDs={1,3},requiredClasses=2},928)
+quest(7641,true,{requiredRaceIDs={1,3},requiredClasses=2},928)
+quest(7642,true,{requiredRaceIDs={1,3},requiredClasses=2},1416)
+quest(7645,false,{},2357)
+quest(7646,true,{requiredRaceIDs={1,3},requiredClasses=2},928)
+quest(7648,true,{requiredRaceIDs={1,3},requiredClasses=2},1416)
+quest(7652,false,{},14567)
+quest(7653,false,{},14567)
+quest(7654,false,{},14567)
+quest(7655,false,{},14567)
+quest(7656,false,{},14567)
+quest(7657,false,{},14567)
+quest(7658,false,{},14567)
+quest(7659,false,{},14567)
+quest(7670,true,{requiredRaceIDs={1,3},requiredClasses=2,level=60,minLevel=60},5149)
+quest(7721,false,{},14637)
+quest(7722,false,{},14624)
+quest(7723,false,{},14627)
+quest(7724,false,{},14627)
+quest(7725,false,{},14637)
+quest(7726,false,{},14637)
+quest(7727,false,{},14627)
+quest(7730,true,{requiredFaction="Horde"},7875)
+quest(7731,true,{requiredFaction="Horde"},7875)
+quest(7732,true,{requiredFaction="Horde"},7875)
+quest(7733,true,{requiredFaction="Alliance"},7852)
+quest(7734,true,{requiredFaction="Horde"},7854)
+quest(7790,false,{level=57,minLevel=53},270191)
+quest(7791,true,{requiredFaction="Alliance"},14722)
+quest(7792,true,{requiredFaction="Alliance"},14725)
+quest(7793,true,{requiredFaction="Alliance"},14722)
+quest(7794,true,{requiredFaction="Alliance"},14722)
+quest(7795,true,{requiredFaction="Alliance"},14722)
+quest(7796,true,{requiredFaction="Alliance"},14722)
+quest(7798,true,{requiredFaction="Alliance"},14725)
+quest(7799,true,{requiredFaction="Alliance"},14725)
+quest(7800,true,{requiredFaction="Alliance"},14725)
+quest(7801,true,{requiredFaction="Alliance"},14725)
+quest(7802,true,{requiredFaction="Alliance"},14723)
+quest(7803,true,{requiredFaction="Alliance"},14723)
+quest(7804,true,{requiredFaction="Alliance"},14723)
+quest(7805,true,{requiredFaction="Alliance"},14723)
+quest(7806,true,{requiredFaction="Alliance"},14723)
+quest(7807,true,{requiredFaction="Alliance"},14724)
+quest(7808,true,{requiredFaction="Alliance"},14724)
+quest(7809,true,{requiredFaction="Alliance"},14724)
+quest(7811,true,{requiredFaction="Alliance"},14724)
+quest(7812,true,{requiredFaction="Alliance"},14724)
+quest(7813,true,{requiredFaction="Horde"},14729)
+quest(7814,true,{requiredFaction="Horde"},14729)
+quest(7815,true,{requiredFaction="Horde"},14740)
+quest(7816,true,{requiredFaction="Horde",preQuestSingle={7815}},14740)
+quest(7817,true,{requiredFaction="Horde"},14729)
+quest(7818,true,{requiredFaction="Horde"},14729)
+quest(7819,true,{requiredFaction="Horde"},14729)
+quest(7820,true,{requiredFaction="Horde"},14728)
+quest(7821,true,{requiredFaction="Horde"},14728)
+quest(7822,true,{requiredFaction="Horde"},14728)
+quest(7823,true,{requiredFaction="Horde"},14728)
+quest(7824,true,{requiredFaction="Horde"},14726)
+quest(7825,true,{requiredFaction="Horde"},14728)
+quest(7826,true,{requiredFaction="Horde"},14726)
+quest(7827,true,{requiredFaction="Horde"},14726)
+quest(7828,true,{requiredFaction="Horde"},14741)
+quest(7829,true,{requiredFaction="Horde"},14741)
+quest(7830,true,{requiredFaction="Horde"},14741)
+quest(7831,true,{requiredFaction="Horde"},14726)
+quest(7832,true,{requiredFaction="Horde"},14726)
+quest(7833,true,{requiredFaction="Horde"},14727)
+quest(7834,true,{requiredFaction="Horde"},14727)
+quest(7835,true,{requiredFaction="Horde"},14727)
+quest(7836,true,{requiredFaction="Horde"},14727)
+quest(7837,true,{requiredFaction="Horde"},14727)
+quest(7838,false,{},14508)
+quest(7839,true,{requiredFaction="Horde"},14737)
+quest(7840,true,{requiredFaction="Horde"},14731)
+quest(7841,true,{requiredFaction="Horde"},14738)
+quest(7842,true,{requiredFaction="Horde"},14738)
+quest(7843,true,{requiredFaction="Horde"},14738)
+quest(7844,true,{requiredFaction="Horde"},14739)
+quest(7845,true,{requiredFaction="Horde"},14736)
+quest(7846,true,{requiredFaction="Horde"},14757)
+quest(7847,true,{requiredFaction="Horde"},14757)
+quest(7849,true,{requiredFaction="Horde"},14741)
+quest(7850,true,{requiredFaction="Horde"},14736)
+quest(8153,false,{requiredClasses=4},8405)
+quest(8231,false,{requiredClasses=4},8405)
+quest(8234,false,{requiredClasses=8},6768)
+quest(8235,false,{requiredClasses=8},8379)
+quest(8249,false,{},6707)
+quest(8251,false,{requiredClasses=128},8379)
+quest(8252,false,{requiredClasses=128},8379)
+quest(8255,false,{requiredClasses=16},8405)
+quest(8256,false,{requiredClasses=16},8405)
+quest(8273,true,{requiredFaction="Horde"},7825)
+quest(8275,true,{requiredFaction="Alliance"},15187)
+quest(8276,true,{requiredFaction="Horde"},15188)
+quest(8277,false,{},15189)
+quest(8278,false,{},15189)
+quest(8279,false,{},15194)
+quest(8280,false,{preQuestGroup={8275,8276}},15191)
+quest(8281,false,{},15191)
+quest(8282,false,{},15190)
+quest(8284,false,{},15183)
+quest(8285,false,{},15183)
+quest(8287,false,{},15194)
+quest(8304,false,{},15181)
+quest(8306,false,{},15181)
+quest(8307,false,{},15174)
+quest(8309,false,{},15170)
+quest(8310,false,{},15171)
+quest(8314,false,{},15170)
+quest(8315,false,{},15183)
+quest(8316,false,{requiredClasses=1},15183)
+quest(8317,false,{},15174)
+quest(8318,false,{},15306)
+quest(8319,false,{},15306)
+quest(8320,false,{},15270)
+quest(8321,false,{},15270)
+quest(8323,false,{},15194)
+quest(8324,false,{},15194)
+quest(8331,false,{},15270)
+quest(8332,false,{},15282)
+quest(8333,false,{},15282)
+quest(8341,false,{preQuestSingle={8343}},15282)
+quest(8342,false,{},15282)
+quest(8343,false,{},15270)
+quest(8348,false,{},15306)
+quest(8349,false,{},15282)
+quest(8351,false,{},15282)
+quest(8352,false,{},15306)
+quest(8361,false,{},15306)
+quest(8362,false,{},15306)
+quest(8363,false,{},15306)
+quest(8364,false,{},15306)
+quest(8365,false,{},15165)
+quest(8366,false,{},7882)
+quest(8376,false,{requiredClasses=2},15183)
+quest(8377,false,{requiredClasses=4},15183)
+quest(8378,false,{requiredClasses=8},15183)
+quest(8379,false,{requiredClasses=16},15183)
+quest(8380,false,{requiredClasses=64},15183)
+quest(8381,false,{requiredClasses=384},15183)
+quest(8382,false,{requiredClasses=1024},15183)
+quest(8410,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},3032)
+quest(8412,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64},6176)
+quest(8414,true,{requiredRaceIDs={1,3},requiredClasses=2,preQuestSingle={8415}},10838)
+quest(8415,true,{requiredRaceIDs={1,3},requiredClasses=2},928)
+quest(8416,true,{requiredRaceIDs={1,3},requiredClasses=2},1854)
+quest(8419,true,{requiredFaction="Horde",requiredClasses=256,exclusiveTo={8420}},461,3326,4563)
+quest(8420,false,{requiredClasses=256,exclusiveTo={8419}},14470)
+quest(8421,false,{requiredClasses=256,preQuestGroup={8419,8420}},14470)
+quest(8423,false,{requiredClasses=1,preQuestSingle={8417}},7572)
+quest(8424,false,{requiredClasses=1},7572)
+quest(8460,false,{exclusiveTo={6131}},11554)
+quest(8461,false,{},15395)
+quest(8462,false,{},11554)
+quest(8464,false,{},11556)
+quest(8465,false,{},15395)
+quest(8466,false,{},11554)
+quest(8467,false,{},15395)
+quest(8469,false,{},11556)
+quest(8481,false,{},11555)
+quest(8507,true,{requiredFaction="Alliance"},15540)
+quest(8508,true,{requiredFaction="Alliance"},15440)
+quest(8548,false,{preQuestSingle={8800}},15176)
+quest(8551,false,{exclusiveTo={614}},2500)
+quest(8553,false,{exclusiveTo={615}},2500)
+quest(8554,false,{exclusiveTo={618}},2594)
+quest(8572,false,{preQuestSingle={8800}},15176)
+quest(8573,false,{preQuestSingle={8800}},15176)
+quest(8574,false,{},15176)
+quest(8731,true,{requiredFaction="Horde"},15540)
+quest(8732,true,{requiredFaction="Horde"},15612)
+quest(8798,false,{},10305)
+quest(8800,false,{},15540)
+quest(9023,false,{},16091)
+quest(9051,false,{requiredClasses=1024},9619)
+quest(9052,false,{requiredClasses=1024,preQuestSingle={9063}},9619)
+quest(9063,false,{requiredClasses=1024},3033,4218,12042)
+quest(9248,false,{},15282)
+quest(9259,false,{},16399)
+quest(9266,false,{},16416)
+quest(9267,false,{},16418)
+quest(9268,false,{},16417)
+quest(9272,false,{},2546)
+quest(9338,false,{},15540)
+quest(9362,false,{requiredClasses=128},8379)
+quest(9364,false,{requiredClasses=128},8379)
+quest(9415,true,{requiredFaction="Alliance"},17082)
+quest(9416,true,{requiredFaction="Horde"},17081)
+quest(9419,true,{requiredFaction="Alliance"},17080)
+quest(9422,true,{requiredFaction="Horde",preQuestSingle={9416}},17079)
+quest(9664,true,{requiredFaction="Alliance"},17069)
+quest(9665,true,{requiredFaction="Horde"},17072)
+quest(65593,true,{requiredFaction="Horde",requiredClasses=256,exclusiveTo={65610},level=20,minLevel=20,preQuestSingle={1472}},5675)
+quest(65597,true,{requiredFaction="Horde",requiredClasses=256,exclusiveTo={65604},level=20,minLevel=20,preQuestSingle={65593}},5675)
+quest(65601,true,{requiredFaction="Horde",requiredClasses=256,level=20,minLevel=20,preQuestSingle={1507}},5909)
+quest(65602,true,{requiredFaction="Alliance",requiredClasses=256,level=20,minLevel=20,preQuestSingle={1716}},6122)
+quest(65603,true,{requiredFaction="Alliance",requiredClasses=256,level=20,minLevel=20,preQuestSingle={65602}},6122)
+quest(65604,true,{requiredFaction="Horde",requiredClasses=256,exclusiveTo={65597},level=20,minLevel=20,preQuestSingle={65610}},5875)
+quest(65610,true,{requiredFaction="Horde",requiredClasses=256,exclusiveTo={65593},level=20,minLevel=20,preQuestSingle={65601}},3363)
+quest(76156,true,{requiredRaceIDs={2,6,8},requiredClasses=1089,level=10,minLevel=4},205729)
+quest(76160,true,{requiredRaceIDs={2,6,8},requiredClasses=1089,level=11,minLevel=4,preQuestSingle={76156}},205729)
+quest(76240,true,{requiredRaceIDs={2,6,8},requiredClasses=1089,level=11,minLevel=4,preQuestSingle={76160}},205729)
+quest(78089,true,{requiredRaceIDs={1,3},requiredClasses=2,level=30,minLevel=22,preQuestSingle={78088}},3663)
+quest(78090,true,{requiredRaceIDs={1,3},requiredClasses=2,level=30,minLevel=22,preQuestSingle={78089}},5492)
+quest(78091,true,{requiredRaceIDs={1,3},requiredClasses=2,level=30,minLevel=22,preQuestSingle={78090}},5495)
+quest(78092,true,{requiredRaceIDs={1,3},requiredClasses=2,level=30,minLevel=22,preQuestSingle={78091}},5495)
+quest(78830,false,{level=40,minLevel=26,preQuestSingle={78823}},715)
+quest(79235,false,{level=40,minLevel=30,preQuestSingle={79229}},11438)
+quest(79236,false,{level=40,minLevel=30,preQuestSingle={79235}},215643)
+quest(79242,false,{level=40,minLevel=30,preQuestSingle={79236}},215643)
+quest(79358,true,{requiredRaceIDs={3},requiredClasses=64,level=43,minLevel=30,preQuestSingle={96264}},259023)
+quest(79360,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64,level=33,minLevel=30,preQuestGroup={1531,1532,96136}},4722)
+quest(79361,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64,level=43,minLevel=30,preQuestSingle={79364}},5905)
+quest(79362,true,{requiredFaction="Alliance",level=25,minLevel=18},268)
+quest(79363,true,{requiredFaction="Alliance",level=26,minLevel=18},268)
+quest(79364,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64,level=33,minLevel=30,preQuestSingle={79360}},4722)
+quest(79365,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64,level=40},6176)
+quest(79366,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64,level=40,minLevel=30,preQuestSingle={79361}},4722)
+quest(79442,true,{requiredRaceIDs={2,6,8,96},requiredClasses=64,level=40,minLevel=30,preQuestSingle={79366}},4722)
+quest(79677,false,{level=40,minLevel=26,preQuestSingle={79624}},217300)
+quest(79678,false,{level=40,minLevel=26,preQuestSingle={79677}},217300)
+quest(79940,true,{requiredRaceIDs={1,3},requiredClasses=2,level=40,minLevel=35,preQuestSingle={79939}},5492)
+quest(80411,false,{requiredClasses=8,level=50,minLevel=45,preQuestSingle={80526}},6707)
+quest(80453,false,{requiredClasses=8,level=50,minLevel=45,preQuestSingle={80411}},6707)
+quest(80454,false,{requiredClasses=8,level=50,minLevel=45,preQuestSingle={80453}},6777)
+quest(80526,false,{requiredClasses=8,level=50,minLevel=45},6707)
+quest(81762,true,{requiredRaceIDs={1,3},requiredClasses=2,level=50,minLevel=45,preQuestSingle={79970}},218160)
+quest(81764,true,{requiredRaceIDs={1,3},requiredClasses=2,level=50,minLevel=45,preQuestSingle={81762}},5492)
+quest(81765,true,{requiredRaceIDs={1,3},requiredClasses=2,level=50,minLevel=45,preQuestSingle={81764}},221575)
+quest(81790,true,{requiredFaction="Alliance",requiredClasses=2,level=53,minLevel=44},221636)
+quest(81885,true,{requiredFaction="Alliance",requiredClasses=2,level=53,minLevel=44,preQuestSingle={81790}},221587)
+quest(81917,false,{level=54,minLevel=45,preQuestSingle={81900}},7506)
+quest(81919,false,{requiredClasses=1028,level=54,minLevel=45,preQuestSingle={81917}},7506)
+quest(81924,false,{requiredClasses=1024,level=50,minLevel=40},221985)
+quest(81944,true,{requiredFaction="Alliance",requiredClasses=2,level=53,minLevel=44},214529)
+quest(82135,true,{requiredFaction="Alliance",requiredClasses=2,level=53,minLevel=44,preQuestSingle={81885}},221587)
+quest(84124,false,{requiredClasses=1,level=60,minLevel=55},208841)
+quest(84146,false,{level=60,minLevel=55,preQuestSingle={84138}},228216)
+quest(84211,false,{level=60,minLevel=58,preQuestSingle={84146}},218236)
+quest(84212,false,{level=60,minLevel=58,preQuestSingle={84211}},228216)
+quest(84318,false,{requiredClasses=2,level=57,minLevel=54},228619)
+quest(84319,false,{requiredClasses=2,level=58,minLevel=54,preQuestSingle={84318}},228619)
+quest(84330,false,{requiredClasses=2,level=59,minLevel=54,preQuestSingle={84319}},228619)
+quest(84414,false,{requiredClasses=2,level=59,minLevel=54,preQuestSingle={84330}},229018)
+quest(86574,true,{requiredFaction="Alliance",level=24,minLevel=20},268925)
+quest(86576,true,{requiredFaction="Horde",level=26,minLevel=18},11860)
+quest(86577,false,{level=55,minLevel=48},10920)
+quest(86585,true,{requiredFaction="Alliance",level=17,minLevel=10},269153)
+quest(86615,true,{requiredFaction="Alliance",level=51,minLevel=40},270054)
+quest(86616,true,{requiredFaction="Alliance",level=48,minLevel=45},270263)
+quest(86620,true,{requiredFaction="Alliance",level=51,minLevel=40},5636)
+quest(86746,true,{requiredFaction="Alliance",level=53,minLevel=47},235903)
+quest(86752,false,{level=53,minLevel=47},235903)
+quest(86757,true,{requiredFaction="Alliance",level=30,minLevel=27},3955)
+quest(86758,true,{requiredFaction="Alliance",level=16,minLevel=12},1154)
+quest(86776,true,{requiredFaction="Alliance",level=30,minLevel=15},167)
+quest(86777,false,{level=53,minLevel=47},236770)
+quest(86784,true,{requiredFaction="Horde",level=7,minLevel=4},1742)
+quest(86791,false,{level=53,minLevel=47,preQuestSingle={86752}},236573)
+quest(86792,false,{level=54,minLevel=47},236770)
+quest(86796,false,{level=54,minLevel=47},237007)
+quest(86797,false,{level=53,minLevel=47,preQuestSingle={86777}},236770)
+quest(86798,false,{level=55,minLevel=47,preQuestSingle={86797}},236573)
+quest(86799,false,{level=53,minLevel=47},235909)
+quest(86804,false,{level=53,minLevel=47,preQuestSingle={86799}},235906)
+quest(86812,false,{level=53,minLevel=47,preQuestSingle={86927}},235906)
+quest(86813,false,{level=53,minLevel=47,preQuestSingle={86812}},235906)
+quest(86814,false,{level=55,minLevel=47,preQuestSingle={87346}},11555)
+quest(87288,true,{requiredFaction="Alliance",level=7,minLevel=4},3608)
+quest(87295,false,{level=52,minLevel=46},3546)
+quest(87346,false,{level=55,minLevel=47,preQuestSingle={86798}},11555)
+quest(87491,true,{requiredFaction="Alliance",level=30,minLevel=27},271481)
+quest(87492,false,{level=55,minLevel=50},9619)
+quest(87760,true,{requiredFaction="Alliance",level=20,minLevel=15},10219)
+quest(88756,true,{requiredFaction="Alliance",level=31,minLevel=27},1073)
+quest(88807,true,{requiredFaction="Alliance",level=48,minLevel=45},239822)
+quest(88809,true,{requiredFaction="Alliance",level=52,minLevel=45},239822)
+quest(88812,true,{requiredFaction="Alliance",level=55,minLevel=47},239822)
+quest(88813,true,{requiredFaction="Alliance",level=55,minLevel=47,preQuestGroup={88809,88812}},239822)
+quest(88821,true,{requiredFaction="Alliance",level=51,minLevel=47},239822)
+quest(88857,true,{requiredFaction="Alliance",level=47,minLevel=45},222478)
+quest(88884,true,{requiredFaction="Alliance",level=52,minLevel=47,preQuestSingle={88917}},239831)
+quest(88917,true,{requiredFaction="Alliance",level=52,minLevel=47,preQuestSingle={88821}},239831)
+quest(89001,true,{requiredFaction="Alliance",level=48,minLevel=45},240482)
+quest(89013,true,{requiredFaction="Alliance",level=48,minLevel=45},240482)
+quest(89015,true,{requiredFaction="Alliance",level=56,minLevel=50},240482)
+quest(89037,true,{requiredFaction="Alliance",level=52,minLevel=47,preQuestSingle={88884}},239831)
+quest(89038,true,{requiredFaction="Alliance",level=55,minLevel=47,preQuestSingle={89037}},239831)
+quest(89053,true,{requiredFaction="Alliance",level=55,minLevel=47,preQuestSingle={89038}},239831)
+quest(89228,true,{requiredFaction="Alliance",level=48,minLevel=45},240482)
+quest(90487,false,{level=56,minLevel=54,preQuestSingle={95611}},256222)
+quest(90647,false,{level=57,minLevel=54},256222)
+quest(90750,true,{requiredFaction="Alliance",level=55,minLevel=54},244517)
+quest(90789,false,{requiredClasses=128,level=60,minLevel=60},8379)
+quest(90854,true,{requiredFaction="Horde",level=57,minLevel=54},244511)
+quest(90865,false,{level=58,minLevel=54},264089)
+quest(90902,true,{requiredRaceIDs={5},requiredClasses=2,level=2,minLevel=2,preQuestGroup={91282}},244808)
+quest(91208,true,{requiredRaceIDs={5},requiredClasses=2,level=4,minLevel=4},244808)
+quest(91209,true,{requiredRaceIDs={5},requiredClasses=2,level=4,minLevel=4,preQuestGroup={91208}},244808)
+quest(91282,true,{requiredRaceIDs={5},requiredClasses=2,level=11,minLevel=8},246152)
+quest(91285,true,{requiredRaceIDs={5},requiredClasses=2,level=11,minLevel=7},246349)
+quest(91294,true,{requiredRaceIDs={5},requiredClasses=2,level=11,minLevel=8,preQuestSingle={91285}},246349)
+quest(91316,true,{requiredRaceIDs={5},requiredClasses=2,level=11,minLevel=8},246393)
+quest(91317,true,{requiredRaceIDs={5},requiredClasses=2,level=12,minLevel=9},246378)
+quest(91488,true,{requiredFaction="Horde",level=48,minLevel=45},3621)
+quest(91531,true,{requiredFaction="Horde",level=55,minLevel=44,preQuestSingle={91500}},8576)
+quest(91547,true,{requiredFaction="Horde",level=55,minLevel=44,preQuestSingle={91538}},8587)
+quest(91548,true,{requiredFaction="Horde",level=55,minLevel=44,preQuestSingle={91547}},3326)
+quest(91564,true,{requiredFaction="Alliance",level=57,minLevel=54},249968)
+quest(91568,true,{requiredFaction="Horde",level=51,minLevel=45},247473)
+quest(91569,true,{requiredFaction="Horde",level=53,minLevel=45},247473)
+quest(91608,true,{requiredFaction="Horde",level=48,minLevel=45},3621)
+quest(91610,true,{requiredFaction="Horde",level=48,minLevel=45},3621)
+quest(91611,true,{requiredFaction="Horde",level=56,minLevel=50},3621)
+quest(91685,true,{requiredFaction="Horde",level=54,minLevel=45},247473)
+quest(91688,true,{requiredFaction="Alliance",level=59,minLevel=54},244517)
+quest(91696,false,{level=58,minLevel=54},244425)
+quest(91697,false,{level=57,minLevel=54},256646)
+quest(91698,false,{level=58,minLevel=54},244425)
+quest(91723,true,{requiredFaction="Alliance",level=10,minLevel=7},248242)
+quest(91724,true,{requiredFaction="Alliance",level=10,minLevel=7,preQuestSingle={91723}},248242)
+quest(91725,true,{requiredFaction="Alliance",level=10,minLevel=7},248248)
+quest(91732,true,{requiredFaction="Alliance",level=10,minLevel=7},248266)
+quest(91733,true,{requiredFaction="Alliance",level=10,minLevel=7},248265)
+quest(91734,true,{requiredFaction="Horde",level=52,minLevel=44},6522)
+quest(91735,true,{requiredFaction="Horde",level=52,minLevel=44},8659)
+quest(91737,true,{requiredFaction="Horde",level=52,minLevel=44},4046)
+quest(91738,true,{requiredFaction="Alliance",level=10,minLevel=7,preQuestSingle={91736}},955)
+quest(91743,true,{requiredFaction="Alliance",level=2,preQuestSingle={92124}},951)
+quest(91745,true,{requiredFaction="Alliance",level=3,preQuestSingle={91743}},951)
+quest(91751,true,{requiredFaction="Alliance",level=7,minLevel=5},6306)
+quest(91752,true,{requiredFaction="Alliance",level=3,preQuestSingle={91745}},247226)
+quest(91753,true,{requiredFaction="Alliance",level=7,minLevel=5},11072)
+quest(91754,false,{level=56,minLevel=54},248367)
+quest(91755,false,{level=56,minLevel=54},248367)
+quest(91758,true,{requiredFaction="Alliance",level=4,preQuestSingle={91752}},197)
+quest(91770,false,{level=56,minLevel=54,preQuestGroup={91754,91755}},248367)
+quest(91772,true,{requiredFaction="Alliance",level=4,preQuestSingle={91758}},248415)
+quest(91775,true,{requiredFaction="Alliance",level=6,preQuestSingle={91772}},240)
+quest(91777,true,{requiredFaction="Alliance",level=7,preQuestSingle={91775}},240)
+quest(91794,true,{requiredFaction="Horde",level=59,minLevel=54},265788)
+quest(91858,true,{requiredRaceIDs={5},requiredClasses=2,level=22,minLevel=18},246378)
+quest(91859,true,{requiredRaceIDs={5},requiredClasses=2,level=22,minLevel=18,preQuestSingle={91858}},248840)
+quest(91860,true,{requiredRaceIDs={5},requiredClasses=2,level=22,minLevel=18,preQuestSingle={91859}},259611)
+quest(91862,true,{requiredRaceIDs={5},requiredClasses=2,level=22,minLevel=18},248755)
+quest(91877,false,{level=55,minLevel=55},7783)
+quest(91881,true,{requiredFaction="Alliance",level=57,minLevel=54,preQuestSingle={95316}},257753)
+quest(91882,true,{requiredFaction="Alliance",level=55,minLevel=55},7826)
+quest(91883,false,{level=59,minLevel=55},254131)
+quest(91920,true,{requiredFaction="Horde",level=11,minLevel=10,preQuestGroup={430}},1951)
+quest(91921,true,{requiredFaction="Horde",level=11,minLevel=10,preQuestGroup={91920}},1937)
+quest(91923,false,{level=57,minLevel=54},265586)
+quest(91952,false,{level=55,minLevel=55},10922)
+quest(92008,false,{level=56,minLevel=54,preQuestSingle={96796}},249235)
+quest(92009,false,{level=56,minLevel=54,preQuestSingle={92008}},228216)
+quest(92011,false,{level=58,minLevel=54,preQuestSingle={92009}},249235)
+quest(92014,true,{requiredFaction="Alliance",level=57,minLevel=54,preQuestSingle={92015}},249234)
+quest(92015,true,{requiredFaction="Alliance",level=56,minLevel=54},249234)
+quest(92016,false,{level=60,minLevel=56},264795)
+quest(92017,false,{level=59,minLevel=56},264795)
+quest(92020,false,{level=55,minLevel=55},9271)
+quest(92064,true,{requiredFaction="Alliance",level=56,minLevel=54,preQuestSingle={92702}},249549)
+quest(92094,true,{requiredFaction="Alliance",level=57,minLevel=52},249550)
+quest(92100,false,{level=58,minLevel=54},255009)
+quest(92101,true,{requiredRaceIDs={2,4,6,8,96},level=58,minLevel=54,preQuestSingle={96550}},255038)
+quest(92102,true,{requiredRaceIDs={2,4,6,8,96},level=58,minLevel=54,preQuestSingle={92101}},255191)
+quest(92109,true,{requiredFaction="Alliance",level=10,minLevel=10},249713)
+quest(92110,true,{requiredFaction="Alliance",level=10,minLevel=10},249713)
+quest(92111,false,{level=57,minLevel=54},256978)
+quest(92124,true,{requiredFaction="Alliance",level=2,preQuestSingle={91741}},951)
+quest(92147,false,{level=58,minLevel=55},260825)
+quest(92169,false,{level=59,minLevel=54,preQuestSingle={90647}},40833)
+quest(92171,false,{level=58,minLevel=54,preQuestSingle={93773}},256222)
+quest(92189,true,{requiredFaction="Alliance",level=57,minLevel=54},265866)
+quest(92317,false,{level=58,minLevel=54,preQuestSingle={96939}},267113)
+quest(92328,false,{level=56,minLevel=54,preQuestSingle={92011}},249235)
+quest(92329,false,{level=60,minLevel=54,preQuestSingle={92328}},249235)
+quest(92335,false,{level=59,minLevel=54,preQuestSingle={96931}},259695)
+quest(92346,true,{requiredFaction="Horde",level=55,minLevel=45},8587)
+quest(92433,true,{requiredFaction="Alliance",level=57,minLevel=54},249968)
+quest(92446,true,{requiredFaction="Horde",level=60,minLevel=54},244511)
+quest(92449,true,{requiredFaction="Alliance",level=58,minLevel=54},244517)
+quest(92460,false,{level=1},251362)
+quest(92461,false,{level=1,preQuestSingle={92460}},251361)
+quest(92462,false,{level=2,preQuestSingle={92460}},251368)
+quest(92463,false,{level=3,minLevel=2,preQuestSingle={92462}},251368)
+quest(92464,false,{level=3,minLevel=2,preQuestSingle={92461}},251361)
+quest(92465,false,{level=3,minLevel=2,preQuestSingle={92464}},249363)
+quest(92466,true,{requiredFaction="Horde",requiredClasses=64,exclusiveTo={1516,1519},level=4,minLevel=3},251374)
+quest(92467,true,{requiredFaction="Horde",requiredClasses=64,level=4,minLevel=3,preQuestSingle={92466}},251374)
+quest(92468,true,{requiredFaction="Horde",requiredClasses=64,level=4,minLevel=3,preQuestSingle={92467}},251166)
+quest(92469,false,{level=4,minLevel=3,preQuestSingle={92465}},249363)
+quest(92470,false,{level=5,minLevel=2,preQuestSingle={92471}},251366)
+quest(92471,false,{level=4,minLevel=4},251361)
+quest(92472,false,{level=5,minLevel=3,preQuestSingle={92470}},251366)
+quest(92473,false,{level=4,minLevel=3,preQuestSingle={92471}},257551)
+quest(92474,true,{requiredRaceIDs={95,96},level=2,minLevel=2},263113)
+quest(92479,true,{requiredRaceIDs={1},requiredClasses=4,level=1},197)
+quest(92481,true,{requiredFaction="Alliance",requiredClasses=128,level=2,minLevel=2,preQuestSingle={92461}},251361)
+quest(92482,false,{requiredClasses=4,level=2,minLevel=2,preQuestSingle={92461}},251361)
+quest(92483,false,{requiredClasses=8,level=2,minLevel=2,preQuestSingle={92461}},251361)
+quest(92484,true,{requiredFaction="Horde",requiredClasses=64,level=2,minLevel=2,preQuestSingle={92461}},251361)
+quest(92485,false,{requiredClasses=1024,level=2,minLevel=2,preQuestSingle={92461}},251361)
+quest(92500,false,{level=58,minLevel=54,preQuestSingle={92171}},254131)
+quest(92514,true,{requiredFaction="Horde",level=6,minLevel=4},251523)
+quest(92515,false,{level=6,minLevel=4,preQuestGroup={92514,93461}},251993)
+quest(92516,false,{level=7,minLevel=4,preQuestGroup={92514,93461}},251906)
+quest(92517,false,{level=7,minLevel=4,preQuestGroup={92514,93461}},251523)
+quest(92519,true,{requiredFaction="Horde",level=36,minLevel=30,preQuestSingle={97539}},12920)
+quest(92528,false,{level=8,minLevel=5,preQuestSingle={92529}},257065)
+quest(92529,false,{level=8,minLevel=5,preQuestSingle={93036}},251904)
+quest(92532,false,{requiredClasses=1,level=2,minLevel=2,preQuestSingle={92461}},251361)
+quest(92533,false,{level=60,minLevel=56},243855)
+quest(92544,false,{level=5,minLevel=2},252095)
+quest(92550,false,{level=8,minLevel=5,preQuestSingle={92528}},251523)
+quest(92551,false,{level=8,minLevel=5,preQuestSingle={92528}},252172)
+quest(92553,false,{level=6,minLevel=4,preQuestGroup={92514,93461}},251905)
+quest(92579,true,{requiredFaction="Horde",level=8,minLevel=6,preQuestGroup={92550,93927}},251523)
+quest(92591,true,{requiredFaction="Alliance",level=59,minLevel=57},244517)
+quest(92592,true,{requiredFaction="Horde",level=59,minLevel=57},244511)
+quest(92593,true,{requiredFaction="Alliance",level=59,minLevel=54,preQuestSingle={96992}},249234)
+quest(92594,false,{level=56,minLevel=54},249235)
+quest(92595,true,{requiredFaction="Horde",level=6,minLevel=4},251902)
+quest(92596,true,{requiredFaction="Alliance",level=6,minLevel=4,preQuestSingle={92472}},251903)
+quest(92597,true,{requiredRaceIDs={95},level=4,minLevel=2,preQuestSingle={92461}},251371)
+quest(92598,true,{requiredRaceIDs={96},level=4,minLevel=2},251487)
+quest(92609,true,{requiredFaction="Horde",level=57,minLevel=54},244511)
+quest(92612,false,{level=58,minLevel=54,preQuestSingle={96131}},256222)
+quest(92640,false,{level=11,minLevel=6,preQuestSingle={94568}},252476)
+quest(92642,false,{level=11,minLevel=6,preQuestSingle={93320}},252378)
+quest(92643,false,{level=11,minLevel=6,preQuestSingle={92881}},252476)
+quest(92644,false,{level=11,minLevel=6,preQuestSingle={92643}},253372)
+quest(92645,false,{level=11,minLevel=6,preQuestSingle={93320}},252378)
+quest(92646,true,{requiredFaction="Horde",level=12,minLevel=7,preQuestSingle={93958}},252383)
+quest(92679,false,{level=9,minLevel=5},252448)
+quest(92682,false,{level=9,minLevel=5,preQuestSingle={92679}},252800)
+quest(92683,false,{level=9,minLevel=5,preQuestSingle={92679}},252800)
+quest(92684,false,{level=9,minLevel=5,preQuestSingle={92679}},252800)
+quest(92685,false,{level=9,minLevel=5,preQuestGroup={92682,92683,92684}},252800)
+quest(92693,false,{level=9,minLevel=5,preQuestSingle={92685}},252800)
+quest(92698,false,{level=9,minLevel=5,preQuestSingle={92679}},250929)
+quest(92699,true,{requiredFaction="Alliance",level=9,minLevel=4,preQuestSingle={92701}},252383)
+quest(92700,true,{requiredFaction="Horde",level=9,minLevel=4,preQuestSingle={92579}},252383)
+quest(92701,true,{requiredFaction="Alliance",level=9,minLevel=6,preQuestGroup={92550,93927}},251523)
+quest(92702,true,{requiredFaction="Alliance",level=56,minLevel=54},249549)
+quest(92703,false,{level=9,minLevel=5,preQuestSingle={92693}},252800)
+quest(92708,true,{requiredFaction="Horde",level=12,minLevel=7,preQuestSingle={92700}},251968)
+quest(92709,true,{requiredFaction="Alliance",level=12,minLevel=7,preQuestSingle={92699}},252475)
+quest(92727,true,{requiredFaction="Alliance",level=10,minLevel=4,preQuestSingle={92699}},253204)
+quest(92741,true,{requiredFaction="Alliance",level=13,minLevel=8,preQuestSingle={92699}},253004)
+quest(92742,true,{requiredFaction="Alliance",level=12,minLevel=9},253092)
+quest(92743,false,{level=40,minLevel=30,preQuestSingle={1369}},5398)
+quest(92744,true,{requiredFaction="Alliance",level=12,minLevel=9},253092)
+quest(92745,true,{requiredFaction="Alliance",level=14,minLevel=9,preQuestGroup={92742,92744}},253092)
+quest(92747,true,{requiredFaction="Alliance",level=15,minLevel=9,preQuestSingle={92745}},253092)
+quest(92748,true,{requiredFaction="Alliance",level=16,minLevel=9,preQuestSingle={92747}},253092)
+quest(92749,true,{requiredFaction="Alliance",level=16,minLevel=9,preQuestSingle={92748}},11026)
+quest(92750,true,{requiredFaction="Alliance",level=16,minLevel=9,preQuestSingle={92748}},11026)
+quest(92751,true,{requiredFaction="Alliance",level=16,minLevel=9,preQuestSingle={92750}},1325)
+quest(92752,true,{requiredFaction="Alliance",level=16,minLevel=9,preQuestGroup={92749,92751}},11026)
+quest(92754,false,{level=35,minLevel=30},253097)
+quest(92755,true,{requiredFaction="Alliance",level=35,minLevel=30},253096)
+quest(92814,false,{level=35,minLevel=30},253140)
+quest(92817,false,{level=35,minLevel=30},253166)
+quest(92818,false,{level=35,minLevel=30},253163)
+quest(92833,false,{level=60,minLevel=54,preQuestSingle={92169}},40833)
+quest(92834,true,{requiredFaction="Alliance",level=11,minLevel=6,preQuestSingle={92840}},252475)
+quest(92840,true,{requiredFaction="Alliance",level=11,minLevel=5,preQuestSingle={99260}},252475)
+quest(92841,false,{level=40,minLevel=35,preQuestSingle={92743}},5398)
+quest(92842,false,{level=55,minLevel=55},10840)
+quest(92844,false,{level=42,minLevel=35,preQuestSingle={92841}},253136)
+quest(92846,false,{level=40,minLevel=35,preQuestSingle={92841}},253136)
+quest(92847,false,{level=42,minLevel=35,preQuestGroup={92844,92846}},253136)
+quest(92850,true,{requiredFaction="Alliance",level=10,minLevel=4,preQuestSingle={92849}},253284)
+quest(92859,false,{level=60,minLevel=55},11188)
+quest(92860,true,{requiredFaction="Alliance",level=12,minLevel=6,preQuestSingle={92834}},252475)
+quest(92867,true,{requiredFaction="Alliance",level=39,minLevel=32},219)
+quest(92871,true,{requiredFaction="Horde",level=11,minLevel=6,preQuestSingle={93746}},251968)
+quest(92872,true,{requiredFaction="Alliance",level=38,minLevel=32},2782)
+quest(92873,false,{level=41,minLevel=35,preQuestSingle={92847}},253136)
+quest(92878,true,{requiredFaction="Horde",level=43,minLevel=36},11752)
+quest(92880,false,{level=11,minLevel=6,preQuestGroup={92642,92645}},252378)
+quest(92881,false,{level=11,minLevel=6,preQuestSingle={92880}},252383)
+quest(92893,false,{level=42,minLevel=35,preQuestSingle={92873}},253136)
+quest(92894,false,{level=40,minLevel=35,preQuestSingle={92873}},253136)
+quest(92909,true,{requiredFaction="Alliance",level=15,minLevel=8},253395)
+quest(92911,true,{requiredFaction="Alliance",level=15,minLevel=8,preQuestSingle={92910}},253395)
+quest(92947,false,{level=12,minLevel=7,preQuestSingle={93065}},252383)
+quest(92959,false,{level=56,minLevel=55,preQuestSingle={91770}},248366)
+quest(92960,false,{level=59,minLevel=54},263406)
+quest(93016,false,{level=43,minLevel=35,preQuestSingle={96018}},253471)
+quest(93030,true,{requiredRaceIDs={5},requiredClasses=2,level=58,minLevel=50},276110)
+quest(93034,false,{level=38,minLevel=35,preQuestSingle={1373}},5397)
+quest(93035,false,{level=38,minLevel=35,preQuestSingle={93034}},253177)
+quest(93036,false,{level=8,minLevel=5,preQuestSingle={92517}},251523)
+quest(93037,false,{level=40,minLevel=35,preQuestSingle={93034}},253177)
+quest(93041,false,{level=38,minLevel=35,preQuestGroup={93035,93037}},253177)
+quest(93044,false,{level=38,minLevel=35,preQuestSingle={93041}},5397)
+quest(93045,false,{level=38,minLevel=35,preQuestSingle={93044}},5397)
+quest(93058,false,{level=42,minLevel=35,preQuestSingle={93045}},253177)
+quest(93062,false,{level=42,minLevel=35,preQuestSingle={93045}},253177)
+quest(93065,false,{level=12,minLevel=7,preQuestSingle={92640}},252383)
+quest(93066,false,{level=43,minLevel=35,preQuestGroup={92893,92894}},253136)
+quest(93072,false,{level=43,minLevel=35,preQuestSingle={93066}},253851)
+quest(93089,true,{requiredFaction="Alliance",level=13,minLevel=7,preQuestSingle={94369}},252476)
+quest(93090,true,{requiredFaction="Horde",level=13,minLevel=7,preQuestSingle={93836}},252476)
+quest(93122,false,{level=43,minLevel=35,preQuestGroup={93058,93062}},253177)
+quest(93125,false,{level=43,minLevel=35,preQuestGroup={93058,93062}},254040)
+quest(93127,false,{level=60,minLevel=54},40833)
+quest(93128,false,{level=42,minLevel=35,preQuestSingle={93122}},253177)
+quest(93129,false,{level=43,minLevel=35,preQuestSingle={93066}},253851)
+quest(93159,false,{level=13,minLevel=8},251684)
+quest(93160,false,{level=13,minLevel=8,preQuestSingle={93159}},251684)
+quest(93165,false,{level=13,minLevel=8,preQuestSingle={94484}},254151)
+quest(93172,false,{level=13,minLevel=8,preQuestSingle={93159}},251684)
+quest(93176,false,{level=35,minLevel=25},217412)
+quest(93188,false,{level=43,minLevel=35,preQuestGroup={93072,93129}},253851)
+quest(93196,false,{level=42,minLevel=35,preQuestSingle={93188}},253136)
+quest(93197,false,{level=58,minLevel=56},243815)
+quest(93224,true,{requiredFaction="Alliance",level=40,minLevel=30},5396)
+quest(93225,true,{requiredFaction="Horde",level=40,minLevel=30},5412)
+quest(93226,true,{requiredFaction="Alliance",level=45,minLevel=30},5396)
+quest(93227,true,{requiredFaction="Alliance",level=45,minLevel=30},5396)
+quest(93269,false,{level=58,minLevel=56,preQuestSingle={93406}},11118)
+quest(93317,false,{level=9,minLevel=4},257006)
+quest(93319,false,{level=7,minLevel=4,preQuestGroup={92514,93461}},251906)
+quest(93320,false,{level=11,minLevel=6,preQuestGroup={92860,92871}},252383)
+quest(93341,false,{level=43,minLevel=35,preQuestSingle={93394}},254578)
+quest(93362,false,{level=43,minLevel=35,preQuestSingle={93341}},254578)
+quest(93383,true,{requiredFaction="Alliance",level=57,minLevel=54,preQuestSingle={96559}},254644)
+quest(93394,false,{level=43,minLevel=35,preQuestSingle={93016}},253471)
+quest(93406,false,{level=56,minLevel=56,preQuestSingle={93197}},11118)
+quest(93407,false,{level=60,minLevel=57},40833)
+quest(93422,false,{level=60,minLevel=54},255151)
+quest(93429,false,{level=35,minLevel=30},254775)
+quest(93430,false,{level=35,minLevel=30},254770)
+quest(93444,false,{level=60,minLevel=56},41861)
+quest(93450,false,{level=42,minLevel=35,preQuestSingle={93394}},254717)
+quest(93461,true,{requiredFaction="Alliance",level=6,minLevel=4},251523)
+quest(93464,false,{level=38,minLevel=30},1776)
+quest(93465,false,{level=40,minLevel=30,preQuestSingle={93464}},11863)
+quest(93510,true,{requiredRaceIDs={1,3,5,7,95},level=58,minLevel=54,preQuestSingle={96550}},255038)
+quest(93546,false,{level=42,minLevel=35,preQuestSingle={93450}},254717)
+quest(93547,false,{level=60,minLevel=57,preQuestSingle={93407}},40833)
+quest(93551,true,{requiredRaceIDs={1,3,5,7,95},level=58,minLevel=54,preQuestSingle={93510}},255305)
+quest(93552,false,{level=4,minLevel=2,preQuestSingle={92461}},251363)
+quest(93567,false,{level=58,minLevel=56,preQuestGroup={92102,93551}},265375)
+quest(93584,false,{level=60,minLevel=56},254915)
+quest(93585,true,{requiredFaction="Alliance",level=34,minLevel=30},255597)
+quest(93594,false,{level=43,minLevel=35,preQuestSingle={93341}},254578)
+quest(93601,false,{level=45,minLevel=35,preQuestSingle={93404}},254674)
+quest(93604,false,{level=45,minLevel=35,preQuestSingle={93601}},253527)
+quest(93606,false,{level=45,minLevel=35,preQuestSingle={93604}},253527)
+quest(93615,false,{level=57,minLevel=54},255683)
+quest(93617,false,{level=57,minLevel=54},255693)
+quest(93663,true,{requiredFaction="Horde",level=35,minLevel=30},5591)
+quest(93678,false,{level=40,minLevel=30,preQuestSingle={93465}},11863)
+quest(93679,false,{level=55,minLevel=45,preQuestSingle={93678}},1776)
+quest(93684,false,{level=55,minLevel=45,preQuestSingle={93679}},1776)
+quest(93685,false,{level=55,minLevel=45,preQuestSingle={93684}},7363)
+quest(93735,true,{requiredFaction="Horde",level=9,minLevel=4,preQuestSingle={92700}},251968)
+quest(93736,true,{requiredFaction="Horde",level=9,minLevel=4,preQuestSingle={92700}},254344)
+quest(93737,true,{requiredFaction="Horde",level=9,minLevel=4,preQuestSingle={93735}},256083)
+quest(93738,true,{requiredFaction="Horde",level=9,minLevel=4,preQuestSingle={93737}},256083)
+quest(93739,true,{requiredRaceIDs={96},level=13,minLevel=7,preQuestSingle={95350}},4949)
+quest(93740,true,{requiredFaction="Horde",level=11,minLevel=6,preQuestSingle={93746}},251968)
+quest(93746,true,{requiredFaction="Horde",level=9,minLevel=4,preQuestSingle={93738}},251968)
+quest(93747,false,{level=56,minLevel=54,preQuestGroup={95568,95569}},256222)
+quest(93759,false,{level=56,minLevel=54,preQuestGroup={95568,95569}},256222)
+quest(93773,false,{level=58,minLevel=54,preQuestSingle={95006}},11802)
+quest(93786,true,{requiredFaction="Horde",level=36,minLevel=35},256418)
+quest(93787,true,{requiredFaction="Horde",level=36,minLevel=36},256418)
+quest(93788,true,{requiredFaction="Horde",level=38,minLevel=36},256657)
+quest(93791,true,{requiredFaction="Alliance",requiredClasses=128,level=10,minLevel=10},252373)
+quest(93797,true,{requiredFaction="Alliance",requiredClasses=128,level=10,minLevel=10,preQuestSingle={93791}},256507)
+quest(93825,false,{level=57,minLevel=54},260661)
+quest(93826,false,{level=57,minLevel=54},256627)
+quest(93827,false,{level=58,minLevel=54},256660)
+quest(93828,false,{level=57,minLevel=54},256626)
+quest(93830,false,{level=57,minLevel=54},256626)
+quest(93831,false,{level=57,minLevel=54,preQuestSingle={92111}},256646)
+quest(93832,false,{level=58,minLevel=54},256627)
+quest(93833,false,{level=57,minLevel=54},256650)
+quest(93834,false,{level=57,minLevel=54},256629)
+quest(93835,true,{requiredFaction="Alliance",level=12,minLevel=7,preQuestSingle={93958}},252383)
+quest(93836,true,{requiredFaction="Horde",level=12,minLevel=7,preQuestSingle={92646}},251968)
+quest(93848,false,{level=60,minLevel=54,preQuestSingle={92833}},40833)
+quest(93926,false,{level=8,minLevel=5,preQuestSingle={92528}},251523)
+quest(93927,false,{level=8,minLevel=5,preQuestSingle={93926}},252155)
+quest(93948,false,{level=9,minLevel=6,preQuestGroup={92550,93927}},251523)
+quest(93949,false,{level=8,minLevel=6,preQuestSingle={93948}},252383)
+quest(93951,false,{level=7,minLevel=4,preQuestGroup={92514,93461}},251991)
+quest(93952,false,{level=57,minLevel=54},256978)
+quest(93958,false,{level=12,minLevel=7,preQuestSingle={92947}},253576)
+quest(93963,true,{requiredRaceIDs={95},level=13,minLevel=7,preQuestSingle={94947}},1748)
+quest(93976,true,{requiredFaction="Horde",level=36,minLevel=36,preQuestSingle={93788}},256657)
+quest(94003,true,{requiredRaceIDs={95,96},requiredClasses=1,level=10,minLevel=10},252377)
+quest(94006,true,{requiredRaceIDs={95,96},requiredClasses=1024,level=10,minLevel=10},252359)
+quest(94007,true,{requiredRaceIDs={95,96},requiredClasses=4,level=10,minLevel=10},254084)
+quest(94013,true,{requiredRaceIDs={95,96},requiredClasses=4,level=10,minLevel=10,preQuestSingle={94979}},252389)
+quest(94050,true,{requiredRaceIDs={95,96},requiredClasses=4,level=10,minLevel=10,preQuestSingle={94013}},252389)
+quest(94369,true,{requiredFaction="Alliance",level=12,minLevel=7,preQuestSingle={93835}},252475)
+quest(94373,true,{requiredRaceIDs={3},requiredClasses=64,level=4,minLevel=4,preQuestGroup={96243,98581}},257446)
+quest(94374,true,{requiredRaceIDs={3},requiredClasses=64,level=4,minLevel=4,preQuestSingle={94373}},257446)
+quest(94375,true,{requiredRaceIDs={3},requiredClasses=64,level=4,minLevel=4,preQuestSingle={94374}},5891)
+quest(94411,true,{requiredFaction="Horde",level=6,minLevel=4,preQuestSingle={92595}},251902)
+quest(94413,true,{requiredFaction="Alliance",level=6,minLevel=4,preQuestSingle={92596}},251903)
+quest(94414,false,{level=2,minLevel=2},257554)
+quest(94427,true,{requiredRaceIDs={5},requiredClasses=2,level=12,minLevel=12},246378)
+quest(94434,true,{requiredRaceIDs={5},requiredClasses=2,level=12,minLevel=12},257648)
+quest(94435,true,{requiredRaceIDs={5},requiredClasses=2,level=12,minLevel=12},257648)
+quest(94436,true,{requiredRaceIDs={5},requiredClasses=2,level=12,minLevel=12,preQuestGroup={94435}},246378)
+quest(94438,true,{requiredRaceIDs={5},requiredClasses=2,level=12,minLevel=12,preQuestGroup={94436}},257655)
+quest(94440,true,{requiredRaceIDs={5},requiredClasses=2,level=12,minLevel=12,preQuestGroup={94438}},257663)
+quest(94441,true,{requiredRaceIDs={5},requiredClasses=2,level=12,minLevel=12,preQuestGroup={94440}},257655)
+quest(94465,true,{requiredRaceIDs={3},requiredClasses=64,level=11,minLevel=10,preQuestGroup={94449}},257597)
+quest(94466,true,{requiredRaceIDs={3},requiredClasses=64,level=14,minLevel=10,preQuestSingle={94465}},257808)
+quest(94467,true,{requiredRaceIDs={3},requiredClasses=64,level=14,minLevel=10,preQuestSingle={94466}},257808)
+quest(94480,true,{requiredFaction="Horde",level=36,minLevel=36},256418)
+quest(94481,true,{requiredFaction="Horde",level=38,minLevel=36,preQuestSingle={94480}},256655)
+quest(94483,true,{requiredFaction="Horde",level=39,minLevel=36},256418)
+quest(94484,false,{exclusiveTo={94493},level=11,minLevel=8},252359)
+quest(94485,false,{level=12,minLevel=8,preQuestSingle={94484}},257944)
+quest(94486,false,{level=11,minLevel=8,preQuestSingle={94484}},257944)
+quest(94487,false,{level=11,minLevel=8,preQuestSingle={94484}},257944)
+quest(94488,false,{level=11,minLevel=8,preQuestGroup={94485,94486,94487}},257944)
+quest(94489,false,{level=12,minLevel=8,preQuestGroup={94485,94486,94487}},257944)
+quest(94491,false,{level=12,minLevel=8,preQuestSingle={94490}},257944)
+quest(94493,false,{exclusiveTo={94484},level=11,minLevel=8},257944)
+quest(94495,true,{requiredRaceIDs={3},requiredClasses=64,level=22,minLevel=20},258043)
+quest(94497,true,{requiredRaceIDs={3},requiredClasses=64,level=22,minLevel=20,preQuestGroup={94495}},258203)
+quest(94499,true,{requiredRaceIDs={3},requiredClasses=64,level=22,minLevel=20,preQuestGroup={94497}},258203)
+quest(94500,true,{requiredRaceIDs={3},requiredClasses=64,level=23,minLevel=20,preQuestGroup={94499}},258203)
+quest(94501,true,{requiredRaceIDs={3},requiredClasses=64,level=23,minLevel=20,preQuestGroup={94500}},258203)
+quest(94502,true,{requiredRaceIDs={3},requiredClasses=64,level=23,minLevel=20,preQuestGroup={94501}},258043)
+quest(94504,false,{level=57,minLevel=54},256627)
+quest(94505,true,{requiredRaceIDs={3},requiredClasses=64,level=23,minLevel=20},5895)
+quest(94532,true,{requiredFaction="Horde",level=38,minLevel=36,preQuestSingle={96109}},258031)
+quest(94533,true,{requiredFaction="Horde",level=40,minLevel=36,preQuestSingle={96109}},258031)
+quest(94535,true,{requiredFaction="Horde",level=38,minLevel=36,preQuestGroup={96105,96109}},256657)
+quest(94556,true,{requiredFaction="Horde",level=42,minLevel=36},258048)
+quest(94568,false,{level=11,minLevel=6,preQuestSingle={92644}},252476)
+quest(94613,true,{requiredFaction="Alliance",level=38,minLevel=36},257558)
+quest(94614,true,{requiredFaction="Alliance",level=38,minLevel=36},258317)
+quest(94615,true,{requiredFaction="Alliance",level=38,minLevel=36,preQuestSingle={94613}},258317)
+quest(94617,true,{requiredFaction="Alliance",level=38,minLevel=36,preQuestSingle={94615}},258317)
+quest(94618,true,{requiredFaction="Alliance",level=38,minLevel=36},258317)
+quest(94638,true,{requiredRaceIDs={95,96},requiredClasses=1024,level=10,minLevel=10,preQuestSingle={92840}},255853)
+quest(94668,true,{requiredFaction="Horde",level=41,minLevel=36,preQuestGroup={95424,95425}},255829)
+quest(94669,true,{requiredFaction="Horde",level=41,minLevel=36,preQuestSingle={94668}},257062)
+quest(94670,true,{requiredFaction="Horde",level=41,minLevel=36,preQuestSingle={94669}},257062)
+quest(94672,true,{requiredFaction="Horde",level=41,minLevel=36},256710)
+quest(94678,true,{requiredFaction="Alliance",level=38,minLevel=36},259353)
+quest(94679,true,{requiredFaction="Alliance",level=40,minLevel=36},259353)
+quest(94680,true,{requiredFaction="Horde",level=41,minLevel=36},256710)
+quest(94727,true,{requiredFaction="Horde",level=40,minLevel=36,preQuestSingle={94680}},256710)
+quest(94733,true,{requiredFaction="Horde",level=41,minLevel=36,preQuestSingle={94964}},257062)
+quest(94734,true,{requiredFaction="Horde",level=41,minLevel=36,preQuestSingle={94733}},257058)
+quest(94737,true,{requiredFaction="Horde",level=41,minLevel=36,preQuestSingle={94734}},257058)
+quest(94739,true,{requiredFaction="Horde",level=42,minLevel=36,preQuestSingle={94670}},257062)
+quest(94744,true,{requiredFaction="Horde",level=43,minLevel=38,preQuestSingle={95428}},256418)
+quest(94745,true,{requiredFaction="Horde",level=44,minLevel=38,preQuestSingle={94744}},258570)
+quest(94748,true,{requiredFaction="Horde",level=44,minLevel=38,preQuestSingle={94744}},258570)
+quest(94768,true,{requiredFaction="Horde",level=46,minLevel=38,preQuestGroup={94745,94748}},258570)
+quest(94773,true,{requiredRaceIDs={1},requiredClasses=16,exclusiveTo={94775,94777,94778},level=10,minLevel=10},376)
+quest(94774,true,{requiredRaceIDs={1},requiredClasses=16,level=10,minLevel=10},377)
+quest(94775,true,{requiredRaceIDs={1},requiredClasses=16,exclusiveTo={94773,94777,94778},level=10,minLevel=10},3600)
+quest(94777,true,{requiredRaceIDs={1},requiredClasses=16,exclusiveTo={94773,94775,94778},level=10,minLevel=10},11397)
+quest(94778,true,{requiredRaceIDs={1},requiredClasses=16,exclusiveTo={94773,94775,94777},level=10,minLevel=10},11406)
+quest(94782,true,{requiredFaction="Horde",level=57,minLevel=54,preQuestSingle={95316}},257753)
+quest(94792,true,{requiredRaceIDs={1},requiredClasses=4,level=10,minLevel=10},251507)
+quest(94793,true,{requiredRaceIDs={1},requiredClasses=4,level=10,minLevel=10,preQuestSingle={94864}},251507)
+quest(94817,true,{requiredRaceIDs={7},requiredClasses=16,exclusiveTo={94821,94822,94823,94825,94826},level=10,minLevel=10},258785)
+quest(94818,true,{requiredRaceIDs={7},requiredClasses=16,exclusiveTo={94819,94820},level=20,minLevel=20},258785)
+quest(94819,true,{requiredRaceIDs={7},requiredClasses=16,exclusiveTo={94818,94820},level=20,minLevel=20},376)
+quest(94821,true,{requiredRaceIDs={7},requiredClasses=16,exclusiveTo={94817,94822,94823,94825,94826},level=10,minLevel=10},376)
+quest(94822,true,{requiredRaceIDs={7},requiredClasses=16,exclusiveTo={94817,94821,94823,94825,94826},level=10,minLevel=10},377)
+quest(94823,true,{requiredRaceIDs={7},requiredClasses=16,exclusiveTo={94817,94821,94822,94825,94826},level=10,minLevel=10},3600)
+quest(94824,true,{requiredRaceIDs={7},requiredClasses=16,level=10,minLevel=10},1226)
+quest(94829,true,{requiredFaction="Alliance",level=40,minLevel=36},258697)
+quest(94832,true,{requiredFaction="Alliance",level=58,minLevel=54},244517)
+quest(94842,true,{requiredFaction="Alliance",level=38,minLevel=36},256438)
+quest(94843,true,{requiredFaction="Alliance",level=38,minLevel=36},256438)
+quest(94857,true,{requiredFaction="Alliance",level=39,minLevel=36},258935)
+quest(94858,true,{requiredFaction="Alliance",level=40,minLevel=36,preQuestSingle={94829}},258697)
+quest(94861,true,{requiredFaction="Alliance",level=39,minLevel=36},258963)
+quest(94863,true,{requiredRaceIDs={1},requiredClasses=4,level=10,minLevel=10,preQuestSingle={94792}},251507)
+quest(94864,true,{requiredRaceIDs={1},requiredClasses=4,level=10,minLevel=10,preQuestSingle={94863}},251507)
+quest(94872,true,{requiredFaction="Horde",level=45,minLevel=30},5412)
+quest(94873,true,{requiredFaction="Horde",level=45,minLevel=30},5412)
+quest(94877,true,{requiredFaction="Alliance",level=40,minLevel=36},257558)
+quest(94879,true,{requiredFaction="Alliance",level=40,minLevel=36},257591)
+quest(94881,true,{requiredFaction="Alliance",level=38,minLevel=36},257591)
+quest(94884,true,{requiredFaction="Alliance",level=41,minLevel=36},256831)
+quest(94886,true,{requiredFaction="Alliance",level=44,minLevel=38},257558)
+quest(94887,true,{requiredFaction="Alliance",level=47,minLevel=36,preQuestSingle={94885}},257558)
+quest(94888,true,{requiredFaction="Alliance",level=44,minLevel=38},258023)
+quest(94889,true,{requiredFaction="Alliance",level=44,minLevel=38},258023)
+quest(94890,true,{requiredFaction="Alliance",level=46,minLevel=38},258023)
+quest(94891,true,{requiredFaction="Alliance",level=46,minLevel=38,preQuestSingle={94890}},258023)
+quest(94892,true,{requiredFaction="Alliance",level=47,minLevel=36,preQuestSingle={94887}},257250)
+quest(94893,true,{requiredFaction="Alliance",level=47,minLevel=36,preQuestSingle={94892}},257558)
+quest(94894,true,{requiredFaction="Alliance",level=45,minLevel=38},257558)
+quest(94896,false,{level=11,minLevel=8},259012)
+quest(94897,false,{level=11,minLevel=8},259012)
+quest(94907,true,{requiredFaction="Alliance",level=44,minLevel=36},257591)
+quest(94911,true,{requiredRaceIDs={96},requiredClasses=1024,level=10,minLevel=10},259118)
+quest(94912,true,{requiredRaceIDs={95},requiredClasses=1024,level=10,minLevel=10},270459)
+quest(94913,true,{requiredRaceIDs={96},requiredClasses=1024,level=10,minLevel=10},3033)
+quest(94914,true,{requiredRaceIDs={95},requiredClasses=1024,level=10,minLevel=10},5504)
+quest(94923,true,{requiredFaction="Alliance",level=38,minLevel=36},259049)
+quest(94924,true,{requiredFaction="Alliance",level=39,minLevel=36},259352)
+quest(94925,true,{requiredFaction="Alliance",level=39,minLevel=36},259352)
+quest(94927,true,{requiredFaction="Alliance",level=44,minLevel=38},259057)
+quest(94928,true,{requiredFaction="Alliance",level=39,minLevel=36,preQuestSingle={94925}},259352)
+quest(94929,true,{requiredFaction="Alliance",level=38,minLevel=36},5476)
+quest(94931,true,{requiredFaction="Alliance",level=38,minLevel=36},256438)
+quest(94946,true,{requiredFaction="Alliance",level=13,minLevel=7,preQuestSingle={93089}},252475)
+quest(94947,true,{requiredRaceIDs={95},level=13,minLevel=7},259084)
+quest(94961,false,{level=40,minLevel=36},259158)
+quest(94962,true,{requiredFaction="Horde",level=42,minLevel=36,preQuestSingle={94739}},257062)
+quest(94963,false,{level=40,minLevel=36,preQuestSingle={94961}},259158)
+quest(94964,true,{requiredFaction="Horde",level=43,minLevel=36,preQuestSingle={94962}},257062)
+quest(94965,true,{requiredFaction="Horde",level=44,minLevel=36,preQuestSingle={94737}},257062)
+quest(94971,true,{requiredRaceIDs={5},requiredClasses=2,level=40,minLevel=40,preQuestSingle={97022}},246378)
+quest(94978,true,{requiredRaceIDs={95,96},requiredClasses=4,level=10,minLevel=10},252389)
+quest(94979,true,{requiredRaceIDs={95,96},requiredClasses=4,level=10,minLevel=10,preQuestSingle={94978}},252389)
+quest(94992,true,{requiredFaction="Alliance",level=38,minLevel=36},259254)
+quest(94999,true,{requiredFaction="Alliance",level=36,minLevel=36},259050)
+quest(95006,false,{level=58,minLevel=54,preQuestSingle={96209}},216289)
+quest(95026,true,{requiredFaction="Horde",level=58,minLevel=54},244511)
+quest(95027,true,{requiredFaction="Alliance",level=57,minLevel=54},249968)
+quest(95033,true,{requiredFaction="Horde",level=41,minLevel=40},263190)
+quest(95034,true,{requiredRaceIDs={5},requiredClasses=2,level=24,minLevel=18},259620)
+quest(95036,true,{requiredRaceIDs={5},requiredClasses=2,level=25,minLevel=20,preQuestSingle={95034}},259620)
+quest(95041,true,{requiredFaction="Alliance",level=10,minLevel=7},11028)
+quest(95059,true,{requiredFaction="Alliance",level=36,minLevel=36},255897)
+quest(95062,true,{requiredFaction="Horde",level=36,minLevel=36},255897)
+quest(95063,true,{requiredFaction="Horde",level=45,minLevel=36,preQuestSingle={94965}},257062)
+quest(95064,true,{requiredFaction="Alliance",level=39,minLevel=36},259352)
+quest(95065,true,{requiredFaction="Alliance",level=12,minLevel=7},267118)
+quest(95066,true,{requiredFaction="Alliance",level=39,minLevel=36},259352)
+quest(95107,false,{level=58,minLevel=54},256627)
+quest(95108,false,{level=58,minLevel=54},256650)
+quest(95111,true,{requiredRaceIDs={5},requiredClasses=2,level=25,minLevel=20,preQuestSingle={95036}},248840)
+quest(95118,false,{level=41,minLevel=36},259961)
+quest(95119,false,{level=43,minLevel=38},259961)
+quest(95121,false,{level=40,minLevel=36},259962)
+quest(95122,false,{level=44,minLevel=38,preQuestSingle={95119}},259961)
+quest(95123,false,{level=44,minLevel=38,preQuestSingle={95119}},259961)
+quest(95124,false,{level=45,minLevel=38,preQuestGroup={95122,95123}},259961)
+quest(95125,true,{requiredRaceIDs={5},requiredClasses=2,level=25,minLevel=20,preQuestSingle={95111}},3539)
+quest(95126,true,{requiredRaceIDs={5},requiredClasses=2,level=25,minLevel=20,preQuestSingle={95125}},3539)
+quest(95140,true,{requiredRaceIDs={5},requiredClasses=2,level=26,minLevel=20,preQuestSingle={95126}},259620)
+quest(95141,true,{requiredFaction="Horde",level=38,minLevel=36},2464)
+quest(95143,true,{requiredFaction="Horde",level=38,minLevel=36},2706)
+quest(95144,false,{level=38,minLevel=36},7733)
+quest(95147,true,{requiredFaction="Alliance",level=37,minLevel=36},260026)
+quest(95148,true,{requiredFaction="Alliance",level=37,minLevel=36,preQuestSingle={95147}},259353)
+quest(95156,true,{requiredFaction="Alliance",level=37,minLevel=36},260080)
+quest(95162,true,{requiredFaction="Horde",level=41,minLevel=38},256728)
+quest(95163,true,{requiredFaction="Horde",level=40,minLevel=38},256728)
+quest(95165,false,{level=44,minLevel=38,preQuestGroup={95122,95123}},259961)
+quest(95183,true,{requiredFaction="Horde",level=41,minLevel=38,preQuestGroup={95424,95425}},263440)
+quest(95184,true,{requiredFaction="Alliance",level=38,minLevel=36},260080)
+quest(95212,true,{requiredFaction="Alliance",level=10,minLevel=7},1265)
+quest(95214,true,{requiredFaction="Alliance",level=10,minLevel=7},1256)
+quest(95217,true,{requiredRaceIDs={3,7,95},requiredClasses=67,level=10,minLevel=7},1698)
+quest(95218,true,{requiredFaction="Alliance",level=56,minLevel=54},264521)
+quest(95219,true,{requiredFaction="Alliance",level=41,minLevel=40},255897)
+quest(95248,true,{requiredFaction="Horde",level=59,minLevel=54},244511)
+quest(95261,false,{level=42,minLevel=38},260231)
+quest(95267,false,{level=42,minLevel=38},260231)
+quest(95273,false,{level=59,minLevel=54},256626)
+quest(95278,true,{requiredFaction="Horde",level=45,minLevel=38,preQuestSingle={94768}},258570)
+quest(95283,true,{requiredFaction="Horde",level=53,minLevel=48},3144)
+quest(95288,false,{level=43,minLevel=38,preQuestGroup={93976,94928}},255897)
+quest(95293,false,{level=42,minLevel=38,preQuestSingle={95288}},255897)
+quest(95294,false,{level=42,minLevel=38,preQuestSingle={95293}},260391)
+quest(95295,false,{level=40,minLevel=36,preQuestSingle={95294}},255897)
+quest(95296,false,{level=40,minLevel=36,preQuestSingle={95294}},255897)
+quest(95312,false,{level=40,minLevel=36,preQuestSingle={95383}},260857)
+quest(95314,true,{requiredFaction="Horde",level=10,minLevel=7},2132)
+quest(95315,true,{requiredFaction="Alliance",level=38,minLevel=36},2700)
+quest(95316,false,{level=57,minLevel=54,preQuestSingle={95380}},257753)
+quest(95317,false,{level=57,minLevel=54},257753)
+quest(95318,false,{level=57,minLevel=54,preQuestSingle={95320}},263757)
+quest(95319,false,{level=57,minLevel=54,preQuestSingle={95318}},263757)
+quest(95320,false,{level=57,minLevel=54},257753)
+quest(95321,false,{level=40,minLevel=36,preQuestSingle={95312}},220984)
+quest(95322,false,{level=40,minLevel=36,preQuestSingle={95295}},3945)
+quest(95325,false,{level=40,minLevel=36,preQuestSingle={95322}},3945)
+quest(95327,false,{level=40,minLevel=36},3945)
+quest(95329,true,{requiredFaction="Alliance",level=38,minLevel=36},257558)
+quest(95330,true,{requiredFaction="Alliance",level=37,minLevel=36},259863)
+quest(95349,true,{requiredFaction="Horde",level=13,minLevel=7,preQuestSingle={93090}},251968)
+quest(95350,true,{requiredRaceIDs={96},level=13,minLevel=7,preQuestSingle={95349}},259119)
+quest(95378,false,{level=58,minLevel=54,preQuestSingle={95319}},263757)
+quest(95379,false,{level=58,minLevel=54,preQuestSingle={95319}},263757)
+quest(95380,false,{level=57,minLevel=54,preQuestSingle={95317}},257753)
+quest(95383,false,{level=40,minLevel=36,preQuestSingle={95296}},260405)
+quest(95417,true,{requiredFaction="Horde",level=40,minLevel=36,preQuestSingle={94727}},260931)
+quest(95418,true,{requiredFaction="Horde",level=40,minLevel=36,preQuestSingle={95427}},260931)
+quest(95420,true,{requiredFaction="Horde",level=40,minLevel=36,preQuestSingle={95418}},256710)
+quest(95424,true,{requiredFaction="Horde",level=41,minLevel=36,preQuestSingle={95420}},255829)
+quest(95425,true,{requiredFaction="Horde",level=42,minLevel=36,preQuestSingle={95420}},255829)
+quest(95426,true,{requiredFaction="Alliance",level=39,minLevel=36},259352)
+quest(95427,true,{requiredFaction="Horde",level=41,minLevel=36,preQuestSingle={95601}},260931)
+quest(95428,true,{requiredFaction="Horde",level=41,minLevel=36,preQuestGroup={95424,95425}},255829)
+quest(95431,true,{requiredFaction="Horde",level=41,minLevel=38,preQuestSingle={94744}},258570)
+quest(95432,true,{requiredFaction="Horde",level=43,minLevel=36,preQuestSingle={95431}},260993)
+quest(95433,true,{requiredFaction="Horde",level=46,minLevel=36,preQuestSingle={95432}},260993)
+quest(95472,false,{level=40,minLevel=36,preQuestSingle={95321}},260857)
+quest(95494,true,{requiredFaction="Horde",level=18,minLevel=14},3682)
+quest(95495,true,{requiredFaction="Horde",level=18,minLevel=14},3682)
+quest(95507,true,{requiredFaction="Horde",level=18,minLevel=14},3682)
+quest(95508,true,{requiredFaction="Horde",level=18,minLevel=14},261366)
+quest(95561,true,{requiredFaction="Alliance",level=38,minLevel=36},263089)
+quest(95562,true,{requiredFaction="Alliance",level=41,minLevel=36},256831)
+quest(95568,false,{level=56,minLevel=54},256222)
+quest(95569,false,{level=56,minLevel=54},256222)
+quest(95601,true,{requiredFaction="Horde",level=40,minLevel=36,preQuestSingle={95417}},261208)
+quest(95602,true,{requiredFaction="Horde",level=40,minLevel=36,preQuestSingle={94727}},260931)
+quest(95603,true,{requiredFaction="Alliance",level=38,minLevel=36},262031)
+quest(95611,false,{level=56,minLevel=54,preQuestGroup={93747,93759}},256222)
+quest(95613,true,{requiredFaction="Alliance",level=38,minLevel=36},262031)
+quest(95615,true,{requiredFaction="Alliance",level=38,minLevel=36},262031)
+quest(95621,true,{requiredFaction="Horde",level=18,minLevel=14},261366)
+quest(95642,true,{requiredFaction="Alliance",level=40,minLevel=36},256831)
+quest(95643,true,{requiredFaction="Alliance",level=40,minLevel=36},256831)
+quest(95737,true,{requiredFaction="Alliance",level=31,minLevel=24},3970)
+quest(95748,true,{requiredFaction="Horde",level=40,minLevel=30,preQuestSingle={629}},2519)
+quest(95753,true,{requiredRaceIDs={3},requiredClasses=64,level=45,minLevel=37,preQuestSingle={95751}},222856)
+quest(95766,false,{level=56,minLevel=54,preQuestSingle={91770}},248366)
+quest(95769,true,{requiredFaction="Horde",level=57,minLevel=54},265788)
+quest(95770,true,{requiredFaction="Horde",level=40,minLevel=30,preQuestSingle={95748}},2519)
+quest(95771,true,{requiredRaceIDs={1,3},requiredClasses=2,level=10,minLevel=6},205153)
+quest(95773,true,{requiredFaction="Horde",level=37,minLevel=30},2464)
+quest(95774,true,{requiredFaction="Horde",level=20,minLevel=14,preQuestGroup={4921}},3432)
+quest(95786,true,{requiredFaction="Alliance",level=40,minLevel=30,preQuestSingle={205}},739)
+quest(95792,false,{level=42,minLevel=36},262399)
+quest(95793,false,{level=59,minLevel=54},249052)
+quest(95803,true,{requiredRaceIDs={5},requiredClasses=2,level=12,minLevel=9},246378)
+quest(95805,true,{requiredFaction="Horde",level=4},2982)
+quest(95818,true,{requiredFaction="Alliance",level=60,preQuestSingle={95817}},10276)
+quest(95821,true,{requiredFaction="Horde",level=60,preQuestSingle={95820}},3365)
+quest(95913,true,{requiredFaction="Alliance",level=38,minLevel=36,preQuestSingle={95561}},263089)
+quest(95934,false,{level=42,minLevel=36},262399)
+quest(95943,true,{requiredFaction="Alliance",level=38,minLevel=36},260070)
+quest(95951,true,{requiredFaction="Horde",level=38,minLevel=36},263190)
+quest(95955,true,{requiredFaction="Horde",level=39,minLevel=36,preQuestSingle={95951}},263190)
+quest(95957,true,{requiredFaction="Alliance",level=38,minLevel=36,preQuestSingle={95988}},255894)
+quest(95961,true,{requiredFaction="Alliance",level=38,minLevel=36,preQuestSingle={95913}},263089)
+quest(95975,true,{requiredFaction="Alliance",level=41,minLevel=36,preQuestSingle={95957}},263120)
+quest(95981,true,{requiredFaction="Horde",level=20,minLevel=10},2121)
+quest(95982,false,{level=38,minLevel=36},260540)
+quest(95983,true,{requiredFaction="Alliance",level=38,minLevel=36},263316)
+quest(95984,true,{requiredFaction="Alliance",level=39,minLevel=36,preQuestSingle={95983}},259352)
+quest(95986,true,{requiredFaction="Alliance",level=41,minLevel=36,preQuestSingle={95984}},259352)
+quest(95988,true,{requiredFaction="Alliance",level=38,minLevel=36},255894)
+quest(95998,true,{requiredFaction="Alliance",exclusiveTo={96101,96604,96605,96606,96607,96608},level=6,minLevel=4,preQuestSingle={96627}},263399)
+quest(96003,false,{level=60,minLevel=54,preQuestSingle={92960}},263406)
+quest(96009,true,{requiredFaction="Alliance",level=38,minLevel=36},260070)
+quest(96010,false,{level=41,minLevel=35},253471)
+quest(96015,true,{requiredFaction="Alliance",level=43,minLevel=38},258023)
+quest(96016,true,{requiredRaceIDs={3},requiredClasses=64,level=40,minLevel=30,preQuestSingle={96135}},259023)
+quest(96018,false,{level=43,minLevel=35,preQuestSingle={96010}},253471)
+quest(96025,false,{level=59,minLevel=54},263406)
+quest(96026,true,{requiredFaction="Horde",level=41,minLevel=38,preQuestGroup={95183,96027,96028}},263440)
+quest(96031,true,{requiredFaction="Alliance",exclusiveTo={97906,97922,97934,97946,97958,97969},level=6,minLevel=4,preQuestSingle={96608}},265813)
+quest(96044,true,{requiredFaction="Alliance",exclusiveTo={97900,97916,97928,97939,97952,97964},level=6,minLevel=4,preQuestSingle={96608}},265813)
+quest(96045,true,{requiredFaction="Alliance",exclusiveTo={97899,97915,97927,97938,97951,97963},level=6,minLevel=4,preQuestSingle={96608}},265813)
+quest(96046,true,{requiredFaction="Alliance",exclusiveTo={97907,97923,97935,97948,97959,97970},level=6,minLevel=4,preQuestSingle={96608}},265813)
+quest(96047,true,{requiredFaction="Alliance",exclusiveTo={97903,97919,97931,97942,97955,97965},level=6,minLevel=4,preQuestSingle={96608}},265813)
+quest(96050,true,{requiredFaction="Alliance",exclusiveTo={97904,97920,97932,97943,97956,97967},level=6,minLevel=4,preQuestSingle={96608}},265813)
+quest(96055,true,{requiredFaction="Alliance",exclusiveTo={97905,97921,97933,97944,97957,97968},level=6,minLevel=4,preQuestSingle={96608}},265813)
+quest(96056,true,{requiredFaction="Alliance",exclusiveTo={97908,97924,97936,97949,97960,97971},level=6,minLevel=4,preQuestSingle={96608}},265813)
+quest(96057,true,{requiredFaction="Alliance",exclusiveTo={96102,97925,97937,97950,97961,97972,97973},level=6,minLevel=4,preQuestSingle={96608}},265813)
+quest(96058,true,{requiredFaction="Alliance",exclusiveTo={97902,97918,97930,97941,97954,98285,98287},level=6,minLevel=4,preQuestSingle={96608}},265813)
+quest(96059,true,{requiredFaction="Alliance",exclusiveTo={97901,97917,97929,97940,97953,98284,98286},level=6,minLevel=4,preQuestSingle={96608}},265813)
+quest(96060,false,{level=42,minLevel=35,preQuestSingle={93546}},254717)
+quest(96063,false,{level=38,minLevel=36},263367)
+quest(96067,false,{level=40,minLevel=36,preQuestSingle={96063}},263367)
+quest(96077,true,{requiredFaction="Alliance",level=58,minLevel=54},264521)
+quest(96081,true,{requiredFaction="Alliance",level=40,minLevel=36},263613)
+quest(96082,true,{requiredFaction="Alliance",level=40,minLevel=36},263613)
+quest(96083,true,{requiredFaction="Alliance",level=40,minLevel=36},263613)
+quest(96084,true,{requiredFaction="Alliance",level=40,minLevel=36},262031)
+quest(96085,true,{requiredFaction="Alliance",level=42,minLevel=36},262031)
+quest(96101,false,{exclusiveTo={95998,96604,96605,96606,96607,96608},level=6,minLevel=4,preQuestSingle={96638}},263664)
+quest(96102,true,{requiredFaction="Horde",exclusiveTo={96057,97925,97937,97950,97961,97972,97973},level=6,minLevel=4,preQuestSingle={96604}},265809)
+quest(96103,true,{requiredFaction="Horde",level=38,minLevel=36},263316)
+quest(96104,true,{requiredFaction="Horde",level=39,minLevel=36,preQuestSingle={96103}},258031)
+quest(96105,true,{requiredFaction="Horde",level=41,minLevel=36,preQuestSingle={96104}},258031)
+quest(96107,true,{requiredFaction="Horde",level=40,minLevel=36},258031)
+quest(96108,true,{requiredFaction="Horde",level=40,minLevel=36,preQuestSingle={96107}},258031)
+quest(96109,true,{requiredFaction="Horde",level=40,minLevel=36,preQuestSingle={96108}},258031)
+quest(96125,true,{requiredFaction="Alliance",level=43,minLevel=38},259352)
+quest(96126,true,{requiredFaction="Alliance",level=44,minLevel=38},259057)
+quest(96130,true,{requiredFaction="Horde",level=5,minLevel=5},3065)
+quest(96131,false,{level=58,minLevel=54,preQuestSingle={96321}},257753)
+quest(96135,true,{requiredRaceIDs={3},requiredClasses=64,level=40,minLevel=30,preQuestSingle={79358}},259023)
+quest(96136,true,{requiredRaceIDs={96},requiredClasses=64,level=35,minLevel=30},259119)
+quest(96137,true,{requiredFaction="Alliance",level=25,minLevel=18},268)
+quest(96138,true,{requiredFaction="Alliance",level=28,minLevel=18},268)
+quest(96139,true,{requiredFaction="Alliance",level=23,minLevel=18},268)
+quest(96145,false,{level=58,minLevel=55},268168)
+quest(96204,true,{requiredRaceIDs={5},requiredClasses=2,level=22,minLevel=18,preQuestSingle={91862}},248755)
+quest(96209,false,{level=58,minLevel=54,preQuestSingle={92612}},11802)
+quest(96222,false,{level=42,minLevel=35},253066)
+quest(96241,true,{requiredRaceIDs={2,5,8,9,10,26,27,28,31,35,36,70,84,91,96},level=29,minLevel=23},264074)
+quest(96252,false,{level=58,minLevel=55},260825)
+quest(96259,true,{requiredRaceIDs={2,5,8,9,10,26,27,28,31,35,36,70,84,91,96},level=29,minLevel=23},259118)
+quest(96260,true,{requiredRaceIDs={2,5,8,9,10,26,27,28,31,35,36,70,84,91,96},level=29,minLevel=23},264072)
+quest(96261,true,{requiredFaction="Horde",level=30,minLevel=23},259118)
+quest(96262,false,{level=57,minLevel=54,preQuestSingle={95317}},257753)
+quest(96264,true,{requiredRaceIDs={3},requiredClasses=64,level=33,minLevel=30,preQuestSingle={94789}},259023)
+quest(96294,true,{requiredRaceIDs={2,5,8,9,10,26,27,28,31,35,36,70,84,91,96},level=30,minLevel=23},259118)
+quest(96301,false,{level=60,minLevel=54},264795)
+quest(96302,false,{level=60,minLevel=56},264795)
+quest(96303,false,{level=60,minLevel=54},254915)
+quest(96321,false,{level=58,minLevel=54},278305)
+quest(96322,false,{level=58,minLevel=54,preQuestSingle={96255}},263757)
+quest(96390,true,{requiredFaction="Alliance",level=13,minLevel=9,preQuestSingle={96392}},264936)
+quest(96392,true,{requiredFaction="Alliance",level=13,minLevel=9,preQuestSingle={96408}},264936)
+quest(96408,true,{requiredFaction="Alliance",level=13,minLevel=10},1376)
+quest(96435,false,{level=58,minLevel=54,preQuestGroup={95378,95379}},263757)
+quest(96438,true,{requiredRaceIDs={1,3},requiredClasses=2,level=40,minLevel=35},5492)
+quest(96449,true,{requiredRaceIDs={1,3},requiredClasses=2,level=40,minLevel=35},3179)
+quest(96476,true,{requiredRaceIDs={1,3},requiredClasses=2,level=53,minLevel=45,preQuestSingle={81766}},5492)
+quest(96494,true,{requiredFaction="Alliance",level=59,minLevel=54,preQuestSingle={92593}},249234)
+quest(96529,true,{requiredFaction="Alliance",level=59,minLevel=54,preQuestSingle={96494}},249234)
+quest(96558,false,{level=60,minLevel=56,preQuestSingle={93567}},265375)
+quest(96559,true,{requiredFaction="Alliance",level=57,minLevel=54,preQuestSingle={92064}},249549)
+quest(96603,true,{requiredFaction="Alliance",level=60,minLevel=48},252085)
+quest(96604,true,{requiredFaction="Horde",exclusiveTo={95998,96101,96605,96606,96607,96608},level=6,minLevel=4,preQuestSingle={96652}},265809)
+quest(96605,true,{requiredFaction="Horde",exclusiveTo={95998,96101,96604,96606,96607,96608},level=6,minLevel=4,preQuestSingle={96659}},265810)
+quest(96606,true,{requiredFaction="Alliance",exclusiveTo={95998,96101,96604,96605,96607,96608},level=6,minLevel=4,preQuestSingle={96630}},265811)
+quest(96607,true,{requiredFaction="Horde",exclusiveTo={95998,96101,96604,96605,96606,96608},level=6,minLevel=4,preQuestSingle={96656}},265812)
+quest(96608,true,{requiredFaction="Alliance",exclusiveTo={95998,96101,96604,96605,96606,96607},level=6,minLevel=4,preQuestSingle={96628}},265813)
+quest(96609,true,{requiredFaction="Alliance",level=52,minLevel=44},29049)
+quest(96616,true,{requiredFaction="Horde",level=57,minLevel=54},244512)
+quest(96622,true,{requiredFaction="Horde",level=57,minLevel=54},244512)
+quest(96626,true,{requiredFaction="Alliance",exclusiveTo={96629,96634,96646,96655,96658,96661},level=6,minLevel=4,preQuestSingle={95998}},263399)
+quest(96627,true,{requiredFaction="Alliance",exclusiveTo={96628,96630,96638,96652,96656,96659},level=6,minLevel=4,preQuestSingle={21}},197)
+quest(96628,true,{requiredFaction="Alliance",exclusiveTo={96627,96630,96638,96652,96656,96659},level=6,minLevel=4,preQuestSingle={218}},1965)
+quest(96629,true,{requiredFaction="Alliance",exclusiveTo={96626,96634,96646,96655,96658,96661},level=6,minLevel=4,preQuestSingle={96608}},265813)
+quest(96634,true,{requiredFaction="Alliance",exclusiveTo={96626,96629,96646,96655,96658,96661},level=6,minLevel=4,preQuestSingle={96606}},265811)
+quest(96638,false,{exclusiveTo={96627,96628,96630,96652,96656,96659},level=6,minLevel=4,preQuestSingle={92470}},251366)
+quest(96646,false,{exclusiveTo={96626,96629,96634,96655,96658,96661},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(96655,true,{requiredFaction="Horde",exclusiveTo={96626,96629,96634,96646,96658,96661},level=6,minLevel=4,preQuestSingle={96604}},265809)
+quest(96656,true,{requiredFaction="Horde",exclusiveTo={96627,96628,96630,96638,96652,96659},level=6,minLevel=4},1570)
+quest(96658,true,{requiredFaction="Horde",exclusiveTo={96626,96629,96634,96646,96655,96661},level=6,minLevel=4,preQuestSingle={96607}},265812)
+quest(96659,true,{requiredFaction="Horde",exclusiveTo={96627,96628,96630,96638,96652,96656},level=6,minLevel=4},2981)
+quest(96661,true,{requiredFaction="Horde",exclusiveTo={96626,96629,96634,96646,96655,96658},level=6,minLevel=4,preQuestSingle={96605}},265810)
+quest(96666,false,{level=57,minLevel=54},256650)
+quest(96674,true,{requiredFaction="Alliance",level=56,minLevel=54},248419)
+quest(96676,true,{requiredFaction="Alliance",level=59,minLevel=54,preQuestSingle={96529}},332)
+quest(96779,false,{requiredClasses=8,level=24,minLevel=24},13085)
+quest(96781,false,{requiredClasses=8,level=36,minLevel=24},13085)
+quest(96782,false,{requiredClasses=8,level=36,minLevel=24,preQuestSingle={96781}},13085)
+quest(96783,false,{requiredClasses=8,level=36,minLevel=24},13085)
+quest(96785,false,{requiredClasses=8,level=36,minLevel=24},266847)
+quest(96786,false,{requiredClasses=8,level=36,minLevel=24},266847)
+quest(96796,false,{level=56,minLevel=54,preQuestSingle={94479}},256222)
+quest(96797,true,{requiredFaction="Alliance",level=54,minLevel=45},34365)
+quest(96798,true,{requiredFaction="Alliance",level=54,minLevel=45,preQuestSingle={96797}},266524)
+quest(96799,true,{requiredFaction="Alliance",level=54,minLevel=45,preQuestSingle={96811}},266524)
+quest(96800,true,{requiredFaction="Alliance",level=38,minLevel=30},264265)
+quest(96811,true,{requiredFaction="Alliance",level=54,minLevel=45},266508)
+quest(96812,true,{requiredFaction="Alliance",level=54,minLevel=45,preQuestSingle={96799}},266593)
+quest(96821,true,{requiredFaction="Horde",level=6},3194)
+quest(96822,true,{requiredFaction="Horde",level=6,minLevel=3},266940)
+quest(96825,true,{requiredFaction="Horde",level=6,minLevel=3},3191)
+quest(96830,true,{requiredFaction="Horde",level=57,minLevel=54},266802)
+quest(96833,false,{level=56,minLevel=54},266803)
+quest(96873,true,{requiredFaction="Horde",level=8,minLevel=5},266881)
+quest(96874,true,{requiredFaction="Horde",level=10,minLevel=6},10266)
+quest(96875,true,{requiredFaction="Horde",level=10,minLevel=6},5811)
+quest(96895,true,{requiredFaction="Horde",level=13,minLevel=10},1738)
+quest(96896,true,{requiredFaction="Horde",level=13,minLevel=10,preQuestSingle={96899}},267008)
+quest(96897,true,{requiredFaction="Horde",level=13,minLevel=10},267009)
+quest(96898,true,{requiredFaction="Horde",level=13,minLevel=10},267009)
+quest(96899,true,{requiredFaction="Horde",level=13,minLevel=10},267009)
+quest(96930,false,{level=58,minLevel=54,preQuestSingle={93773}},256222)
+quest(96931,false,{level=58,minLevel=54,preQuestSingle={96930}},257753)
+quest(96939,false,{level=58,minLevel=54},267158)
+quest(96957,false,{level=58,minLevel=54},267113)
+quest(96959,false,{level=59,minLevel=56},267121)
+quest(96964,false,{level=59,minLevel=54},267158)
+quest(96971,false,{level=59,minLevel=54},259695)
+quest(96978,false,{level=57,minLevel=54},267158)
+quest(96979,false,{level=57,minLevel=56},267109)
+quest(96983,false,{level=60,minLevel=56,preQuestSingle={96959}},267121)
+quest(96991,false,{level=59,minLevel=56},267109)
+quest(96992,true,{requiredFaction="Alliance",level=57,minLevel=54,preQuestSingle={92014}},249234)
+quest(96999,true,{requiredFaction="Horde",level=58,minLevel=54,preQuestSingle={96998}},244511)
+quest(97000,true,{requiredFaction="Horde",level=57,minLevel=54},4604)
+quest(97003,true,{requiredFaction="Horde",level=21,minLevel=15},267310)
+quest(97005,true,{requiredFaction="Alliance",level=21,minLevel=15},267309)
+quest(97006,true,{requiredFaction="Horde",level=60,minLevel=54},4604)
+quest(97007,true,{requiredFaction="Horde",level=57,minLevel=54},10781)
+quest(97009,false,{level=59,minLevel=56},267097)
+quest(97010,false,{level=59,minLevel=56,preQuestSingle={97009}},267097)
+quest(97018,true,{requiredRaceIDs={3},level=40,minLevel=40},4772)
+quest(97022,true,{requiredRaceIDs={5},requiredClasses=2,level=40,minLevel=40},260093)
+quest(97047,false,{level=38,minLevel=30},218230)
+quest(97048,false,{level=38,minLevel=30,preQuestSingle={97047}},218230)
+quest(97074,true,{requiredRaceIDs={4},level=40,minLevel=40},4753)
+quest(97119,true,{requiredFaction="Horde",level=57,minLevel=54},244512)
+quest(97170,true,{requiredRaceIDs={1},level=40,minLevel=40},4732)
+quest(97174,true,{requiredRaceIDs={5},requiredClasses=2,level=60,minLevel=60},246349,260093)
+quest(97175,true,{requiredRaceIDs={5},requiredClasses=2,level=60,minLevel=60,preQuestSingle={97174}},246378)
+quest(97176,true,{requiredRaceIDs={5},requiredClasses=2,level=60,minLevel=60,preQuestSingle={97177}},246378)
+quest(97177,true,{requiredRaceIDs={5},requiredClasses=2,level=60,minLevel=60,preQuestSingle={97175}},5994)
+quest(97178,true,{requiredRaceIDs={5},requiredClasses=2,level=60,minLevel=60,preQuestSingle={97174}},246378)
+quest(97179,true,{requiredRaceIDs={5},requiredClasses=2,level=60,minLevel=60,preQuestSingle={97178}},3539)
+quest(97180,true,{requiredRaceIDs={5},requiredClasses=2,level=60,minLevel=60,preQuestSingle={97179}},3539)
+quest(97182,true,{requiredRaceIDs={5},requiredClasses=2,level=60,minLevel=60,preQuestSingle={97176}},246378)
+quest(97184,true,{requiredRaceIDs={5},requiredClasses=2,level=60,minLevel=60,preQuestSingle={97183}},246378)
+quest(97186,false,{level=60},11878)
+quest(97188,true,{requiredRaceIDs={7},level=40,minLevel=40},7954)
+quest(97194,true,{requiredRaceIDs={2},level=40,minLevel=40},4752)
+quest(97200,true,{requiredRaceIDs={8},level=40,minLevel=40},7953)
+quest(97203,true,{requiredRaceIDs={5},level=40,minLevel=40},4773)
+quest(97204,true,{requiredRaceIDs={6},level=40,minLevel=40},3690)
+quest(97205,true,{requiredRaceIDs={95,96},level=40,minLevel=40},265756)
+quest(97220,true,{requiredFaction="Alliance",level=15,minLevel=9},268511)
+quest(97222,true,{requiredFaction="Alliance",level=15,minLevel=9,preQuestSingle={97220}},483)
+quest(97223,true,{requiredFaction="Horde",level=8,minLevel=5},7953)
+quest(97225,true,{requiredFaction="Horde",level=9,minLevel=4},3304)
+quest(97234,true,{requiredFaction="Alliance",level=18,minLevel=13},268568)
+quest(97237,true,{requiredFaction="Alliance",level=18,minLevel=13,preQuestSingle={97234}},2504)
+quest(97242,true,{requiredFaction="Horde",level=15,minLevel=9,preQuestSingle={97246}},3348)
+quest(97243,true,{requiredRaceIDs={96},requiredClasses=64,level=10,minLevel=10},252382)
+quest(97244,true,{requiredRaceIDs={96},requiredClasses=64,level=10,minLevel=10,preQuestSingle={97243}},268592)
+quest(97245,true,{requiredRaceIDs={96},requiredClasses=64,level=10,minLevel=10,preQuestSingle={97244}},268592)
+quest(97246,true,{requiredFaction="Horde",level=15,minLevel=5},268701)
+quest(97249,true,{requiredFaction="Horde",level=15,minLevel=5,preQuestSingle={97246}},3368)
+quest(97250,true,{requiredFaction="Horde",level=23,minLevel=18},5911)
+quest(97253,false,{level=14,minLevel=9},7161)
+quest(97257,true,{requiredRaceIDs={96},requiredClasses=64,level=10,minLevel=10,preQuestSingle={97245}},268592)
+quest(97264,true,{requiredFaction="Horde",level=58,minLevel=55},11718)
+quest(97265,true,{requiredFaction="Horde",level=33,minLevel=28},268705)
+quest(97275,true,{requiredFaction="Horde",level=15,minLevel=9},3347)
+quest(97277,true,{requiredFaction="Alliance",level=6,minLevel=4},2756)
+quest(97279,true,{requiredFaction="Horde",level=2},3143)
+quest(97282,false,{level=11,minLevel=7,preQuestSingle={97281}},3293)
+quest(97284,true,{requiredFaction="Alliance",level=33,minLevel=30},5642)
+quest(97319,true,{requiredFaction="Horde",level=55,minLevel=55},10839)
+quest(97326,true,{requiredFaction="Horde",level=15,minLevel=5},268684)
+quest(97329,false,{level=35,minLevel=30},268992)
+quest(97331,false,{level=35,minLevel=30,preQuestSingle={97329}},268992)
+quest(97332,false,{level=41,minLevel=36},4631)
+quest(97378,true,{requiredFaction="Horde",level=50,minLevel=45},3441)
+quest(97386,true,{requiredFaction="Horde",level=44,minLevel=38},2464)
+quest(97403,true,{requiredFaction="Horde",level=59,minLevel=55},11751)
+quest(97404,true,{requiredFaction="Horde",level=59,minLevel=55},11718)
+quest(97405,true,{requiredFaction="Alliance",level=44,minLevel=38},8679)
+quest(97420,true,{requiredFaction="Alliance",level=36,minLevel=31},2687)
+quest(97453,true,{requiredFaction="Horde",level=38,minLevel=33},269166)
+quest(97485,true,{requiredFaction="Horde",level=10,minLevel=3},269068)
+quest(97490,false,{level=60,minLevel=56},11757)
+quest(97530,false,{level=47,minLevel=40},7882)
+quest(97534,false,{level=45,minLevel=40},11756)
+quest(97536,true,{requiredFaction="Alliance",level=45,minLevel=40},14743)
+quest(97538,true,{requiredFaction="Horde",level=26,minLevel=20},3024)
+quest(97539,true,{requiredFaction="Horde",level=36,minLevel=30},12920)
+quest(97540,false,{level=50,minLevel=40},5955)
+quest(97558,true,{requiredFaction="Horde",level=11,minLevel=6},3549)
+quest(97617,true,{requiredFaction="Alliance",level=40,minLevel=35},269577)
+quest(97663,true,{requiredFaction="Horde",level=40,minLevel=34},269647)
+quest(97884,true,{requiredFaction="Horde",level=40,minLevel=36},5819)
+quest(97891,true,{requiredFaction="Horde",level=16,minLevel=9},7683)
+quest(97894,true,{requiredFaction="Alliance",level=17,minLevel=13},7232)
+quest(97899,true,{requiredFaction="Horde",exclusiveTo={96045,97915,97927,97938,97951,97963},level=6,minLevel=4,preQuestSingle={96604}},265809)
+quest(97900,true,{requiredFaction="Horde",exclusiveTo={96044,97916,97928,97939,97952,97964},level=6,minLevel=4,preQuestSingle={96604}},265809)
+quest(97901,true,{requiredFaction="Horde",exclusiveTo={96059,97917,97929,97940,97953,98284,98286},level=6,minLevel=4,preQuestSingle={96604}},265809)
+quest(97902,true,{requiredFaction="Horde",exclusiveTo={96058,97918,97930,97941,97954,98285,98287},level=6,minLevel=4,preQuestSingle={96604}},265809)
+quest(97903,true,{requiredFaction="Horde",exclusiveTo={96047,97919,97931,97942,97955,97965},level=6,minLevel=4,preQuestSingle={96604}},265809)
+quest(97904,true,{requiredFaction="Horde",exclusiveTo={96050,97920,97932,97943,97956,97967},level=6,minLevel=4,preQuestSingle={96604}},265809)
+quest(97905,true,{requiredFaction="Horde",exclusiveTo={96055,97921,97933,97944,97957,97968},level=6,minLevel=4,preQuestSingle={96604}},265809)
+quest(97906,true,{requiredFaction="Horde",exclusiveTo={96031,97922,97934,97946,97958,97969},level=6,minLevel=4,preQuestSingle={96604}},265809)
+quest(97907,true,{requiredFaction="Horde",exclusiveTo={96046,97923,97935,97948,97959,97970},level=6,minLevel=4,preQuestSingle={96604}},265809)
+quest(97908,true,{requiredFaction="Horde",exclusiveTo={96056,97924,97936,97949,97960,97971},level=6,minLevel=4,preQuestSingle={96604}},265809)
+quest(97914,true,{requiredFaction="Alliance",level=17,minLevel=13},3649)
+quest(97915,true,{requiredFaction="Alliance",exclusiveTo={96045,97899,97927,97938,97951,97963},level=6,minLevel=4,preQuestSingle={95998}},263399)
+quest(97916,true,{requiredFaction="Alliance",exclusiveTo={96044,97900,97928,97939,97952,97964},level=6,minLevel=4,preQuestSingle={95998}},263399)
+quest(97917,true,{requiredFaction="Alliance",exclusiveTo={96059,97901,97929,97940,97953,98284,98286},level=6,minLevel=4,preQuestSingle={95998}},263399)
+quest(97918,true,{requiredFaction="Alliance",exclusiveTo={96058,97902,97930,97941,97954,98285,98287},level=6,minLevel=4,preQuestSingle={95998}},263399)
+quest(97919,true,{requiredFaction="Alliance",exclusiveTo={96047,97903,97931,97942,97955,97965},level=6,minLevel=4,preQuestSingle={95998}},263399)
+quest(97920,true,{requiredFaction="Alliance",exclusiveTo={96050,97904,97932,97943,97956,97967},level=6,minLevel=4,preQuestSingle={95998}},263399)
+quest(97921,true,{requiredFaction="Alliance",exclusiveTo={96055,97905,97933,97944,97957,97968},level=6,minLevel=4,preQuestSingle={95998}},263399)
+quest(97922,true,{requiredFaction="Alliance",exclusiveTo={96031,97906,97934,97946,97958,97969},level=6,minLevel=4,preQuestSingle={95998}},263399)
+quest(97923,true,{requiredFaction="Alliance",exclusiveTo={96046,97907,97935,97948,97959,97970},level=6,minLevel=4,preQuestSingle={95998}},263399)
+quest(97924,true,{requiredFaction="Alliance",exclusiveTo={96056,97908,97936,97949,97960,97971},level=6,minLevel=4,preQuestSingle={95998}},263399)
+quest(97925,true,{requiredFaction="Alliance",exclusiveTo={96057,96102,97937,97950,97961,97972,97973},level=6,minLevel=4,preQuestSingle={95998}},263399)
+quest(97926,true,{requiredFaction="Alliance",level=17,minLevel=13,preQuestSingle={97914}},1646)
+quest(97927,true,{requiredFaction="Horde",exclusiveTo={96045,97899,97915,97938,97951,97963},level=6,minLevel=4,preQuestSingle={96605}},265810)
+quest(97928,true,{requiredFaction="Horde",exclusiveTo={96044,97900,97916,97939,97952,97964},level=6,minLevel=4,preQuestSingle={96605}},265810)
+quest(97929,true,{requiredFaction="Horde",exclusiveTo={96059,97901,97917,97940,97953,98284,98286},level=6,minLevel=4,preQuestSingle={96605}},265810)
+quest(97930,true,{requiredFaction="Horde",exclusiveTo={96058,97902,97918,97941,97954,98285,98287},level=6,minLevel=4,preQuestSingle={96605}},265810)
+quest(97931,true,{requiredFaction="Horde",exclusiveTo={96047,97903,97919,97942,97955,97965},level=6,minLevel=4,preQuestSingle={96605}},265810)
+quest(97932,true,{requiredFaction="Horde",exclusiveTo={96050,97904,97920,97943,97956,97967},level=6,minLevel=4,preQuestSingle={96605}},265810)
+quest(97933,true,{requiredFaction="Horde",exclusiveTo={96055,97905,97921,97944,97957,97968},level=6,minLevel=4,preQuestSingle={96605}},265810)
+quest(97934,true,{requiredFaction="Horde",exclusiveTo={96031,97906,97922,97946,97958,97969},level=6,minLevel=4,preQuestSingle={96605}},265810)
+quest(97935,true,{requiredFaction="Horde",exclusiveTo={96046,97907,97923,97948,97959,97970},level=6,minLevel=4,preQuestSingle={96605}},265810)
+quest(97936,true,{requiredFaction="Horde",exclusiveTo={96056,97908,97924,97949,97960,97971},level=6,minLevel=4,preQuestSingle={96605}},265810)
+quest(97937,true,{requiredFaction="Horde",exclusiveTo={96057,96102,97925,97950,97961,97972,97973},level=6,minLevel=4,preQuestSingle={96605}},265810)
+quest(97938,true,{requiredFaction="Alliance",exclusiveTo={96045,97899,97915,97927,97951,97963},level=6,minLevel=4,preQuestSingle={96606}},265811)
+quest(97939,true,{requiredFaction="Alliance",exclusiveTo={96044,97900,97916,97928,97952,97964},level=6,minLevel=4,preQuestSingle={96606}},265811)
+quest(97940,true,{requiredFaction="Alliance",exclusiveTo={96059,97901,97917,97929,97953,98284,98286},level=6,minLevel=4,preQuestSingle={96606}},265811)
+quest(97941,true,{requiredFaction="Alliance",exclusiveTo={96058,97902,97918,97930,97954,98285,98287},level=6,minLevel=4,preQuestSingle={96606}},265811)
+quest(97942,true,{requiredFaction="Alliance",exclusiveTo={96047,97903,97919,97931,97955,97965},level=6,minLevel=4,preQuestSingle={96606}},265811)
+quest(97943,true,{requiredFaction="Alliance",exclusiveTo={96050,97904,97920,97932,97956,97967},level=6,minLevel=4,preQuestSingle={96606}},265811)
+quest(97944,true,{requiredFaction="Alliance",exclusiveTo={96055,97905,97921,97933,97957,97968},level=6,minLevel=4,preQuestSingle={96606}},265811)
+quest(97946,true,{requiredFaction="Alliance",exclusiveTo={96031,97906,97922,97934,97958,97969},level=6,minLevel=4,preQuestSingle={96606}},265811)
+quest(97948,true,{requiredFaction="Alliance",exclusiveTo={96046,97907,97923,97935,97959,97970},level=6,minLevel=4,preQuestSingle={96606}},265811)
+quest(97949,true,{requiredFaction="Alliance",exclusiveTo={96056,97908,97924,97936,97960,97971},level=6,minLevel=4,preQuestSingle={96606}},265811)
+quest(97950,true,{requiredFaction="Alliance",exclusiveTo={96057,96102,97925,97937,97961,97972,97973},level=6,minLevel=4,preQuestSingle={96606}},265811)
+quest(97951,true,{requiredFaction="Horde",exclusiveTo={96045,97899,97915,97927,97938,97963},level=6,minLevel=4,preQuestSingle={96607}},265812)
+quest(97952,true,{requiredFaction="Horde",exclusiveTo={96044,97900,97916,97928,97939,97964},level=6,minLevel=4,preQuestSingle={96607}},265812)
+quest(97953,true,{requiredFaction="Horde",exclusiveTo={96059,97901,97917,97929,97940,98284,98286},level=6,minLevel=4,preQuestSingle={96607}},265812)
+quest(97954,true,{requiredFaction="Horde",exclusiveTo={96058,97902,97918,97930,97941,98285,98287},level=6,minLevel=4,preQuestSingle={96607}},265812)
+quest(97955,true,{requiredFaction="Horde",exclusiveTo={96047,97903,97919,97931,97942,97965},level=6,minLevel=4,preQuestSingle={96607}},265812)
+quest(97956,true,{requiredFaction="Horde",exclusiveTo={96050,97904,97920,97932,97943,97967},level=6,minLevel=4,preQuestSingle={96607}},265812)
+quest(97957,true,{requiredFaction="Horde",exclusiveTo={96055,97905,97921,97933,97944,97968},level=6,minLevel=4,preQuestSingle={96607}},265812)
+quest(97958,true,{requiredFaction="Horde",exclusiveTo={96031,97906,97922,97934,97946,97969},level=6,minLevel=4,preQuestSingle={96607}},265812)
+quest(97959,true,{requiredFaction="Horde",exclusiveTo={96046,97907,97923,97935,97948,97970},level=6,minLevel=4,preQuestSingle={96607}},265812)
+quest(97960,true,{requiredFaction="Horde",exclusiveTo={96056,97908,97924,97936,97949,97971},level=6,minLevel=4,preQuestSingle={96607}},265812)
+quest(97961,true,{requiredFaction="Horde",exclusiveTo={96057,96102,97925,97937,97950,97972,97973},level=6,minLevel=4,preQuestSingle={96607}},265812)
+quest(97963,false,{exclusiveTo={96045,97899,97915,97927,97938,97951},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(97964,false,{exclusiveTo={96044,97900,97916,97928,97939,97952},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(97965,false,{exclusiveTo={96047,97903,97919,97931,97942,97955},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(97967,false,{exclusiveTo={96050,97904,97920,97932,97943,97956},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(97968,false,{exclusiveTo={96055,97905,97921,97933,97944,97957},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(97969,false,{exclusiveTo={96031,97906,97922,97934,97946,97958},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(97970,false,{exclusiveTo={96046,97907,97923,97935,97948,97959},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(97971,false,{exclusiveTo={96056,97908,97924,97936,97949,97960},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(97972,true,{requiredFaction="Horde",exclusiveTo={96057,96102,97925,97937,97950,97961,97973},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(97973,true,{requiredFaction="Alliance",exclusiveTo={96057,96102,97925,97937,97950,97961,97972},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(97977,true,{requiredFaction="Alliance",level=3,preQuestSingle={458}},1992)
+quest(97979,true,{requiredRaceIDs={4},level=1,preQuestSingle={456}},3595)
+quest(97985,true,{requiredFaction="Horde",level=33,minLevel=25},270038)
+quest(97986,false,{level=57,minLevel=53,preQuestSingle={8152}},16284)
+quest(97987,true,{requiredFaction="Alliance",level=57,minLevel=53,preQuestSingle={98109}},11706)
+quest(97988,true,{requiredFaction="Horde",level=57,minLevel=53},11706)
+quest(98013,true,{requiredRaceIDs={3,4,7,95},level=20,minLevel=12},270269)
+quest(98021,true,{requiredRaceIDs={95},level=13,minLevel=7,preQuestSingle={94947}},1748)
+quest(98024,true,{requiredRaceIDs={96},level=13,minLevel=7,preQuestSingle={95350}},4949)
+quest(98046,true,{requiredFaction="Alliance",level=11,preQuestSingle={935}},3516)
+quest(98059,true,{requiredFaction="Alliance",level=27,minLevel=23},251493)
+quest(98065,true,{requiredFaction="Alliance",level=11,preQuestSingle={98046}},4092)
+quest(98067,true,{requiredFaction="Alliance",level=11},8396)
+quest(98069,true,{requiredFaction="Horde",level=30,minLevel=25},4877)
+quest(98070,true,{requiredFaction="Horde",level=30,minLevel=25},4877)
+quest(98071,true,{requiredFaction="Alliance",level=27,minLevel=23},2705)
+quest(98072,true,{requiredFaction="Alliance",level=27,minLevel=19,preQuestSingle={471}},2094)
+quest(98093,true,{requiredFaction="Horde",level=23,minLevel=18},14242)
+quest(98094,true,{requiredFaction="Horde",level=25,minLevel=19,preQuestSingle={528}},2215)
+quest(98095,true,{requiredFaction="Horde",level=25,minLevel=19,preQuestSingle={98094}},270438)
+quest(98096,true,{requiredFaction="Alliance",level=47,minLevel=45},8396)
+quest(98109,false,{level=57,minLevel=53,preQuestSingle={97986}},2614)
+quest(98155,true,{requiredFaction="Alliance",level=29,minLevel=24},11826)
+quest(98156,true,{requiredFaction="Alliance",level=29,minLevel=27,preQuestSingle={98155}},11826)
+quest(98189,true,{requiredFaction="Alliance",level=25,minLevel=20,preQuestSingle={286}},1242)
+quest(98190,true,{requiredFaction="Alliance",level=25,minLevel=20,preQuestSingle={98189}},2104)
+quest(98191,true,{requiredFaction="Alliance",level=25,minLevel=20,preQuestSingle={98190}},1748)
+quest(98192,true,{requiredFaction="Horde",level=43,minLevel=38},4883)
+quest(98197,true,{requiredFaction="Alliance",level=22,minLevel=18},2086)
+quest(98203,true,{requiredFaction="Horde",level=49,minLevel=45},270780)
+quest(98205,false,{level=44,minLevel=39},270723)
+quest(98208,true,{requiredFaction="Alliance",level=29,minLevel=22},270844)
+quest(98209,true,{requiredFaction="Alliance",level=29,minLevel=22,preQuestSingle={98208}},270844)
+quest(98215,false,{level=44,minLevel=39},270723)
+quest(98216,true,{requiredFaction="Alliance",level=31,minLevel=23,preQuestSingle={299}},1077)
+quest(98219,true,{requiredFaction="Alliance",level=30,minLevel=20,preQuestSingle={98191}},928)
+quest(98221,true,{requiredFaction="Alliance",level=28,minLevel=23},2104)
+quest(98230,true,{requiredFaction="Alliance",level=29,minLevel=22,preQuestSingle={474}},2104)
+quest(98231,false,{level=44,minLevel=39},270727)
+quest(98233,true,{requiredFaction="Alliance",level=42,minLevel=36},271167)
+quest(98240,true,{requiredFaction="Alliance",level=29,minLevel=19,preQuestGroup={98072}},2094)
+quest(98245,true,{requiredFaction="Alliance",level=29,minLevel=21},270637)
+quest(98246,true,{requiredFaction="Alliance",level=29,minLevel=21},270637)
+quest(98251,true,{requiredFaction="Horde",level=22,minLevel=18},267214)
+quest(98252,true,{requiredFaction="Horde",level=22,minLevel=18,preQuestSingle={98251}},267214)
+quest(98282,true,{requiredFaction="Alliance",level=22,minLevel=20},1480)
+quest(98283,true,{requiredFaction="Alliance",level=30,minLevel=22,preQuestSingle={275}},1244)
+quest(98284,true,{requiredFaction="Horde",exclusiveTo={96059,97901,97917,97929,97940,97953,98286},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(98285,false,{exclusiveTo={96058,97902,97918,97930,97941,97954,98287},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(98286,true,{requiredFaction="Alliance",exclusiveTo={96059,97901,97917,97929,97940,97953,98284},level=6,minLevel=4,preQuestSingle={96101}},263664)
+quest(98291,true,{requiredFaction="Alliance",level=30,minLevel=22},270637)
+quest(98297,true,{requiredFaction="Alliance",level=34,minLevel=24,preQuestSingle={98291}},270637)
+quest(98298,true,{requiredFaction="Horde",level=16,minLevel=9,preQuestSingle={99}},1938)
+quest(98299,true,{requiredFaction="Horde",level=20,minLevel=9,preQuestSingle={99}},1938)
+quest(98300,true,{requiredFaction="Alliance",level=34,minLevel=24,preQuestSingle={98297}},270637)
+quest(98310,true,{requiredFaction="Alliance",level=32,minLevel=24,preQuestSingle={98216}},1077)
+quest(98313,true,{requiredFaction="Alliance",level=32,minLevel=24,preQuestSingle={98310}},1077)
+quest(98319,true,{requiredFaction="Alliance",level=8,minLevel=4,preQuestSingle={98322}},271546)
+quest(98321,true,{requiredFaction="Alliance",level=7,minLevel=4},1241)
+quest(98322,true,{requiredFaction="Alliance",level=8,minLevel=4,preQuestSingle={420}},1252)
+quest(98323,true,{requiredFaction="Alliance",level=8,minLevel=4,preQuestSingle={98319}},271546)
+quest(98326,true,{requiredFaction="Alliance",level=9,minLevel=5},8508)
+quest(98340,true,{requiredRaceIDs={6},requiredClasses=1024,level=20,minLevel=20},3033)
+quest(98341,true,{requiredRaceIDs={95},requiredClasses=1024,level=20,minLevel=20,preQuestSingle={98340}},11802)
+quest(98342,true,{requiredRaceIDs={6},requiredClasses=1024,level=20,minLevel=20},11957)
+quest(98362,true,{requiredRaceIDs={6,96},requiredClasses=1024,level=20,minLevel=20},11802)
+quest(98386,true,{requiredFaction="Alliance",level=21,minLevel=15,preQuestSingle={89}},341)
+quest(98387,true,{requiredFaction="Alliance",level=21,minLevel=18},382)
+quest(98389,true,{requiredFaction="Horde",level=4,minLevel=2},244808)
+quest(98391,true,{requiredFaction="Alliance",level=10,minLevel=5},3600)
+quest(98392,true,{requiredFaction="Alliance",level=12,minLevel=6,preQuestSingle={937}},3519)
+quest(98393,true,{requiredRaceIDs={4,95},requiredClasses=1024,level=20,minLevel=20},4217)
+quest(98394,true,{requiredRaceIDs={4},requiredClasses=1024,level=20,minLevel=20},11802)
+quest(98396,true,{requiredRaceIDs={4},requiredClasses=1024,level=20,minLevel=20,preQuestGroup={98394}},11957)
+quest(98397,true,{requiredRaceIDs={4,95},requiredClasses=1024,level=20,minLevel=20},11802)
+quest(98398,true,{requiredFaction="Alliance",level=12,minLevel=6,preQuestSingle={98392}},3519)
+quest(98403,true,{requiredFaction="Alliance",level=12,minLevel=4,preQuestSingle={932}},3567)
+quest(98404,true,{requiredRaceIDs={95,96},level=20,minLevel=20},272054)
+quest(98405,true,{requiredRaceIDs={6},requiredClasses=1024,level=20,minLevel=20},11802)
+quest(98407,true,{requiredFaction="Alliance",level=17,minLevel=11},1070)
+quest(98417,true,{requiredFaction="Alliance",level=28,minLevel=23},221269)
+quest(98418,true,{requiredFaction="Alliance",level=30,minLevel=23,preQuestSingle={98417}},221269)
+quest(98427,true,{requiredRaceIDs={5,6},level=12,minLevel=5,preQuestSingle={98424}},2988)
+quest(98430,true,{requiredRaceIDs={5,6},level=8},272203)
+quest(98435,true,{requiredRaceIDs={6},level=10,minLevel=4,preQuestSingle={760}},2948)
+quest(98447,true,{requiredFaction="Alliance",level=27,minLevel=18,preQuestGroup={79362,79363,96137,96138}},268)
+quest(98459,true,{requiredFaction="Alliance",level=21,minLevel=18},254078)
+quest(98461,true,{requiredFaction="Alliance",level=21,minLevel=18},2913)
+quest(98463,true,{requiredFaction="Alliance",level=33,minLevel=28},2366)
+quest(98477,true,{requiredFaction="Horde",level=60,minLevel=48},272633)
+quest(98512,false,{level=11,minLevel=6},273017)
+quest(98517,true,{requiredRaceIDs={96},requiredClasses=64,level=10,minLevel=10},3032)
+quest(98545,true,{requiredFaction="Horde",level=13,minLevel=10,preQuestSingle={96896}},267008)
+quest(98574,true,{requiredRaceIDs={7},requiredClasses=16,level=1,preQuestSingle={179}},658)
+quest(98575,true,{requiredRaceIDs={8},requiredClasses=256,level=1},3143)
+quest(98576,true,{requiredRaceIDs={2},requiredClasses=128,level=1},3143)
+quest(98581,true,{requiredRaceIDs={3},requiredClasses=64,level=1,preQuestSingle={179}},658)
+quest(98601,true,{requiredRaceIDs={5},requiredClasses=2,level=1},1569)
+quest(98731,true,{requiredRaceIDs={4},requiredClasses=1024,level=20,minLevel=20},11957)
+quest(98738,true,{requiredRaceIDs={95},requiredClasses=1024,level=20,minLevel=20,preQuestSingle={98404}},272054)
+quest(98739,true,{requiredRaceIDs={6},requiredClasses=1024,level=20,minLevel=20},11957)
+quest(99046,true,{requiredFaction="Alliance",level=9,minLevel=4},2081)
+quest(99047,true,{requiredFaction="Alliance",level=9,minLevel=4,preQuestSingle={99046}},275683)
+quest(99048,true,{requiredFaction="Horde",level=11,minLevel=9},3142)
+quest(99049,true,{requiredFaction="Horde",level=11,minLevel=9,preQuestSingle={99048}},275657)
+quest(99050,true,{requiredFaction="Alliance",level=10,minLevel=4,preQuestSingle={99047}},6094)
+quest(99051,true,{requiredFaction="Horde",level=11,minLevel=9,preQuestSingle={99049}},3142)
+quest(99052,true,{requiredFaction="Horde",level=12,minLevel=10,preQuestSingle={99051}},3142)
+quest(99053,true,{requiredFaction="Alliance",level=9,minLevel=4},275744)
+quest(99073,true,{requiredFaction="Alliance",level=10,minLevel=4,preQuestSingle={99050}},6094)
+quest(99079,true,{requiredFaction="Horde",level=9,minLevel=4},3222)
+quest(99080,true,{requiredFaction="Horde",level=9,minLevel=4,preQuestGroup={99101}},2993)
+quest(99081,true,{requiredFaction="Horde",level=9,minLevel=4,preQuestGroup={99079}},275789)
+quest(99082,true,{requiredFaction="Horde",level=9,minLevel=4,preQuestGroup={99080}},2993)
+quest(99101,true,{requiredFaction="Horde",level=9,minLevel=4,preQuestGroup={99081}},3222)
+quest(99108,true,{requiredFaction="Horde",level=6,minLevel=4},3063)
+quest(99123,true,{requiredFaction="Horde",level=8,minLevel=4},275811)
+quest(99127,true,{requiredFaction="Alliance",level=7,minLevel=4},383)
+quest(99128,true,{requiredFaction="Alliance",level=7,minLevel=4,preQuestSingle={99127}},383)
+quest(99129,true,{requiredFaction="Alliance",level=7,minLevel=4,preQuestSingle={99128}},383)
+quest(99130,true,{requiredFaction="Alliance",level=7,minLevel=4,preQuestSingle={99129}},241)
+quest(99131,true,{requiredFaction="Alliance",level=7,minLevel=4,preQuestSingle={99130}},241)
+quest(99134,true,{requiredFaction="Horde",level=6,minLevel=4},1515)
+quest(99141,true,{requiredFaction="Horde",level=6,minLevel=4},1515)
+quest(99142,true,{requiredFaction="Horde",level=11,minLevel=5,preQuestSingle={5482}},10665)
+quest(99143,true,{requiredFaction="Alliance",level=7,minLevel=4},1651)
+quest(99144,true,{requiredRaceIDs={5},level=7,minLevel=5},275954)
+quest(99152,true,{requiredFaction="Horde",level=10,minLevel=10,preQuestSingle={96896}},246389)
+quest(99153,true,{requiredFaction="Horde",level=10,minLevel=10,preQuestSingle={96896}},259190)
+quest(99156,true,{requiredFaction="Horde",level=13,minLevel=6,preQuestSingle={356}},1495)
+quest(99158,true,{requiredFaction="Alliance",level=8,minLevel=5},1226)
+quest(99159,true,{requiredFaction="Alliance",level=8,minLevel=5,preQuestSingle={99158}},1253)
+quest(99160,true,{requiredFaction="Alliance",level=8,minLevel=5,preQuestSingle={99159}},1253)
+quest(99161,true,{requiredFaction="Alliance",level=8,minLevel=5,preQuestSingle={99160}},1253)
+quest(99162,true,{requiredFaction="Alliance",level=8,minLevel=5,preQuestSingle={99159}},1253)
+quest(99187,true,{requiredRaceIDs={5},requiredClasses=2,level=58,minLevel=50,preQuestSingle={93030}},276110)
+quest(99191,true,{requiredFaction="Alliance",level=60,minLevel=12},276170)
+quest(99192,true,{requiredFaction="Alliance",level=60,minLevel=26},276170)
+quest(99193,true,{requiredFaction="Alliance",level=60,minLevel=40},276170)
+quest(99194,true,{requiredFaction="Alliance",level=60,minLevel=50},276170)
+quest(99196,true,{requiredFaction="Horde",level=60,minLevel=12},276171)
+quest(99197,true,{requiredFaction="Horde",level=60,minLevel=26},276171)
+quest(99198,true,{requiredFaction="Horde",level=60,minLevel=40},276171)
+quest(99199,true,{requiredFaction="Horde",level=60,minLevel=50},276171)
+quest(99201,true,{requiredRaceIDs={8},level=60,minLevel=60},7953)
+quest(99202,true,{requiredRaceIDs={6},level=60,minLevel=60},3690)
+quest(99203,true,{requiredRaceIDs={96},level=60,minLevel=60},265756)
+quest(99204,true,{requiredRaceIDs={2},level=60,minLevel=60},4752)
+quest(99205,true,{requiredRaceIDs={4},level=60,minLevel=60},4753)
+quest(99206,true,{requiredRaceIDs={1},level=60,minLevel=60},4732)
+quest(99207,true,{requiredRaceIDs={7},level=60,minLevel=60},7954)
+quest(99208,true,{requiredRaceIDs={5},level=60,minLevel=60},4773)
+quest(99209,true,{requiredRaceIDs={3},level=60,minLevel=60},4772)
 -- Shen'dralas unlocks and the Vindael branch.
 for id,previous in pairs({[96010]=92914,[96018]=96010,[93016]=96018,[93394]=93016,[93341]=93394,[93594]=93341,[93404]=93594,[93601]=93404,[93604]=93601,[93606]=93604,[93609]=93606,[93450]=93394,[93546]=93450}) do
  if Q[id] then local q=copy(Q[id]);q.preQuestSingle={previous};

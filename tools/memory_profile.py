@@ -94,6 +94,7 @@ PC.UI:SetTab('recipes');flush();record('recipes')
 if PC.UI.ShowProfessionRanks then PC.UI:ShowProfessionRanks();flush();record('profession_ranks');PC.UI:SetRecipeMode(PC.db.recipeDisplayMode);flush()end
 PC.UI:SetTab('trainers');flush();record('trainers')
 PC.UI:SetTab('dungeons');flush();record('dungeons')
+PC.UI:ShowMain();PC.UI:SetTab('factions');flush();record('factions')
 PC.UI:SetTab('biomes');flush();record('biomes')
 PC.UI:SetTab('settings');flush();record('settings')
 PC.UI:ShowMain();flush();record('return')

@@ -25,7 +25,7 @@ local before=expansions
 P:GetRecipeSources(recipe.id)
 check(expansions>before,'explicit source selection still expands the real locations')
 local function cycle()
-    for _,tab in ipairs({'quests','recipes','trainers','settings','dungeons'})do PC.UI:ShowMain();PC.UI:SetTab(tab);flush()end
+    for _,tab in ipairs({'quests','recipes','trainers','factions','biomes','settings','dungeons'})do PC.UI:ShowMain();PC.UI:SetTab(tab);flush()end
     PC.UI:ShowMain();flush()
 end
 cycle()
@@ -34,7 +34,7 @@ collectgarbage('collect') -- Test host only; never executed by the addon.
 local retained=collectgarbage('count')
 for i=1,60 do cycle()end
 collectgarbage('collect')
-check(collectgarbage('count')-retained<128,'300 additional tab changes retain less than128 KiB in the host fixture')
+check(collectgarbage('count')-retained<128,'420 additional tab changes retain less than 128 KiB in the host fixture')
 eq(state.frames,frames,'repeated tab changes do not create more frames')
 eq(#PC.UI.rows,rows,'list widgets are reused')
 eq(#PC.DungeonGuide.catalogRows,cards,'Guide cards are reused')
