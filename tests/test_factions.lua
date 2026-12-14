@@ -10,8 +10,9 @@ C_Item={GetItemInfo=function(id)
     if id==20069 and not received then return end
     return "Item "..id,"item:"..id,4,60,55,"Weapon","Staff",1,"INVTYPE_2HWEAPON",135466
 end}
+local standing=6
 C_Reputation={GetFactionDataByID=function(id)
-    if id==509 then return {name="Der Bund von Arathor",reaction=6} end
+    if id==509 then return {name="Der Bund von Arathor",reaction=standing} end
 end}
 IsModifiedClick=function(key)return modifier==key end
 HandleModifiedItemClick=function(link)links[#links+1]=link end
@@ -53,15 +54,38 @@ assert(p.buttons[2].count:GetText()=="1" and p.buttons[4].count:GetText()=="0")
 click(p.rows[4])
 assert(p.selected.itemID==20069 and p.point.mapID==1417 and p.point.label=="Samuel Hawke")
 assert(p.condition:GetText():find("Ehrfürchtig",1,true) and p.condition:GetText():find("Wohlwollend",1,true))
+local filtered=p.items
+standing=7
+event("UPDATE_FACTION");flush()
+assert(p.condition:GetText():find("Respektvoll",1,true) and p.items==filtered)
 assert(not p.selected.link)
 received=true
 event("GET_ITEM_INFO_RECEIVED",20069,true);flush()
-assert(p.selected.link=="item:20069")
+assert(p.selected.link=="item:20069" and p.items==filtered)
 modifier="CHATLINK";click(p.rows[4]);modifier="DRESSUP";click(p.rows[4]);modifier=nil
 assert(#links==2 and links[1]=="item:20069" and links[2]==links[1])
-p.scroll:SetVerticalScroll(98);assert(p.rows[1].item==p.items[3])
+local function wheel(target,delta)
+    local handler=assert(target:GetScript("OnMouseWheel"),"missing wheel handler for "..target.kind)
+    handler(target,delta)
+end
+for _,row in ipairs(p.rows) do assert(row:GetScript("OnMouseWheel")==p.scroll:GetScript("OnMouseWheel")) end
+local tooltip
+GameTooltip.IsOwned=function(_,row)return row==p.rows[4] end
+GameTooltip.SetHyperlink=function(_,link)tooltip=link end
+wheel(p.rows[4],-1)
+assert(tooltip==p.items[5].link)
+GameTooltip.IsOwned=function()return false end
+assert(p.scroll:GetVerticalScroll()==49 and p.rows[1].item==p.items[2])
+wheel(p.scroll,-1)
+assert(p.scroll:GetVerticalScroll()==98 and p.rows[6].item==p.items[8])
+wheel(p.rows[6],-1)
+assert(p.scroll:GetVerticalScroll()==98 and p.selected.itemID==20069)
+wheel(p.rows[1],1);wheel(p.scroll,1);wheel(p.scroll,1)
+assert(p.scroll:GetVerticalScroll()==0 and p.rows[1].item==p.items[1])
 click(p.buttons[4]);assert(#p.items==0 and not p.point and not p.details:IsShown())
+wheel(p.scroll,-1);assert(p.scroll:GetVerticalScroll()==0)
 click(p.buttons[5]);assert(p.selected.itemID==272850 and p.selected.rank==14 and p.selected.marks==20)
+wheel(p.rows[1],-1);assert(p.scroll:GetVerticalScroll()==0)
 assert(p.selected.honor==22500 and p.point.mapID==1453)
 click(p.sides.Horde);assert(p.selected.itemID==272603 and p.point.mapID==1454)
 click(p.buttons[2]);assert(p.selected.itemID==20220 and p.point.label=="Rutherford Twing")
@@ -73,8 +97,26 @@ p.filters:Change("class",11)
 for _,item in ipairs(p.items) do
     if item.group==5 and item.seal and item.seal>0 then assert(PC.ItemFacts[item.itemID].mask==1024) end
 end
+-- A late item load can change a spec match even if it arrives on another tab.
+local info,ready=C_Item.GetItemInfo,false
+C_Item.GetItemInfo=function(id)if ready or id~=272078 then return info(id) end end
+C_Item.RequestLoadItemDataByID=function()end
+C_Item.GetItemStats=function(link)
+    if ready and link=="item:272078" then return {ITEM_MOD_SPELL_POWER_SHORT=10} end
+end
+click(p.buttons[4]);p.filters:Change("class",11,1)
+local matches,selected=#p.items,p.selected
+assert(p.filters.waiting[272078])
+for _,item in ipairs(p.items) do assert(item.itemID~=272078) end
 click(ui.tabButtons.recipes);assert(not p.frame:IsShown() and not PC.RecipeList.filters:Active())
-click(ui.tabButtons.factions);click(ui.tabButtons.quests)
+ready=true
+event("ITEM_DATA_LOAD_RESULT",272078,true);flush()
+click(ui.tabButtons.factions)
+assert(#p.items==matches+1 and p.selected==selected)
+local found=false
+for _,item in ipairs(p.items) do if item.itemID==272078 then found=true end end
+assert(found)
+click(ui.tabButtons.quests)
 local frames=s.frames
 for i=1,10 do click(ui.tabButtons.factions);click(ui.tabButtons.quests) end
 assert(s.frames==frames and #s.errors==0 and ui.scroll:IsShown() and s.calls==0)

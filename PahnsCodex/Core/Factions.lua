@@ -111,7 +111,6 @@ function panel:Details()
     self.merchant:SetText(target.label.." · "..PC:GetMapName(target.mapID)..("  (%.1f, %.1f)"):format(target.x*100,target.y*100))
     self.amount:SetText(cost(entry))
     self.map:SetEnabled(not PC:IsCombat())
-    if entry.base and entry.base>0 then self.visible[entry.base]=true end
 end
 
 function panel:ShowItem(row)
@@ -134,15 +133,16 @@ function panel:Render(scrolling)
     self.visible={}
     for i,row in ipairs(self.rows) do
         local item=self.items[i+offset]
-        if row.item~=item and GameTooltip and GameTooltip.IsOwned and GameTooltip:IsOwned(row) then GameTooltip:Hide() end
+        local hovered=row.item~=item and GameTooltip and GameTooltip.IsOwned and GameTooltip:IsOwned(row)
+        if hovered then GameTooltip:Hide() end
         row.item=item
         row:SetShown(item~=nil)
         if item then
             local id=item.itemID
-            self.visible[id]=true
             if not item.link then
                 local info=PC.DungeonGuide:ItemRecord(id)
                 item.name,item.link,item.icon=info.name,info.link,info.icon
+                if not item.link then self.visible[id]=true end
             end
             row:ClearAllPoints();row:SetPoint("TOPLEFT",0,-(i+offset-1)*stride)
             row.icon:SetTexture(item.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
@@ -150,17 +150,19 @@ function panel:Render(scrolling)
             local level=item.level>0 and T("Level %d"):format(item.level).." · " or ""
             row.sub:SetText(level..requirement(item).." · "..names[item.group])
             row.active:SetShown(self.selected==item)
+            if hovered and scrolling then self:ShowItem(row) end
         end
     end
-    self:Details()
+    if not scrolling then self:Details() end
 end
 
-function panel:Refresh(reset)
+function panel:Filter(reset)
     if not self.catalog then self:Catalog() end
     local items,counts,selection={},{[0]=0}
+    local active=self.filters:Active()
     self.filters.unrated=0
     for _,row in ipairs(self.catalog) do
-        if self.filters:Matches(row.itemID,row) then
+        if not active or self.filters:Matches(row.itemID,row) then
             counts[0]=counts[0]+1
             counts[row.group]=(counts[row.group] or 0)+1
             if self.group==0 or row.group==self.group then
@@ -169,30 +171,39 @@ function panel:Refresh(reset)
             end
         end
     end
-    local combat=PC:IsCombat()
     self.items=items
     self.selected=not reset and selection or items[1]
-    for side,b in pairs(self.sides) do b:SetEnabled(not combat and side~=self.side) end
-    for i=0,5 do
-        local b=self.buttons[i]
-        b.active:SetShown(i==self.group)
-        b.count:SetText(counts[i] or 0)
-        b:SetEnabled(not combat)
-        if i>0 then
-            local name=reputation(sources[self.side][i])
-            b.sub:SetText(name)
-        end
-    end
+    for i=0,5 do self.buttons[i].count:SetText(counts[i] or 0) end
     self.heading:SetText(T("Equipment").." ("..#items..")")
-    local filter=self.filters
-    self.hint:SetText((filter.spec or filter.button:GetText()==T("Filters").." *") and filter:Describe()
-        or T("Ctrl-click to preview · Shift-click to link"))
     self.empty:SetShown(#items==0)
     local size=math.max(1,#items*stride)
     self.child:SetHeight(size)
     if self.scroll.ScrollBar then self.scroll.ScrollBar:SetShown(size>viewport) end
     if reset then self.scroll:SetVerticalScroll(0)
     elseif self.scroll:GetVerticalScroll()>math.max(0,size-viewport) then self.scroll:SetVerticalScroll(math.max(0,size-viewport)) end
+end
+
+function panel:Refresh(reset)
+    local combat=PC:IsCombat()
+    -- Names, links and reputation can change without changing filter results.
+    if reset or not self.items or self.refilter or (self.filteredInCombat and not combat) then
+        self.refilter=nil
+        self:Filter(reset)
+        self.filteredInCombat=combat and self.filters.classID
+    end
+    for side,b in pairs(self.sides) do b:SetEnabled(not combat and side~=self.side) end
+    for i=0,5 do
+        local b=self.buttons[i]
+        b.active:SetShown(i==self.group)
+        b:SetEnabled(not combat)
+        if i>0 then
+            local name=reputation(sources[self.side][i])
+            b.sub:SetText(name)
+        end
+    end
+    local filter=self.filters
+    self.hint:SetText((filter.spec or filter.button:GetText()==T("Filters").." *") and filter:Describe()
+        or T("Ctrl-click to preview · Shift-click to link"))
     self:Render()
 end
 
@@ -262,9 +273,20 @@ function panel:Build(ui)
     self.scroll=CreateFrame("ScrollFrame",nil,root,"UIPanelScrollFrameTemplate")
     self.scroll:SetSize(383,viewport);self.scroll:SetPoint("TOPLEFT",201,-39)
     self.child=CreateFrame("Frame",nil,self.scroll);self.child:SetSize(382,1);self.scroll:SetScrollChild(self.child)
+    -- Buttons cover most of the viewport. Handle the wheel there and in the gaps.
+    local function wheel(_,delta)
+        local current=self.scroll:GetVerticalScroll()
+        local limit=math.max(0,self.child:GetHeight()-viewport)
+        local target=U.Clamp(current-delta*stride,0,limit)
+        if target~=current then self.scroll:SetVerticalScroll(target) end
+    end
+    self.scroll:EnableMouseWheel(true)
+    self.scroll:SetScript("OnMouseWheel",wheel)
     self.empty=label(root,206,62,370);self.empty:SetText(T("No matching entries."))
     for i=1,7 do
         local row=choice(self.child,382)
+        row:EnableMouseWheel(true)
+        row:SetScript("OnMouseWheel",wheel)
         row.icon=row:CreateTexture(nil,"ARTWORK");row.icon:SetSize(35,35);row.icon:SetPoint("LEFT",6,0)
         row.title=label(row,49,7,326,"GameFontHighlight")
         row.sub=label(row,49,26,326);row.sub:SetTextColor(.85,.8,.68)
@@ -288,8 +310,11 @@ function panel:Build(ui)
     self.hint=label(root,0,446,610)
     self.hint:SetTextColor(.85,.8,.68)
     local function loaded(_,id,success)
-        if not self.active or not U.IsNumber(id) or not U.IsPublic(success) or not success then return end
-        if self.filters:Received(id) or self.visible and self.visible[id] then ui:ScheduleRefresh() end
+        if not U.IsNumber(id) or not U.IsPublic(success) or not success then return end
+        if self.filters:Received(id) then self.refilter=true end
+        if self.active and (self.refilter or self.visible and self.visible[id] or self.selected and self.selected.base==id) then
+            ui:ScheduleRefresh()
+        end
     end
     PC:RegisterEvent("GET_ITEM_INFO_RECEIVED",loaded)
     PC:RegisterEvent("ITEM_DATA_LOAD_RESULT",loaded)
