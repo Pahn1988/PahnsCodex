@@ -169,6 +169,12 @@ function panel:ShowItem(row)
     GameTooltip:Show()
 end
 
+-- Match Recipes and keep the stripe on the same entry when scrolling.
+local function shade(row,index,selected)
+    if selected then row.stripe:SetColorTexture(1,.82,0,.12)
+    else row.stripe:SetColorTexture(0,0,0,index%2==0 and .07 or 0) end
+end
+
 function panel:Render(scrolling)
     if not self.items then return end
     local offset=math.floor(self.scroll:GetVerticalScroll()/stride)
@@ -197,7 +203,7 @@ function panel:Render(scrolling)
                 local level=item.level>0 and T("Level %d"):format(item.level).." · " or ""
                 row.sub:SetText(level..requirement(item).." · "..names[item.group])
             end
-            row.active:SetShown(self.selected==item)
+            shade(row,i+offset,self.selected==item)
             if hovered and scrolling then self:ShowItem(row) end
         end
     end
@@ -244,7 +250,7 @@ function panel:Refresh(reset)
     self.buttons[0].title:SetText(self.recipes and T("Recipes") or T("All PvP"))
     for i=0,5 do
         local b=self.buttons[i]
-        b.active:SetShown(i==self.group)
+        shade(b,i+1,i==self.group)
         b:SetEnabled(not combat)
         if i>0 then
             local name,rank=reputation(self.sources[i])
@@ -261,18 +267,18 @@ end
 local function label(parent,x,y,w,font)
     local f=parent:CreateFontString(nil,"OVERLAY",font or "GameFontHighlightSmall")
     f:SetPoint("TOPLEFT",x,-y);f:SetWidth(w);f:SetJustifyH("LEFT");f:SetWordWrap(false)
+    f:SetShadowColor(0,0,0,1);f:SetShadowOffset(1,-1)
     return f
 end
-local function fill(parent,r,g,b,a)
+local function fill(parent)
     local tex=parent:CreateTexture(nil,"BACKGROUND")
-    tex:SetAllPoints(parent);tex:SetColorTexture(r,g,b,a)
+    tex:SetAllPoints(parent)
     return tex
 end
 local function choice(parent,w)
     local b=CreateFrame("Button",nil,parent)
     b:SetSize(w,stride-2)
-    fill(b,.035,.027,.02,.68)
-    b.active=fill(b,.86,.54,.11,.26)
+    b.stripe=fill(b)
     b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight","ADD")
     return b
 end
@@ -360,7 +366,7 @@ function panel:Build(ui)
     end
     self.scroll:HookScript("OnVerticalScroll",function()self:Render(true)end)
     local details=CreateFrame("Frame",nil,root);self.details=details
-    details:SetSize(610,80);details:SetPoint("TOPLEFT",0,-346);fill(details,.02,.016,.01,.78)
+    details:SetSize(610,80);details:SetPoint("TOPLEFT",0,-346);fill(details):SetColorTexture(0,0,0,.07)
     self.condition=label(details,10,9,585,"GameFontNormal")
     self.merchant=label(details,10,33,433,"GameFontHighlight")
     self.amount=label(details,10,55,585)
