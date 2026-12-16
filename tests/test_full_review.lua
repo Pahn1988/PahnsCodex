@@ -306,7 +306,7 @@ do
     local PC,state=setup()
     local guide=PC.DungeonGuide
     local raids=guide:GetCatalog("raids")
-    local expected={barrowdeeps=5,hyjalsummit=13}
+    local expected={barrowdeeps=9,hyjalsummit=13}
     local seen={}
     for _,raid in ipairs(raids)do
         check(not seen[raid.id],"raid catalog contains no duplicates")
@@ -331,16 +331,34 @@ do
                 check(not items[item.itemID],"raid loot is not duplicated")
                 items[item.itemID]=true
             end
+            if boss.approximate then
+                check(guide.context:GetText():find(PC.Translate("Approximate location"),1,true),"estimated positions are labelled")
+            end
             if boss.floorID then
                 placed=placed+1
                 check(boss.floorID==floorID and guide.mapButton:IsEnabled(),"raid encounter uses its mapped floor")
             else
-                check(id=="hyjalsummit" and not boss.x and not guide.mapButton:IsEnabled(),"indoor boss never links to the outdoor map")
+                check((id=="hyjalsummit" or boss.id=="guide:e:3488") and not boss.x and not guide.mapButton:IsEnabled(),"unmapped raid bosses have no false map links")
+                check(guide.context:GetText()~="","unmapped raid bosses describe their location or access")
             end
         end
-        eq(placed,id=="barrowdeeps" and 5 or 8,"boss positions on client tiles")
+        eq(placed,8,"boss positions on client tiles")
+        guide:ToggleAll()
+        eq(#guide.loot,id=="barrowdeeps" and 78 or 220,"all distinct raid drops are visible")
+        eq(guide.context:GetText() or "","","all bosses clears the individual hint")
         check(PC.DungeonMap:OpenDungeon(id) and PC.Dungeons.selectedID==id,"the selected raid map opens")
         WorldMapFrame:Hide()
+    end
+    check(guide:Open("shapersterrace"),"Shaper's Terrace opens")
+    eq(#guide.bosses,11,"all terrace encounters")
+    for _,boss in ipairs(guide.bosses)do
+        check(guide:SelectBoss(boss),"terrace encounter opens")
+        local id=boss.encounterIDs[1]
+        local real=id==3503 or id==3505 or id==3597 or id==3600
+        local items={}
+        for _,item in ipairs(guide.loot)do items[item.itemID]=true end
+        eq(items[226404] or false,real,"only the four hotfixed encounters drop Reals")
+        eq(items[274964] or false,real or id==3504,"King Op drops the mote but no Real")
     end
     check(guide:Open("onyxia"),"Onyxia's updated loot opens")
     eq(#guide.loot,23,"Onyxia shows its current specific loot")

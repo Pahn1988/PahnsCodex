@@ -1,6 +1,6 @@
 {
   "kind": "pahnscodex-confirmed-guide-facts",
-  "date": "2026-12-12",
+  "date": "2026-12-16",
   "baseNPCSource": "tools/reference_forever_npcs.lua (retained audited Forever NPC observations)",
   "attRevision": "8cdb0290d2e3604b20ea9a686392b4167c319eae",
   "attFiles": {
@@ -1525,6 +1525,36 @@
       "name": "Amethrax",
       "sourceURL": "https://www.wowhead.com/forever/npc=259907",
       "evidenceKind": "Canonical UTF-8 numeric/name record extracted from the rendered page script; not a whole-page hash"
+    },
+    "259905": {
+      "sha256": "4704b03aea94b489f84b117daa72f9ed2840acc76abe8f50ec6699831fc0bc2c",
+      "name": "Ravus",
+      "sourceURL": "https://www.wowhead.com/forever/npc=259905",
+      "evidenceKind": "Wowhead-Forever-raid-models-2026-12-16"
+    },
+    "259906": {
+      "sha256": "735728d7d2045627ea867dd15063e29859caecb04971cd9959e13fd58fee16d7",
+      "name": "Darlissa",
+      "sourceURL": "https://www.wowhead.com/forever/npc=259906",
+      "evidenceKind": "Wowhead-Forever-raid-models-2026-12-16"
+    },
+    "259911": {
+      "sha256": "73001a30ec48409d75a5ed49dd0dacf1018ad067683c0c9e14543181b3b8d581",
+      "name": "Del'lynar Songwood",
+      "sourceURL": "https://www.wowhead.com/forever/npc=259911",
+      "evidenceKind": "Wowhead-Forever-raid-models-2026-12-16"
+    },
+    "259912": {
+      "sha256": "5cfccb08c6e212bc5e5e6f3136394dd966472c298f15f021b9188dfeee77513b",
+      "name": "Sonya Darkhallow",
+      "sourceURL": "https://www.wowhead.com/forever/npc=259912",
+      "evidenceKind": "Wowhead-Forever-raid-models-2026-12-16"
+    },
+    "259913": {
+      "sha256": "2289fdf1d38492844d87f812be239e06aae0d51ca212f125633e3a189990d82b",
+      "name": "Umbrinoth",
+      "sourceURL": "https://www.wowhead.com/forever/npc=259913",
+      "evidenceKind": "Wowhead-Forever-raid-models-2026-12-16"
     }
   },
   "npcs": {
@@ -2277,6 +2307,8 @@
       "creatureID": 261974,
       "displayID": 143035,
       "itemIDs": [
+        226404,
+        274964,
         280028,
         280029
       ],
@@ -2336,6 +2368,8 @@
       "creatureID": 262081,
       "displayID": 143063,
       "itemIDs": [
+        226404,
+        274964,
         280031,
         280032
       ],
@@ -2350,6 +2384,8 @@
       "creatureID": 262297,
       "displayID": 143122,
       "itemIDs": [
+        226404,
+        274964,
         280026,
         280027
       ],
@@ -2364,6 +2400,8 @@
       "creatureID": 272561,
       "displayID": 147098,
       "itemIDs": [
+        226404,
+        274964,
         280026,
         280027,
         280028,
@@ -2391,20 +2429,6 @@
       ],
       "reference": false,
       "sourceURL": "https://www.wowhead.com/forever/npc=261809",
-      "referenceFlavor": "Forever NPC page model; observed Normal-mode specific drops only",
-      "confirmed": true,
-      "evidence": "Observed Forever NPC record"
-    },
-    "261993": {
-      "name": "King Op",
-      "creatureID": 261993,
-      "displayID": 143129,
-      "itemIDs": [
-        280026,
-        280027
-      ],
-      "reference": false,
-      "sourceURL": "https://www.wowhead.com/forever/npc=261993",
       "referenceFlavor": "Forever NPC page model; observed Normal-mode specific drops only",
       "confirmed": true,
       "evidence": "Observed Forever NPC record"
@@ -8726,6 +8750,71 @@
       "confirmed": true,
       "evidence": "Wowhead Forever NPC 16080 in zone 1583 and active Forever NPC source",
       "modelSourceKey": "AtlasLootClassicForever-1.6.7"
+    },
+    "259905": {
+      "name": "Ravus",
+      "creatureID": 259905,
+      "displayID": 105317,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=259905",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-16",
+      "itemIDs": []
+    },
+    "259906": {
+      "name": "Darlissa",
+      "creatureID": 259906,
+      "displayID": 2834,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=259906",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-16",
+      "itemIDs": []
+    },
+    "259911": {
+      "name": "Del'lynar Songwood",
+      "creatureID": 259911,
+      "displayID": 142070,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=259911",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-16",
+      "itemIDs": []
+    },
+    "259912": {
+      "name": "Sonya Darkhallow",
+      "creatureID": 259912,
+      "displayID": 142071,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=259912",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-16",
+      "itemIDs": []
+    },
+    "259913": {
+      "name": "Umbrinoth",
+      "creatureID": 259913,
+      "displayID": 144614,
+      "confirmed": true,
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=259913",
+      "modelSource": "Wowhead-Forever-raid-models-2026-12-16",
+      "itemIDs": []
+    },
+    "261993": {
+      "name": "King Op",
+      "creatureID": 261993,
+      "displayID": 143129,
+      "itemIDs": [
+        274964,
+        280026,
+        280027
+      ],
+      "reference": false,
+      "sourceURL": "https://www.wowhead.com/forever/npc=261993",
+      "referenceFlavor": "Forever NPC page model; observed Normal-mode specific drops only",
+      "confirmed": true,
+      "evidence": "Observed Forever NPC record"
     }
   },
   "bosses": {
@@ -16558,6 +16647,8 @@
           261974
         ],
         "itemIDs": [
+          226404,
+          274964,
           280028,
           280029
         ],
@@ -16567,7 +16658,9 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:shapersterrace:shapersterrace:1:2",
         "sourceEvidenceKeys": [
-          "ATT:the shaper's terrace.lua:e:3503"
+          "ATT:the shaper's terrace.lua:e:3503",
+          "WowheadForever:shapersterrace:npc:261974",
+          "Blizzard:2026-12-15:261974"
         ],
         "portraitCreatureID": 261974,
         "creatureID": 261974,
@@ -16711,6 +16804,8 @@
           262081
         ],
         "itemIDs": [
+          226404,
+          274964,
           280031,
           280032
         ],
@@ -16720,7 +16815,9 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:shapersterrace:shapersterrace:1:7",
         "sourceEvidenceKeys": [
-          "ATT:the shaper's terrace.lua:e:3505"
+          "ATT:the shaper's terrace.lua:e:3505",
+          "WowheadForever:shapersterrace:npc:262081",
+          "Blizzard:2026-12-15:262081"
         ],
         "portraitCreatureID": 262081,
         "creatureID": 262081,
@@ -16732,6 +16829,8 @@
           262297
         ],
         "itemIDs": [
+          226404,
+          274964,
           280026,
           280027
         ],
@@ -16741,7 +16840,9 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:shapersterrace:shapersterrace:1:8",
         "sourceEvidenceKeys": [
-          "ATT:the shaper's terrace.lua:e:3597"
+          "ATT:the shaper's terrace.lua:e:3597",
+          "WowheadForever:shapersterrace:npc:262297",
+          "Blizzard:2026-12-15:262297"
         ],
         "portraitCreatureID": 262297,
         "creatureID": 262297,
@@ -16753,6 +16854,8 @@
           272561
         ],
         "itemIDs": [
+          226404,
+          274964,
           280026,
           280027,
           280028,
@@ -16766,7 +16869,9 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:shapersterrace:shapersterrace:1:9",
         "sourceEvidenceKeys": [
-          "ATT:the shaper's terrace.lua:e:3600"
+          "ATT:the shaper's terrace.lua:e:3600",
+          "WowheadForever:shapersterrace:npc:272561",
+          "Blizzard:2026-12-15:272561"
         ],
         "portraitCreatureID": 272561,
         "creatureID": 272561,
@@ -16804,6 +16909,7 @@
           261993
         ],
         "itemIDs": [
+          274964,
           280026,
           280027
         ],
@@ -16813,7 +16919,8 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:shapersterrace:shapersterrace:1:11",
         "sourceEvidenceKeys": [
-          "ATT:the shaper's terrace.lua:e:3504"
+          "ATT:the shaper's terrace.lua:e:3504",
+          "WowheadForever:shapersterrace:npc:261993"
         ],
         "portraitCreatureID": 261993,
         "creatureID": 261993,
@@ -17900,6 +18007,108 @@
           "ATT:1.0 - barrow deeps.lua:n:259867"
         ],
         "creatureID": 259867
+      },
+      "guide:e:3485": {
+        "name": "Torment of the Sayaad",
+        "memberCreatureIDs": [
+          259905,
+          259906
+        ],
+        "portraitCreatureID": 259905,
+        "itemIDs": [
+          278670,
+          278916,
+          278964,
+          278967,
+          278969,
+          279034,
+          279035,
+          279036
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:barrowdeeps:guide:e:3485",
+        "sourceEvidenceKeys": [
+          "WowheadForever:barrowdeeps:npc:259905",
+          "WowheadForever:barrowdeeps:npc:259906",
+          "WoWForeverDB:barrowdeeps:guide:e:3485"
+        ],
+        "creatureID": 259905,
+        "sourceEncounterID": 3485
+      },
+      "guide:e:3487": {
+        "name": "Del'lynar Songwood",
+        "memberCreatureIDs": [
+          259911
+        ],
+        "portraitCreatureID": 259911,
+        "itemIDs": [
+          278671,
+          278937,
+          278940,
+          278941,
+          278943,
+          278945,
+          278975
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:barrowdeeps:guide:e:3487",
+        "sourceEvidenceKeys": [
+          "WoWForeverDB:barrowdeeps:guide:e:3487"
+        ],
+        "creatureID": 259911,
+        "sourceEncounterID": 3487
+      },
+      "guide:e:3490": {
+        "name": "Sonya Darkhallow",
+        "memberCreatureIDs": [
+          259912
+        ],
+        "portraitCreatureID": 259912,
+        "itemIDs": [
+          278957,
+          278977,
+          279037,
+          279038,
+          279039
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:barrowdeeps:guide:e:3490",
+        "sourceEvidenceKeys": [
+          "WoWForeverDB:barrowdeeps:guide:e:3490"
+        ],
+        "creatureID": 259912,
+        "sourceEncounterID": 3490
+      },
+      "guide:e:3488": {
+        "name": "Umbrinoth",
+        "memberCreatureIDs": [
+          259913
+        ],
+        "portraitCreatureID": 259913,
+        "itemIDs": [
+          278913,
+          278946,
+          278988
+        ],
+        "confirmed": true,
+        "confirmedLoot": true,
+        "reference": false,
+        "completeLootCatalog": false,
+        "sourceKey": "reviewed-Forever:barrowdeeps:guide:e:3488",
+        "sourceEvidenceKeys": [
+          "WoWForeverDB:barrowdeeps:guide:e:3488"
+        ],
+        "creatureID": 259913,
+        "sourceEncounterID": 3488
       }
     },
     "hyjalsummit": {
@@ -17999,6 +18208,7 @@
           278267,
           278268,
           278269,
+          278498,
           278520,
           278526,
           278539,
@@ -18013,7 +18223,8 @@
           "ATT:1.0 - hyjal summit.lua:e:3339",
           "WowheadForever:hyjalsummit:item:278539",
           "WowheadForever:hyjalsummit:item:278259",
-          "WowheadForever:hyjalsummit:item:278269"
+          "WowheadForever:hyjalsummit:item:278269",
+          "WowheadForever:hyjalsummit:npc:250081"
         ]
       },
       "guide:e:3340": {
@@ -18038,6 +18249,7 @@
           278296,
           278297,
           278298,
+          278499,
           278537,
           278546,
           278547
@@ -18049,7 +18261,8 @@
         "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3340",
         "sourceEvidenceKeys": [
           "ATT:1.0 - hyjal summit.lua:e:3340",
-          "WowheadForever:hyjalsummit:item:278547"
+          "WowheadForever:hyjalsummit:item:278547",
+          "WowheadForever:hyjalsummit:npc:257638"
         ],
         "creatureID": 257638
       },
@@ -18077,6 +18290,7 @@
           278500,
           278524,
           278538,
+          278540,
           279487
         ],
         "confirmed": true,
@@ -18085,7 +18299,8 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3341",
         "sourceEvidenceKeys": [
-          "ATT:1.0 - hyjal summit.lua:e:3341"
+          "ATT:1.0 - hyjal summit.lua:e:3341",
+          "WowheadForever:hyjalsummit:npc:249787"
         ],
         "creatureID": 249787
       },
@@ -18097,6 +18312,7 @@
         "portraitCreatureID": 253861,
         "itemIDs": [
           278222,
+          278223,
           278312,
           278313,
           278314,
@@ -18106,11 +18322,14 @@
           278318,
           278319,
           278320,
+          278321,
           278322,
+          278323,
           278480,
           278501,
           278541,
-          278542
+          278542,
+          278544
         ],
         "confirmed": true,
         "confirmedLoot": true,
@@ -18118,7 +18337,8 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3342",
         "sourceEvidenceKeys": [
-          "ATT:1.0 - hyjal summit.lua:e:3342"
+          "ATT:1.0 - hyjal summit.lua:e:3342",
+          "WowheadForever:hyjalsummit:npc:253861"
         ],
         "creatureID": 253861
       },
@@ -18133,9 +18353,12 @@
           278224,
           278389,
           278390,
+          278393,
           278410,
+          278411,
           278412,
           278451,
+          278502,
           279040,
           279041,
           279042
@@ -18146,7 +18369,9 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3343",
         "sourceEvidenceKeys": [
-          "ATT:1.0 - hyjal summit.lua:e:3343"
+          "ATT:1.0 - hyjal summit.lua:e:3343",
+          "WowheadForever:hyjalsummit:npc:250074",
+          "WoWForeverDB:hyjalsummit:guide:e:3343"
         ],
         "creatureID": 250074
       },
@@ -18268,11 +18493,24 @@
         ],
         "portraitCreatureID": 250084,
         "itemIDs": [
+          278392,
           278407,
+          278408,
+          278409,
           278443,
+          278446,
+          278447,
+          278454,
           278455,
           278456,
-          279488
+          278457,
+          278458,
+          278459,
+          278460,
+          278506,
+          278522,
+          279488,
+          279490
         ],
         "confirmed": true,
         "confirmedLoot": true,
@@ -18282,7 +18520,10 @@
         "sourceEvidenceKeys": [
           "ATT:1.0 - hyjal summit.lua:e:3347",
           "WowheadForever:hyjalsummit:item:278407",
-          "WowheadForever:hyjalsummit:item:279488"
+          "WowheadForever:hyjalsummit:item:279488",
+          "WowheadForever:hyjalsummit:npc:250083",
+          "WowheadForever:hyjalsummit:npc:250085",
+          "WoWForeverDB:hyjalsummit:guide:e:3347"
         ]
       },
       "guide:e:3348": {
@@ -18299,7 +18540,8 @@
           278461,
           278464,
           278473,
-          278475
+          278475,
+          278507
         ],
         "confirmed": true,
         "confirmedLoot": true,
@@ -18307,7 +18549,8 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3348",
         "sourceEvidenceKeys": [
-          "ATT:1.0 - hyjal summit.lua:e:3348"
+          "ATT:1.0 - hyjal summit.lua:e:3348",
+          "WoWForeverDB:hyjalsummit:guide:e:3348"
         ],
         "creatureID": 250078
       },
@@ -18320,12 +18563,19 @@
         "itemIDs": [
           278427,
           278477,
+          278478,
           278481,
+          278487,
+          278488,
+          278495,
           279024,
           279025,
           279026,
           279482,
+          280205,
           280207,
+          280208,
+          280210,
           280213,
           291869
         ],
@@ -18335,7 +18585,9 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3349",
         "sourceEvidenceKeys": [
-          "ATT:1.0 - hyjal summit.lua:e:3349"
+          "ATT:1.0 - hyjal summit.lua:e:3349",
+          "WowheadForever:hyjalsummit:npc:250079",
+          "WoWForeverDB:hyjalsummit:guide:e:3349"
         ],
         "creatureID": 250079
       }
@@ -22342,12 +22594,14 @@
       "boss": "Cinder",
       "kind": "optional",
       "confirmedPortrait": true,
-      "confirmedLootItems": 2,
+      "confirmedLootItems": 4,
       "memberCreatureIDs": [
         261974
       ],
       "activeSourceKeys": [
-        "ATT:the shaper's terrace.lua:e:3503"
+        "ATT:the shaper's terrace.lua:e:3503",
+        "WowheadForever:shapersterrace:npc:261974",
+        "Blizzard:2026-12-15:261974"
       ]
     },
     {
@@ -22419,12 +22673,14 @@
       "boss": "Bolt",
       "kind": "optional",
       "confirmedPortrait": true,
-      "confirmedLootItems": 2,
+      "confirmedLootItems": 4,
       "memberCreatureIDs": [
         262081
       ],
       "activeSourceKeys": [
-        "ATT:the shaper's terrace.lua:e:3505"
+        "ATT:the shaper's terrace.lua:e:3505",
+        "WowheadForever:shapersterrace:npc:262081",
+        "Blizzard:2026-12-15:262081"
       ]
     },
     {
@@ -22434,12 +22690,14 @@
       "boss": "Snowtalon",
       "kind": "optional",
       "confirmedPortrait": true,
-      "confirmedLootItems": 2,
+      "confirmedLootItems": 4,
       "memberCreatureIDs": [
         262297
       ],
       "activeSourceKeys": [
-        "ATT:the shaper's terrace.lua:e:3597"
+        "ATT:the shaper's terrace.lua:e:3597",
+        "WowheadForever:shapersterrace:npc:262297",
+        "Blizzard:2026-12-15:262297"
       ]
     },
     {
@@ -22449,12 +22707,14 @@
       "boss": "Vitrix",
       "kind": "optional",
       "confirmedPortrait": true,
-      "confirmedLootItems": 6,
+      "confirmedLootItems": 8,
       "memberCreatureIDs": [
         272561
       ],
       "activeSourceKeys": [
-        "ATT:the shaper's terrace.lua:e:3600"
+        "ATT:the shaper's terrace.lua:e:3600",
+        "WowheadForever:shapersterrace:npc:272561",
+        "Blizzard:2026-12-15:272561"
       ]
     },
     {
@@ -22479,12 +22739,13 @@
       "boss": "King Op",
       "kind": "rare",
       "confirmedPortrait": true,
-      "confirmedLootItems": 2,
+      "confirmedLootItems": 3,
       "memberCreatureIDs": [
         261993
       ],
       "activeSourceKeys": [
-        "ATT:the shaper's terrace.lua:e:3504"
+        "ATT:the shaper's terrace.lua:e:3504",
+        "WowheadForever:shapersterrace:npc:261993"
       ]
     },
     {
@@ -23396,7 +23657,8 @@
     "AtlasLoot Classic Forever 1.6.5 supplies three additional specific Barrow Deeps item relationships: 278936 for Khalith, 278914 and 278920 for Amethrax. Only these factual identifiers are transcribed; the separate raid-only source section and current ATT NPC identities agree.",
     "2026-12-11: All current instance source files rechecked. Nine direct Wowhead Forever item tooltips confirm six new drops and correct three conflicting boss assignments. Unobserved Atlas-only raid candidates are withheld. Existing raid map coverage is unchanged.",
     "2026-12-11: All eighteen documented new raid encounter portraits now bind to exact current Wowhead Forever NPC display records. Group portraits remain actual members; Vaelorian represents the Time-Lost Battalion.",
-    "2026-12-12: Compared all 40 ATT instance files with the previous snapshot. The reviewed sources identify 24 additional raid drops and six Mor Grayhoof items. Encounter 3341 lists item 279487 in the current Forever data. Basaltus joins the Time-Lost Battalion. Lady Starsong and Mave Whisperwind belong to the Council of Thorns. Mor Grayhoof has no verified map point."
+    "2026-12-12: Compared all 40 ATT instance files with the previous snapshot. The reviewed sources identify 24 additional raid drops and six Mor Grayhoof items. Encounter 3341 lists item 279487 in the current Forever data. Basaltus joins the Time-Lost Battalion. Lady Starsong and Mave Whisperwind belong to the Council of Thorns. Mor Grayhoof has no verified map point.",
+    "2026-12-16: The Barrow Deeps, Hyjal Summit and The Shaper’s Terrace were checked against build 1.60.1.71427. The 12 December changes list covers the earlier ATT comparison. New drop evidence is linked per encounter in sourceEvidenceKeys."
   ],
   "activeSources": {
     "ATT:the deadmines.lua:n:596": {
@@ -29397,6 +29659,372 @@
         279488
       ],
       "activeForever": true
+    },
+    "WowheadForever:barrowdeeps:npc:259905": {
+      "file": "WowheadForever/npc/259905/drops.json",
+      "fileSHA256": "2f071198c68cc99ae4fc452eed9cece91f4b0b0419cc689aa72cfc6804c9cf43",
+      "instanceID": 3052,
+      "memberCreatureIDs": [
+        259905
+      ],
+      "itemIDs": [
+        279034,
+        279035,
+        279036
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:barrowdeeps:npc:259906": {
+      "file": "WowheadForever/npc/259906/drops.json",
+      "fileSHA256": "e44b371dd7aff0c79a68485ab9e867cdfaf8c6d8fb933bd9502ee2208480f52c",
+      "instanceID": 3052,
+      "memberCreatureIDs": [
+        259906
+      ],
+      "itemIDs": [
+        278916,
+        278964
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:npc:250081": {
+      "file": "WowheadForever/npc/250081/drops.json",
+      "fileSHA256": "93b1d014ff8b1a007bffb8445ab085cae4a006c42663c1ada7004b51a49f27a5",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        250081
+      ],
+      "itemIDs": [
+        278498
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:npc:257638": {
+      "file": "WowheadForever/npc/257638/drops.json",
+      "fileSHA256": "c343a9b939910854fdffcbae017b00a01aa874e5613a2ec6eab71f06db2b6d53",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        257638
+      ],
+      "itemIDs": [
+        278499
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:npc:249787": {
+      "file": "WowheadForever/npc/249787/drops.json",
+      "fileSHA256": "f41cff5251247d301b52c039b02cb2068f5bfa19b6aaeadd8d3d561ad7364b51",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        249787
+      ],
+      "itemIDs": [
+        278540
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:npc:253861": {
+      "file": "WowheadForever/npc/253861/drops.json",
+      "fileSHA256": "32c9a7ab0725678b74a91ece00ff6cbbffda306645cb812072ffce4d6f831ad8",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        253861
+      ],
+      "itemIDs": [
+        278223,
+        278321,
+        278323,
+        278544
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:npc:250074": {
+      "file": "WowheadForever/npc/250074/drops.json",
+      "fileSHA256": "c9a13ec561af239cf233684952de1586187e78867f55381cd98c6f9c971e5214",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        250074
+      ],
+      "itemIDs": [
+        278393,
+        278502
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:npc:250083": {
+      "file": "WowheadForever/npc/250083/drops.json",
+      "fileSHA256": "b5df98481262d8eb8132152527cc3108253c938d25d6a378f5af1db5556d117d",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        250083
+      ],
+      "itemIDs": [
+        278454,
+        278457,
+        278458,
+        278459,
+        278460
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:npc:250085": {
+      "file": "WowheadForever/npc/250085/drops.json",
+      "fileSHA256": "edd99b9d8487df56066eeaf4735b147b11c41f9f5a37250b38811d0e0538f780",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        250085
+      ],
+      "itemIDs": [
+        278392,
+        278409,
+        278446,
+        278447,
+        278522,
+        279490
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:npc:250079": {
+      "file": "WowheadForever/npc/250079/drops.json",
+      "fileSHA256": "5fae082f850b16bdec4757787eb0672d6927e4710c0be802fdf9d9c8f24356a0",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        250079
+      ],
+      "itemIDs": [
+        278478,
+        278487,
+        278495,
+        280205,
+        280208,
+        280210
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:shapersterrace:npc:261974": {
+      "file": "WowheadForever/npc/261974/drops.json",
+      "fileSHA256": "e71afbbb522e4ded2e1a64098ad989ac92cecf3efb7190321b27d3831b252682",
+      "instanceID": 3001,
+      "memberCreatureIDs": [
+        261974
+      ],
+      "itemIDs": [
+        274964
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:shapersterrace:npc:262081": {
+      "file": "WowheadForever/npc/262081/drops.json",
+      "fileSHA256": "1c81d045563b5d954a0928da58a8fc19cd6ee1e05aaedbea3baf0d7b5a3652ef",
+      "instanceID": 3001,
+      "memberCreatureIDs": [
+        262081
+      ],
+      "itemIDs": [
+        274964
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:shapersterrace:npc:262297": {
+      "file": "WowheadForever/npc/262297/drops.json",
+      "fileSHA256": "b97e871d67a3331064d43870827909cedd88fd3d2413be997ba77dcb17380e28",
+      "instanceID": 3001,
+      "memberCreatureIDs": [
+        262297
+      ],
+      "itemIDs": [
+        274964
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:shapersterrace:npc:272561": {
+      "file": "WowheadForever/npc/272561/drops.json",
+      "fileSHA256": "e1fa1e90fa5199559fcc85033b59d2c6227112ff9d4edc09cd1d9b1505755a97",
+      "instanceID": 3001,
+      "memberCreatureIDs": [
+        272561
+      ],
+      "itemIDs": [
+        274964
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:shapersterrace:npc:261993": {
+      "file": "WowheadForever/npc/261993/drops.json",
+      "fileSHA256": "3c4fb20f9dbb6739697e7a50f5b28a51fbe93a8cbc1abc1cf6674a800b9ee924",
+      "instanceID": 3001,
+      "memberCreatureIDs": [
+        261993
+      ],
+      "itemIDs": [
+        274964
+      ],
+      "activeForever": true
+    },
+    "WoWForeverDB:barrowdeeps:guide:e:3487": {
+      "file": "WoWForeverDB/barrow-deeps/loot",
+      "fileSHA256": "86ba5b6497b3cb7acc01ad0cb999d560599cc7a2a22392ceec55d8d89671c9ab",
+      "instanceID": 3052,
+      "memberCreatureIDs": [
+        259911
+      ],
+      "itemIDs": [
+        278671,
+        278937,
+        278940,
+        278941,
+        278943,
+        278945,
+        278975
+      ],
+      "activeForever": true
+    },
+    "WoWForeverDB:barrowdeeps:guide:e:3485": {
+      "file": "WoWForeverDB/barrow-deeps/loot",
+      "fileSHA256": "86ba5b6497b3cb7acc01ad0cb999d560599cc7a2a22392ceec55d8d89671c9ab",
+      "instanceID": 3052,
+      "memberCreatureIDs": [
+        259905,
+        259906
+      ],
+      "itemIDs": [
+        278670,
+        278967,
+        278969
+      ],
+      "activeForever": true
+    },
+    "WoWForeverDB:barrowdeeps:guide:e:3490": {
+      "file": "WoWForeverDB/barrow-deeps/loot",
+      "fileSHA256": "86ba5b6497b3cb7acc01ad0cb999d560599cc7a2a22392ceec55d8d89671c9ab",
+      "instanceID": 3052,
+      "memberCreatureIDs": [
+        259912
+      ],
+      "itemIDs": [
+        278957,
+        278977,
+        279037,
+        279038,
+        279039
+      ],
+      "activeForever": true
+    },
+    "WoWForeverDB:barrowdeeps:guide:e:3488": {
+      "file": "WoWForeverDB/barrow-deeps/loot",
+      "fileSHA256": "86ba5b6497b3cb7acc01ad0cb999d560599cc7a2a22392ceec55d8d89671c9ab",
+      "instanceID": 3052,
+      "memberCreatureIDs": [
+        259913
+      ],
+      "itemIDs": [
+        278913,
+        278946,
+        278988
+      ],
+      "activeForever": true
+    },
+    "WoWForeverDB:hyjalsummit:guide:e:3343": {
+      "file": "WoWForeverDB/hyjal-summit/loot",
+      "fileSHA256": "70a83f1da9dd92b3ebeefa2ec3576f9ab4e3747c1735edaaa0a7b94766dd4b72",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        250074
+      ],
+      "itemIDs": [
+        278411
+      ],
+      "activeForever": true
+    },
+    "WoWForeverDB:hyjalsummit:guide:e:3347": {
+      "file": "WoWForeverDB/hyjal-summit/loot",
+      "fileSHA256": "70a83f1da9dd92b3ebeefa2ec3576f9ab4e3747c1735edaaa0a7b94766dd4b72",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        250082,
+        250083,
+        250084,
+        250085,
+        263142,
+        263143
+      ],
+      "itemIDs": [
+        278408,
+        278506
+      ],
+      "activeForever": true
+    },
+    "WoWForeverDB:hyjalsummit:guide:e:3348": {
+      "file": "WoWForeverDB/hyjal-summit/loot",
+      "fileSHA256": "70a83f1da9dd92b3ebeefa2ec3576f9ab4e3747c1735edaaa0a7b94766dd4b72",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        250078
+      ],
+      "itemIDs": [
+        278507
+      ],
+      "activeForever": true
+    },
+    "WoWForeverDB:hyjalsummit:guide:e:3349": {
+      "file": "WoWForeverDB/hyjal-summit/loot",
+      "fileSHA256": "70a83f1da9dd92b3ebeefa2ec3576f9ab4e3747c1735edaaa0a7b94766dd4b72",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        250079
+      ],
+      "itemIDs": [
+        278488
+      ],
+      "activeForever": true
+    },
+    "Blizzard:2026-12-15:261974": {
+      "file": "Blizzard/news/24315281",
+      "fileSHA256": "e859be628ff71cd7c20bebb8cb20442ea43932d23b012631876eb8217c19cb9c",
+      "instanceID": 3001,
+      "memberCreatureIDs": [
+        261974
+      ],
+      "itemIDs": [
+        226404
+      ],
+      "activeForever": true
+    },
+    "Blizzard:2026-12-15:262081": {
+      "file": "Blizzard/news/24315281",
+      "fileSHA256": "e859be628ff71cd7c20bebb8cb20442ea43932d23b012631876eb8217c19cb9c",
+      "instanceID": 3001,
+      "memberCreatureIDs": [
+        262081
+      ],
+      "itemIDs": [
+        226404
+      ],
+      "activeForever": true
+    },
+    "Blizzard:2026-12-15:262297": {
+      "file": "Blizzard/news/24315281",
+      "fileSHA256": "e859be628ff71cd7c20bebb8cb20442ea43932d23b012631876eb8217c19cb9c",
+      "instanceID": 3001,
+      "memberCreatureIDs": [
+        262297
+      ],
+      "itemIDs": [
+        226404
+      ],
+      "activeForever": true
+    },
+    "Blizzard:2026-12-15:272561": {
+      "file": "Blizzard/news/24315281",
+      "fileSHA256": "e859be628ff71cd7c20bebb8cb20442ea43932d23b012631876eb8217c19cb9c",
+      "instanceID": 3001,
+      "memberCreatureIDs": [
+        272561
+      ],
+      "itemIDs": [
+        226404
+      ],
+      "activeForever": true
     }
   },
   "extraBosses": {
@@ -29470,31 +30098,145 @@
         "id": "guide:n:259904",
         "name": "Elder Tangleclaw",
         "kind": "boss",
-        "creatureID": 259904
+        "creatureID": 259904,
+        "nameDE": "Ältester Tangleclaw",
+        "nameFR": "Ancien Griffe-nouée",
+        "nameES": "Anciano Garranudo",
+        "namePT": "Ancião Garrosca",
+        "nameRU": "Старейшина Чащекоготь",
+        "nameKO": "장로 얽힌발톱",
+        "nameCN": "长者纠爪",
+        "nameTW": "纏爪長者"
       },
       {
         "id": "guide:n:259902",
         "name": "Khalith the Dreadspinner",
         "kind": "boss",
-        "creatureID": 259902
+        "creatureID": 259902,
+        "nameDE": "Khalith die Schreckensspinnerin",
+        "nameFR": "Khalith la Tisseffroi",
+        "nameES": "Khalith la Tejepavor",
+        "namePT": "Khalitha, a Girateia",
+        "nameRU": "Кхалит Ткачиха Ужаса",
+        "nameKO": "공포직공 칼리스",
+        "nameCN": "恐网者卡利斯",
+        "nameTW": "『驚懼紡織者』卡利斯"
       },
       {
         "id": "guide:n:259907",
         "name": "Amethrax",
         "kind": "boss",
-        "creatureID": 259907
+        "creatureID": 259907,
+        "nameFR": "Améthrax",
+        "nameRU": "Аметракс",
+        "nameKO": "아메스랙스",
+        "nameCN": "阿梅斯拉克斯",
+        "nameTW": "紫晶雷克斯"
       },
       {
         "id": "guide:n:259866",
         "name": "Well of Sorrow",
         "kind": "boss",
-        "creatureID": 259866
+        "creatureID": 259866,
+        "nameDE": "Brunnen des Kummers",
+        "nameFR": "Puits du chagrin",
+        "nameES": "Pozo de lamentos",
+        "namePT": "Poço dos Lamentos",
+        "nameRU": "Купель скорби",
+        "nameKO": "슬픔의 샘",
+        "nameCN": "悲伤之井",
+        "nameTW": "悲傷之井"
       },
       {
         "id": "guide:n:259867",
         "name": "Chillhowl",
         "kind": "boss",
-        "creatureID": 259867
+        "creatureID": 259867,
+        "nameDE": "Frostheuler",
+        "nameFR": "Froidhurle",
+        "nameES": "Aullido Gélido",
+        "namePT": "Bradofrio",
+        "nameRU": "Хладовой",
+        "nameKO": "한기포효",
+        "nameCN": "寒嚎",
+        "nameTW": "寒嘯"
+      },
+      {
+        "id": "guide:e:3485",
+        "name": "Torment of the Sayaad",
+        "kind": "boss",
+        "creatureID": 259905,
+        "encounterIDs": [
+          3485
+        ],
+        "nameDE": "Qual der Sayaad",
+        "nameFR": "Tourment des Sayaads",
+        "nameES": "Tormento de los sayaad",
+        "namePT": "Tormento dos Sayaad",
+        "nameRU": "Мучения сайаадов",
+        "nameKO": "세이야드의 고통",
+        "nameCN": "萨亚德的折磨",
+        "nameTW": "薩亞德的苦痛",
+        "approximate": true,
+        "note": "Ravus & Darlissa"
+      },
+      {
+        "id": "guide:e:3487",
+        "name": "Del'lynar Songwood",
+        "kind": "boss",
+        "creatureID": 259911,
+        "encounterIDs": [
+          3487
+        ],
+        "nameDE": "Del'lynar Sangholz",
+        "nameFR": "Del’lynar Chantebois",
+        "nameES": "Del'lynar Melomadera",
+        "namePT": "Del'lynar Cantadeira",
+        "nameRU": "Дел'линар Лесная Песнь",
+        "nameKO": "델리나르 송우드",
+        "nameCN": "德利纳尔·歌木",
+        "nameTW": "德萊納‧歌木",
+        "approximate": true
+      },
+      {
+        "id": "guide:e:3490",
+        "name": "Sonya Darkhallow",
+        "kind": "boss",
+        "creatureID": 259912,
+        "encounterIDs": [
+          3490
+        ],
+        "nameFR": "Sonya Sanctombre",
+        "nameES": "Sonya Sombrasanto",
+        "namePT": "Sonya Santumbra",
+        "nameRU": "Соня Священная Тьма",
+        "nameKO": "소냐 다크할로우",
+        "nameCN": "索尼娅·暗影之谷",
+        "nameTW": "宋雅‧暗聖",
+        "approximate": true
+      },
+      {
+        "id": "guide:e:3488",
+        "name": "Umbrinoth",
+        "kind": "optional",
+        "creatureID": 259913,
+        "encounterIDs": [
+          3488
+        ],
+        "nameRU": "Мраконот",
+        "nameKO": "움브리노스",
+        "nameCN": "翁布里诺斯",
+        "nameTW": "奧里諾斯",
+        "note": "Resurrect Sonya to open the passage.",
+        "noteDE": "Belebt Sonya wieder, um den Durchgang zu öffnen.",
+        "noteFR": "Ressuscitez Sonya pour ouvrir le passage.",
+        "noteES": "Resucita a Sonya para abrir el paso.",
+        "noteIT": "Resuscita Sonya per aprire il passaggio.",
+        "notePT": "Ressuscite Sonya para abrir a passagem.",
+        "noteRU": "Воскресите Соню, чтобы открыть проход.",
+        "noteKO": "소냐를 부활시키면 통로가 열립니다.",
+        "noteCN": "复活索尼娅以开启通道。",
+        "noteTW": "復活宋雅以開啟通道。"
       }
     ],
     "hyjalsummit": [
@@ -29505,7 +30247,15 @@
         "creatureID": 249790,
         "encounterIDs": [
           3337
-        ]
+        ],
+        "nameDE": "Bandalar, Hüter des Gipfels",
+        "nameFR": "Bandalar, gardien du sommet",
+        "nameES": "Bandalar, Guardián de la Cima",
+        "namePT": "Bandalar, Guardião do Cume",
+        "nameRU": "Бандалар Страж Пика",
+        "nameKO": "정상의 수호자 반달라",
+        "nameCN": "班达拉尔，巅峰守卫",
+        "nameTW": "『峰頂守護者』邦達拉爾"
       },
       {
         "id": "guide:e:3338",
@@ -29514,7 +30264,15 @@
         "creatureID": 250070,
         "encounterIDs": [
           3338
-        ]
+        ],
+        "nameDE": "Alter Finsterlauerer",
+        "nameFR": "Vieux Sombrerôdeur",
+        "nameES": "Viejo Acechapenumbras",
+        "namePT": "Velho Espreitreva",
+        "nameRU": "Старый мглистый скрытень",
+        "nameKO": "늙은 암울잠복자",
+        "nameCN": "老暮暗潜伏者",
+        "nameTW": "老幽潛者"
       },
       {
         "id": "guide:e:3339",
@@ -29523,7 +30281,15 @@
         "creatureID": 250081,
         "encounterIDs": [
           3339
-        ]
+        ],
+        "nameDE": "Zeitverlorenes Bataillon",
+        "nameFR": "Bataillon perdu dans le temps",
+        "nameES": "Batallón Tiempo Perdido",
+        "namePT": "Batalhão Perdido no Tempo",
+        "nameRU": "Затерянный во времени батальон",
+        "nameKO": "잃어버린 시간의 대대",
+        "nameCN": "迷时军团",
+        "nameTW": "時光流逝軍團"
       },
       {
         "id": "guide:e:3340",
@@ -29532,7 +30298,15 @@
         "creatureID": 257638,
         "encounterIDs": [
           3340
-        ]
+        ],
+        "nameDE": "Sylvestris und Sturmgeist",
+        "nameFR": "Sylvestris et Voltombre",
+        "nameES": "Sylvestris y Tormentánima",
+        "namePT": "Sylvestris e Aparição da Tempestade",
+        "nameRU": "Сильвестра и Гиблошторм",
+        "nameKO": "실베스트리스와 폭풍망령",
+        "nameCN": "希尔维斯翠丝与风暴怨灵",
+        "nameTW": "席兒維絲翠與暴風怨靈"
       },
       {
         "id": "guide:e:3341",
@@ -29541,7 +30315,15 @@
         "creatureID": 249787,
         "encounterIDs": [
           3341
-        ]
+        ],
+        "nameDE": "Priesterin der Finsternis",
+        "nameFR": "Prêtresse de l’éclipse",
+        "nameES": "Sacerdotisa del Eclipse",
+        "namePT": "Sacerdotisa do Eclipse",
+        "nameRU": "Жрица Затмения",
+        "nameKO": "월식의 여사제",
+        "nameCN": "月蚀女祭司",
+        "nameTW": "月蝕女祭司"
       },
       {
         "id": "guide:e:3342",
@@ -29550,7 +30332,15 @@
         "creatureID": 253861,
         "encounterIDs": [
           3342
-        ]
+        ],
+        "nameDE": "Die Wiederherstellung von Ala'ro",
+        "nameFR": "La restauration d’Ala’ro",
+        "nameES": "El renacer de Ala'ro",
+        "namePT": "A Restauração de Ala'ro",
+        "nameRU": "Восстановление Ала'ро",
+        "nameKO": "알라로의 회복",
+        "nameCN": "阿拉罗的复苏",
+        "nameTW": "阿萊洛的恢復"
       },
       {
         "id": "guide:e:3343",
@@ -29559,7 +30349,15 @@
         "creatureID": 250074,
         "encounterIDs": [
           3343
-        ]
+        ],
+        "nameDE": "Fährtenleser Stillwind",
+        "nameFR": "Pisteur Mortebrise",
+        "nameES": "Rastreador Ventoleve",
+        "namePT": "Rastreador Brisacalma",
+        "nameRU": "Следопыт Штиль",
+        "nameKO": "추적자 스틸윈드",
+        "nameCN": "追踪者静风",
+        "nameTW": "追蹤者靜風"
       },
       {
         "id": "guide:e:3344",
@@ -29568,7 +30366,15 @@
         "creatureID": 250076,
         "encounterIDs": [
           3344
-        ]
+        ],
+        "nameDE": "Urtum des Verfalls",
+        "nameFR": "Ancien de la putréfaction",
+        "nameES": "Anciano de la Descomposición",
+        "namePT": "Anciente da Decomposição",
+        "nameRU": "Древо Гниения",
+        "nameKO": "부패의 고대정령",
+        "nameCN": "腐朽古树",
+        "nameTW": "腐朽古樹"
       },
       {
         "id": "guide:e:3345",
@@ -29577,7 +30383,24 @@
         "creatureID": 250075,
         "encounterIDs": [
           3345
-        ]
+        ],
+        "nameDE": "Gharalis der Abgründige",
+        "nameFR": "Gharalis l’Abyssal",
+        "nameES": "Gharalis el Abisal",
+        "namePT": "Gharalis, o Abissal",
+        "nameRU": "Гаралис Пучинный",
+        "nameKO": "심연의 가랄리스",
+        "nameCN": "深渊者加拉里斯",
+        "nameTW": "『深淵』嘉拉利斯",
+        "note": "The Undergrove",
+        "noteDE": "Das Unterholz",
+        "noteFR": "Le Sous-bosquet",
+        "noteES": "Sotoarboleda",
+        "notePT": "O Bosque Baixo",
+        "noteRU": "Нижняя роща",
+        "noteKO": "아랫숲",
+        "noteCN": "渊林",
+        "noteTW": "幽根林地"
       },
       {
         "id": "guide:e:3346",
@@ -29586,7 +30409,24 @@
         "creatureID": 250077,
         "encounterIDs": [
           3346
-        ]
+        ],
+        "nameDE": "Kathris die Verwunschene",
+        "nameFR": "Kathris la Hantée",
+        "nameES": "Kathris el Embrujado",
+        "namePT": "Kathris, a Assombrada",
+        "nameRU": "Катрис Одержимая",
+        "nameKO": "귀신 들린 카스리스",
+        "nameCN": "鬼影缠身的卡斯里斯",
+        "nameTW": "陰森的卡思莉絲",
+        "note": "The Undergrove",
+        "noteDE": "Das Unterholz",
+        "noteFR": "Le Sous-bosquet",
+        "noteES": "Sotoarboleda",
+        "notePT": "O Bosque Baixo",
+        "noteRU": "Нижняя роща",
+        "noteKO": "아랫숲",
+        "noteCN": "渊林",
+        "noteTW": "幽根林地"
       },
       {
         "id": "guide:e:3347",
@@ -29595,7 +30435,24 @@
         "creatureID": 250084,
         "encounterIDs": [
           3347
-        ]
+        ],
+        "nameDE": "Rat der Dornen",
+        "nameFR": "Conseil des Épines",
+        "nameES": "Consejo de las Espinas",
+        "namePT": "Concílio dos Espinhos",
+        "nameRU": "Совет Шипов",
+        "nameKO": "가시 의회",
+        "nameCN": "荆棘议会",
+        "nameTW": "荊棘議會",
+        "note": "The Rootspire",
+        "noteDE": "Die Wurzelspitze",
+        "noteFR": "La flèche des Racines",
+        "noteES": "La Agujarraíz",
+        "notePT": "Raizespiral",
+        "noteRU": "Корнепик",
+        "noteKO": "뿌리의 나선로",
+        "noteCN": "根源尖塔",
+        "noteTW": "根系之塔"
       },
       {
         "id": "guide:e:3348",
@@ -29604,7 +30461,24 @@
         "creatureID": 250078,
         "encounterIDs": [
           3348
-        ]
+        ],
+        "nameDE": "Nythus der Traumgebundene",
+        "nameFR": "Nythus le Ligerêve",
+        "nameES": "Nythus el Vinculasueño",
+        "namePT": "Nythus, o Atado aos Sonhos",
+        "nameRU": "Нифий Грань Сна",
+        "nameKO": "꿈결속자 니투스",
+        "nameCN": "缚梦者尼苏斯",
+        "nameTW": "『夢縛者』奈瑟斯",
+        "note": "The Rootspire",
+        "noteDE": "Die Wurzelspitze",
+        "noteFR": "La flèche des Racines",
+        "noteES": "La Agujarraíz",
+        "notePT": "Raizespiral",
+        "noteRU": "Корнепик",
+        "noteKO": "뿌리의 나선로",
+        "noteCN": "根源尖塔",
+        "noteTW": "根系之塔"
       },
       {
         "id": "guide:e:3349",
@@ -29613,7 +30487,24 @@
         "creatureID": 250079,
         "encounterIDs": [
           3349
-        ]
+        ],
+        "nameDE": "Der Wildniskönig",
+        "nameFR": "Le roi sauvage",
+        "nameES": "El Rey Salvaje",
+        "namePT": "O Rei Selvagem",
+        "nameRU": "Дикий Король",
+        "nameKO": "야생왕",
+        "nameCN": "荒野之王",
+        "nameTW": "荒野之王",
+        "note": "Dreambound Pinnacle",
+        "noteDE": "Die Traumgebundene Spitze",
+        "noteFR": "Sommet Ligerêve",
+        "noteES": "Pináculo vinculado al Sueño",
+        "notePT": "Pináculo Onírico",
+        "noteRU": "Уснувшая вершина",
+        "noteKO": "꿈결속 최정상",
+        "noteCN": "缚梦者之巅",
+        "noteTW": "夢縛峰"
       }
     ]
   },
@@ -29753,12 +30644,18 @@
       "dataFile": "AtlasLootClassic_DungeonsAndRaids/data.lua",
       "dataSHA256": "501cd6f14ee425aaaadb00f97fe9c253d4fa495260b9884e4a5379ba8e7ba4e8",
       "use": "NPC 16080 and display 15997 only. The active Forever boss record and individual item observations establish loot independently."
+    },
+    "Wowhead-Forever-raid-models-2026-12-16": {
+      "name": "Wowhead Forever NPC records",
+      "date": "2026-12-16",
+      "environment": 16,
+      "scope": "View in 3D display IDs on the individual NPC pages. Hashes cover [creatureID,name,displayID] as compact UTF-8 JSON."
     }
   },
   "lootReview": {
-    "date": "2026-12-12",
+    "date": "2026-12-16",
     "sourceFiles": 40,
-    "sourceGroups": 350,
+    "sourceGroups": 377,
     "changes": [
       {
         "dungeon": "barrowdeeps",
@@ -29871,12 +30768,12 @@
     "newRaidLootAvailable": true,
     "raids": {
       "barrowdeeps": {
-        "bossesWithLoot": 5,
-        "distinctItems": 55
+        "bossesWithLoot": 9,
+        "distinctItems": 78
       },
       "hyjalsummit": {
         "bossesWithLoot": 13,
-        "distinctItems": 189
+        "distinctItems": 220
       }
     },
     "conflictsResolved": [
@@ -29899,35 +30796,10 @@
       }
     ],
     "withheldAtlasOnlyItems": [
-      278223,
-      278321,
-      278323,
-      278392,
-      278393,
-      278408,
-      278409,
-      278411,
       278444,
-      278447,
       278448,
       278452,
-      278454,
-      278457,
-      278458,
-      278460,
       278476,
-      278478,
-      278487,
-      278498,
-      278499,
-      278502,
-      278506,
-      278507,
-      278522,
-      278540,
-      278544,
-      279490,
-      280205,
       280211
     ],
     "verifiedItems": {
@@ -30129,7 +31001,16 @@
           "sha256": "a6f0d9e4d2d0281595312669c23083bf4591ba5dc1a41e070e461ae94305bd22"
         }
       }
-    }
+    },
+    "conflicts": [
+      {
+        "itemID": 278441,
+        "retained": "guide:e:3345",
+        "source": "ATT:1.0 - hyjal summit.lua:e:3345",
+        "alternative": "guide:e:3348",
+        "alternativeSource": "WoWForeverDB/hyjal-summit/loot"
+      }
+    ]
   },
   "instances": {
     "barrowdeeps": {
@@ -30173,7 +31054,47 @@
       2981,
       3052
     ],
-    "meaning": "Client game-map identities and names only; no map-floor geometry or boss positions."
+    "meaning": "Client game-map identities and names only; no map-floor geometry or boss positions.",
+    "encounterReview": {
+      "date": "2026-12-16",
+      "build": "1.60.1.71427",
+      "url": "https://wago.tools/db2/DungeonEncounter?build=1.60.1.71427",
+      "sha256": {
+        "EN": "0be29d09354dfe7d8ea2985bea49e2d9566c321ad1538fc6a3fad2e3c1b287d1",
+        "DE": "48ef1a67be1dcd2624b205fae9fe066484472c297478d4ffe082c78f51eb14c0",
+        "FR": "bc6cc1aca8b19d86c58e492486408048d09ce5a472bf2e39b765d7534f090dbd",
+        "ES": "0c48e1e6e7a00bd150f45da7e5eb46d3587b1a64d90d475d9d5fd517fde22ebe",
+        "IT": "0be29d09354dfe7d8ea2985bea49e2d9566c321ad1538fc6a3fad2e3c1b287d1",
+        "PT": "e9787b35fb7810e6db85eeb646672633276a98d8201c5cbe5278c0865fd52c51",
+        "RU": "3c90f1c8b23d8e5ae52a44f36bbba50db83facad10baa79891108a8d7d124f5c",
+        "KO": "2c29b384df2a1c903a068857c964452138f09f8c4fcbaaf3ad64404a1f5f13f2",
+        "CN": "63bf49bda0788ad39562efcd5a9730e9960424359f9957720b02fa5da467a8d1",
+        "TW": "bd73fdb70dbc22a70671d58e2283a9b2f947e5ab09fe411f11ce6c72b6a46a42"
+      },
+      "criteriaTreeIDs": [
+        230807,
+        234188,
+        230805,
+        234186,
+        230800,
+        234181,
+        234625,
+        230996
+      ],
+      "criteriaTreeSHA256": "530036b8d5e640b27dbdaae5f0a2609fb280239103cdbbc9f2dcc9759812d589",
+      "criteriaSHA256": "a660fb126ffd8ef822ded42babe25209f976b2c64224a330a1917741034d0267",
+      "rooms": "https://wago.tools/db2/WMOAreaTable?build=1.60.1.71427",
+      "roomIDs": [
+        136456,
+        136460,
+        136794
+      ],
+      "locations": [
+        "https://wowforever.be/guides/raids/hyjal-summit/",
+        "https://www.azeroth.guide/raids/hyjal_summit",
+        "https://umbralmarket.com/forever/guides/barrow-deeps/sonya-darkhallow"
+      ]
+    }
   },
   "additionalLootFiles": {
     "AtlasLootClassic_DungeonsAndRaids/data.lua": {
@@ -30304,6 +31225,132 @@
       "pageURL": "https://www.wowhead.com/forever/item=279488",
       "itemID": 279488,
       "meaning": "Specific Forever item tooltip and verified Council of Thorns membership in Hyjal Summit."
+    },
+    "WowheadForever/npc/259905/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=259905",
+      "sha256": "2f071198c68cc99ae4fc452eed9cece91f4b0b0419cc689aa72cfc6804c9cf43",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/259906/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=259906",
+      "sha256": "e44b371dd7aff0c79a68485ab9e867cdfaf8c6d8fb933bd9502ee2208480f52c",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/250081/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=250081",
+      "sha256": "93b1d014ff8b1a007bffb8445ab085cae4a006c42663c1ada7004b51a49f27a5",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/257638/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=257638",
+      "sha256": "c343a9b939910854fdffcbae017b00a01aa874e5613a2ec6eab71f06db2b6d53",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/249787/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=249787",
+      "sha256": "f41cff5251247d301b52c039b02cb2068f5bfa19b6aaeadd8d3d561ad7364b51",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/253861/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=253861",
+      "sha256": "32c9a7ab0725678b74a91ece00ff6cbbffda306645cb812072ffce4d6f831ad8",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/250074/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=250074",
+      "sha256": "c9a13ec561af239cf233684952de1586187e78867f55381cd98c6f9c971e5214",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/250083/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=250083",
+      "sha256": "b5df98481262d8eb8132152527cc3108253c938d25d6a378f5af1db5556d117d",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/250085/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=250085",
+      "sha256": "edd99b9d8487df56066eeaf4735b147b11c41f9f5a37250b38811d0e0538f780",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/250079/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=250079",
+      "sha256": "5fae082f850b16bdec4757787eb0672d6927e4710c0be802fdf9d9c8f24356a0",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/261974/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=261974",
+      "sha256": "e71afbbb522e4ded2e1a64098ad989ac92cecf3efb7190321b27d3831b252682",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/262081/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=262081",
+      "sha256": "1c81d045563b5d954a0928da58a8fc19cd6ee1e05aaedbea3baf0d7b5a3652ef",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/262297/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=262297",
+      "sha256": "b97e871d67a3331064d43870827909cedd88fd3d2413be997ba77dcb17380e28",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/272561/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=272561",
+      "sha256": "e1fa1e90fa5199559fcc85033b59d2c6227112ff9d4edc09cd1d9b1505755a97",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WowheadForever/npc/261993/drops.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-16",
+      "url": "https://www.wowhead.com/forever/npc=261993",
+      "sha256": "3c4fb20f9dbb6739697e7a50f5b28a51fbe93a8cbc1abc1cf6674a800b9ee924",
+      "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
+    },
+    "WoWForeverDB/barrow-deeps/loot": {
+      "name": "WoW Forever DB",
+      "version": "2026-12-16",
+      "url": "https://wowfdb.com/zones/barrow-deeps/loot/",
+      "sha256": "86ba5b6497b3cb7acc01ad0cb999d560599cc7a2a22392ceec55d8d89671c9ab",
+      "meaning": "Named boss equipment and tier tokens matched to Forever item IDs. Excludes random drops and disputed reassignments."
+    },
+    "WoWForeverDB/hyjal-summit/loot": {
+      "name": "WoW Forever DB",
+      "version": "2026-12-16",
+      "url": "https://wowfdb.com/zones/hyjal-summit/loot/",
+      "sha256": "70a83f1da9dd92b3ebeefa2ec3576f9ab4e3747c1735edaaa0a7b94766dd4b72",
+      "meaning": "Named boss equipment and tier tokens matched to Forever item IDs. Excludes random drops and disputed reassignments."
+    },
+    "Blizzard/news/24315281": {
+      "name": "Blizzard Entertainment",
+      "version": "2026-12-15",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+      "sha256": "e859be628ff71cd7c20bebb8cb20442ea43932d23b012631876eb8217c19cb9c",
+      "meaning": "Shaper's Terrace. Tarnished Undermine Real on four bosses."
     }
   }
 }

@@ -12,6 +12,11 @@ tile IDs, placement, room bounds, entrances and selected boss locations for
 The Barrow Deeps and outdoor Hyjal Summit. PahnsCodex uses the game's own
 tiles and converts the bounds to map coordinates. See ../../LICENSE for GPLv3.
 
+Three approximate Barrow Deeps pins use Wowhead Forever map observations
+for Ravus and Darlissa, Del'lynar Songwood and Sonya Darkhallow. The five
+existing pins align those observations with the client tiles. See
+tools/dungeon_supplement.json for the points and fitting method.
+
 The Drowned City
 
 The courtyard outlines in tools/dungeon_supplement.json are approximate

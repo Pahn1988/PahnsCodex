@@ -1,3 +1,11 @@
+**PahnsCodex 1.0.9**
+
+**Changes:**
+
+\- Added four encounters to The Barrow Deeps, including portraits, loot and three approximate map locations.  
+\- Added 31 drops and indoor location hints to Hyjal Summit.  
+\- Added Mote of Unstable Magic and Tarnished Undermine Real to the relevant bosses in The Shaper's Terrace.  
+
 **PahnsCodex 1.0.8**
 
 **Changes:**

@@ -22,7 +22,12 @@ local Read = U.Read
 local function Name(record, field)
     if not record then return "" end
     field = field or "name"
-    return type(U.LocalizedName)=="function" and U.LocalizedName(record,field) or (Text(record[field])) or ""
+    local text = type(U.LocalizedName)=="function" and U.LocalizedName(record,field) or (Text(record[field])) or ""
+    if field == "note" and record.approximate then
+        local label = T("Approximate location")
+        return text ~= "" and text .. " · " .. label or label
+    end
+    return text
 end
 local function CanChange() return not PC:IsCombat() end
 local function Enabled(key)

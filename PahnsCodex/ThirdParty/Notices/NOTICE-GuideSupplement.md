@@ -20,7 +20,9 @@ The importer checks each file hash, encounter members and item IDs. It skips com
 
 [Blizzard Map DB2, build 1.60.1.71346](https://wago.tools/db2/Map?build=1.60.1.71346) supplies the game map IDs 3052 and 2981 and their English and German names. The [map references](NOTICE-Dungeons.txt) cover The Barrow Deeps and the outdoor section of Hyjal Summit.
 
-As of 12 December 2026, The Barrow Deeps has 55 distinct items across five bosses and Hyjal Summit has 189 across thirteen encounters. The [AllTheThings changes](https://github.com/ATTWoWAddon/AllTheThings/compare/b096ead001007447ea7ed005a765a0e10674da2d...8cdb0290d2e3604b20ea9a686392b4167c319eae) and Wowhead Forever tooltips account for the latest additions, including [Lady Starsong's item 279488](https://www.wowhead.com/forever/item=279488) and [Mave Whisperwind's item 278407](https://www.wowhead.com/forever/item=278407).
+[Blizzard DungeonEncounter](https://wago.tools/db2/DungeonEncounter?build=1.60.1.71427) supplies encounter IDs and localized names. The 16 December review matched [The Barrow Deeps](https://wowfdb.com/zones/barrow-deeps/loot/) and [Hyjal Summit](https://wowfdb.com/zones/hyjal-summit/loot/) against Wowhead Forever NPC drops and the existing [AllTheThings records](https://github.com/ATTWoWAddon/AllTheThings/compare/b096ead001007447ea7ed005a765a0e10674da2d...8cdb0290d2e3604b20ea9a686392b4167c319eae). The guide lists 78 items across nine encounters and 220 across thirteen, respectively.
+
+[Blizzard’s 15 December hotfix](https://worldofwarcraft.blizzard.com/en-us/news/24315281) adds Tarnished Undermine Real (226404) to Cinder, Bolt, Snowtalon and Vitrix in The Shaper’s Terrace. Wowhead Forever records Mote of Unstable Magic (274964) for these four and King Op.
 
 Wowhead Forever identifies Amethrax (278663, 279494), Well of Sorrow (278927), Vaelorian (278539), Sylvestris Dusksong (278547), Ancient of Decay (278216) and Kathris (278474). The [Hyjal loot guide](https://www.wowhead.com/forever/guide/raids/hyjal-summit/rewards-loot-item-levels) and item tooltips place 278259 and 278269 with Vaelorian in the Time-Lost Battalion. The [Council of Thorns](https://guildos.me/forever/raids/hyjal-summit/council-of-thorns?lang=en) and [Time-Lost Battalion](https://www.warcrafttavern.com/forever/guides/time-lost-battalion/) rosters place Basaltus with Vaelorian.
 
@@ -28,7 +30,7 @@ Wowhead Forever identifies Amethrax (278663, 279494), Well of Sorrow (278927), V
 
 ## NPCs and portraits
 
-Wowhead Forever NPC records supply localized names and eighteen NPC/display ID pairs for raid portraits. Each hash covers the fields used from the environment-16 record. The Time-Lost Battalion portrait shows Vaelorian. Deathless Marrow represents the Deathless Guardians at their arena.
+Wowhead Forever NPC records supply names and twenty-three NPC/display ID pairs for raid portraits. Each hash covers the fields used from the environment-16 record. The Time-Lost Battalion portrait shows Vaelorian. Deathless Marrow represents the Deathless Guardians at their arena.
 
 The guide also matches The Butcher / The Baron (3355), Infurnus / Magmatus (3495) and Mana Elemental / Arcanic Enigma (3301) within their respective instances. [Mor Grayhoof](https://www.wowhead.com/forever/npc=16080) has six known drops in Lower Blackrock Spire, including item 249519.
 

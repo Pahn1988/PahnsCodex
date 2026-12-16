@@ -8,7 +8,7 @@ PahnsCodex reads item properties and localized recipe names from the WoW Forever
 It uses Forever 1.60.1.71427 [Item](https://wago.tools/db2/Item?build=1.60.1.71427), [ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71427) and [SkillRaceClassInfo](https://wago.tools/db2/SkillRaceClassInfo?build=1.60.1.71427).
 [TalentTab](https://wago.tools/db2/TalentTab?build=1.60.1.71346) supplies the tree names and order.
 The Dungeon Guide reuses type and slot data from `C_Item.GetItemInfo`. Filters use `C_Item.GetItemInfoInstant` when needed. Talent suggestions use available `C_Item.GetItemStats` values and fall back to the compiled tags.
-The Item table covers all 4,721 catalog IDs. ItemSparse has rows for 2,990 of them. The filter can read missing stats in game. [Boss loot](NOTICE-GuideSupplement.md) and [faction rewards](#faction-rewards) have separate sources.
+The Item table covers all 4,777 catalog IDs. ItemSparse has rows for 2,992 of them. The filter can read missing stats in game. [Boss loot](NOTICE-GuideSupplement.md) and [faction rewards](#faction-rewards) have separate sources.
 
 ## Faction rewards
 

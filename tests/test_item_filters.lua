@@ -30,14 +30,16 @@ local filters=g.filters
 -- Loot tokens have no equip slot in Item.db2. Test each real drop and
 -- ensure choosing a talent tree cannot hide a valid turn-in.
 local tokens=0
-for _,boss in ipairs({"onyxia","hyjalsummit"}) do
+for _,boss in ipairs({"onyxia","hyjalsummit","barrowdeeps"}) do
     assert(g:Open(boss));g:ToggleAll()
     for _,item in ipairs(g.loot) do
         if filters:TokenLabel(item.itemID) then tokens=tokens+1 end
     end
 end
-assert(tokens==12)
-for _,group in ipairs({{279031,3,8,11},{279032,2,4,5},{279033,1,7,9}}) do
+assert(tokens==18)
+for _,group in ipairs({{279031,3,8,11},{279032,2,4,5},{279033,1,7,9},
+                       {279034,3,8,11},{279035,2,4,5},{279036,1,7,9},
+                       {279037,3,8,11},{279038,2,4,5},{279039,1,7,9}}) do
     for _,id in ipairs({1,2,3,4,5,7,8,9,11}) do
         local eligible=id==group[2] or id==group[3] or id==group[4]
         filters:Change("class",id)
@@ -46,6 +48,12 @@ for _,group in ipairs({{279031,3,8,11},{279032,2,4,5},{279033,1,7,9}}) do
         assert(filters:Matches(group[1],{})==eligible)
     end
 end
+filters:Change("reset")
+filters:Change("class",11)
+filters:Change("slot",10)
+assert(filters:Matches(279034,{}) and not filters:Matches(279037,{}))
+filters:Change("slot",7)
+assert(filters:Matches(279037,{}) and not filters:Matches(279034,{}))
 assert(g:Open("onyxia"))
 filters:Change("class",11)
 filters:Change("slot",1)

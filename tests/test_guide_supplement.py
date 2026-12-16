@@ -119,7 +119,7 @@ class ConfirmedGuide(unittest.TestCase):
         self.assertEqual(beast['itemRequirements']['12731'],{'professionID':393,'requiredSkill':315,'method':'skinning'})
 
     def test_new_raids_use_current_instance_and_specific_loot_facts_without_map_positions(self):
-        for key,game_map,count in [('barrowdeeps',3052,5),('hyjalsummit',2981,13)]:
+        for key,game_map,count in [('barrowdeeps',3052,9),('hyjalsummit',2981,13)]:
             instance=self.facts['instances'][key]
             self.assertEqual(instance['instanceID'],game_map)
             self.assertTrue(instance['raid'])
@@ -160,7 +160,7 @@ class ConfirmedGuide(unittest.TestCase):
         self.assertNotIn(278474,hyjal['guide:e:3348']['itemIDs'])
         for dungeon,boss,item in [('hyjalsummit','guide:e:3340',278547),('hyjalsummit','guide:e:3344',278216)]:
             self.assertIn(item,self.facts['bosses'][dungeon][boss]['itemIDs'])
-        for key,count in [('barrowdeeps',55),('hyjalsummit',189)]:
+        for key,count in [('barrowdeeps',78),('hyjalsummit',220)]:
             self.assertEqual(len({i for r in self.facts['bosses'][key].values()for i in r['itemIDs']}),count)
         self.assertEqual([k for k,r in hyjal.items() if 279487 in r['itemIDs']],['guide:e:3341'])
         self.assertFalse(any(275985 in r['itemIDs'] for r in barrow.values()))
@@ -175,6 +175,23 @@ class ConfirmedGuide(unittest.TestCase):
             source=self.facts['activeSources'][f'WowheadForever:hyjalsummit:item:{item}']
             self.assertEqual(source['memberCreatureIDs'],[npc])
         self.assertTrue({280207,278481,279482,291869,278427}<=set(hyjal['guide:e:3349']['itemIDs']))
+
+    def test_barrow_encounters_and_shapers_terrace_hotfix(self):
+        rows=self.facts['bosses']['barrowdeeps']
+        for encounter,npc,display,count in [(3485,259905,105317,8),(3487,259911,142070,7),
+                                             (3490,259912,142071,5),(3488,259913,144614,3)]:
+            row=rows[f'guide:e:{encounter}']
+            self.assertEqual(row['portraitCreatureID'],npc)
+            self.assertEqual(self.facts['npcs'][str(npc)]['displayID'],display)
+            self.assertEqual(len(row['itemIDs']),count)
+        self.assertEqual(rows['guide:e:3485']['memberCreatureIDs'],[259905,259906])
+        self.assertTrue({279034,279035,279036}<=set(rows['guide:e:3485']['itemIDs']))
+        self.assertTrue({279037,279038,279039}<=set(rows['guide:e:3490']['itemIDs']))
+        terrace=self.facts['bosses']['shapersterrace']
+        self.assertEqual(len(terrace),11)
+        real={'Cinder','Bolt','Snowtalon','Vitrix'}
+        for item,expected in [(226404,real),(274964,real|{'King Op'})]:
+            self.assertEqual({row['name'] for row in terrace.values() if item in row['itemIDs']},expected)
 
     def test_mor_grayhoof_has_specific_gear_and_formula(self):
         row=self.facts['bosses']['lowerblackrock']['guide:npc:16080']

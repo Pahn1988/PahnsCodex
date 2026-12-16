@@ -747,8 +747,8 @@ function Guide:Build()
     self.catalogStatus=Font(frame,"",680,"GameFontHighlightSmall");self.catalogStatus:SetPoint("BOTTOMLEFT",24,22)
     self.body=Font(self.content,"",CONTENT_WIDTH,"GameFontBlack")
     self.body:SetPoint("TOPLEFT",0,0);self.body:SetWordWrap(true)
-    self.context=Font(frame,"",PAGE_WIDTH,"GameFontHighlightSmall");self.context:SetPoint("TOPLEFT",frame,"TOPLEFT",RIGHT_PAGE,-108);self.context:SetWordWrap(true)
-    self.context:SetHeight(29)
+    self.context=Font(frame,"",PAGE_WIDTH,"GameFontHighlightSmall");self.context:SetPoint("TOPLEFT",frame,"TOPLEFT",RIGHT_PAGE,-97);self.context:SetWordWrap(false)
+    self.context:SetHeight(16)
     self.nativeButton=Button(frame,T("Open in Blizzard journal"),222,function()
         if not self.stop then return end
         local ok,reason=PC.Dungeons:OpenNativeJournal(self.dungeonID,self.stop)
@@ -902,8 +902,9 @@ function Guide:RenderContent(reuseLoot,offset)
     local hasNative=not self.allBosses and ID(details.journalEncounterID)~=nil
     self.nativeButton:SetEnabled(hasNative);self.nativeButton:SetShown(hasNative)
     local dungeon=PC.Dungeons:Get(self.dungeonID)
-    self.mapButton:SetEnabled(dungeon and #dungeon.floorIDs>0 and (not dungeon.outdoorsOnly or self.stop.floorID~=nil))
-    self.body:SetText("");self.body:Show();self.context:SetText("")
+    self.mapButton:SetEnabled(dungeon and #dungeon.floorIDs>0 and (self.allBosses or not dungeon.raid or self.stop.floorID~=nil or self.stop.mapFloorID~=nil))
+    self.body:SetText("");self.body:Show()
+    self.context:SetText(not self.allBosses and self.stop.creatureID and details.note or "")
     if not reuseLoot then
         self.filters.waiting=nil
         self.loot=self.allBosses and self:InstanceLoot() or self:GetLoot(details)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedDate": "2026-12-12",
+  "reviewedDate": "2026-12-16",
   "courtyards": [
     {
       "dungeonID": "drownedcity",
@@ -331,6 +331,14 @@
   "raidMaps": [
     {
       "id": "barrowdeeps",
+      "positionReview": {
+        "source": "https://www.wowhead.com/forever/npc=",
+        "zone": 16871,
+        "date": "2026-12-16",
+        "method": "NPC map medians in percent. Fit each axis by least squares to the five existing pins. Average the two Sayaad medians before projecting. Approximate, not spawn coordinates.",
+        "anchors": {"259866":[25.3,31.3],"259904":[51,68.6],"259902":[37.3,18.95],"259907":[48.5,45.6],"259867":[37.7,45.9]},
+        "medians": {"259905":[54.85,59],"259906":[54.45,57.7],"259911":[53.9,32.7],"259912":[68.4,28.8]}
+      },
       "instanceID": 3052,
       "floorID": 1030521,
       "world": [40.12,-1036.2,1607.41,1313.58],
@@ -465,7 +473,10 @@
         {"id":"guide:n:259907","x":0.5534,"y":0.5054,"encounterID":3484},
         {"id":"guide:n:259867","x":0.4566,"y":0.5207,"encounterID":3491},
         {"id":"guide:n:259904","x":0.5754,"y":0.7594,"encounterID":3486},
-        {"id":"guide:n:259866","x":0.3127,"y":0.3849,"encounterID":3483}
+        {"id":"guide:n:259866","x":0.3127,"y":0.3849,"encounterID":3483},
+        {"id":"guide:e:3485","x":0.6171,"y":0.6492,"encounterID":3485},
+        {"id":"guide:e:3487","x":0.6094,"y":0.3885,"encounterID":3487},
+        {"id":"guide:e:3490","x":0.7569,"y":0.3488,"encounterID":3490}
       ]
     },
     {
