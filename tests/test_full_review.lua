@@ -344,7 +344,7 @@ do
         end
         eq(placed,8,"boss positions on client tiles")
         guide:ToggleAll()
-        eq(#guide.loot,id=="barrowdeeps" and 78 or 220,"all distinct raid drops are visible")
+        eq(#guide.loot,id=="barrowdeeps" and 95 or 229,"all distinct raid drops are visible")
         eq(guide.context:GetText() or "","","all bosses clears the individual hint")
         check(PC.DungeonMap:OpenDungeon(id) and PC.Dungeons.selectedID==id,"the selected raid map opens")
         WorldMapFrame:Hide()

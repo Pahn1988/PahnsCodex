@@ -5257,10 +5257,10 @@ do local s=copy(P.sources["npc:264797"]);local v={name="Aisarra Nightmeadow",loc
 do local s=copy(P.sources["npc:266901"]);local v={name="Pexmit",locations={{mapID=2482,x=0.588,y=0.418}},locationReference="ForeverZoneSources",sourceVerified=true};for k,value in pairs(v) do s[k]=value end;P.sources["npc:266901"] =s end
 do local s=copy(P.sources["npc:270780"]);local v={name="Qujo",faction="Horde",locations={{mapID=1425,x=0.778,y=0.78}},locationReference="ForeverZoneSources",sourceVerified=true};for k,value in pairs(v) do s[k]=value end;P.sources["npc:270780"] =s end
 do local s=copy(P.sources["npc:272646"]);local v={name="Miranda Turner",faction="Alliance",locations={{mapID=2548,x=0.635,y=0.825}},locationReference="ForeverZoneSources",sourceVerified=true};for k,value in pairs(v) do s[k]=value end;P.sources["npc:272646"] =s end
-local function vendor(spell,npc,item)
+local function vendor(spell,npc,item,requiredQuest,questName)
  local r=P.recipes[spell];if not r or r.itemID~=item then return end
  r.sources=copy(r.sources);local cost;for i=#r.sources,1,-1 do local s=r.sources[i];if s.kind=="vendor" and s.sourceID==npc then if s.confirmed==true and not s.borrowed then cost=s.cost end;table.remove(r.sources,i) end end
- r.sources[#r.sources+1]={kind="vendor",sourceID=npc,confirmed=true,sourceVerified=true,source="ForeverZoneSources",cost=cost}
+ r.sources[#r.sources+1]={kind="vendor",sourceID=npc,confirmed=true,sourceVerified=true,source="ForeverZoneSources",cost=cost,requiredQuest=requiredQuest,questName=questName}
 end
 vendor(7630,66,6270)
 vendor(7751,66,6325)
@@ -5913,7 +5913,7 @@ vendor(1292953,264797,273984)
 vendor(1292954,264797,273985)
 vendor(1292955,264797,273986)
 vendor(1292956,264797,273987)
-vendor(1292957,264797,273988)
+vendor(1292957,264797,273988,96344,"Friendly Advice")
 vendor(1292958,264797,273989)
 vendor(1292959,264797,273990)
 vendor(1292960,264797,273991)
@@ -5971,6 +5971,7 @@ do local r=P.recipes[22923];if r and r.itemID==18516 then r.sources=copy(r.sourc
 do local r=P.recipes[22926];if r and r.itemID==18517 then r.sources=copy(r.sources);local found=false;for _,s in ipairs(r.sources)do if s.kind=="object" and s.sourceID==179501 then found=true end end;if not found then r.sources[#r.sources+1]={kind="object",sourceID=179501,confirmed=true,sourceVerified=true,source="ForeverZoneSources"};r.sourceTotals=copy(r.sourceTotals);r.sourceTotals.object=(r.sourceTotals.object or 0)+1 end end end
 do local r=P.recipes[22927];if r and r.itemID==18518 then r.sources=copy(r.sources);local found=false;for _,s in ipairs(r.sources)do if s.kind=="object" and s.sourceID==179501 then found=true end end;if not found then r.sources[#r.sources+1]={kind="object",sourceID=179501,confirmed=true,sourceVerified=true,source="ForeverZoneSources"};r.sourceTotals=copy(r.sourceTotals);r.sourceTotals.object=(r.sourceTotals.object or 0)+1 end end end
 do local r=P.recipes[22928];if r and r.itemID==18519 then r.sources=copy(r.sources);local found=false;for _,s in ipairs(r.sources)do if s.kind=="object" and s.sourceID==179501 then found=true end end;if not found then r.sources[#r.sources+1]={kind="object",sourceID=179501,confirmed=true,sourceVerified=true,source="ForeverZoneSources"};r.sourceTotals=copy(r.sourceTotals);r.sourceTotals.object=(r.sourceTotals.object or 0)+1 end end end
+do local q=copy(Q[5944]);for k,v in pairs({referenceEnds={{mapID=1422,x=0.5395,y=0.2445,npcID=12126},{mapID=1423,x=0.0516,y=0.3557,npcID=1855}}}) do q[k]=v end;Q[5944]=q end
 do local q=copy(Q[96265]);for k,v in pairs({ends={{mapID=1452,x=0.528,y=0.404,npcID=268606,label="Thera Duskwhisper",confirmed=true,sourceVerified=true,source="Wowhead",sourceURL="https://nether.wowhead.com/forever/tooltip/npc/268606"}}}) do q[k]=v end;Q[96265]=q end
 do local q=copy(Q[96266]);for k,v in pairs({starts={{mapID=1452,x=0.528,y=0.404,npcID=268606,label="Thera Duskwhisper",confirmed=true,sourceVerified=true,source="Wowhead",sourceURL="https://nether.wowhead.com/forever/tooltip/npc/268606"}},ends={{mapID=1452,x=0.528,y=0.404,npcID=268606,label="Thera Duskwhisper",confirmed=true,sourceVerified=true,source="Wowhead",sourceURL="https://nether.wowhead.com/forever/tooltip/npc/268606"}},requiredFaction="Alliance",minLevel=60,preQuestSingle={96265},name="Secret of the Barrow Deeps",source="ForeverZoneSources",coverage="text-only",objectives={}}) do q[k]=v end;Q[96266]=q end
 do local q=copy(Q[96917]);for k,v in pairs({starts={{mapID=1446,x=0.518,y=0.272,npcID=267525,label="Wizzik Dustfizz",confirmed=true,sourceVerified=true,source="Wowhead",sourceURL="https://nether.wowhead.com/forever/tooltip/npc/267525"}},minLevel=60,availabilityUnknown=true,name="Field of Honor: Week 6",source="ForeverZoneSources",coverage="text-only",ends={},objectives={}}) do q[k]=v end;Q[96917]=q end

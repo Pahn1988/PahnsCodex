@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 # World geometry and the equipment/recipe catalog have separate release cycles.
-BUILD = "1.60.1.71427"
+BUILD = "1.60.1.71542"
 INSTANCE_AREAS_71427 = {16587, 16590, 16597, 16805, 16870, 16871, *range(17179, 17190)}
 HASHES = {
     "AreaTable": "a27b4d7e8fecd42b8841ab57738fc503417fb8fceeb8015be78755540de060bf",

@@ -1,4 +1,4 @@
--- WoW Forever 1.60.1.71427. See ThirdParty/Notices/NOTICE-Biomes.md.
+-- WoW Forever 1.60.1.71542. See ThirdParty/Notices/NOTICE-Biomes.md.
 local _,PC=...
 local data={areas={},maps={},instances={},gear={},items={}}
 PC.BiomeData=data

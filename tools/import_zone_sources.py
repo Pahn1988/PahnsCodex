@@ -315,7 +315,8 @@ def build():
          '-- MIT: LibQuestDB / AllTheThings. See ThirdParty/Notices/NOTICE-ZoneSources.md.',
          'local _,PC=...','local Q=PC.Data.Quests','local P=PC.ProfessionData','local N={}',
          'local function copy(t)local out={};for k,v in pairs(t or {}) do out[k]=v end;return out end']
-    for spell,record in sorted(json.loads(additions)['recipes'].items(),key=lambda x:int(x[0])):
+    additions=json.loads(additions)
+    for spell,record in sorted(additions['recipes'].items(),key=lambda x:int(x[0])):
         out.append('if not P.recipes['+spell+'] then P.recipes['+spell+']='+lua(record)+' end')
     for npc,row in sorted(facts['questGivers'].items(),key=lambda x:int(x[0])):
         direct=facts.get('wowhead',{}).get('vendorPositions',{}).get(npc)
@@ -374,11 +375,16 @@ def build():
                 'locationReference':'ForeverZoneSources','sourceVerified':True}
         out.append('do local s=copy(P.sources["npc:'+npc+'"]);local v='+lua(source)+';for k,value in pairs(v) do s[k]=value end;P.sources["npc:'+npc+'"] =s end')
     # Existing historical cost/stock assumptions are deliberately not promoted.
-    out+=['local function vendor(spell,npc,item)',
+    out+=['local function vendor(spell,npc,item,requiredQuest,questName)',
           ' local r=P.recipes[spell];if not r or r.itemID~=item then return end',
           ' r.sources=copy(r.sources);local cost;for i=#r.sources,1,-1 do local s=r.sources[i];if s.kind=="vendor" and s.sourceID==npc then if s.confirmed==true and not s.borrowed then cost=s.cost end;table.remove(r.sources,i) end end',
-          ' r.sources[#r.sources+1]={kind="vendor",sourceID=npc,confirmed=true,sourceVerified=true,source="ForeverZoneSources",cost=cost}', 'end']
-    for spell,npc,item in facts['recipeRelations']:out.append(f'vendor({spell},{npc},{item})')
+          ' r.sources[#r.sources+1]={kind="vendor",sourceID=npc,confirmed=true,sourceVerified=true,source="ForeverZoneSources",cost=cost,requiredQuest=requiredQuest,questName=questName}', 'end']
+    requirements={(r['spellID'],r['npcID'],r['itemID']):r for r in additions['vendorRequirements']}
+    for spell,npc,item in facts['recipeRelations']:
+        quest=requirements.pop((spell,npc,item),None)
+        args=','+str(quest['questID'])+','+lua(quest['name']) if quest else ''
+        out.append(f'vendor({spell},{npc},{item}{args})')
+    if requirements:raise ValueError('Quest requirement has no matching vendor offer')
     for source in facts.get('recipeObjects',[]):
         identifier=source['id']
         entity={'id':identifier,'name':source['name'],'dungeonID':source['dungeonID'],'requiredQuest':source['requiredQuest'],

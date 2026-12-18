@@ -176,4 +176,22 @@ do
     equal(#PC.Quests:GetEntries(1415),0,"outdoor overview positions are not read inside a dungeon")
 end
 
+do
+    local PC,s,event,flush=make()
+    C_QuestLog.GetNumQuestLogEntries=function()return 1 end
+    C_QuestLog.GetInfo=function()return {questID=5944,title="In Dreams",isHeader=false,isHidden=false} end
+    C_QuestLog.IsComplete=function()return true end
+    C_QuestLog.GetQuestObjectives=function()return {} end
+    C_QuestLog.GetNextWaypoint,C_QuestLog.GetNextWaypointForMap=nil,nil
+    C_QuestLog.GetQuestsOnMap=function()return {} end
+    event("QUEST_LOG_UPDATE");flush()
+    local Q=PC.Quests
+    equal(Q:GetDestinations(5944,1422)[1].npcID,12126,"western event hand-in")
+    equal(Q:GetDestinations(5944,1423)[1].npcID,1855,"eastern alternative")
+    C_QuestLog.GetQuestsOnMap=function()return {{questID=5944,x=.51,y=.25}} end
+    local live=Q:GetDestinations(5944,1422)
+    equal(#live,1,"one marker when the event position is available")
+    near(live[1].x,.51,"live event position wins")
+end
+
 print("Quest overview: "..checks.." assertions passed")

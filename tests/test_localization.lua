@@ -10,6 +10,9 @@ for locale,label in pairs(expected)do
     local PC,state,event,flush=make(nil,nil,locale)
     GetServerTime=function()return 100000 end
     eq(PC.locale,locale,'actual client locale is retained for native name matching')
+    local requirement=PC.Translate("Requires: %s")
+    check(requirement:format(label):find(label,1,true),'recipe requirements retain localized quest titles')
+    if PC.catalogLocale~="enUS" then check(requirement~="Requires: %s",'translated recipe prerequisite') end
     check(PC.DungeonGuide~=nil and PC.DungeonJournal==nil,'renamed Guide is the one loaded implementation')
     PC.UI:ShowMain();flush()
     eq(PC.UI.tabButtons.quests:GetText(),label,'client-specific main tab')

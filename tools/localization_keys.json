@@ -2311,6 +2311,12 @@
       "line": 16
     }
   ],
+  "Requires: %s": [
+    {
+      "file": "PahnsCodex/Professions/Professions.lua",
+      "line": 491
+    }
+  ],
   "Learnable at the currently open trainer": [
     {
       "file": "PahnsCodex/Professions/Professions.lua",

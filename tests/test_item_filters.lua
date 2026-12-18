@@ -27,6 +27,11 @@ for _,dungeon in ipairs(PC.Dungeons:List()) do
 end
 assert(total>=1987 and max>100)
 local filters=g.filters
+filters:Change("type",4,1,"Stoff")
+for _,id in ipairs({21524,21525}) do
+    assert(PC.ItemFacts[id].sub==5 and not filters:Matches(id,{}),"cosmetic winter hats are not cloth")
+end
+filters:Change("type")
 -- Loot tokens have no equip slot in Item.db2. Test each real drop and
 -- ensure choosing a talent tree cannot hide a valid turn-in.
 local tokens=0

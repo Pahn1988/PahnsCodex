@@ -1,3 +1,13 @@
+**PahnsCodex 1.1.0**
+
+**Changes:**
+
+\- Added 17 drops to The Barrow Deeps and nine to Hyjal Summit, including the Gray Druid Moose Mount.  
+\- Moved Dreamless Sky Epaulets from Gharalis to Nythus.  
+\- Moved Might of the Timbermaw to Leather Belts and added the Friendly Advice requirement to Pattern: Pants of Conviction.  
+\- Updated item filters for Forever build 71542. Red and Green Winter Hats are now cosmetic.  
+\- Updated Tirion's location for In Dreams in the Western Plaguelands and added the alternative turn-in in the Eastern Plaguelands.  
+
 **PahnsCodex 1.0.9**
 
 **Changes:**

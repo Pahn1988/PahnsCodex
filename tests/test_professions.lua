@@ -330,8 +330,8 @@ do
     local requirementItems={[1219579]=274393,[1219580]=274394,[1219587]=274399,[1220624]=274401}
     local supplement=PC.ProfessionData.supplements.recipeRequirements
     eq(supplement.name,"Blizzard ItemSparse","client teaching item ranks")
-    eq(supplement.sha256.ItemSparse,"1eea53e273798fed61eec3d60de80579a1469591afad049341d29fe3caadaa1d","pinned client table")
-    eq(supplement.clientBuild,"1.60.1.71427","supplement does not relabel base snapshot")
+    eq(supplement.sha256.ItemSparse,"70118f98c1cf53da4b47ae02eb440d274f0bfa1c896e76cf00f2e58647eef33d","pinned client table")
+    eq(supplement.clientBuild,"1.60.1.71542","supplement does not relabel base snapshot")
     eq(PC.ProfessionData.build,"1.60.1.70938","base snapshot remains separately identified")
     eq(#supplement.requirements,4,"four requirement references, no recipe count inflation")
     for spell,item in pairs(requirementItems) do

@@ -415,6 +415,12 @@ function Professions:FormatCost(parts)
     return table.concat(values,", ")
 end
 
+local function questTitle(id,quest)
+    local title=text(call(C_QuestLog and C_QuestLog.GetTitleForQuestID,id))
+    if not title or title=="" then title=quest and (quest.title or quest.name) end
+    return text(title) and title~="" and clean(title) or nil
+end
+
 local function sourceInfo(self,ref)
     local source=self.data.sources[sourceKey(ref.kind,ref.sourceID)]
     local quest=ref.kind=="quest" and PC.Data and PC.Data.Quests and PC.Data.Quests[ref.sourceID]
@@ -467,7 +473,7 @@ function Professions:SourceRows(record,mapID,kind,passive,owned,listed)
             if ref.startItemID then
                 name=C_Item and text(call(C_Item.GetItemNameByID,ref.startItemID)) or ref.name
             elseif ref.kind=="quest" then
-                name=C_QuestLog and text(call(C_QuestLog.GetTitleForQuestID,ref.sourceID)) or quest and (quest.title or quest.name) or name
+                name=questTitle(ref.sourceID,quest) or name
             elseif ref.kind=="container" then
                 name=C_Item and text(call(C_Item.GetItemNameByID,ref.sourceID)) or name
             end
@@ -478,6 +484,11 @@ function Professions:SourceRows(record,mapID,kind,passive,owned,listed)
             -- A letter starts the chain. Its hand-in isn't a recipe pickup point.
             local locations=available and not ref.startItemID and sourceLocations(source,quest)
             if not locations or #locations==0 then locations={false} end
+            local prerequisite=source and integer(source.requiredQuest) and PC.Data and PC.Data.Quests and PC.Data.Quests[source.requiredQuest]
+            local title=prerequisite and text(prerequisite.name)
+            -- A shared vendor pin must not inherit one pattern's requirement.
+            if not passive and ref.requiredQuest then title=questTitle(ref.requiredQuest) or ref.questName end
+            local requirement=title and T("Requires: %s"):format(title)
             for _,point in ipairs(locations) do
                 if ref.kind=="quest" and PC.GetQuestPoint then point=PC:GetQuestPoint(point) end
                 if not mapID or point and point.mapID==mapID and self:CanMarkOffer(ref.kind,professionID,record) then
@@ -490,8 +501,6 @@ function Professions:SourceRows(record,mapID,kind,passive,owned,listed)
                         dungeon=PC.Dungeons:GetName(source.dungeonID)
                         if text(dungeon) and dungeon~="" then details[#details+1]=dungeon end
                     end
-                    local prerequisite=source and integer(source.requiredQuest) and PC.Data and PC.Data.Quests and PC.Data.Quests[source.requiredQuest]
-                    local requirement=prerequisite and text(prerequisite.name) and T("Requires: %s"):format(prerequisite.name)
                     if requirement then details[#details+1]=requirement end
                     if seasonal then details[#details+1]=seasonal end
                     if ref.cost then details[#details+1]=L.cost..": "..self:FormatCost(ref.cost) end
@@ -899,12 +908,6 @@ local function classQuest(hints,raceID)
             if id==raceID then return hint end
         end
     end
-end
-
-local function questTitle(id,quest)
-    local title=text(call(C_QuestLog and C_QuestLog.GetTitleForQuestID,id))
-    if not title or title=="" then title=quest and (quest.title or quest.name) end
-    return text(title) and title~="" and clean(title) or nil
 end
 
 -- Power over Poison lacks giver and turn-in points in the compact catalog.

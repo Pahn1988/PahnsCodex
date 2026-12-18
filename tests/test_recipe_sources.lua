@@ -6,6 +6,19 @@ local PC,state,event,flush=setup(nil,{id=11,token="DRUID"})
 local p=PC.Professions
 for _,id in ipairs(PC.professionIDs) do p.own[id]=300 end
 
+assert(p.data.recipeCategories[23703]=="Leather Belts")
+do
+    local old=C_QuestLog.GetTitleForQuestID
+    C_QuestLog.GetTitleForQuestID=nil
+    local pants=p:GetRecipeSources(1292957)[1]
+    assert(pants.sourceID==264797 and pants.requirement=="Requires: Friendly Advice")
+    C_QuestLog.GetTitleForQuestID=function(id)assert(id==96344);return "Localized title" end
+    assert(p:GetRecipeSources(1292957)[1].requirement=="Requires: Localized title")
+    assert(not p:GetRecipeSources(1292958)[1].requirement,"gloves at the same vendor have no pants requirement")
+    assert(not p:SourceRows(p.data.recipes[1292957],2482,nil,true,197)[1].requirement)
+    C_QuestLog.GetTitleForQuestID=old
+end
+
 local all={}
 for _,side in ipairs({"Alliance","Horde"}) do
     p.faction=side

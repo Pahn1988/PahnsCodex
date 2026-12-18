@@ -157,8 +157,11 @@ def build(tables, read=rows, pc=None):
     items = {}
     def group_order(pair):
         (kind, _, _, mask, _), ids = pair
-        # Append class-specific quest components without renumbering equipment groups.
-        return kind == 15 and mask != all_classes, min(i if i in original else i+1000000 for i in ids)
+        first = min(i if i in original else i+1000000 for i in ids)
+        # Append the new hat, staff and mount groups without renumbering existing gear.
+        if first in (21524, 266151, 280603):
+            return 2, first
+        return int(kind == 15 and mask != all_classes), first
 
     for index, (group, ids) in enumerate(sorted(groups.items(), key=group_order), 1):
         kind, sub, slot, mask, stats = group

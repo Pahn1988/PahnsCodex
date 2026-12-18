@@ -58107,7 +58107,7 @@
       "sourceFile": ".contrib/.db/forever/dungeons & raids/dire maul.lua"
     }
   ],
-  "recipeAdditionsSHA256": "c606cba85d04c35b3ae59dbed32942cacb33ef12ba6837546bf4d10573954c08",
+  "recipeAdditionsSHA256": "3114aa56be527eab7dedee48cb423f993e65834c994a844db65d48fbf3b481b8",
   "wowhead": {
     "date": "2026-12-12",
     "environment": "Wowhead Forever (16)",
@@ -64503,6 +64503,43 @@
           "path": ".contrib/.db/forever/pvp/quests.lua",
           "sha256": "f053bc750fe7e24f7f277425e1526a42222f171233c44a0ba9ead14ba89c24d4"
         }
+      },
+      "5944": {
+        "fields": {
+          "referenceEnds": [
+            {
+              "mapID": 1422,
+              "x": 0.5395,
+              "y": 0.2445,
+              "npcID": 12126
+            },
+            {
+              "mapID": 1423,
+              "x": 0.0516,
+              "y": 0.3557,
+              "npcID": 1855
+            }
+          ]
+        },
+        "date": "2026-12-18",
+        "questEvidence": {
+          "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+          "sha256": "1bfd2b3ccf3a041a022e05b0eb31033a4de99b3b3f1739ee8f7c05637f7f59a2"
+        },
+        "locations": {
+          "url": "https://guidearena.net/forever/quests/5944/",
+          "sha256": "ccf9d39b11aa83157e718e4c0876a92f407f7aa1677e73db22403db8d6cf4833"
+        },
+        "spawnEvidence": [
+          {
+            "url": "https://nether.wowhead.com/forever/tooltip/npc/12126",
+            "sha256": "3eb626f81f63d76d699dbf2816bbf9b844567084cf9d58df2ebcd42d7f1f1eaf"
+          },
+          {
+            "url": "https://nether.wowhead.com/forever/tooltip/npc/1855",
+            "sha256": "cab06e156b4f485a9c0fdd315b5fe3a7390553eddf36c71b4d5dba3d05a6dc05"
+          }
+        ]
       }
     }
   }

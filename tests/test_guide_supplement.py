@@ -160,8 +160,12 @@ class ConfirmedGuide(unittest.TestCase):
         self.assertNotIn(278474,hyjal['guide:e:3348']['itemIDs'])
         for dungeon,boss,item in [('hyjalsummit','guide:e:3340',278547),('hyjalsummit','guide:e:3344',278216)]:
             self.assertIn(item,self.facts['bosses'][dungeon][boss]['itemIDs'])
-        for key,count in [('barrowdeeps',78),('hyjalsummit',220)]:
+        self.assertEqual([k for k,r in hyjal.items() if 278441 in r['itemIDs']],['guide:e:3348'])
+        self.assertTrue({266151,278444,278448,278476}<=set(hyjal['guide:e:3348']['itemIDs']))
+        self.assertTrue({278486,280209,280211,280212,280603}<=set(hyjal['guide:e:3349']['itemIDs']))
+        for key,count in [('barrowdeeps',95),('hyjalsummit',229)]:
             self.assertEqual(len({i for r in self.facts['bosses'][key].values()for i in r['itemIDs']}),count)
+            self.assertFalse(any({266152,276786}&set(r['itemIDs']) for r in self.facts['bosses'][key].values()))
         self.assertEqual([k for k,r in hyjal.items() if 279487 in r['itemIDs']],['guide:e:3341'])
         self.assertFalse(any(275985 in r['itemIDs'] for r in barrow.values()))
         self.assertIn(278959,barrow['guide:n:259904']['itemIDs'])
@@ -178,13 +182,17 @@ class ConfirmedGuide(unittest.TestCase):
 
     def test_barrow_encounters_and_shapers_terrace_hotfix(self):
         rows=self.facts['bosses']['barrowdeeps']
-        for encounter,npc,display,count in [(3485,259905,105317,8),(3487,259911,142070,7),
-                                             (3490,259912,142071,5),(3488,259913,144614,3)]:
+        for encounter,npc,display,count in [(3485,259905,105317,13),(3487,259911,142070,10),
+                                             (3490,259912,142071,9),(3488,259913,144614,8)]:
             row=rows[f'guide:e:{encounter}']
             self.assertEqual(row['portraitCreatureID'],npc)
             self.assertEqual(self.facts['npcs'][str(npc)]['displayID'],display)
             self.assertEqual(len(row['itemIDs']),count)
         self.assertEqual(rows['guide:e:3485']['memberCreatureIDs'],[259905,259906])
+        self.assertTrue({278966,278968}<=set(rows['guide:e:3485']['itemIDs']))
+        self.assertTrue({278665,278971,279499}<=set(rows['guide:e:3487']['itemIDs']))
+        self.assertIn(269027,rows['guide:e:3490']['itemIDs'])
+        self.assertIn(278985,rows['guide:e:3488']['itemIDs'])
         self.assertTrue({279034,279035,279036}<=set(rows['guide:e:3485']['itemIDs']))
         self.assertTrue({279037,279038,279039}<=set(rows['guide:e:3490']['itemIDs']))
         terrace=self.facts['bosses']['shapersterrace']

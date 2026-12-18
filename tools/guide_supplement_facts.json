@@ -1,6 +1,6 @@
 {
   "kind": "pahnscodex-confirmed-guide-facts",
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "baseNPCSource": "tools/reference_forever_npcs.lua (retained audited Forever NPC observations)",
   "attRevision": "8cdb0290d2e3604b20ea9a686392b4167c319eae",
   "attFiles": {
@@ -18016,14 +18016,19 @@
         ],
         "portraitCreatureID": 259905,
         "itemIDs": [
+          278556,
           278670,
           278916,
           278964,
+          278965,
+          278966,
           278967,
+          278968,
           278969,
           279034,
           279035,
-          279036
+          279036,
+          279498
         ],
         "confirmed": true,
         "confirmedLoot": true,
@@ -18045,13 +18050,16 @@
         ],
         "portraitCreatureID": 259911,
         "itemIDs": [
+          278665,
           278671,
           278937,
           278940,
           278941,
           278943,
           278945,
-          278975
+          278971,
+          278975,
+          279499
         ],
         "confirmed": true,
         "confirmedLoot": true,
@@ -18059,7 +18067,8 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:barrowdeeps:guide:e:3487",
         "sourceEvidenceKeys": [
-          "WoWForeverDB:barrowdeeps:guide:e:3487"
+          "WoWForeverDB:barrowdeeps:guide:e:3487",
+          "WowheadForever:barrowdeeps:object:665113"
         ],
         "creatureID": 259911,
         "sourceEncounterID": 3487
@@ -18071,8 +18080,12 @@
         ],
         "portraitCreatureID": 259912,
         "itemIDs": [
+          269027,
+          278944,
           278957,
+          278976,
           278977,
+          278981,
           279037,
           279038,
           279039
@@ -18083,7 +18096,8 @@
         "completeLootCatalog": false,
         "sourceKey": "reviewed-Forever:barrowdeeps:guide:e:3490",
         "sourceEvidenceKeys": [
-          "WoWForeverDB:barrowdeeps:guide:e:3490"
+          "WoWForeverDB:barrowdeeps:guide:e:3490",
+          "WowheadForever:barrowdeeps:object:651023"
         ],
         "creatureID": 259912,
         "sourceEncounterID": 3490
@@ -18095,8 +18109,13 @@
         ],
         "portraitCreatureID": 259913,
         "itemIDs": [
+          278608,
           278913,
+          278923,
+          278924,
           278946,
+          278951,
+          278985,
           278988
         ],
         "confirmed": true,
@@ -18433,7 +18452,6 @@
           278438,
           278439,
           278440,
-          278441,
           278442,
           278504,
           278545,
@@ -18533,14 +18551,19 @@
         ],
         "portraitCreatureID": 250078,
         "itemIDs": [
+          266151,
           278394,
           278395,
           278405,
           278429,
+          278441,
+          278444,
+          278448,
           278461,
           278464,
           278473,
           278475,
+          278476,
           278507
         ],
         "confirmed": true,
@@ -18550,7 +18573,9 @@
         "sourceKey": "reviewed-Forever:hyjalsummit:guide:e:3348",
         "sourceEvidenceKeys": [
           "ATT:1.0 - hyjal summit.lua:e:3348",
-          "WoWForeverDB:hyjalsummit:guide:e:3348"
+          "WoWForeverDB:hyjalsummit:guide:e:3348",
+          "WowheadForever:hyjalsummit:object:673725",
+          "WowheadForever:hyjalsummit:Taldramir:266151"
         ],
         "creatureID": 250078
       },
@@ -18565,6 +18590,7 @@
           278477,
           278478,
           278481,
+          278486,
           278487,
           278488,
           278495,
@@ -18575,8 +18601,12 @@
           280205,
           280207,
           280208,
+          280209,
           280210,
+          280211,
+          280212,
           280213,
+          280603,
           291869
         ],
         "confirmed": true,
@@ -23658,7 +23688,8 @@
     "2026-12-11: All current instance source files rechecked. Nine direct Wowhead Forever item tooltips confirm six new drops and correct three conflicting boss assignments. Unobserved Atlas-only raid candidates are withheld. Existing raid map coverage is unchanged.",
     "2026-12-11: All eighteen documented new raid encounter portraits now bind to exact current Wowhead Forever NPC display records. Group portraits remain actual members; Vaelorian represents the Time-Lost Battalion.",
     "2026-12-12: Compared all 40 ATT instance files with the previous snapshot. The reviewed sources identify 24 additional raid drops and six Mor Grayhoof items. Encounter 3341 lists item 279487 in the current Forever data. Basaltus joins the Time-Lost Battalion. Lady Starsong and Mave Whisperwind belong to the Council of Thorns. Mor Grayhoof has no verified map point.",
-    "2026-12-16: The Barrow Deeps, Hyjal Summit and The Shaper’s Terrace were checked against build 1.60.1.71427. The 12 December changes list covers the earlier ATT comparison. New drop evidence is linked per encounter in sourceEvidenceKeys."
+    "2026-12-16: The Barrow Deeps, Hyjal Summit and The Shaper’s Terrace were checked against build 1.60.1.71427. The 12 December changes list covers the earlier ATT comparison. New drop evidence is linked per encounter in sourceEvidenceKeys.",
+    "2026-12-18: Matched raid loot to Forever boss and chest records. Del'lynar's Effects (665113), Cache of the Warden (651023) and Dreambound Cache (673725) belong to encounters 3487, 3490 and 3348. Quest upgrades 266152 and 276786 are excluded."
   ],
   "activeSources": {
     "ATT:the deadmines.lua:n:596": {
@@ -29676,14 +29707,19 @@
     },
     "WowheadForever:barrowdeeps:npc:259906": {
       "file": "WowheadForever/npc/259906/drops.json",
-      "fileSHA256": "e44b371dd7aff0c79a68485ab9e867cdfaf8c6d8fb933bd9502ee2208480f52c",
+      "fileSHA256": "77831c6b2077fd63bf7943921fb30f0f4e99a1ecbe78c9e90f28a8c024e7909d",
       "instanceID": 3052,
       "memberCreatureIDs": [
         259906
       ],
       "itemIDs": [
+        278556,
         278916,
-        278964
+        278964,
+        278965,
+        278966,
+        278968,
+        279498
       ],
       "activeForever": true
     },
@@ -29786,18 +29822,22 @@
     },
     "WowheadForever:hyjalsummit:npc:250079": {
       "file": "WowheadForever/npc/250079/drops.json",
-      "fileSHA256": "5fae082f850b16bdec4757787eb0672d6927e4710c0be802fdf9d9c8f24356a0",
+      "fileSHA256": "5a74d3a29f1a11faf901fbc1322373e6a9887d297005e783e50c9e245d9a48e5",
       "instanceID": 2981,
       "memberCreatureIDs": [
         250079
       ],
       "itemIDs": [
         278478,
+        278486,
         278487,
         278495,
         280205,
         280208,
-        280210
+        280209,
+        280210,
+        280211,
+        280212
       ],
       "activeForever": true
     },
@@ -29863,7 +29903,7 @@
     },
     "WoWForeverDB:barrowdeeps:guide:e:3487": {
       "file": "WoWForeverDB/barrow-deeps/loot",
-      "fileSHA256": "86ba5b6497b3cb7acc01ad0cb999d560599cc7a2a22392ceec55d8d89671c9ab",
+      "fileSHA256": "f270334f35afe46aaf1c8db3c6fe65b509d5312c71b43bf619a3246a56c2dc39",
       "instanceID": 3052,
       "memberCreatureIDs": [
         259911
@@ -29881,7 +29921,7 @@
     },
     "WoWForeverDB:barrowdeeps:guide:e:3485": {
       "file": "WoWForeverDB/barrow-deeps/loot",
-      "fileSHA256": "86ba5b6497b3cb7acc01ad0cb999d560599cc7a2a22392ceec55d8d89671c9ab",
+      "fileSHA256": "f270334f35afe46aaf1c8db3c6fe65b509d5312c71b43bf619a3246a56c2dc39",
       "instanceID": 3052,
       "memberCreatureIDs": [
         259905,
@@ -29896,13 +29936,15 @@
     },
     "WoWForeverDB:barrowdeeps:guide:e:3490": {
       "file": "WoWForeverDB/barrow-deeps/loot",
-      "fileSHA256": "86ba5b6497b3cb7acc01ad0cb999d560599cc7a2a22392ceec55d8d89671c9ab",
+      "fileSHA256": "f270334f35afe46aaf1c8db3c6fe65b509d5312c71b43bf619a3246a56c2dc39",
       "instanceID": 3052,
       "memberCreatureIDs": [
         259912
       ],
       "itemIDs": [
+        278944,
         278957,
+        278976,
         278977,
         279037,
         279038,
@@ -29912,21 +29954,26 @@
     },
     "WoWForeverDB:barrowdeeps:guide:e:3488": {
       "file": "WoWForeverDB/barrow-deeps/loot",
-      "fileSHA256": "86ba5b6497b3cb7acc01ad0cb999d560599cc7a2a22392ceec55d8d89671c9ab",
+      "fileSHA256": "f270334f35afe46aaf1c8db3c6fe65b509d5312c71b43bf619a3246a56c2dc39",
       "instanceID": 3052,
       "memberCreatureIDs": [
         259913
       ],
       "itemIDs": [
+        278608,
         278913,
+        278923,
+        278924,
         278946,
+        278951,
+        278985,
         278988
       ],
       "activeForever": true
     },
     "WoWForeverDB:hyjalsummit:guide:e:3343": {
       "file": "WoWForeverDB/hyjal-summit/loot",
-      "fileSHA256": "70a83f1da9dd92b3ebeefa2ec3576f9ab4e3747c1735edaaa0a7b94766dd4b72",
+      "fileSHA256": "b5589a27458fbb9c597309091a9616149791a8c632805a4db834adcd23ed2bf2",
       "instanceID": 2981,
       "memberCreatureIDs": [
         250074
@@ -29938,7 +29985,7 @@
     },
     "WoWForeverDB:hyjalsummit:guide:e:3347": {
       "file": "WoWForeverDB/hyjal-summit/loot",
-      "fileSHA256": "70a83f1da9dd92b3ebeefa2ec3576f9ab4e3747c1735edaaa0a7b94766dd4b72",
+      "fileSHA256": "b5589a27458fbb9c597309091a9616149791a8c632805a4db834adcd23ed2bf2",
       "instanceID": 2981,
       "memberCreatureIDs": [
         250082,
@@ -29956,7 +30003,7 @@
     },
     "WoWForeverDB:hyjalsummit:guide:e:3348": {
       "file": "WoWForeverDB/hyjal-summit/loot",
-      "fileSHA256": "70a83f1da9dd92b3ebeefa2ec3576f9ab4e3747c1735edaaa0a7b94766dd4b72",
+      "fileSHA256": "b5589a27458fbb9c597309091a9616149791a8c632805a4db834adcd23ed2bf2",
       "instanceID": 2981,
       "memberCreatureIDs": [
         250078
@@ -29968,13 +30015,14 @@
     },
     "WoWForeverDB:hyjalsummit:guide:e:3349": {
       "file": "WoWForeverDB/hyjal-summit/loot",
-      "fileSHA256": "70a83f1da9dd92b3ebeefa2ec3576f9ab4e3747c1735edaaa0a7b94766dd4b72",
+      "fileSHA256": "b5589a27458fbb9c597309091a9616149791a8c632805a4db834adcd23ed2bf2",
       "instanceID": 2981,
       "memberCreatureIDs": [
         250079
       ],
       "itemIDs": [
-        278488
+        278488,
+        280603
       ],
       "activeForever": true
     },
@@ -30023,6 +30071,60 @@
       ],
       "itemIDs": [
         226404
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:barrowdeeps:object:665113": {
+      "file": "WowheadForever/object/665113/2026-12-18.json",
+      "fileSHA256": "01b604351f890de55c9d698d65580fad04a5988c8ab61847ec3b288b82da67de",
+      "instanceID": 3052,
+      "memberCreatureIDs": [
+        259911
+      ],
+      "itemIDs": [
+        278665,
+        278971,
+        279499
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:barrowdeeps:object:651023": {
+      "file": "WowheadForever/object/651023/2026-12-18.json",
+      "fileSHA256": "0dd3379bd1d3de972625e8139eb7a2a630d4118d9ebf222ed1b953ac7f2ef01c",
+      "instanceID": 3052,
+      "memberCreatureIDs": [
+        259912
+      ],
+      "itemIDs": [
+        269027,
+        278981
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:object:673725": {
+      "file": "WowheadForever/object/673725/2026-12-18.json",
+      "fileSHA256": "14dd02c00eb8417ca9fae267c1dd33520767a3b680320a0e4c06dbebaa5e0384",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        250078
+      ],
+      "itemIDs": [
+        278441,
+        278444,
+        278448,
+        278476
+      ],
+      "activeForever": true
+    },
+    "WowheadForever:hyjalsummit:Taldramir:266151": {
+      "file": "WowheadForever/Taldramir/266151",
+      "fileSHA256": "9155ebf0cf80dee9611fa2e164e1d092dc0051a9d75a29eb7449075ceef7ac89",
+      "instanceID": 2981,
+      "memberCreatureIDs": [
+        250078
+      ],
+      "itemIDs": [
+        266151
       ],
       "activeForever": true
     }
@@ -30653,9 +30755,9 @@
     }
   },
   "lootReview": {
-    "date": "2026-12-16",
+    "date": "2026-12-18",
     "sourceFiles": 40,
-    "sourceGroups": 377,
+    "sourceGroups": 381,
     "changes": [
       {
         "dungeon": "barrowdeeps",
@@ -30769,11 +30871,11 @@
     "raids": {
       "barrowdeeps": {
         "bossesWithLoot": 9,
-        "distinctItems": 78
+        "distinctItems": 95
       },
       "hyjalsummit": {
         "bossesWithLoot": 13,
-        "distinctItems": 220
+        "distinctItems": 229
       }
     },
     "conflictsResolved": [
@@ -30793,14 +30895,18 @@
         "rejectedEncounter": "guide:e:3348",
         "currentEncounter": "guide:e:3346",
         "source": "Wowhead Forever item drop tooltip; current ATT agrees"
+      },
+      {
+        "itemIDs": [
+          278441
+        ],
+        "rejectedEncounter": "guide:e:3345",
+        "currentEncounter": "guide:e:3348",
+        "source": "Dreambound Cache (673725) and the Hyjal Summit loot table"
       }
     ],
     "withheldAtlasOnlyItems": [
-      278444,
-      278448,
-      278452,
-      278476,
-      280211
+      278452
     ],
     "verifiedItems": {
       "278959": {
@@ -31002,15 +31108,7 @@
         }
       }
     },
-    "conflicts": [
-      {
-        "itemID": 278441,
-        "retained": "guide:e:3345",
-        "source": "ATT:1.0 - hyjal summit.lua:e:3345",
-        "alternative": "guide:e:3348",
-        "alternativeSource": "WoWForeverDB/hyjal-summit/loot"
-      }
-    ]
+    "conflicts": []
   },
   "instances": {
     "barrowdeeps": {
@@ -31235,9 +31333,9 @@
     },
     "WowheadForever/npc/259906/drops.json": {
       "name": "Wowhead Forever",
-      "version": "2026-12-16",
+      "version": "2026-12-18",
       "url": "https://www.wowhead.com/forever/npc=259906",
-      "sha256": "e44b371dd7aff0c79a68485ab9e867cdfaf8c6d8fb933bd9502ee2208480f52c",
+      "sha256": "77831c6b2077fd63bf7943921fb30f0f4e99a1ecbe78c9e90f28a8c024e7909d",
       "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
     },
     "WowheadForever/npc/250081/drops.json": {
@@ -31291,9 +31389,9 @@
     },
     "WowheadForever/npc/250079/drops.json": {
       "name": "Wowhead Forever",
-      "version": "2026-12-16",
+      "version": "2026-12-18",
       "url": "https://www.wowhead.com/forever/npc=250079",
-      "sha256": "5fae082f850b16bdec4757787eb0672d6927e4710c0be802fdf9d9c8f24356a0",
+      "sha256": "5a74d3a29f1a11faf901fbc1322373e6a9887d297005e783e50c9e245d9a48e5",
       "meaning": "Drops tab. Hash of compact JSON [NPC ID, added item IDs]."
     },
     "WowheadForever/npc/261974/drops.json": {
@@ -31333,17 +31431,17 @@
     },
     "WoWForeverDB/barrow-deeps/loot": {
       "name": "WoW Forever DB",
-      "version": "2026-12-16",
+      "version": "2026-12-18",
       "url": "https://wowfdb.com/zones/barrow-deeps/loot/",
-      "sha256": "86ba5b6497b3cb7acc01ad0cb999d560599cc7a2a22392ceec55d8d89671c9ab",
-      "meaning": "Named boss equipment and tier tokens matched to Forever item IDs. Excludes random drops and disputed reassignments."
+      "sha256": "f270334f35afe46aaf1c8db3c6fe65b509d5312c71b43bf619a3246a56c2dc39",
+      "meaning": "Named loot rows checked against Forever item IDs. Random zone drops and ambiguous rows are excluded."
     },
     "WoWForeverDB/hyjal-summit/loot": {
       "name": "WoW Forever DB",
-      "version": "2026-12-16",
+      "version": "2026-12-18",
       "url": "https://wowfdb.com/zones/hyjal-summit/loot/",
-      "sha256": "70a83f1da9dd92b3ebeefa2ec3576f9ab4e3747c1735edaaa0a7b94766dd4b72",
-      "meaning": "Named boss equipment and tier tokens matched to Forever item IDs. Excludes random drops and disputed reassignments."
+      "sha256": "b5589a27458fbb9c597309091a9616149791a8c632805a4db834adcd23ed2bf2",
+      "meaning": "Named loot rows checked against Forever item IDs. Random zone drops and ambiguous rows are excluded."
     },
     "Blizzard/news/24315281": {
       "name": "Blizzard Entertainment",
@@ -31351,6 +31449,34 @@
       "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
       "sha256": "e859be628ff71cd7c20bebb8cb20442ea43932d23b012631876eb8217c19cb9c",
       "meaning": "Shaper's Terrace. Tarnished Undermine Real on four bosses."
+    },
+    "WowheadForever/object/665113/2026-12-18.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-18",
+      "url": "https://www.wowhead.com/forever/object=665113",
+      "sha256": "01b604351f890de55c9d698d65580fad04a5988c8ab61847ec3b288b82da67de",
+      "meaning": "Contains tab. Hash of compact JSON [object ID, reviewed item IDs]."
+    },
+    "WowheadForever/object/651023/2026-12-18.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-18",
+      "url": "https://www.wowhead.com/forever/object=651023",
+      "sha256": "0dd3379bd1d3de972625e8139eb7a2a630d4118d9ebf222ed1b953ac7f2ef01c",
+      "meaning": "Contains tab. Hash of compact JSON [object ID, reviewed item IDs]."
+    },
+    "WowheadForever/object/673725/2026-12-18.json": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-18",
+      "url": "https://www.wowhead.com/forever/object=673725",
+      "sha256": "14dd02c00eb8417ca9fae267c1dd33520767a3b680320a0e4c06dbebaa5e0384",
+      "meaning": "Contains tab. Hash of compact JSON [object ID, reviewed item IDs]."
+    },
+    "WowheadForever/Taldramir/266151": {
+      "name": "Wowhead Forever",
+      "version": "2026-12-18",
+      "url": "https://www.wowhead.com/forever/guide/raids/taldramir-the-whispering-wood-legendary-walkthrough",
+      "sha256": "9155ebf0cf80dee9611fa2e164e1d092dc0051a9d75a29eb7449075ceef7ac89",
+      "meaning": "Questline start. Hash of compact JSON [NPC ID, dropped item IDs]."
     }
   }
 }
