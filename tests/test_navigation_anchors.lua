@@ -27,12 +27,12 @@ assert(loadfile("PahnsCodex/Data/NavigationAnchors.lua"))("PahnsCodex", PC)
 equal(reads, 0, "loading reference facts does not locate, track or change the client")
 equal(PC.Data.existingData, sentinel, "other compiled data remains intact")
 local source, anchors = PC.Data.NavigationAnchorSource, PC.Data.NavigationAnchors
-equal(source.name, "Blizzard TaxiNodes", "client navigation table")
-equal(source.build, "1.60.1.71542", "reviewed build pinned")
+equal(source.name, "Blizzard TaxiNodes and TaxiPath", "client navigation table")
+equal(source.build, "1.60.1.71619", "reviewed build pinned")
 equal(source.license, "GPL-3.0-only", "original node selection attribution retained")
 equal(source.sha256, "4360793e0edfbb8de62d12d87a69260b6a1bc6314b1e506b141c33e8802d8249", "source file checksum pinned")
 equal(source.url, "https://wago.tools/db2/TaxiNodes/csv?build=" .. source.build, "client export URL")
-equal(#anchors, 44, "complete reviewed node collection retained")
+equal(#anchors, 71, "complete reviewed node collection retained")
 equal(source.count, #anchors, "manifest count matches actual data")
 local byID, counts, previous = {}, {Alliance = 0, Horde = 0, Neutral = 0}, 0
 local allowedKeys = {nodeID = true, north = true, west = true, z = true, faction = true}
@@ -46,12 +46,14 @@ for _, anchor in ipairs(anchors) do
     counts[anchor.faction or "Neutral"] = counts[anchor.faction or "Neutral"] + 1
     for key in pairs(anchor) do check(allowedKeys[key], "only source facts are imported") end
 end
-equal(counts.Alliance, 20, "upstream flag 1 is Alliance")
-equal(counts.Horde, 18, "upstream flag 2 is Horde")
-equal(counts.Neutral, 6, "neutral nodes remain faction-independent")
+equal(counts.Alliance, 32, "upstream flag 1 is Alliance")
+equal(counts.Horde, 31, "upstream flag 2 is Horde")
+equal(counts.Neutral, 8, "neutral nodes remain faction-independent")
 equal(source.alliance, counts.Alliance, "Alliance metadata matches")
 equal(source.horde, counts.Horde, "Horde metadata matches")
 equal(source.neutral, counts.Neutral, "neutral metadata matches")
+check(byID[84] and byID[85] and byID[86] and byID[87], "one-way tower nodes are usable references")
+check(not byID[59] and not byID[60], "battlegrounds are not world anchors")
 equal(byID[2].faction, "Alliance", "Stormwind reference is not reversed by a different API faction enum")
 close(byID[2].north, -8832.77, "Stormwind north")
 close(byID[2].west, 478.62, "Stormwind west")

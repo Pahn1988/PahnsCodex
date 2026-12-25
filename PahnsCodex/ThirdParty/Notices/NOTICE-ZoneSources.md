@@ -61,6 +61,12 @@ Response URLs, retrieval date, factual identities and SHA-256 values are in the
 existing zone-source facts. No Wowhead page code, tooltip HTML, commentary,
 guide text or images are distributed.
 
+## Forever quest tooltips and objectives
+
+Map tooltips use the client’s quest title and tag. [Serpentbloom](https://www.wowhead.com/forever/quest=962) also has a verified Dungeon tag for clients that omit it before acceptance.
+
+[Testing the Wells](https://www.wowhead.com/forever/quest=92742) uses [QuestPOIBlob](https://wago.tools/db2/QuestPOIBlob?build=1.60.1.71619) records 575407 and 575408, their [QuestPOIPoint](https://wago.tools/db2/QuestPOIPoint?build=1.60.1.71619) positions and the [Westfall map rectangle](https://wago.tools/db2/UiMapAssignment?build=1.60.1.71619). The first objective is the [Jansen Stead sample](https://www.wowhead.com/forever/item=254546) and the second is the [Molsen Farm sample](https://www.wowhead.com/forever/item=254547).
+
 ## Forever quest turn-ins and weekly tasks
 
 The hand-in references use Blizzard's Forever build 1.60.1.71346. The single-point records with objective index -1 and flags 0 in [QuestPOIBlob](https://wago.tools/db2/QuestPOIBlob?build=1.60.1.71346) are joined to [QuestPOIPoint](https://wago.tools/db2/QuestPOIPoint?build=1.60.1.71346) and projected with [UiMapAssignment](https://wago.tools/db2/UiMapAssignment?build=1.60.1.71346). This covers quest lines 5963, 6026 and 6293. Quest 92750 uses the Stormwind rectangle for Jasper Fel. These positions are references for accepted quests only.

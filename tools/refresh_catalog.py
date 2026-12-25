@@ -1,7 +1,6 @@
 """Reconcile the shipped catalog with Forever DB2. Only pinned exports may be written."""
 import argparse
 import hashlib
-import json
 import re
 import subprocess
 import tempfile
@@ -26,10 +25,15 @@ def fetch(url):
                                     '--max-time', '60', url])
 
 
-def latest_build(builds):
-    versions = [row['version'] for row in builds['wowf'] if row['product'] == 'wowf'
-                and not row['is_bgdl'] and re.fullmatch(r'\d+\.\d+\.\d+\.\d+', row['version'])]
-    return max(versions, key=lambda version: tuple(map(int, version.split('.'))))
+def latest_build(versions):
+    # The wowf versions endpoint lists live regions only. Refuse an inconsistent EU row.
+    for line in versions.decode('utf-8-sig').splitlines():
+        fields = line.split('|')
+        if len(fields) >= 6 and fields[0] == 'eu':
+            version = fields[5]
+            if re.fullmatch(r'\d+\.\d+\.\d+\.\d+', version) and version.split('.')[-1] == fields[4]:
+                return version
+    raise ValueError('Missing live EU build for WoW Forever')
 
 
 def download(directory, version):
@@ -107,7 +111,7 @@ def compare_release(tables, version, write=False, previous=None):
     if version == BUILD:
         generated['ZoneSources.lua'] = zones.build()
         generated['Professions.lua'] = professions.refresh(
-            items.ADDON / 'Data/Professions.lua', scrolls, products, requirements, names)
+            items.ADDON / 'Data/Professions.lua', scrolls, products, requirements, names, tables)
     changed = [name for name, body in generated.items()
                if (items.ADDON / 'Data' / name).read_text(encoding='utf-8') != body]
     if changed and not write:
@@ -151,7 +155,7 @@ def main():
             download(tables, BUILD)
         previous = compare_release(tables, BUILD, args.write)
         if args.latest:
-            latest = latest_build(json.loads(fetch('https://wago.tools/api/builds')))
+            latest = latest_build(fetch('https://us.version.battle.net/v2/products/wowf/versions'))
             if latest != BUILD:
                 print(f'::warning::Review Forever {latest}. The packaged catalog uses {BUILD}.', flush=True)
                 candidate = Path(temp) / latest

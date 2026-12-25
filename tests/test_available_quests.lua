@@ -38,7 +38,8 @@ local function quest(id,extra)
  for k,v in pairs(extra or {}) do q[k]=v end
  PC.Data.Quests[id]=q
 end
-quest(1)
+quest(1,{startItems={600}})
+quest(23,{startItems={601},starts={}})
 quest(15,{coverage="reference"})
 quest(2,{minLevel=21})
 quest(3,{requiredClasses=1})
@@ -61,6 +62,8 @@ assert(loadfile("PahnsCodex/Quests/Quests.lua"))("PahnsCodex",PC)
 PC.Quests:Initialize()
 local list=PC.Quests:ListAvailable()
 check(PC.Quests:GetAvailable(15)==nil,"unconfirmed reference giver is excluded")
+check(not PC.Quests:GetAvailable(23),"item link alone does not offer a quest")
+check(PC.Quests:GetAvailable(1),"alternative item retains an eligible giver")
 check(#list==3,"only level-appropriate, eligible current-zone starters: 1,5,7")
 check(list[1].id==1 and list[2].id==5 and list[3].id==7,"deterministic eligible quest list")
 check(#PC.Quests:GetEntries(37)==3,"current-zone map includes available markers")
@@ -153,7 +156,7 @@ check(PC.Quests:Select(12),"a remote-zone giver can be inspected")
 local remoteFound=false
 for _,q in ipairs(PC.Quests:ListForDisplay())do if q.id==12 then remoteFound=true end end
 check(remoteFound,"quest-details fallback retains the selected remote giver instead of switching zones")
-quest(18,{coverage="text-only"})
+quest(18,{coverage="text-only",startItems={602},starts={}})
 quest(19,{coverage="observed",source="LibQuestDB"})
 quest(20,{breadcrumbForQuestId=90})
 PC.Quests.starterCatalog=nil;PC.Quests:Refresh();PC.Quests:ListAvailable(37)

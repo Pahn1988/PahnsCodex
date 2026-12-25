@@ -330,8 +330,8 @@ do
     local requirementItems={[1219579]=274393,[1219580]=274394,[1219587]=274399,[1220624]=274401}
     local supplement=PC.ProfessionData.supplements.recipeRequirements
     eq(supplement.name,"Blizzard ItemSparse","client teaching item ranks")
-    eq(supplement.sha256.ItemSparse,"70118f98c1cf53da4b47ae02eb440d274f0bfa1c896e76cf00f2e58647eef33d","pinned client table")
-    eq(supplement.clientBuild,"1.60.1.71542","supplement does not relabel base snapshot")
+    eq(supplement.sha256.ItemSparse,"b77a6e6d12f484bb5f46d40ee8afd432e2e7751d8a3c43a35edad22ad00b92bc","pinned client table")
+    eq(supplement.clientBuild,"1.60.1.71619","supplement does not relabel base snapshot")
     eq(PC.ProfessionData.build,"1.60.1.70938","base snapshot remains separately identified")
     eq(#supplement.requirements,4,"four requirement references, no recipe count inflation")
     for spell,item in pairs(requirementItems) do
@@ -351,7 +351,7 @@ do
     end
     local training=0
     for _,class in pairs(PC.ProfessionData.training) do for _ in pairs(class) do training=training+1 end end
-    eq(training,1449,"pinned class spell references")
+    eq(training,1451,"pinned class spell references")
     for _,source in pairs(PC.ProfessionData.sources) do
         for _,point in ipairs(source.locations) do check(point.mapID>0 and point.x>=0 and point.x<=1 and point.y>=0 and point.y<=1,"valid coordinates only") end
     end

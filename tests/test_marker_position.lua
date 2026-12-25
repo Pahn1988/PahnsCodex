@@ -403,7 +403,10 @@ local oldRoot,oldCVar,oldFaction,oldZoom,oldValid=WorldFrame,GetCVar,UnitFaction
 D:HidePlayerOverlay()
 UnitFactionGroup=function()return "Horde","Horde" end
 GetCameraZoom=function()return s.edgeCase.zoom end
-C_Navigation.HasValidScreenPosition=function()return not s.edgeCase.only or s.edgeCase.only[s.gpsNode]==true end
+-- This recording only covers the original nodes. Treat unrecorded positions as unavailable.
+C_Navigation.HasValidScreenPosition=function()
+    return s.edgeCase.markers[s.gpsNode]~=nil and (not s.edgeCase.only or s.edgeCase.only[s.gpsNode]==true)
+end
 WorldFrame={IsForbidden=function()return false end,GetCenter=function()return s.edgeCase.width/2,s.edgeCase.height/2 end,
     GetWidth=function()return s.edgeCase.width end,GetHeight=function()return s.edgeCase.height end,
     GetEffectiveScale=function()return 1 end}
@@ -427,7 +430,7 @@ for i,c in ipairs(edgeCases) do
         check(candidate and math.abs(candidate.north-s.survey.north)<.1 and math.abs(candidate.west-s.survey.west)<.1,"independent edge reference in viewport "..i)
     else
         check(not D.positionRecord and not L.active,"single-edge ambiguity cannot fabricate a point")
-        check(L.visibleCount>=7 and L.anchorCount==24,"ambiguous observations retain their diagnostic counts")
+        check(L.visibleCount>=7 and L.anchorCount==39,"ambiguous observations retain their diagnostic counts")
         local stoppedWrites=s.gpsWrites
         step(60)
         eq(s.gpsWrites,stoppedWrites,"failed geometry does not restart from the frame update")

@@ -5,9 +5,12 @@ import json
 from pathlib import Path
 
 # World geometry and the equipment/recipe catalog have separate release cycles.
-BUILD = "1.60.1.71542"
+BUILD = "1.60.1.71619"
 INSTANCE_AREAS_71427 = {16587, 16590, 16597, 16805, 16870, 16871, *range(17179, 17190)}
 HASHES = {
+    "QuestPOIBlob": "1528a4982cccac2713fcf9a7fc2ec168f057f893ef92368723f52ea81e0c02d9",
+    "QuestPOIPoint": "eb20fac60ae0c4ef3590f7b4c247dff6215f3a479db149c3d4c76310026d7d9e",
+    "TaxiPath": "3e5c18b53621ca7cd2618447e12498874e6aba7aa7f1f6bfda9a7977979da179",
     "AreaTable": "a27b4d7e8fecd42b8841ab57738fc503417fb8fceeb8015be78755540de060bf",
     "AreaGroupMember": "b90edf6f6601ee8eda54bc7c38bc0b1ade488ed671ec69d9be48aa05ff6b6c48",
     "TaxiNodes": "4360793e0edfbb8de62d12d87a69260b6a1bc6314b1e506b141c33e8802d8249",

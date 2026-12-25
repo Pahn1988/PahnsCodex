@@ -2,7 +2,7 @@ local addonName, PC = ...
 local T = PC.Translate or function(text) return text end
 
 PC.name = "PahnsCodex"
-PC.version = "1.1.0"
+PC.version = "1.1.1"
 PC.title = PC.name .. " " .. PC.version
 PC.modules = {}
 PC.events = {}

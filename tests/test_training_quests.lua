@@ -66,3 +66,22 @@ for _,locale in ipairs({'enUS','deDE'}) do
   assert(#state.errors==0 and not (state.forbiddenCalls>0))
   print(locale,ui.rows[1].label.text,ui.rows[1].sub.text)
 end
+
+do
+    local pc,state=setup(nil,{token="PALADIN",id=2},"deDE")
+    local mounts={[13819]=1661,[23214]=7647,[1279399]=94971,[1296534]=97185}
+    C_Spell={GetSpellInfo=function(id) if mounts[id] then return {name="Mount"} end end}
+    C_SpellBook={IsSpellKnownOrInSpellBook=function(id) return false end}
+    for _,race in ipairs({5,1,3}) do
+        pc.Professions.raceID=race
+        pc.Professions.faction=race==5 and "Horde" or "Alliance"
+        local rows=pc.Professions:ListTraining()
+        assert(#rows==2)
+        for _,row in ipairs(rows) do
+            assert((row.id>1000000)==(race==5))
+            assert(row.questHint.quests[1]==mounts[row.id])
+            assert(row.cost==nil and not row.learnable and #row.sources==0)
+            if race==5 then assert(row.requiredLevel==(row.id==1279399 and 40 or 60)) end
+        end
+    end
+end

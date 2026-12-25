@@ -5,10 +5,10 @@ PahnsCodex reads item properties and localized recipe names from the WoW Forever
 ## Item filters
 
 `tools/import_item_filters.py` groups boss drops, crafted products and faction rewards by type, slot, class proficiency and positive stats in `Data/ItemFilters.lua`.
-It uses Forever 1.60.1.71542 [Item](https://wago.tools/db2/Item?build=1.60.1.71542), [ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71542) and [SkillRaceClassInfo](https://wago.tools/db2/SkillRaceClassInfo?build=1.60.1.71542).
+It uses Forever 1.60.1.71619 [Item](https://wago.tools/db2/Item?build=1.60.1.71619), [ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71619) and [SkillRaceClassInfo](https://wago.tools/db2/SkillRaceClassInfo?build=1.60.1.71619).
 [TalentTab](https://wago.tools/db2/TalentTab?build=1.60.1.71346) supplies the tree names and order.
 The Dungeon Guide reuses type and slot data from `C_Item.GetItemInfo`. Filters use `C_Item.GetItemInfoInstant` when needed. Talent suggestions use available `C_Item.GetItemStats` values and fall back to the compiled tags.
-The Item table covers all 4,777 catalog IDs. ItemSparse has rows for 2,992 of them. The filter can read missing stats in game. [Boss loot](NOTICE-GuideSupplement.md) and [faction rewards](#faction-rewards) have separate sources.
+The Item table covers all 4,803 catalog IDs. ItemSparse has rows for 2,995 of them. The filter can read missing stats in game. [Boss loot](NOTICE-GuideSupplement.md) and [faction rewards](#faction-rewards) have separate sources.
 
 ## Faction rewards
 
@@ -21,17 +21,17 @@ Reputation recipes use the profession catalog and the teaching item's MinFaction
 
 ## Forever recipe icons
 
-`Data/RecipeIcons.lua` records client texture IDs for the recipe list. Products use their item icon or the icon of their default appearance. Recipes without a product use their spell or teaching item icon. To regenerate the table, run `python tools/import_recipe_icons.py <csv-directory>` with the four 1.60.1.71542 exports. [Item](https://wago.tools/db2/Item?build=1.60.1.71542) · [ItemModifiedAppearance](https://wago.tools/db2/ItemModifiedAppearance?build=1.60.1.71542) · [ItemAppearance](https://wago.tools/db2/ItemAppearance?build=1.60.1.71542) · [SpellMisc](https://wago.tools/db2/SpellMisc?build=1.60.1.71542)
+`Data/RecipeIcons.lua` records client texture IDs for the recipe list. Products use their item icon or the icon of their default appearance. Recipes without a product use their spell or teaching item icon. To regenerate the table, run `python tools/import_recipe_icons.py <csv-directory>` with the four 1.60.1.71619 exports. [Item](https://wago.tools/db2/Item?build=1.60.1.71619) · [ItemModifiedAppearance](https://wago.tools/db2/ItemModifiedAppearance?build=1.60.1.71619) · [ItemAppearance](https://wago.tools/db2/ItemAppearance?build=1.60.1.71619) · [SpellMisc](https://wago.tools/db2/SpellMisc?build=1.60.1.71619)
 
 ## Forever recipe names, products and teaching items
 
-The Recipes tab uses `C_Spell.GetSpellName` when available. The catalog check compares all 1,988 recipes with Blizzard’s Forever 1.60.1.71542 tables. It verifies English and German names, 1,511 teaching item links and 1,833 crafting results. The following counts cover the base import before supplements.
-[SpellName](https://wago.tools/db2/SpellName?build=1.60.1.71542) supplies enUS and deDE names for all 1,979 retained spells.
-[SpellEffect](https://wago.tools/db2/SpellEffect?build=1.60.1.71542) identifies 1,824 crafted products by create-item effect.
-[ItemXItemEffect](https://wago.tools/db2/ItemXItemEffect?build=1.60.1.71542) and [ItemEffect](https://wago.tools/db2/ItemEffect?build=1.60.1.71542)
+The Recipes tab uses `C_Spell.GetSpellName` when available. The catalog check compares all 1,988 recipes with Blizzard’s Forever 1.60.1.71619 tables. It verifies English and German names, 1,511 teaching item links and 1,833 crafting results. The following counts cover the base import before supplements.
+[SpellName](https://wago.tools/db2/SpellName?build=1.60.1.71619) supplies enUS and deDE names for all 1,979 retained spells.
+[SpellEffect](https://wago.tools/db2/SpellEffect?build=1.60.1.71619) identifies 1,824 crafted products by create-item effect.
+[ItemXItemEffect](https://wago.tools/db2/ItemXItemEffect?build=1.60.1.71619) and [ItemEffect](https://wago.tools/db2/ItemEffect?build=1.60.1.71619)
 identify the scrolls and books that teach spells. A rank book can trigger a second spell that teaches the ability.
-[ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71542) supplies all 1,500 base teaching-item requirements.
-[SkillLine](https://wago.tools/db2/SkillLine?build=1.60.1.71542) links the Forever First Aid skill to its parent.
+[ItemSparse](https://wago.tools/db2/ItemSparse?build=1.60.1.71619) supplies all 1,500 base teaching-item requirements.
+[SkillLine](https://wago.tools/db2/SkillLine?build=1.60.1.71619) links the Forever First Aid skill to its parent.
 
 ItemSparse covers 1,509 of the 1,511 teaching items in the merged catalog. The [Draught of Water Walking recipe](#current-client-recipe-additions) uses the documented Alchemy requirement for item 288206. The catalog leaves the skill rank for the 9-60 Battery Pack schematic (274049) unknown.
 
@@ -134,6 +134,12 @@ A disagreement with a recorded rank requires review. The four documented Enchant
 - One actually recorded representative spawn per source and map is retained;
   multiple map variants are preserved. It is not a complete patrol/spawn cloud.
 
+## Forever training data
+
+[SpellLevels](https://wago.tools/db2/SpellLevels?build=1.60.1.71619) confirms 1,386 of the 1,401 base training levels. Class-specific trainer requirements remain for Parry, Pick Lock and the hunter pet abilities Great Stamina, Natural Armor and Shadow Resistance. The seven Dual Wield, Mail and Plate Mail entries lack SpellLevels rows. Prices and trainer availability are separate from spell levels.
+
+[Mount](https://wago.tools/db2/Mount?build=1.60.1.71619) and [PlayerCondition](https://wago.tools/db2/PlayerCondition?build=1.60.1.71619) link the two additional Forsaken Paladin spells to quests 94971 and 97185 at levels 40 and 60. The game reports whether the player already knows a spell or can relearn it.
+
 ## What's Training? class spell references
 
 - Project: <https://github.com/fusionpit/WhatsTraining>
@@ -184,7 +190,7 @@ The teaching items for 46 recipes with a direct source on only one faction were 
 
 ## Forever recipe selection
 
-The profession importer uses the [SkillLineAbility](https://wago.tools/db2/SkillLineAbility?build=1.60.1.71542) and [TradeSkillCategory](https://wago.tools/db2/TradeSkillCategory?build=1.60.1.71542) exports for build 1.60.1.71542. Pass the directory containing the client exports with `--client-tables`. The export hashes are in `tools/forever_tables.py` and `tools/recipe_additions.json`. Each recipe must belong to its own profession under one of the twelve regular roots (2424–2435). Three uncategorized rank books remain linked to the rank guide. The two Dragonling item uses and the uncategorized obsidian smelt have no matching recipe category. The actual Dragonling crafts use spells 3969 and 19830.
+The profession importer uses the [SkillLineAbility](https://wago.tools/db2/SkillLineAbility?build=1.60.1.71619) and [TradeSkillCategory](https://wago.tools/db2/TradeSkillCategory?build=1.60.1.71619) exports for build 1.60.1.71619. Pass the directory containing the client exports with `--client-tables`. The export hashes are in `tools/forever_tables.py` and `tools/recipe_additions.json`. Each recipe must belong to its own profession under one of the twelve regular roots (2424–2435). Three uncategorized rank books remain linked to the rank guide. The two Dragonling item uses and the uncategorized obsidian smelt have no matching recipe category. The actual Dragonling crafts use spells 3969 and 19830.
 
 Two other spells sit under regular categories but lack a current Forever counterpart. The [Shredder Autosalvage Unit](https://www.wowhead.com/forever/spell=424641/shredder-autosalvage-unit) has only a seasonal record and [Dense Runecloth Bandage](https://www.wowhead.com/forever/spell=470349/dense-runecloth-bandage) is flagged out of game. Both are excluded. The importer applies the Forever source supplements before selecting recipes. It retains a recipe with a confirmed source for either faction, a verified drop or fishing area, automatic learning, or a confirmed craft that produces its teaching item. A client category, a teaching item or a historical source alone is insufficient. This excludes 247 records from the current snapshot without classifying them as permanently unavailable.
 
@@ -198,7 +204,7 @@ The two Faction Banner recipes have distinct race masks in SkillLineAbility. Spe
 
 [Recipe: Draught of Water Walking](https://www.wowhead.com/forever/item=288206/recipe-draught-of-water-walking) requires Alchemy 180. Item 288206 teaches spell 11447 through ItemEffect 238912. The create-item effect produces 8827. The fishing source records nine named areas matched against the client’s UiMap table. No coordinates are inferred.
 
-`tools/recipe_additions.json` records Centaur Hoofwarmers (spell 1294289), taught by item 274491 and creating item 274490. Skill-line membership, English/German names, the create-item effect, the teaching-item skill requirement (Leatherworking 165) and product icon 132539 were checked against build 1.60.1.71346. The current catalog checks the item and spell against build 1.60.1.71542. The Gorhak and Molkar vendor records come from the MIT-licensed [AllTheThings Forever data](https://github.com/ATTWoWAddon/AllTheThings/tree/9addf7127c986e446e483145724ad8b095d518c4/.contrib/.db/forever).
+`tools/recipe_additions.json` records Centaur Hoofwarmers (spell 1294289), taught by item 274491 and creating item 274490. Skill-line membership, English/German names, the create-item effect, the teaching-item skill requirement (Leatherworking 165) and product icon 132539 were checked against build 1.60.1.71346. The current catalog checks the item and spell against build 1.60.1.71619. The Gorhak and Molkar vendor records come from the MIT-licensed [AllTheThings Forever data](https://github.com/ATTWoWAddon/AllTheThings/tree/9addf7127c986e446e483145724ad8b095d518c4/.contrib/.db/forever).
 
 For the six [Taldramir quest chains](https://www.wowhead.com/forever/guide/raids/taldramir-the-whispering-wood-legendary-walkthrough), spells 1277779–1277784 use teaching items 266132–266137. ItemSparse links the letters 268605–268610 to starting quests 95356–95361. The recipe list shows the letter and leaves the map position open.
 

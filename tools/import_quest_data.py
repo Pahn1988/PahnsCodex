@@ -314,6 +314,49 @@ def generated_catalog(path: Path, namespace: str = "PC.Data") -> dict:
     return result
 
 
+def client_quests(reference: Path, tables: Path) -> str:
+    """Merge verified client facts offline, before the existing point and table pools."""
+    from forever_tables import rows
+    from quest_point_storage import confirmed_catalog
+    data = generated_catalog(reference)
+    quests = data["Quests"]
+    starters = {}
+    for row in rows(tables, "ItemSparse"):
+        qid = int(row["StartQuestID"])
+        if qid in quests:
+            starters.setdefault(qid, set()).add(int(row["ID"]))
+    for qid, items in starters.items():
+        # Equal reference records may share a table. Retain alternate sources and finishers.
+        quest = quests[qid]
+        items.update(quest.get("startItems", {}).values())
+        quests[qid] = dict(quest, startItems=sorted(items))
+
+    # Testing the Wells has two single-point objectives. Exclude the hand-in
+    # and routing POIs (indices -1 and 32) from the objective list.
+    assignment, = (r for r in rows(tables, "UiMapAssignment")
+                   if r["UiMapID"] == "1436" and r["AreaID"] == "40")
+    south, east, north, west = (float(assignment[f"Region_{i}"]) for i in (0, 1, 3, 4))
+    points = {r["QuestPOIBlobID"]: r for r in rows(tables, "QuestPOIPoint")}
+    objectives = {}
+    for r in rows(tables, "QuestPOIBlob"):
+        if r["QuestID"] != "92742" or r["ObjectiveIndex"] not in ("0", "1"):
+            continue
+        index = int(r["ObjectiveIndex"]) + 1
+        if r["UiMapID"] != "1436" or r["NumPoints"] != "1" or index in objectives:
+            raise ValueError("Review Westfall well locations")
+        point = points[r["ID"]]
+        x = (west - int(point["Y"])) / (west - east)
+        y = (north - int(point["X"])) / (north - south)
+        objectives[index] = {"type": "item", "id": (254546, 254547)[index-1],
+                             "index": index, "indexVerified": True,
+                             "points": [{"mapID": 1436, "x": round(x, 4), "y": round(y, 4),
+                                         "confirmed": True, "source": "QuestPOI"}]}
+    if len(objectives) != 2 or quests[92742].get("objectives"):
+        raise ValueError("Review Testing the Wells objectives")
+    quests[92742] = dict(quests[92742], objectives=objectives)
+    return packed_catalog(confirmed_catalog(data))
+
+
 def packed_catalog(data: dict) -> str:
     from quest_point_storage import pack_points
     records, bank = pack_points(data)
@@ -636,11 +679,10 @@ def build(source: Path, output: Path, archive_sha: str | None = None, dondata: P
             stats["questsWithObjectivePoints"] += 1
     metadata["locationCoverage"] = dict(stats)
     output.parent.mkdir(parents=True, exist_ok=True)
-    from quest_point_storage import confirmed_catalog
     reference = ROOT / "tools/reference_quests.lua"
     reference.write_text(pooled_catalog(generated), encoding="utf-8")
     # Count shared objective lists exactly as stored in the published reference.
-    output.write_text(packed_catalog(confirmed_catalog(generated_catalog(reference))), encoding="utf-8")
+    output.write_text(client_quests(reference, client_tables), encoding="utf-8")
     third_party = output.parent.parent / "ThirdParty" / "Licenses"
     third_party.mkdir(parents=True, exist_ok=True)
     (third_party / "LibQuestDB-LICENSE.txt").write_text(license_text, encoding="utf-8")
@@ -653,11 +695,17 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--archive", type=Path)
     group.add_argument("--source", type=Path)
-    parser.add_argument("--client-tables", type=Path, required=True, help="Forever AreaTable, UiMap and UiMapAssignment CSVs")
-    parser.add_argument("--dondata", type=Path, required=True,
+    group.add_argument("--refresh-client", action="store_true", help="Reuse the checked-in quest reference")
+    parser.add_argument("--client-tables", type=Path, required=True, help="Forever quest and map exports")
+    parser.add_argument("--dondata", type=Path,
                         help="Pinned DonData 1.7.0 source; only the licensed ATT starter table is read")
     parser.add_argument("--output", type=Path, default=ROOT / "PahnsCodex/Data/Quests.lua")
     args = parser.parse_args()
+    if args.refresh_client:
+        args.output.write_text(client_quests(ROOT / "tools/reference_quests.lua", args.client_tables), encoding="utf-8")
+        return
+    if not args.dondata:
+        parser.error("--dondata is required for a full import")
     if args.archive:
         import tempfile
         digest = hashlib.sha256(args.archive.read_bytes()).hexdigest()

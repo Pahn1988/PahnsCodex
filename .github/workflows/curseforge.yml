@@ -86,7 +86,7 @@ jobs:
             }' > ../deliverables/release.json
 
       - name: Share the tested ZIP with both publishers
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: player-release
           path: deliverables/
@@ -103,7 +103,7 @@ jobs:
       matrix:
         platform: [CurseForge, Wago]
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: player-release
 

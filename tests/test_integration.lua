@@ -648,7 +648,7 @@ do
         for _ in pairs(spells)do spellCount=spellCount+1 end
     end
     equal(classes,9,"training catalogue covers all nine classes")
-    equal(spellCount,1449,"training catalogue complete at pinned source version")
+    equal(spellCount,1451,"training catalogue includes both Forsaken mounts")
     PC:Open();ui:SetTab("trainers");flush()
     equal(#ui.entries,0,"unavailable native spell APIs do not invent missing training")
     ui.trainerButtons.all.scripts.OnClick();flush()

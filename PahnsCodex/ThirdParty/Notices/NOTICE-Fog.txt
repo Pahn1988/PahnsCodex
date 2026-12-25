@@ -1,9 +1,9 @@
 Unexplored map areas
 
-The current table uses Blizzard client exports for WoW Forever 1.60.1.71542.
-https://wago.tools/db2/UiMapXMapArt?build=1.60.1.71542
-https://wago.tools/db2/WorldMapOverlay?build=1.60.1.71542
-https://wago.tools/db2/WorldMapOverlayTile?build=1.60.1.71542
+The current table uses Blizzard client exports for WoW Forever 1.60.1.71619.
+https://wago.tools/db2/UiMapXMapArt?build=1.60.1.71619
+https://wago.tools/db2/WorldMapOverlay?build=1.60.1.71619
+https://wago.tools/db2/WorldMapOverlayTile?build=1.60.1.71619
 
 tools/import_fog_data.py selects active map art, reads the bounds and joins
 tile file IDs in row and column order. Four hit areas have no texture.

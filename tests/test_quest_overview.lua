@@ -194,4 +194,121 @@ do
     near(live[1].x,.51,"live event position wins")
 end
 
+-- Real catalog, German client, no active quests. Do not fetch a whole zone on open.
+do
+    local PC,s,event,flush=make(nil,{token="DRUID",id=11},"deDE")
+    s.mapID,s.playerLevel=1456,18
+    PC.db.showAvailableQuests,PC.db.showQuestOverview=true,true
+    UnitRace=function() return "Tauren","Tauren",6 end
+    UnitFactionGroup=function() return "Horde" end
+    C_QuestLog.GetNumQuestLogEntries=function() return 0 end
+    C_QuestLog.IsQuestTrivial=function() return false end
+    C_QuestLog.IsQuestDisabledForSession=function() return false end
+    C_QuestLog.IsQuestFlaggedCompleted=function() return false end
+    local ready,requests,reads=false,0,0
+    C_QuestLog.GetTitleForQuestID=function(id)
+        reads=reads+1
+        if id==962 then return ready and "Schlangenflaum" or nil end
+        return "Zweite Quest"
+    end
+    C_QuestLog.GetQuestTagInfo=function(id)
+        if id~=962 then return {tagName="Schlachtzug"} end
+        if ready then return {tagID=81,tagName="Dungeon"} end
+    end
+    C_QuestLog.RequestLoadQuestByID=function(id)
+        equal(id,962,"only missing titles requested")
+        requests=requests+1
+    end
+    event("QUEST_LOG_UPDATE");flush()
+    local quest
+    for _,q in ipairs(PC.Quests:ListAvailable(1456,true,{serial=701,offers={}})) do
+        if q.id==962 then quest=q end
+    end
+    local point=quest.destinations[1]
+    equal(reads,0,"no title scan for reference offers")
+    local pin={record=point}
+    local P=PahnsCodexMapPinMixin
+    GameTooltip.SetOwner=function(self,owner) self.owner=owner;s.tooltipLines={} end
+    GameTooltip.SetText=function(self,text) self.title=text end
+    GameTooltip.IsOwned=function(self,owner) return self.owner==owner end
+    P.OnMouseEnter(pin)
+    equal(GameTooltip.title,"Serpentbloom","catalog fallback")
+    equal(s.tooltipLines[1],"Dungeon","verified category available before quest data")
+    equal(requests,1,"one load on hover")
+    event("QUEST_DATA_LOAD_RESULT",962,true)
+    equal(requests,1,"no recursive load on incomplete response")
+    P.OnMouseLeave(pin)
+    P.OnMouseEnter(pin)
+    ready=true
+    event("QUEST_DATA_LOAD_RESULT",962,true)
+    equal(GameTooltip.title,"Schlangenflaum","live localized title on the same pin")
+    equal(s.tooltipLines[1],"Dungeon","localized quest tag")
+    equal(s.tooltipLines[2],"Verfügbare Quest","availability retained")
+    equal(point.label,"Serpentbloom","shared point remains immutable")
+    pin.record={kind="quest",label="Quests (2)",questCount=2,questID=962,members={point,point,
+        {kind="quest",stage="available",questID=999,label="Second"}}}
+    P.OnMouseEnter(pin)
+    equal(GameTooltip.title,"Quests (2)","group title retained")
+    equal(s.tooltipLines[2],"! Schlangenflaum · Dungeon","one localized line for repeated quest")
+    equal(s.tooltipLines[3],"! Zweite Quest · Schlachtzug","other tags come from the client")
+    ready=false
+    P.OnMouseEnter(pin)
+    GameTooltip.owner=nil
+    GameTooltip.title="Other"
+    ready=true
+    event("QUEST_DATA_LOAD_RESULT",962,true)
+    equal(GameTooltip.title,"Other","stale responses do not replace unrelated tooltips")
+end
+
+do
+    local PC,s,event,flush=make()
+    local Q=PC.Quests
+    local catalog=PC.Data.Quests
+    local count=0
+    for _,q in pairs(catalog) do count=count+#(q.startItems or {}) end
+    equal(count,521,"all item starts, including three legacy exceptions")
+    for quest,item in pairs({[8552]=3985,[3373]=10454,[8227]=19973}) do
+        equal(catalog[quest].startItems[1],item,"retained item source")
+    end
+    for _,id in ipairs({79358,79362,79363,91698,91877,96135,96137,96138,96294}) do
+        check(#catalog[id].starts>0 and #catalog[id].startItems>0,"alternative quest giver "..id)
+    end
+    equal(#catalog[92415].startItems,2,"both new item variants retained")
+    equal(#catalog[8308].startItems,2,"old and new item variants retained")
+    local first,second=false,false
+    s.mapID=1436
+    C_QuestLog.GetNumQuestLogEntries=function() return 1 end
+    C_QuestLog.GetInfo=function() return {questID=92742,title="Testing the Wells"} end
+    C_QuestLog.GetQuestObjectives=function()
+        return {{type="item",text="Jansen",finished=first},{type="item",text="Molsen",finished=second}}
+    end
+    C_QuestLog.IsComplete=function() return first and second end
+    C_QuestLog.ReadyForTurnIn=C_QuestLog.IsComplete
+    C_QuestLog.GetQuestsOnMap=function()
+        if first and second then return {} end
+        return {{questID=92742,x=.56619046,y=.18685717}}
+    end
+    C_QuestLog.GetNextWaypoint,C_QuestLog.GetNextWaypointForMap=nil,nil
+    local function wells()
+        event("QUEST_LOG_UPDATE");flush()
+        return Q:GetDestinations(92742,1436)
+    end
+    local points=wells()
+    equal(#points,2,"two wells, no generic duplicates")
+    equal(points[1].objectiveID,254546,"Jansen sample")
+    near(points[1].x,.5662,"Jansen X");near(points[1].y,.1869,"Jansen Y")
+    near(points[2].x,.4608,"Molsen X");near(points[2].y,.3814,"Molsen Y")
+    first=true
+    points=wells()
+    equal(#points,1,"Jansen complete")
+    equal(points[1].objectiveID,254547,"Molsen remains")
+    first,second=false,true
+    points=wells()
+    equal(#points,1,"Molsen complete")
+    equal(points[1].objectiveID,254546,"Jansen remains")
+    first=true
+    points=wells()
+    equal(#points,1,"only the hand-in remains")
+    equal(points[1].stage,"turnin","Westfall hand-in retained")
+end
 print("Quest overview: "..checks.." assertions passed")

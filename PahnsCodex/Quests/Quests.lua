@@ -353,6 +353,8 @@ function Quests:BuildCatalogDestinations(quest)
         if not validPoint(point) then return end
         if point.confirmed~=true and (point.reference==true or catalog.coverage=="reference") then return end
         hasPoints = true
+        -- Indexed client POIs already cover this map, including completed objectives.
+        if point.source=="QuestPOI" then quest.objectiveMapID=point.mapID end
         if state and state.finished == true then return end
         local sourceType = objective and objectiveType(objective.type) or nil
         local sourceID = objective and objective.id or nil
@@ -955,6 +957,7 @@ function Quests:GetNativeMapPoints(mapID,force,scan)
     local function append(questID,x,y,method)
         if not validID(questID) or not self.byID[questID] or not isNumber(x) or not isNumber(y)
             or x<0 or x>1 or y<0 or y>1 then return end
+        if self.byID[questID].objectiveMapID==mapID then return end
         -- A POI left over in the starting zone must not outrank a known
         -- Forever finisher. Keep live positions within the hand-in zone.
         local finish=self.byID[questID].isComplete and handIns[questID]
@@ -1000,7 +1003,7 @@ function Quests:GetNativeMapPoints(mapID,force,scan)
     -- Only unresolved hand-ins need routing lookups during an overview scan.
     -- A route through another zone must never replace a known finisher.
     for _,quest in ipairs(scan and scan.unresolved or self.entries) do
-        if not rows[quest.id] and possibleHandInZone(self,quest,mapID) then
+        if quest.objectiveMapID~=mapID and not rows[quest.id] and possibleHandInZone(self,quest,mapID) then
             local routedElsewhere=false
             if quest.isComplete and not scan then
                 local zone,x,y=handInWaypoint(self,quest)
@@ -1366,7 +1369,6 @@ function Quests:ListAvailable(mapID,includeReferences,snapshot)
                 or not isNumber(requirement.value) or skill.rank < requirement.value then return false end
         end
         if quest.requiredMinRep or quest.requiredMaxRep then return false end
-        if type(quest.startItems) == "table" and #quest.startItems > 0 then return false end
         return true
     end
     local function eligible(questID,quest,nativeOffer,kind)
@@ -1378,6 +1380,9 @@ function Quests:ListAvailable(mapID,includeReferences,snapshot)
             if level<quest.minLevel then return false end
         elseif not nativeOffer then return false end
         if not nativeOffer then
+            -- An item can be an alternative to a giver. It never establishes an offer on its own.
+            if quest.startItems and #quest.startItems>0 and not (quest.starts and #quest.starts>0
+                or includeReferences and quest.referenceStarts and #quest.referenceStarts>0) then return false end
             if quest.availabilityUnknown then return false end
             -- A harvested name, level and giver location do not establish
             -- that a Forever quest starts a chain. Wait for an actual offer.

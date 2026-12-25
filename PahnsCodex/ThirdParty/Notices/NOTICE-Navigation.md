@@ -1,19 +1,12 @@
 # Navigation reference points
 
-`Data/NavigationAnchors.lua` uses [Blizzard TaxiNodes for Forever 1.60.1.71542](https://wago.tools/db2/TaxiNodes/csv?build=1.60.1.71542).
-The three position fields give north, west and height, rounded to two decimal
-places. The low two flag bits select Alliance (20), Horde (18) or both (6).
-The addon omits the faction field for neutral points.
+`Data/NavigationAnchors.lua` uses Blizzard’s [TaxiNodes](https://wago.tools/db2/TaxiNodes/csv?build=1.60.1.71619) and [TaxiPath](https://wago.tools/db2/TaxiPath/csv?build=1.60.1.71619) from Forever 1.60.1.71619. The importer takes route endpoints on world maps 0 and 1 with a player faction flag. The low two bits select Alliance (32), Horde (31) or both (8). North, west and height are rounded to two decimal places. One-way endpoints count for positioning. They do not add flight services.
 
-The 44 node IDs preserve the selection adapted by Pahn in 2026 from
-**MapUtils**, Copyright (c) 2026 D4KiR, **GPL-3.0-only**. The original license
-is in [MapUtils-LICENSE.txt](../Licenses/MapUtils-LICENSE.txt). Navigation
-includes nodes 84, 85 and 87 even though they are absent from the flight
-service list. All 44 records match the original coordinates and faction.
-MapUtils later [expanded the list using TaxiNodes and AreaPOI](https://github.com/d4kir92/MapUtils/commit/4a1e67b3ba2465e78403ddfacad2170c686742dc)
-from build 1.60.1.71309. The extra candidates are outside this selection.
+All 44 earlier points are included. The importer selects all 71 points from these two client tables without a third-party ID list.
 
 ## Original node selection
+
+The earlier 44-node selection was adapted by Pahn in 2026 from **MapUtils**, Copyright (c) 2026 D4KiR, **GPL-3.0-only**. The [original license](../Licenses/MapUtils-LICENSE.txt) is retained.
 
 - Official repository: <https://github.com/d4kir92/MapUtils>
 - Reviewed release: `v1.8.2`.
@@ -35,9 +28,9 @@ No MapUtils locator, scanner, solver, tracking code or artwork is included.
 
 ## Reproduce
 
-Save the linked export as `TaxiNodes.csv`. Run
+Save the linked exports as `TaxiNodes.csv` and `TaxiPath.csv`. Run
 `python tools/import_navigation_anchors.py <csv-directory> --check` to verify
-the export hash and compare the selected records with the packaged table.
+the export hashes and compare the selected records with the packaged table.
 Omit `--check` to regenerate the file. No MapUtils checkout is needed.
 
 ## Screen-edge projection

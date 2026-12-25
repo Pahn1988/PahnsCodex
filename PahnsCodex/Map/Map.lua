@@ -236,7 +236,10 @@ local function PinRecord(entry, mapID, waypoint)
     return result
 end
 
+local pendingQuests
+
 function Pin:OnAcquired(record)
+    if pendingQuests and pendingQuests.pin==self then pendingQuests=nil end
     self.record = record
     -- Display-only entrance icons leave clicks to the original map. Reused
     -- trainer/quest pins must regain their own normal click handling.
@@ -354,6 +357,7 @@ function Pin:OnAcquired(record)
 end
 
 function Pin:OnReleased()
+    if pendingQuests and pendingQuests.pin==self then pendingQuests=nil end
     Map.pins[self] = nil
     self.record = nil
     if self.QuestBadge then self.QuestBadge:Hide() end
@@ -367,17 +371,47 @@ local function QuestLabel(point)
     end
 end
 
+-- Resolve only the quests shown in this tooltip. A grouped pin shows at most five members.
+local function QuestTooltip(pin,point)
+    local id=point.questID
+    if point.kind~="quest" or not Number(id) or id<=0 or not C_QuestLog then return point.label end
+    local title=point.label
+    if point.stage=="available" then
+        local ok,value=Read(C_QuestLog.GetTitleForQuestID,id)
+        if ok and Text(value) and value~="" then
+            title=value
+        elseif ok and Public(value) and C_QuestLog.RequestLoadQuestByID then
+            if not pendingQuests or pendingQuests.pin~=pin then pendingQuests={pin=pin} end
+            if pendingQuests[id]==nil then
+                pendingQuests[id]=true
+                Read(C_QuestLog.RequestLoadQuestByID,id)
+            end
+        end
+    end
+    local ok,info=Read(C_QuestLog.GetQuestTagInfo,id)
+    local tag=ok and Public(info) and type(info)=="table" and Text(info.tagName)
+    if tag and tag~="" then return title,tag end
+    local quest=PC.Data and PC.Data.Quests and PC.Data.Quests[id]
+    if quest and quest.isDungeon then return title,TRACKER_HEADER_DUNGEON or "Dungeon" end
+    return title
+end
+
 function Pin:OnMouseEnter()
     if not MutationsAllowed() or not self.record or not GameTooltip then return end
     local record = self.record
     if record.serviceType=="profession-rank" and record.rankID and PC.ProfessionRanks
         and not PC.ProfessionRanks:IsRankNeeded(record.rankID) then return end
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-    GameTooltip:SetText(record.label, 1, .82, 0)
-    GameTooltip:AddLine(record.isTracked and T("Tracked quest") or record.isPreview and T("Selected destination")
+    local single=not record.questCount or record.questCount==1 or record.isSelected or record.isTracked
+    local title,tag=record.label
+    if single then title,tag=QuestTooltip(self,record) end
+    GameTooltip:SetText(title, 1, .82, 0)
+    local kind=record.isTracked and T("Tracked quest") or record.isPreview and T("Selected destination")
         or record.isSelected and T("Selected quest") or Text(record.serviceLabel)
-        or (SourcePresentation(record) or {}).label or KindLabel(record.kind), .75, .75, .75)
-    if not record.questCount or record.questCount==1 or record.isSelected or record.isTracked then
+        or (SourcePresentation(record) or {}).label
+    if tag then kind=kind and (kind.." · "..tag) or tag end
+    GameTooltip:AddLine(kind or KindLabel(record.kind), .75, .75, .75)
+    if single then
         local category=QuestLabel(record)
         if category then GameTooltip:AddLine(category,.77,.82,1) end
         for _, line in ipairs(record.details) do GameTooltip:AddLine(line, 1, 1, 1, true) end
@@ -394,7 +428,9 @@ function Pin:OnMouseEnter()
             if not seen[key] and (record.label~=member.label or record.questCount and record.questCount>1) then
                 seen[key] = true
                 shown = shown + 1
-                local label=member.serviceLabel and (member.label.." · "..member.serviceLabel) or member.label
+                local label,memberTag=QuestTooltip(self,member)
+                if member.serviceLabel then label=label.." · "..member.serviceLabel end
+                if memberTag then label=label.." · "..memberTag end
                 if member.questID then
                     local category=QuestLabel(member)
                     local mark=member.stage=="turnin" and "? " or member.stage=="available" and "! " or ""
@@ -416,6 +452,7 @@ function Pin:OnMouseEnter()
 end
 
 function Pin:OnMouseLeave()
+    if pendingQuests and pendingQuests.pin==self then pendingQuests=nil end
     if GameTooltip and GameTooltip:IsOwned(self) then GameTooltip:Hide() end
 end
 
@@ -1713,6 +1750,14 @@ function Map:OnPlayerAreaChanged(contextOnly)
 end
 
 function Map:Initialize()
+    PC:RegisterEvent("QUEST_DATA_LOAD_RESULT",function(_,id,success)
+        if not pendingQuests or not Number(id) or not pendingQuests[id] then return end
+        local pin=pendingQuests.pin
+        pendingQuests[id]=false
+        if Public(success) and success==true and GameTooltip and GameTooltip:IsOwned(pin) then
+            Pin.OnMouseEnter(pin)
+        end
+    end)
     self.pins,self.buttons = {},{}
     PC:RegisterEvent("ADDON_LOADED", function(_, name)
         if name == "Blizzard_WorldMap" or name == "Blizzard_MapCanvas" then self:TryAttach() end

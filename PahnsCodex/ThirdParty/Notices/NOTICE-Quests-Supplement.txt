@@ -49,10 +49,10 @@ references. For 150 of them the combined catalogue has no other mapped start.
 
 Area and map IDs
 
-The area list uses Blizzard data for WoW Forever 1.60.1.71542.
-https://wago.tools/db2/AreaTable?build=1.60.1.71542
-https://wago.tools/db2/UiMap?build=1.60.1.71542
-https://wago.tools/db2/UiMapAssignment?build=1.60.1.71542
+The area list uses Blizzard data for WoW Forever 1.60.1.71619.
+https://wago.tools/db2/AreaTable?build=1.60.1.71619
+https://wago.tools/db2/UiMap?build=1.60.1.71619
+https://wago.tools/db2/UiMapAssignment?build=1.60.1.71619
 
 AreaTable supplies 1,421 IDs, parents and world map IDs. UiMapAssignment
 links 50 areas directly to zone maps of UiMap type 3. Other areas follow
@@ -65,3 +65,10 @@ Reproduction
 python3 tools/import_quest_data.py --archive /path/QuestDB-v0.2.0.zip --dondata /path/DonData-1.7.0 --client-tables /path/to/csv
 The importer verifies all three pinned DonData file hashes, parses only the
 selected literal table and executes no upstream Lua code.
+
+Item starts in Forever 1.60.1.71619
+https://wago.tools/db2/ItemSparse?build=1.60.1.71619
+StartQuestID supplies 518 links to catalogued quests, including 205 already
+in the reference. Items 3985 and 10454 have no row. Item 19973 has no
+StartQuestID. The previous three links remain as references. An item alone
+does not mark a quest as available or remove alternative NPC starts.

@@ -1,8 +1,8 @@
 Fishing area index and observations
 
 tools/import_fishing_verified.py reads names and parents for 53 zones and
-five subzone exceptions from Blizzard AreaTable, Forever 1.60.1.71542.
-https://wago.tools/db2/AreaTable?build=1.60.1.71542
+five subzone exceptions from Blizzard AreaTable, Forever 1.60.1.71619.
+https://wago.tools/db2/AreaTable?build=1.60.1.71619
 All 58 minimum and full-skill values match the published Forever guide
 records in NOTICE-Fishing-Verified.md. The same reviewed facts generate
 both tables. Zephras Isle and Riverglades use their existing observation

@@ -1,98 +1,110 @@
 {
-  "date": "2026-12-18",
-  "clientBuild": "1.60.1.71542",
+  "date": "2026-12-25",
+  "clientBuild": "1.60.1.71619",
   "clientInputs": {
     "Item": {
-      "url": "https://wago.tools/db2/Item/csv?build=1.60.1.71542",
+      "url": "https://wago.tools/db2/Item/csv?build=1.60.1.71619",
       "sha256": "f7c180615ed4d4f25087c22777a81eda38f51009f501d9d9a6d79c5335d48b40"
     },
     "ItemSparse": {
-      "url": "https://wago.tools/db2/ItemSparse/csv?build=1.60.1.71542",
-      "sha256": "70118f98c1cf53da4b47ae02eb440d274f0bfa1c896e76cf00f2e58647eef33d"
+      "url": "https://wago.tools/db2/ItemSparse/csv?build=1.60.1.71619",
+      "sha256": "b77a6e6d12f484bb5f46d40ee8afd432e2e7751d8a3c43a35edad22ad00b92bc"
     },
     "SpellEffect": {
-      "url": "https://wago.tools/db2/SpellEffect/csv?build=1.60.1.71542",
-      "sha256": "3166bf0ce3662af9c8ea1ef3f6646c1d6ee6dc971335012384cc8f4af6421ebf"
+      "url": "https://wago.tools/db2/SpellEffect/csv?build=1.60.1.71619",
+      "sha256": "fb676144a6abfbfa233d99daecbd91b0200f9678d08ad90bd739a3abf2e54306"
     },
     "SkillLineAbility": {
-      "url": "https://wago.tools/db2/SkillLineAbility/csv?build=1.60.1.71542",
+      "url": "https://wago.tools/db2/SkillLineAbility/csv?build=1.60.1.71619",
       "sha256": "daaf05cbf00eeabc75701fbfb294bc679734a046bbcf13a1e3fd1881ead41603"
     },
     "SpellName": {
-      "url": "https://wago.tools/db2/SpellName/csv?build=1.60.1.71542",
-      "sha256": "d4ab65a6d1be2bb58a415f79fa7785b537bb4fa84052ddc1fa4181127f280fd4"
+      "url": "https://wago.tools/db2/SpellName/csv?build=1.60.1.71619",
+      "sha256": "3df83e98df82e4cdc55b6a62c4e932aa3b74b7f11d268a5409dd4240290a430f"
     },
     "SpellName-deDE": {
-      "url": "https://wago.tools/db2/SpellName/csv?build=1.60.1.71542&locale=deDE",
-      "sha256": "fb1d1d6ab7a6c91795b2399ba6fa844f78e33097e8a430738d50fe63bcc4643c"
+      "url": "https://wago.tools/db2/SpellName/csv?build=1.60.1.71619&locale=deDE",
+      "sha256": "5ec6165431fdb69abb23829f9bde66cc9caf00cbe0d6a98c7ea04ce9999c5796"
     },
     "TradeSkillCategory": {
-      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71542",
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71619",
       "sha256": "96d291070c6e099a16e5251fcf511cdfe0fef700a7dc1d691d8839c8633699c8"
     },
     "ItemEffect": {
-      "url": "https://wago.tools/db2/ItemEffect/csv?build=1.60.1.71542",
-      "sha256": "be593c1f9fe1b2f1509450e46e2e41b2df014450dcd8b379a134484c7601ed90"
+      "url": "https://wago.tools/db2/ItemEffect/csv?build=1.60.1.71619",
+      "sha256": "418ea80f612afae5673f94a63619d5b36d33f9f71f7d6789a83328dac17458e4"
     },
     "ItemXItemEffect": {
-      "url": "https://wago.tools/db2/ItemXItemEffect/csv?build=1.60.1.71542",
+      "url": "https://wago.tools/db2/ItemXItemEffect/csv?build=1.60.1.71619",
       "sha256": "270bff63a4f7a90a83aee95febb7f5d03caca57b44ad1af268352d903c736379"
     },
     "SkillLine": {
-      "url": "https://wago.tools/db2/SkillLine/csv?build=1.60.1.71542",
+      "url": "https://wago.tools/db2/SkillLine/csv?build=1.60.1.71619",
       "sha256": "f3867d43ab42d1f5278e6e5028d0151bc06e4ef8e5cbd790a20df6ee57aa654d"
     },
     "SkillRaceClassInfo": {
-      "url": "https://wago.tools/db2/SkillRaceClassInfo/csv?build=1.60.1.71542",
+      "url": "https://wago.tools/db2/SkillRaceClassInfo/csv?build=1.60.1.71619",
       "sha256": "18ea77eac96dcc3a0a7b4935670d25725b7a613476190b99ccb26c3015ffb33f"
     },
     "ItemAppearance": {
-      "url": "https://wago.tools/db2/ItemAppearance/csv?build=1.60.1.71542",
-      "sha256": "b386ba092757266f028a9598606c5ab6b7f7d6510a566ed370454da84d3f69bb"
+      "url": "https://wago.tools/db2/ItemAppearance/csv?build=1.60.1.71619",
+      "sha256": "a82162dbccb24088fa91bc06be40c76da6c657e1dcd085b59e7a12f74af55c9f"
     },
     "ItemModifiedAppearance": {
-      "url": "https://wago.tools/db2/ItemModifiedAppearance/csv?build=1.60.1.71542",
-      "sha256": "7ca960fd0eb40053cf1890936e03239a1091a195252f64cad00595dfb268996e"
+      "url": "https://wago.tools/db2/ItemModifiedAppearance/csv?build=1.60.1.71619",
+      "sha256": "1106d897dd59d889be19f73798754319a394a98565d396236be202d9b40ab959"
     },
     "SpellMisc": {
-      "url": "https://wago.tools/db2/SpellMisc/csv?build=1.60.1.71542",
-      "sha256": "786eee7d94e0af32b48f161dc0b14bd40da6fa8d022e866aa5ae7267a0b9599d"
+      "url": "https://wago.tools/db2/SpellMisc/csv?build=1.60.1.71619",
+      "sha256": "4e7104b26dfced8df41ae42e5d92f47a6753ce67a84d6408477dfb4107663b70"
     },
     "TradeSkillCategory-deDE": {
-      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71542&locale=deDE",
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71619&locale=deDE",
       "sha256": "cb7b345f196f2f62a3e195f4ca2cd4d657dcc0ecd3d91ecd22fd972bd4c3418f"
     },
     "TradeSkillCategory-ruRU": {
-      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71542&locale=ruRU",
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71619&locale=ruRU",
       "sha256": "2ca4facf53a1f33189cf4613757a003f25e56b01f4b2b58d150022395e74192d"
     },
     "TradeSkillCategory-frFR": {
-      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71542&locale=frFR",
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71619&locale=frFR",
       "sha256": "d318914db490d5b20308d7b7095d25378c198f0aeb52b896de7597236604b757"
     },
     "TradeSkillCategory-esES": {
-      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71542&locale=esES",
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71619&locale=esES",
       "sha256": "a6b0dfa4bfd2e26f00642f199358a73a789e1a66656008ed8cf8f303eb457a7f"
     },
     "TradeSkillCategory-itIT": {
-      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71542&locale=itIT",
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71619&locale=itIT",
       "sha256": "96d291070c6e099a16e5251fcf511cdfe0fef700a7dc1d691d8839c8633699c8"
     },
     "TradeSkillCategory-ptBR": {
-      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71542&locale=ptBR",
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71619&locale=ptBR",
       "sha256": "1d2933da00a86c9328330163586e73eb4dc13b7cde9382472904a6089ab7f2ff"
     },
     "TradeSkillCategory-koKR": {
-      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71542&locale=koKR",
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71619&locale=koKR",
       "sha256": "3332d44d654b6b6973edb3e0beb19c854a9f4829f9a41f908f2b8af2f1dcd3bf"
     },
     "TradeSkillCategory-zhCN": {
-      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71542&locale=zhCN",
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71619&locale=zhCN",
       "sha256": "683b150ef844d3e073692d0dbf75ed860af872db16ebe998eb159a8eeb29bb5c"
     },
     "TradeSkillCategory-zhTW": {
-      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71542&locale=zhTW",
+      "url": "https://wago.tools/db2/TradeSkillCategory/csv?build=1.60.1.71619&locale=zhTW",
       "sha256": "29e02ae77ca5e9632dea3d55bf2d8149b815fcb936228b95bb9e54021b0edf39"
+    },
+    "SpellLevels": {
+      "url": "https://wago.tools/db2/SpellLevels/csv?build=1.60.1.71619",
+      "sha256": "25f51f47767c0d47306b02663a7e1882057802d3210c0fc4cce1dd37a3c4235e"
+    },
+    "Mount": {
+      "url": "https://wago.tools/db2/Mount/csv?build=1.60.1.71619",
+      "sha256": "f14f843d2026aee8a4a699402e3be4261f6a49a1e3b2a16d3223d210c9969531"
+    },
+    "PlayerCondition": {
+      "url": "https://wago.tools/db2/PlayerCondition/csv?build=1.60.1.71619",
+      "sha256": "9d438210f2ffe4934557aa96251f9821f04070beba268509bc3e5120abbea98f"
     }
   },
   "attRevision": "9addf7127c986e446e483145724ad8b095d518c4",

@@ -1,3 +1,14 @@
+**PahnsCodex 1.1.1**
+
+**Changes:**
+
+\- Map tooltips now show localized quest names and quest types, including Dungeon, when available.  
+\- Added both objectives for Testing the Wells in Westfall. Each marker disappears when you collect its sample.  
+\- Added 313 item links for 312 quests and kept alternative quest givers.  
+\- Added the level 40 and 60 mount quests for Undead Paladins in Trainers.  
+\- Added 27 reference points for estimating your position in dungeons.  
+\- Updated WoW Forever data to build 71619.  
+
 **PahnsCodex 1.1.0**
 
 **Changes:**

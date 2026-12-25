@@ -1,6 +1,6 @@
 # Credits and licenses
 
-PahnsCodex runs without other addons. Blizzard’s WoW Forever client and [DB2 exports](https://wago.tools/db2/) supply item stats, recipe names and crafting results. Community sources document drops, vendors and trainers.
+PahnsCodex runs without other addons. Blizzard’s WoW Forever client and [DB2 exports](https://wago.tools/db2/) supply quest titles and types, item starts, navigation points, training levels and recipe data. Community sources document drops, vendors and trainers.
 
 - **Maps** · [Exploration](Notices/NOTICE-Fog.txt) · [Navigation](Notices/NOTICE-Navigation.md) · [Zone levels](Notices/NOTICE-Zones.md) · [Inns and flight points](Notices/NOTICE-TravelServices.md)
 - **Quests** · [Starts](Notices/NOTICE-Quests-Supplement.txt) · [Objectives and turn-ins](Notices/NOTICE-ZoneSources.md) · [Corrections](Notices/NOTICE-Wowhead.md)

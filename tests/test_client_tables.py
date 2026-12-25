@@ -15,11 +15,12 @@ import import_navigation_anchors as navigation
 
 class ClientTableTests(unittest.TestCase):
     def test_only_published_forever_builds(self):
-        rows = [{"product": p, "version": v, "is_bgdl": background} for p, v, background in [
-            ("wowf", "1.60.1.9", False), ("wowf", "1.60.1.10", False),
-            ("wowf", "1.60.1.11", True), ("wowf_ptr", "1.60.2.1", False),
-            ("wowf", "1.60.1.10~99", False)]]
-        self.assertEqual(catalog.latest_build({"wowf": rows}), "1.60.1.10")
+        live = b'# seqn = 1\nus|a|b||11|1.60.1.11|c\neu|a|b||10|1.60.1.10|d\r\n'
+        self.assertEqual(catalog.latest_build(live), "1.60.1.10")
+        for bad in (b"", live.replace(b"eu|", b"xx|"), live.replace(b"||10|", b"||12|"),
+                    live.replace(b".10|", b".10~99|")):
+            with self.assertRaises(ValueError):
+                catalog.latest_build(bad)
 
     def test_no_catalog_overwrite_from_unreviewed_or_truncated_exports(self):
         with TemporaryDirectory() as folder:
@@ -70,14 +71,16 @@ class ClientTableTests(unittest.TestCase):
                 fog.build(None)
 
     def test_anchors_are_not_limited_to_map_pins(self):
-        self.assertTrue({84, 85, 87} <= navigation.NODE_IDS)
-        node = dict(ID="84", Flags="3", Pos_0="1", Pos_1="2", Pos_2="3")
-        with patch.object(navigation, "rows", return_value=[node, node]):
+        paths = [{"FromTaxiNode":"84", "ToTaxiNode":"85"}]
+        node = dict(ID="84", Flags="3", ContinentID="0", Pos_0="1", Pos_1="2", Pos_2="3")
+        tables = {"TaxiPath":paths, "TaxiNodes":[node, node]}
+        with patch.object(navigation, "rows", lambda _, name: tables[name]):
             with self.assertRaisesRegex(ValueError, "Invalid flight node"):
                 navigation.build(None)
-        with patch.object(navigation, "rows", return_value=[node]):
-            with self.assertRaisesRegex(ValueError, "coverage"):
-                navigation.build(None)
+            for change in ({"ID":"99"}, {"ContinentID":"30"}, {"Flags":"0"}):
+                tables["TaxiNodes"] = [node, dict(node, **change)]
+                with self.assertRaisesRegex(ValueError, "coverage"):
+                    navigation.build(None)
 
 
 if __name__ == "__main__":

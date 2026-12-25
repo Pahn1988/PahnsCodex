@@ -37,15 +37,17 @@ Keep `PahnMapsDB` in the migration code so older profiles still load. Use the cu
 
 ### Forever client exports
 
-Run `python tools/refresh_catalog.py --latest` to check the packaged catalog and compare it with the latest published **wowf** build. The release workflow runs this check before packaging. It issues a warning if exports are unavailable or differ and continues with the reviewed catalog. It reports changed items, new teaching items and crafted outputs, including spells already present in an earlier build. A spell alone does not establish a drop or vendor.
+Run `python tools/refresh_catalog.py --latest` to check the packaged catalog and compare it with the live EU build reported by [Blizzard’s wowf service](https://us.version.battle.net/v2/products/wowf/versions). The release workflow runs this check before packaging. It issues a warning if exports are unavailable or differ and continues with the reviewed catalog. It reports changed items, new teaching items and crafted outputs, including spells already present in an earlier build. A spell alone does not establish a drop or vendor.
 
-To rebuild from the reviewed [catalog exports](tools/recipe_additions.json), run `python tools/refresh_catalog.py --write`. Supply a local CSV directory before the flag for an offline run. The tool verifies hashes, reuses the existing source and trainer records, and rebuilds profession data, icons, categories, item filters and reward requirements. It needs no other addon checkout. Review changed source links before updating a build. The addon makes no web requests.
+To rebuild from the reviewed [catalog exports](tools/recipe_additions.json), run `python tools/refresh_catalog.py --write`. Supply a local CSV directory before the flag for an offline run. The tool verifies hashes, checks class training levels and mount quests, reuses the existing acquisition records, and rebuilds profession data, icons, categories, item filters and reward requirements. It needs no other addon checkout. Review changed source links before updating a build. The addon makes no web requests.
 
-Keep CSVs outside the repository. World tables use the separate [map build](tools/forever_tables.py) 1.60.1.71542. For a full historical import, combine those map tables with the reviewed catalog exports. Use `<table>.csv` or `<table>-<locale>.csv` for translations.
+Keep CSVs outside the repository. World tables use the separate [map build](tools/forever_tables.py) 1.60.1.71619. For a full historical import, combine those map tables with the reviewed catalog exports. Use `<table>.csv` or `<table>-<locale>.csv` for translations.
 
 | Import | Required tables |
 | --- | --- |
-| Navigation | TaxiNodes |
+| Navigation | TaxiNodes, TaxiPath |
+| Quest items and objectives | ItemSparse, QuestPOIBlob, QuestPOIPoint, UiMapAssignment |
+| Class training | SpellLevels, Mount, PlayerCondition |
 | Unexplored areas | UiMapXMapArt, WorldMapOverlay, WorldMapOverlayTile |
 | Fishing | AreaTable |
 | Biome names and groups | AreaTable, AreaGroupMember |
@@ -60,6 +62,8 @@ python tools/import_fog_data.py ../csv --check
 python tools/import_fishing_verified.py --client-tables ../csv --check
 python tools/import_biome_areas.py ../csv --check
 ```
+
+Run `python tools/import_quest_data.py --refresh-client --client-tables ../csv` to rebuild quest starters and objectives from the reviewed local reference and client exports.
 
 The quest, profession and dungeon importers also take `--client-tables ../csv`. For zone sources and profession ranks only `--review` needs the exports. The normal offline tests use the checked-in snapshots. Use the versions in the [quest](PahnsCodex/ThirdParty/Notices/NOTICE-Quests-Supplement.txt) and [profession](PahnsCodex/ThirdParty/Notices/NOTICE-Data.md) notices when rebuilding the base catalogues.
 

@@ -58107,7 +58107,7 @@
       "sourceFile": ".contrib/.db/forever/dungeons & raids/dire maul.lua"
     }
   ],
-  "recipeAdditionsSHA256": "3114aa56be527eab7dedee48cb423f993e65834c994a844db65d48fbf3b481b8",
+  "recipeAdditionsSHA256": "faa12b634c04b0bc10cad5f2957e969e90c6c6e18fd6fc149017a291de3b3dff",
   "wowhead": {
     "date": "2026-12-12",
     "environment": "Wowhead Forever (16)",
@@ -64388,6 +64388,10 @@
       ]
     },
     "questUpdates": {
+      "962": {
+        "fields": {"isDungeon": true},
+        "questEvidence": {"url": "https://www.wowhead.com/forever/quest=962/serpentbloom"}
+      },
       "96265": {
         "fields": {
           "ends": [
